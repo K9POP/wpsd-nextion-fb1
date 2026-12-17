@@ -1,0 +1,18 @@
+[page]
+name = "WPSD"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+bco = "#000000"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 480
+h = 320
+pic = "picture-0001"
+

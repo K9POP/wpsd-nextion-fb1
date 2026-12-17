@@ -1,0 +1,42 @@
+[page]
+name = "Info"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+bco = "#000000"
+
+[[component]]
+name = "bg"
+type = "picture"
+x = 0
+y = 0
+w = 480
+h = 320
+pic = "picture-0294"
+
+[[component]]
+name = "b0"
+type = "button"
+x = 356
+y = 288
+w = 122
+h = 30
+sta = 2
+pic = "picture-0005"
+txt = ""
+
+[[component]]
+name = "t200"
+type = "text"
+x = 6
+y = 158
+w = 10
+h = 10
+font = "font-00"
+bco = "#C898C8"
+pco = "#C898C8"
+txt = ""
+xcen = 0
+

@@ -1,0 +1,165 @@
+[page]
+name = "NXDN"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+bco = "#000000"
+
+[[component]]
+name = "bg"
+type = "picture"
+x = 0
+y = 0
+w = 480
+h = 320
+pic = "picture-0291"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 358
+y = 292
+w = 120
+h = 26
+pic = "picture-0010"
+
+[[component]]
+name = "t0"
+type = "text"
+x = 130
+y = 4
+w = 348
+h = 36
+font = "font-06"
+bco = "#000000"
+pco = "#F8FC98"
+txt = ""
+xcen = 0
+txt_maxl = 35
+
+[[component]]
+name = "t201"
+type = "text"
+x = 6
+y = 137
+w = 100
+h = 22
+font = "font-00"
+bco = "#F8CC98"
+pco = "#000000"
+txt = "DEST"
+xcen = 2
+txt_maxl = 6
+
+[[component]]
+name = "t1"
+type = "text"
+x = 118
+y = 130
+w = 360
+h = 36
+font = "font-06"
+bco = "#000000"
+pco = "#C8CCC8"
+txt = ""
+xcen = 0
+txt_maxl = 20
+
+[[component]]
+name = "t202"
+type = "text"
+x = 130
+y = 70
+w = 46
+h = 22
+font = "font-00"
+bco = "#9898C8"
+pco = "#000000"
+txt = "RSSI"
+txt_maxl = 5
+xcen = 2
+
+[[component]]
+name = "t2"
+type = "text"
+x = 184
+y = 66
+w = 106
+h = 24
+font = "font-05"
+bco = "#000000"
+pco = "#C8CCC8"
+txt = ""
+xcen = 0
+txt_maxl = 10
+
+[[component]]
+name = "t203"
+type = "text"
+x = 298
+y = 70
+w = 38
+h = 22
+font = "font-00"
+bco = "#9898F8"
+pco = "#000000"
+txt = "BER"
+txt_maxl = 4
+xcen = 2
+
+[[component]]
+name = "t3"
+type = "text"
+x = 344
+y = 66
+w = 86
+h = 24
+font = "font-05"
+bco = "#000000"
+pco = "#C8CCC8"
+txt = ""
+xcen = 0
+txt_maxl = 10
+
+[[component]]
+name = "p1"
+type = "picture"
+x = 52
+y = 8
+w = 72
+h = 50
+pic = "picture-0019"
+
+[[component]]
+name = "t200"
+type = "text"
+x = 130
+y = 42
+w = 348
+h = 20
+font = "font-00"
+bco = "#000000"
+pco = "#98CCF8"
+txt = ""
+txt_maxl = 30
+xcen = 0
+
+[[component]]
+name = "FLAGCODE"
+type = "timer"
+
+[[component]]
+name = "tolets0"
+type = "text"
+x = 300
+y = 260
+w = 10
+h = 10
+bco = "#000000"
+txt = ""
+font = "font-00"
+pco = "#000000"
+xcen = 0
+

@@ -1,119 +1,123 @@
-# fb1 — a 10-page Nextion theme for WPSD / MMDVM hotspots
+# Nextion themes for WPSD / MMDVM hotspots — 3 layouts for a 3.5" NX4832K035
 
-A custom colour theme for the Nextion display of a **WPSD (MMDVM) hotspot**,
-built on WPSD's 10-page Nextion contract (`MMDVM, DStar, DMR, YSF, P25, NXDN,
-POCSAG, M17, Info, WPSD`). Written for a **480×320 Nextion NX4832K035** (3.5"
-K-series, rotation 90).
+Three complete themes for the Nextion display of a **WPSD (MMDVM) hotspot**, all
+built on WPSD's 10-page Nextion contract
+(`MMDVM, DStar, DMR, YSF, P25, NXDN, POCSAG, M17, Info, WPSD`) for a
+**480×320 Nextion NX4832K035** (3.5" K-series, 90° rotation).
+Every theme supports every mode WPSD offers (DMR, D-STAR, YSF, P25, NXDN,
+POCSAG, M17 + Info + boot splash).
 
-![All pages](previews/preview-all.png)
+| Theme | Folder | Look | Screenshot |
+|---|---|---|---|
+| **fb1** (v1.1) | `fb1/` | Dark-blue "modern" dashboard: RX/TX panels, 7-mode tile strip, STATUS panel (LOCATION / IP / CPU TEMP °F), POWER/RESTART/INFO buttons. No DMR ID on the idle page; no CPU load/disk rows. | `fb1/previews/preview-all.png` |
+| **LCARS 1** | `lcars1/` | First LCARS pass: 44 px rail + elbow header, 7-mode tiles, per-mode pages. | `lcars1/previews/preview-all.png` |
+| **LCARS 2** | `lcars2/` | LCARS v2 (rewritten after a blind-evaluation rubric review): two facing panels, rounded rail terminals, RSSI/BER readouts cut into the bars, official LCARS palette (neon-carrot / golden-tanoi / lilac / anakiwa …). Ships `blank-all.png` — the textless plates used for the structural check. | `lcars2/previews/preview-all.png` |
 
-## What it shows
+Each theme folder contains:
+
+```
+<theme>/tft/      compiled .tft — flash this
+<theme>/hmi/      .hmi project (Nextion Editor can open it)
+<theme>/source/   nxwright source folder (open text project — rebuild with no Windows)
+<theme>/tools/    generator scripts + layout JSON that produced the artwork/layout
+<theme>/previews/ 480x320 previews (sample values) and blank plates
+```
+
+## What the pages show (common to the themes)
 
 | Page | Content |
 |---|---|
-| **MMDVM** (idle dashboard) | RX panel: live status + RX frequency. TX panel: callsign + TX frequency. 7-mode tile strip (DMR · D-STAR · YSF · P25 · NXDN · POCSAG · M17). STATUS panel: LOCATION, IP, CPU TEMP (°F). Footer: POWER OFF / RESTART / INFO buttons + tagline. |
-| **DMR** | Two timeslot cards (TS1 / TS2): source call, talker alias, talkgroup, talkgroup name, RSSI, BER, plus country flag + country name (PD0DIB flag-code tables). |
-| **D-STAR** | MY call, UR, VIA reflector, RSSI, BER, country flag/name. |
+| **MMDVM** (idle dashboard) | RX/TX status + frequencies, callsign, mode tiles, LOCATION, IP, CPU TEMP — see the theme's notes for the exact fields. |
+| **DMR** | TS1 / TS2 cards: source call + talker alias, talkgroup + TG name, RSSI, BER, country flag + name (PD0DIB flag-code tables). |
+| **D-STAR** | MY call, UR, VIA reflector, RSSI, BER, flag/name. |
 | **YSF** | Source, DG-ID, origin ("at …"), RSSI, BER, flag/name. |
 | **P25 / NXDN / M17** | Source, destination, RSSI, BER, flag/name. |
-| **POCSAG** | RIC + large word-wrapped message box (up to 200 chars). |
-| **Info** | Static about / how-to / mode list / credits page + HOME button. |
+| **POCSAG** | RIC + word-wrapped message box (200 chars). |
+| **Info** | Static about / how-to / mode list / credits + HOME button. |
 | **WPSD** | Boot splash (startup dim ramp preserved). |
 
-The idle page shows **no DMR ID** (only your callsign, e.g. `N0CALL`); DMR IDs
-appear where they matter — on the DMR page when a caller is received.
-CPU frequency / load average / disk % are deliberately **not** displayed.
+In `fb1` the idle page shows **no DMR ID** (only your callsign, e.g. `N0CALL`);
+DMR IDs appear on the DMR page when a caller is received. CPU frequency / load
+average / disk % are deliberately **not** displayed on the idle page.
 
 ## Requirements
 
 - WPSD with the **M17-capable 10-page Nextion contract** (page order 0 MMDVM,
   1 DStar, 2 DMR, 3 YSF, 4 P25, 5 NXDN, 6 POCSAG, 7 M17, Info, WPSD) — the
   same contract as WPSD's official src35 skin.
-- Nextion **NX4832K035** (480×320, K series, 90°).
+- Nextion **NX4832K035** (480×320, K-series, 90°).
 - `/etc/mmdvmhost`:
-  - `[Nextion] ScreenLayout=3` (so the host sends the extra fields: t4 owner
-    call, t5 DMR ID, t30/t32 frequencies, t20 temperature, t31 location, t3 IP)
-  - optional `[Nextion] DisplayTempInFahrenheit=1` → temperature shows °F
-    (the page label just says CPU TEMP).
-  - `[NextionDriver] Enable=1` is recommended (WPSD default) — the fields
-    t3/t20 come from the NextionDriver extra-info update.
+  - `[Nextion] ScreenLayout=3` (sends the extra fields: t4 owner call, t5 DMR
+    ID, t30/t32 frequencies, t20 temperature, t31 location, t3 IP)
+  - `[Nextion] DisplayTempInFahrenheit=1` → temperature in °F (optional;
+    MMDVMHost and NextionDriver both honour it)
+  - `[NextionDriver] Enable=1` (WPSD default) — provides the t3 / t20 extras
 - No SD card in the display while flashing over serial.
 
-## Flash it
+## Flash a theme
 
-Two routes:
-
-**A. USB-TTL + nxwright (what worked here — SD card route failed on our unit)**
+**A. USB-TTL + nxwright** (tested: NX4832K035_011R, FT232R `/dev/ttyUSB0`, 115200)
 
 ```bash
-# USB-TTL wiring: Nextion TX -> adapter RXD (crossed), RX -> adapter TXD,
-# 5V -> VCC (5V only), GND -> GND, RTS/CTS unconnected.
-# Unplug the display from the MMDVM hat first; no SD card in the screen.
-nxwright upload --find --port /dev/ttyUSB0 tft/fb1.tft   # handshake only (prints model)
-nxwright upload --yes  --port /dev/ttyUSB0 tft/fb1.tft   # ~20 min at 115200
+# Wiring (crossed): display TX -> adapter RXD, display RX -> adapter TXD,
+# 5V -> VCC (5 V only, never 3V3), GND -> GND, RTS/CTS unconnected.
+# Unplug the display from the MMDVM hat first; remove any SD card.
+nxwright upload --find --port /dev/ttyUSB0 fb1/tft/fb1.tft   # handshake, prints the model
+nxwright upload --yes  --port /dev/ttyUSB0 fb1/tft/fb1.tft   # ~20 min at 115200
 ```
 
-**B. SD card** — copy `tft/fb1.tft` to a FAT32 microSD as `nx4832k035.tft`
-(exactly one `.tft` on the card), insert, power-cycle. (Not verified on our
-panel; the serial route is the tested one.)
+Theme TFTs: `fb1/tft/fb1.tft`, `lcars1/tft/lcars1-v1.tft`, `lcars2/tft/lcars1-v2.tft`.
 
-**C. Nextion Editor (Windows)** — open `hmi/fb1.hmi`, compile to TFT, upload.
+**B. SD card** — copy the `.tft` to a FAT32 microSD as `nx4832k035.tft`
+(exactly one .tft on the card), insert, power-cycle. (The serial route is the
+tested one; the SD route failed on the author's panel.)
 
-Tested on: NX4832K035_011R, 115200 baud, FT232R USB-TTL.
+**C. Nextion Editor (Windows)** — open `<theme>/hmi/*.hmi`, compile, upload.
 
 ## Rebuild from source
 
-`source/` is an [nxwright](https://github.com/nixiewright/nxwright) source
-folder (open text project — no Windows editor needed):
+`<theme>/source/` is an [nxwright](https://github.com/nixiewright/nxwright) source folder:
 
 ```bash
-nxwright compile source out.tft --overwrite
+nxwright compile <theme>/source out.tft --overwrite
 ```
 
-The whole layout is generated by the scripts in `tools/`:
+`<theme>/tools/` reproduces the plates + layout from code:
 
-- `fb_plate.py` — palette, drawing kit, MMDVM page geometry (`LAYOUT`, `SAMPLE`)
-- `fb_plate_all.py` — all 10 page plates + `fb_all_layout.json` + previews
-- `apply_fb2.py` — applies the layout JSON to a fresh copy of the WPSD
-  src35 project (replaces pictures in place, adds `bg` plates at the end of the
-  picture list, adds new components, removes `t0` on page 0, patches DMR.nx)
-- `fb_all_layout.json` — per-page component geometry/colours
-- `inventory_all.json` — every component of the base WPSD src35 skin
-- `fb_notes.md` — per-page notes and traps
+- **fb1**: `fb_plate.py` (palette, drawing kit, MMDVM geometry) →
+  `fb_plate_all.py` (all 10 plates + layout JSON + previews) → `apply_fb2.py`
+  (applies to a fresh copy of the WPSD src35 project).
+- **lcars1**: `lcars_plate.py` → `lcars_layout.json` → `apply_lcars.py`.
+- **lcars2**: `lcars_plate_v2.py` → `lcars_layout_v2.json` → `apply_lcars_v2.py`.
 
-```bash
-python3 tools/fb_plate_all.py     # plates + layout json + previews into out/
-python3 tools/apply_fb2.py        # rebuilds the nxwright project (edit paths at the top)
-npm=/path/to/nxwright; $npm compile <project> out.tft --overwrite
-```
-
-Paths in `apply_fb2.py` point at the author's local copy of the WPSD src35
-project (`~/downloads/nextion/m17-official/src35`); point them at your own
-download of WPSD's Nextion source.
+Paths at the top of the apply scripts point at the author's local WPSD src35
+copy (`~/downloads/nextion/m17-official/src35`) — point them at your own.
+Per-theme notes (field map, traps, live vs decoration): `fb1/tools/fb_notes.md`,
+`lcars1/tools/notes.md`, `lcars2/tools/notes_v2.md`.
+`fb1/tools/inventory_all.json` = every component of the base WPSD src35 skin.
 
 ## Technical notes
 
-- Fonts: the project ships Jost (labels) + RobotoMono (values) `.zi` fonts in
-  `source/fonts` — no new fonts were added for this theme.
-- Pages are as in WPSD src35: page numbers are the MMDVMHost contract; do not
-  reorder pages or rename fields.
-- `pictures` numbering matters: DMR.nx sets `p2.pic = 287` by raw number; the
-  theme replaces pictures **in place** and appends its background plates at the
-  END of the picture list (picture-0287..0294).
-- Field numbers are per-mode (RSSI/BER sit on different numbers per mode) —
-  see the Field map in `tools/fb_notes.md` and WPSD's `Nextion_Field_Use.md`.
-- Info / WPSD splash pages are static art; the WPSD page keeps the
-  `dim` 0→100 ramp code.
+- Page numbers are the MMDVMHost contract — never reorder pages or rename fields.
+- Field numbers differ per mode (RSSI/BER sit on different numbers per mode);
+  see each theme's notes file and WPSD's `Nextion_Field_Use.md`.
+- Pictures: DMR.nx sets `p2.pic = 287` by raw number. The themes replace
+  pictures **in place** and append their background plates at the END of the
+  picture list (picture-0287..0294).
+- Fonts: Jost + RobotoMono `.zi` fonts are shipped in `source/fonts`.
+- Samples/previews use N0CALL / 192.168.1.50 placeholders.
 
 ## Credits and license
 
 - Base 10-page Nextion skin & field contract: **WPSD** (W0CHP) —
   https://github.com/W0CHP/WPSD — **GPL-3.0** (see `licenses/`).
-- Flag/country lookup code (DMR.nx and the flag pictures): © 2018–2020
-  **PD0DIB, Rob van Rheenen** — "not for commercial purposes".
-- Field contract: **MMDVMHost** by Jonathan Naylor, G4KLX (GPL-2.0-or-later).
-- Theme artwork (plates, buttons, i18n-free layout) for this repo: original,
-  released under **GPL-3.0**.
-- Not affiliated with or endorsed by CBS Studios / Paramount Pictures.
-
-Amateur radio / hobby use. No warranty; flash at your own risk.
+- Flag/country lookup code (DMR.nx + flag pictures): © 2018–2020 **PD0DIB,
+  Rob van Rheenen** — "not for commercial purposes".
+- Field contract: **MMDVMHost** by Jonathan Naylor, G4KLX (GPL).
+- LCARS themes are a fan-made interpretation of the LCARS style designed by
+  Michael Okuda for *Star Trek: The Next Generation*; palette values follow
+  published LCARS colour references. Not affiliated with or endorsed by CBS
+  Studios / Paramount Pictures.
+- Theme artwork (plates, buttons, layouts) in this repo: original, released
+  under **GPL-3.0**.
+- Amateur radio / hobby use. No warranty; flash at your own risk.
