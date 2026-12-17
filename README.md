@@ -7,6 +7,28 @@ built on WPSD's 10-page Nextion contract
 Every theme supports every mode WPSD offers (DMR, D-STAR, YSF, P25, NXDN,
 POCSAG, M17 + Info + boot splash).
 
+## Supported display — read this first
+
+Built, flashed and tested on **exactly one panel**:
+
+- **Nextion NX4832K035** — 3.5 inch, 480×320, Enhanced / "K" series (tested
+  unit: NX4832K035_011R), rotation 90°. Firmware base: NX4832K035 1.68.2
+  `.tft` format (nxwright).
+
+**Not compatible with other Nextion models:**
+
+- **different size/resolution** (2.8" NX4024K032, 4.3" NX8048K043, 5"
+  NX8048K050, …) — the layout is 480×320 and will not fit.
+- **same size, different series** — e.g. **NX4832T035** ("T" series) or
+  NX4832F035: Nextion firmware is model-specific. The compiled `.tft` is made
+  for `NX4832K035`; the uploader/panel refuses another model. `nxwright upload
+  --find` prints the panel's real model and refuses a TFT built for a different
+  one.
+- The `.hmi` / `source/` projects are plain nxwright text and can be retargeted
+  with `nxwright device --screen <model>`, but only NX4832K035 has been built
+  and tested here (font metrics, colours and pixel conversion will likely need
+  re-tuning on another panel).
+
 | Theme | Folder | Look | Screenshot |
 |---|---|---|---|
 | **fb1** (v1.1) | `fb1/` | Dark-blue "modern" dashboard: RX/TX panels, 7-mode tile strip, STATUS panel (LOCATION / IP / CPU TEMP °F), POWER/RESTART/INFO buttons. No DMR ID on the idle page; no CPU load/disk rows. | `fb1/previews/preview-all.png` |
