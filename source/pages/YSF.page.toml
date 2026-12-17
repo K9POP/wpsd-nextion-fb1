@@ -1,0 +1,179 @@
+[page]
+name = "YSF"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+bco = "#000000"
+
+[[component]]
+name = "bg"
+type = "picture"
+x = 0
+y = 0
+w = 480
+h = 320
+pic = "picture-0289"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 24
+y = 290
+w = 96
+h = 25
+pic = "picture-0008"
+
+[[component]]
+name = "t0"
+type = "text"
+x = 90
+y = 82
+w = 382
+h = 44
+font = "font-07"
+bco = "#001808"
+pco = "#F8FCF8"
+txt = ""
+xcen = 0
+txt_maxl = 35
+
+[[component]]
+name = "t201"
+type = "text"
+x = 10
+y = 162
+w = 140
+h = 20
+font = "font-00"
+bco = "#000C28"
+pco = "#88A8D0"
+txt = "DG-ID"
+xcen = 0
+txt_maxl = 6
+
+[[component]]
+name = "t1"
+type = "text"
+x = 10
+y = 182
+w = 266
+h = 36
+font = "font-06"
+bco = "#000C28"
+pco = "#F8FCF8"
+txt = ""
+xcen = 0
+txt_maxl = 20
+
+[[component]]
+name = "t2"
+type = "text"
+x = 10
+y = 243
+w = 266
+h = 36
+font = "font-05"
+bco = "#000C28"
+pco = "#F8FCF8"
+txt = ""
+xcen = 0
+txt_maxl = 20
+
+[[component]]
+name = "t202"
+type = "text"
+x = 294
+y = 162
+w = 176
+h = 20
+font = "font-00"
+bco = "#000C28"
+pco = "#88A8D0"
+txt = "RSSI"
+txt_maxl = 5
+xcen = 0
+
+[[component]]
+name = "t3"
+type = "text"
+x = 294
+y = 182
+w = 176
+h = 36
+font = "font-06"
+bco = "#000C28"
+pco = "#F8FCF8"
+txt = ""
+xcen = 0
+txt_maxl = 10
+
+[[component]]
+name = "t203"
+type = "text"
+x = 294
+y = 223
+w = 176
+h = 20
+font = "font-00"
+bco = "#000C28"
+pco = "#88A8D0"
+txt = "BER"
+txt_maxl = 4
+xcen = 0
+
+[[component]]
+name = "t4"
+type = "text"
+x = 294
+y = 243
+w = 176
+h = 36
+font = "font-06"
+bco = "#000C28"
+pco = "#40F840"
+txt = ""
+xcen = 0
+txt_maxl = 10
+
+[[component]]
+name = "p1"
+type = "picture"
+x = 10
+y = 79
+w = 72
+h = 50
+pic = "picture-0019"
+
+[[component]]
+name = "t200"
+type = "text"
+x = 150
+y = 49
+w = 280
+h = 20
+font = "font-00"
+bco = "#001808"
+pco = "#40B8F8"
+txt = ""
+txt_maxl = 30
+xcen = 0
+
+[[component]]
+name = "tolets0"
+type = "text"
+x = 0
+y = 310
+w = 10
+h = 10
+bco = "#000C28"
+txt = ""
+font = "font-00"
+pco = "#000C28"
+xcen = 0
+
+[[component]]
+name = "FLAGCODE"
+type = "timer"
+

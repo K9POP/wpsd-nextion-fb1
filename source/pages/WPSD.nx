@@ -1,0 +1,9 @@
+on WPSD.load:
+  dim=0
+
+on WPSD.loadend:
+  while(dim<100)
+  {
+    dim++
+    delay=30
+  }

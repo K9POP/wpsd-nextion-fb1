@@ -1,0 +1,332 @@
+[page]
+name = "MMDVM"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 480
+h = 320
+pic = "picture-0000"
+
+[[component]]
+name = "t31"
+type = "text"
+x = 104
+y = 192
+w = 370
+h = 26
+font = "font-01"
+bco = "#000C28"
+pco = "#F8FCF8"
+txt = ""
+txt_maxl = 35
+xcen = 0
+
+[[component]]
+name = "t2"
+type = "text"
+x = 307
+y = 5
+w = 166
+h = 18
+font = "font-00"
+bco = "#000818"
+pco = "#F8FCF8"
+txt = ""
+txt_maxl = 20
+xcen = 1
+
+[[component]]
+name = "t3"
+type = "text"
+x = 104
+y = 222
+w = 370
+h = 26
+font = "font-01"
+bco = "#000C28"
+pco = "#F8FCF8"
+txt = ""
+txt_maxl = 35
+xcen = 0
+
+[[component]]
+name = "t200"
+type = "text"
+x = 316
+y = 288
+w = 10
+h = 10
+font = "font-00"
+bco = "#000C28"
+pco = "#000C28"
+txt = ""
+txt_maxl = 3
+xcen = 0
+
+[[component]]
+name = "t32"
+type = "text"
+x = 294
+y = 102
+w = 176
+h = 30
+font = "font-06"
+bco = "#200000"
+pco = "#F8FCF8"
+xcen = 0
+txt = ""
+txt_maxl = 15
+
+[[component]]
+name = "t201"
+type = "text"
+x = 304
+y = 288
+w = 10
+h = 10
+font = "font-00"
+bco = "#000C28"
+pco = "#000C28"
+txt = ""
+txt_maxl = 3
+xcen = 0
+
+[[component]]
+name = "t30"
+type = "text"
+x = 8
+y = 102
+w = 178
+h = 30
+font = "font-06"
+bco = "#001808"
+pco = "#F8FCF8"
+xcen = 0
+txt = ""
+txt_maxl = 15
+
+[[component]]
+name = "b0"
+type = "button"
+x = 6
+y = 283
+w = 36
+h = 36
+sta = 2
+pic = "picture-0002"
+pic2 = "picture-0002"
+txt = ""
+
+[[component]]
+name = "t203"
+type = "text"
+x = 44
+y = 291
+w = 70
+h = 20
+font = "font-00"
+bco = "#000C28"
+pco = "#88A8D0"
+txt = "Power Off"
+txt_maxl = 9
+xcen = 0
+
+[[component]]
+name = "b1"
+type = "button"
+x = 118
+y = 283
+w = 36
+h = 36
+sta = 2
+pic = "picture-0003"
+pic2 = "picture-0003"
+txt = ""
+
+[[component]]
+name = "t204"
+type = "text"
+x = 156
+y = 291
+w = 60
+h = 20
+font = "font-00"
+bco = "#000C28"
+pco = "#88A8D0"
+txt = "Restart"
+txt_maxl = 7
+xcen = 0
+
+[[component]]
+name = "t205"
+type = "text"
+x = 258
+y = 291
+w = 40
+h = 20
+font = "font-00"
+bco = "#000C28"
+pco = "#88A8D0"
+txt = "Info"
+txt_maxl = 4
+xcen = 0
+
+[[component]]
+name = "b2"
+type = "button"
+x = 220
+y = 283
+w = 36
+h = 36
+sta = 2
+pic = "picture-0004"
+pic2 = "picture-0004"
+txt = ""
+
+[[component]]
+name = "t202"
+type = "text"
+x = 328
+y = 288
+w = 10
+h = 10
+font = "font-00"
+bco = "#000C28"
+pco = "#000C28"
+txt = ""
+txt_maxl = 9
+xcen = 0
+
+[[component]]
+name = "t20"
+type = "text"
+x = 104
+y = 252
+w = 370
+h = 26
+font = "font-01"
+bco = "#000C28"
+pco = "#40F840"
+xcen = 0
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "t1"
+type = "text"
+x = 8
+y = 70
+w = 180
+h = 30
+font = "font-02"
+bco = "#001808"
+pco = "#F8FCF8"
+txt = ""
+txt_maxl = 35
+xcen = 0
+
+[[component]]
+name = "screenLayout"
+type = "variable"
+vscope = 1
+val = 3
+
+[[component]]
+name = "status"
+type = "variable"
+vscope = 1
+
+[[component]]
+name = "va0"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "va1"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "va2"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "va3"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "va4"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "va5"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "va6"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "va7"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "va8"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "t4"
+type = "text"
+x = 294
+y = 70
+w = 176
+h = 30
+font = "font-02"
+bco = "#200000"
+pco = "#F8F800"
+xcen = 0
+txt = ""
+txt_maxl = 10
+
