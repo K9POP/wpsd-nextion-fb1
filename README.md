@@ -34,6 +34,8 @@ Built, flashed and tested on **exactly one panel**:
 | **fb1** (v1.1) | `fb1/` | Dark-blue "modern" dashboard: RX/TX panels, 7-mode tile strip, STATUS panel (LOCATION / IP / CPU TEMP °F), POWER/RESTART/INFO buttons. No DMR ID on the idle page; no CPU load/disk rows. | `fb1/previews/preview-all.png` |
 | **LCARS 1** | `lcars1/` | First LCARS pass: 44 px rail + elbow header, 7-mode tiles, per-mode pages. | `lcars1/previews/preview-all.png` |
 | **LCARS 2** | `lcars2/` | LCARS v2 (rewritten after a blind-evaluation rubric review): two facing panels, rounded rail terminals, RSSI/BER readouts cut into the bars, official LCARS palette (neon-carrot / golden-tanoi / lilac / anakiwa …). Ships `blank-all.png` — the textless plates used for the structural check. | `lcars2/previews/preview-all.png` |
+| **fb2** | `fb2/` | Polished fb dashboard: aligned 7-mode tile grid, "Listening…" moved into a status strip below the panels, refitted callsign / YSF reflector fields; same dark-blue look as fb1. | `fb2/previews/preview-all.png` |
+| **LCARS 3** | `lcars3/` | LCARS 2 body + LCARS 1 top bar: full-width header on every page (orange elbow → black mode title → gold live-clock segment → peach bar → tan capsule); v1 colours in the v2 palette. Everything else is LCARS 2. | `lcars3/previews/preview-all.png` |
 
 Each theme folder contains:
 
@@ -88,7 +90,7 @@ nxwright upload --find --port /dev/ttyUSB0 fb1/tft/fb1.tft   # handshake, prints
 nxwright upload --yes  --port /dev/ttyUSB0 fb1/tft/fb1.tft   # ~20 min at 115200
 ```
 
-Theme TFTs: `fb1/tft/fb1.tft`, `lcars1/tft/lcars1-v1.tft`, `lcars2/tft/lcars1-v2.tft`.
+Theme TFTs: `fb1/tft/fb1.tft`, `fb2/tft/fb2.tft`, `lcars1/tft/lcars1-v1.tft`, `lcars2/tft/lcars1-v2.tft`, `lcars3/tft/lcars1-v3.tft`.
 
 **B. SD card** — copy the `.tft` to a FAT32 microSD as `nx4832k035.tft`
 (exactly one .tft on the card), insert, power-cycle. (The serial route is the
@@ -111,11 +113,14 @@ nxwright compile <theme>/source out.tft --overwrite
   (applies to a fresh copy of the WPSD src35 project).
 - **lcars1**: `lcars_plate.py` → `lcars_layout.json` → `apply_lcars.py`.
 - **lcars2**: `lcars_plate_v2.py` → `lcars_layout_v2.json` → `apply_lcars_v2.py`.
+- **fb2**: `fb2_plate.py` → `fb2_layout.json` → `apply_fb2theme.py`.
+- **lcars3**: `lcars_plate_v2_bar.py` → `lcars_layout_v2.json` → `apply_v2bar.py`.
 
 Paths at the top of the apply scripts point at the author's local WPSD src35
 copy (`~/downloads/nextion/m17-official/src35`) — point them at your own.
 Per-theme notes (field map, traps, live vs decoration): `fb1/tools/fb_notes.md`,
-`lcars1/tools/notes.md`, `lcars2/tools/notes_v2.md`.
+`fb2/tools/notes_fb2.md`, `lcars1/tools/notes.md`, `lcars2/tools/notes_v2.md`,
+`lcars3/tools/notes_v3.md`.
 `fb1/tools/inventory_all.json` = every component of the base WPSD src35 skin.
 
 ## Technical notes

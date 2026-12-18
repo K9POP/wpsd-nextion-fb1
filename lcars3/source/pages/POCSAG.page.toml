@@ -1,0 +1,84 @@
+[page]
+name = "POCSAG"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+bco = "#000000"
+
+[[component]]
+name = "bg"
+type = "picture"
+x = 0
+y = 0
+w = 480
+h = 320
+pic = "picture-0292"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 358
+y = 292
+w = 120
+h = 26
+pic = "picture-0011"
+
+[[component]]
+name = "t200"
+type = "text"
+x = 130
+y = 38
+w = 78
+h = 22
+font = "font-00"
+bco = "#C86498"
+pco = "#000000"
+txt = "ADDRESS"
+txt_maxl = 7
+xcen = 2
+
+[[component]]
+name = "t0"
+type = "text"
+x = 216
+y = 40
+w = 218
+h = 24
+font = "font-05"
+bco = "#000000"
+pco = "#F8FC98"
+txt = ""
+xcen = 0
+txt_maxl = 24
+
+[[component]]
+name = "t201"
+type = "text"
+x = 6
+y = 92
+w = 100
+h = 22
+font = "font-00"
+bco = "#F8CC98"
+pco = "#000000"
+txt = "MESSAGE"
+txt_maxl = 7
+xcen = 2
+
+[[component]]
+name = "t1"
+type = "text"
+x = 118
+y = 66
+w = 360
+h = 222
+font = "font-01"
+bco = "#000000"
+pco = "#C8CCC8"
+txt = ""
+txt_maxl = 200
+isbr = 1
+xcen = 0
+

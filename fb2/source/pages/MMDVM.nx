@@ -1,0 +1,18 @@
+on b0.down:
+  printh 2A
+  printh F1
+  print "sudo poweroff"
+  printh FF
+  printh FF
+  printh FF
+
+on b1.down:
+  printh 2A
+  printh F1
+  print "sudo reboot"
+  printh FF
+  printh FF
+  printh FF
+
+on b2.up:
+  page Info

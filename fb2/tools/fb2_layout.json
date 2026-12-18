@@ -1,0 +1,1492 @@
+{
+  "size": [
+    480,
+    320
+  ],
+  "palette": {
+    "bg": "#000818",
+    "bar": "#001030",
+    "well": "#000818",
+    "line": "#1850A8",
+    "blue": "#2080F8",
+    "logo": "#3890F8",
+    "cyan": "#40B8F8",
+    "rx": "#20E040",
+    "rx_fill": "#001808",
+    "tx": "#F83030",
+    "tx_fill": "#200000",
+    "panel": "#000C28",
+    "panel_hd": "#002058",
+    "label": "#88A8D0",
+    "white": "#F8FCF8",
+    "yellow": "#F8F800",
+    "amber": "#F8C000",
+    "green": "#40F840",
+    "grey": "#506078",
+    "tile": "#101828",
+    "black": "#000000",
+    "rx_dim": "#106020",
+    "ts2": "#2080F8",
+    "ts2_dim": "#103070",
+    "rule": "#0C2048",
+    "dim_fill": "#080C18",
+    "dim_bd": "#1A2234"
+  },
+  "notes": [
+    "Same schema/mechanics as fb1 fb_all_layout.json; image paths are relative to the fb2 folder (out-fb2/).",
+    "bg=true: build inserts the page plate as a full-page picture, FIRST component, appended at END of picture list.",
+    "MMDVM and WPSD: bg=false - p0 already is the full page; replace the picture in place.",
+    "new=true components do not exist in src35: add as text, sta=1.",
+    "Timers (FLAGCODE, TS1_FLAGCODE, TS2_FLAGCODE) and tolets* must stay."
+  ],
+  "pages": {
+    "MMDVM": {
+      "bg": false,
+      "plate": "out-fb2/plate-MMDVM.png",
+      "remove": [
+        "t0"
+      ],
+      "replace_pictures": {
+        "picture-0000": "out-fb2/plate-MMDVM.png",
+        "picture-0002": "out-fb2/btn-b0.png",
+        "picture-0003": "out-fb2/btn-b1.png",
+        "picture-0004": "out-fb2/btn-b2.png"
+      },
+      "components": {
+        "t4": {
+          "type": "text",
+          "x": 146,
+          "y": 3,
+          "w": 157,
+          "h": 30,
+          "font": "font-01",
+          "pco": "#F8F800",
+          "bco": "#001030",
+          "xcen": 1,
+          "new": true,
+          "txt_maxl": 10,
+          "note": "owner callsign (new on src35 p0); centre of the top bar"
+        },
+        "t2": {
+          "type": "text",
+          "x": 311,
+          "y": 5,
+          "w": 160,
+          "h": 18,
+          "font": "font-00",
+          "pco": "#F8FCF8",
+          "bco": "#000818",
+          "xcen": 1,
+          "txt_maxl": 20,
+          "note": "date+time '%x %X'; src35 txt_maxl=14, host sends up to 20"
+        },
+        "t1": {
+          "type": "text",
+          "x": 76,
+          "y": 259,
+          "w": 396,
+          "h": 18,
+          "font": "font-00",
+          "pco": "#F8FCF8",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 35,
+          "note": "status line above the footer (was a big band at the top)"
+        },
+        "t30": {
+          "type": "text",
+          "x": 8,
+          "y": 74,
+          "w": 224,
+          "h": 42,
+          "font": "font-07",
+          "pco": "#F8FCF8",
+          "bco": "#001808",
+          "xcen": 0,
+          "txt_maxl": 15
+        },
+        "t32": {
+          "type": "text",
+          "x": 248,
+          "y": 74,
+          "w": 224,
+          "h": 42,
+          "font": "font-07",
+          "pco": "#F8FCF8",
+          "bco": "#200000",
+          "xcen": 0,
+          "txt_maxl": 15
+        },
+        "t31": {
+          "type": "text",
+          "x": 34,
+          "y": 157,
+          "w": 194,
+          "h": 26,
+          "font": "font-01",
+          "pco": "#F8FCF8",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 35
+        },
+        "t3": {
+          "type": "text",
+          "x": 34,
+          "y": 191,
+          "w": 194,
+          "h": 26,
+          "font": "font-01",
+          "pco": "#F8FCF8",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 35
+        },
+        "t20": {
+          "type": "text",
+          "x": 34,
+          "y": 225,
+          "w": 194,
+          "h": 26,
+          "font": "font-01",
+          "pco": "#40F840",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 20
+        },
+        "t200": {
+          "type": "text",
+          "x": 304,
+          "y": 288,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#000C28",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "",
+          "note": "TX caption dropped; hidden"
+        },
+        "t201": {
+          "type": "text",
+          "x": 316,
+          "y": 288,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#000C28",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "",
+          "note": "RX caption dropped; hidden"
+        },
+        "t202": {
+          "type": "text",
+          "x": 328,
+          "y": 288,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#000C28",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "",
+          "note": "CPU Temp caption dropped; hidden"
+        },
+        "b0": {
+          "type": "button",
+          "x": 6,
+          "y": 283,
+          "w": 36,
+          "h": 36,
+          "pco": "#F8FCF8",
+          "bco": "#000C28",
+          "pic_png": "out-fb2/btn-b0.png",
+          "note": "replaces picture-0002 (MMDVM-only)"
+        },
+        "t203": {
+          "type": "text",
+          "x": 44,
+          "y": 291,
+          "w": 70,
+          "h": 20,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0
+        },
+        "b1": {
+          "type": "button",
+          "x": 118,
+          "y": 283,
+          "w": 36,
+          "h": 36,
+          "pco": "#F8FCF8",
+          "bco": "#000C28",
+          "pic_png": "out-fb2/btn-b1.png",
+          "note": "replaces picture-0003 (MMDVM-only)"
+        },
+        "t204": {
+          "type": "text",
+          "x": 156,
+          "y": 291,
+          "w": 60,
+          "h": 20,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0
+        },
+        "b2": {
+          "type": "button",
+          "x": 220,
+          "y": 283,
+          "w": 36,
+          "h": 36,
+          "pco": "#F8FCF8",
+          "bco": "#000C28",
+          "pic_png": "out-fb2/btn-b2.png",
+          "note": "replaces picture-0004 (MMDVM-only)"
+        },
+        "t205": {
+          "type": "text",
+          "x": 258,
+          "y": 291,
+          "w": 40,
+          "h": 20,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0
+        },
+        "p0": {
+          "type": "picture",
+          "x": 0,
+          "y": 0,
+          "w": 480,
+          "h": 320,
+          "pic_png": "out-fb2/plate-MMDVM.png",
+          "replaces": "picture-0000",
+          "note": "p0 already IS the full-page plate - no extra bg needed"
+        }
+      }
+    },
+    "DMR": {
+      "bg": true,
+      "plate": "out-fb2/plate-DMR.png",
+      "keep": [
+        "TS1_FLAGCODE",
+        "TS2_FLAGCODE"
+      ],
+      "replace_pictures": {
+        "picture-0007": "out-fb2/pic-DMR-p0.png",
+        "picture-0019": "out-fb2/pic-flag-blank.png"
+      },
+      "components": {
+        "t300": {
+          "type": "text",
+          "x": 96,
+          "y": 56,
+          "w": 30,
+          "h": 20,
+          "font": "font-00",
+          "pco": "#20E040",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "TS1",
+          "txt_maxl": 4
+        },
+        "t1": {
+          "type": "text",
+          "x": 128,
+          "y": 50,
+          "w": 150,
+          "h": 32,
+          "font": "font-05",
+          "pco": "#F8FCF8",
+          "bco": "#000C28",
+          "xcen": 0
+        },
+        "t304": {
+          "type": "text",
+          "x": 288,
+          "y": 56,
+          "w": 34,
+          "h": 20,
+          "font": "font-00",
+          "pco": "#2080F8",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "TS2",
+          "txt_maxl": 4
+        },
+        "t3": {
+          "type": "text",
+          "x": 324,
+          "y": 50,
+          "w": 148,
+          "h": 32,
+          "font": "font-05",
+          "pco": "#F8FCF8",
+          "bco": "#000C28",
+          "xcen": 0
+        },
+        "t301": {
+          "type": "text",
+          "x": 78,
+          "y": 92,
+          "w": 22,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#001808",
+          "xcen": 0,
+          "txt": "TG",
+          "txt_maxl": 7
+        },
+        "t10": {
+          "type": "text",
+          "x": 102,
+          "y": 92,
+          "w": 174,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#40B8F8",
+          "bco": "#001808",
+          "xcen": 0,
+          "txt_maxl": 30,
+          "new": true,
+          "note": "TS1 talkgroup name (NextionDriver); NOT in src35 - add it"
+        },
+        "t200": {
+          "type": "text",
+          "x": 282,
+          "y": 92,
+          "w": 188,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#F8FCF8",
+          "bco": "#001808",
+          "xcen": 0,
+          "txt_maxl": 30
+        },
+        "p1": {
+          "type": "picture",
+          "x": 10,
+          "y": 118,
+          "w": 72,
+          "h": 50,
+          "flag": true,
+          "note": "TS1 flag box (TS1_FLAGCODE timer)"
+        },
+        "t0": {
+          "type": "text",
+          "x": 88,
+          "y": 113,
+          "w": 310,
+          "h": 36,
+          "font": "font-06",
+          "pco": "#F8F800",
+          "bco": "#001808",
+          "xcen": 0,
+          "txt_maxl": 35
+        },
+        "t9": {
+          "type": "text",
+          "x": 88,
+          "y": 151,
+          "w": 310,
+          "h": 20,
+          "font": "font-04",
+          "pco": "#F8FCF8",
+          "bco": "#001808",
+          "xcen": 0,
+          "txt_maxl": 40,
+          "new": true,
+          "note": "TS1 type + talker alias (layout>2); NOT in src35 - add it"
+        },
+        "t302": {
+          "type": "text",
+          "x": 402,
+          "y": 111,
+          "w": 70,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#001808",
+          "xcen": 0,
+          "txt": "RSSI",
+          "txt_maxl": 5
+        },
+        "t4": {
+          "type": "text",
+          "x": 402,
+          "y": 127,
+          "w": 70,
+          "h": 18,
+          "font": "font-04",
+          "pco": "#40F840",
+          "bco": "#001808",
+          "xcen": 0,
+          "txt_maxl": 8
+        },
+        "t303": {
+          "type": "text",
+          "x": 402,
+          "y": 146,
+          "w": 70,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#001808",
+          "xcen": 0,
+          "txt": "BER",
+          "txt_maxl": 4
+        },
+        "t6": {
+          "type": "text",
+          "x": 402,
+          "y": 162,
+          "w": 70,
+          "h": 16,
+          "font": "font-04",
+          "pco": "#40F840",
+          "bco": "#001808",
+          "xcen": 0,
+          "txt_maxl": 6
+        },
+        "t305": {
+          "type": "text",
+          "x": 78,
+          "y": 190,
+          "w": 22,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "TG",
+          "txt_maxl": 7
+        },
+        "t11": {
+          "type": "text",
+          "x": 102,
+          "y": 190,
+          "w": 174,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#40B8F8",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 30,
+          "new": true,
+          "note": "TS2 talkgroup name (NextionDriver); NOT in src35 - add it"
+        },
+        "t202": {
+          "type": "text",
+          "x": 282,
+          "y": 190,
+          "w": 188,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#F8FCF8",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 30
+        },
+        "p2": {
+          "type": "picture",
+          "x": 10,
+          "y": 216,
+          "w": 72,
+          "h": 50,
+          "flag": true,
+          "note": "TS2 flag box (TS2_FLAGCODE timer)"
+        },
+        "t2": {
+          "type": "text",
+          "x": 88,
+          "y": 211,
+          "w": 310,
+          "h": 36,
+          "font": "font-06",
+          "pco": "#F8F800",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 35
+        },
+        "t8": {
+          "type": "text",
+          "x": 88,
+          "y": 249,
+          "w": 310,
+          "h": 20,
+          "font": "font-04",
+          "pco": "#F8FCF8",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 40,
+          "new": true,
+          "note": "TS2 type + talker alias (layout>2); NOT in src35 - add it"
+        },
+        "t306": {
+          "type": "text",
+          "x": 402,
+          "y": 209,
+          "w": 70,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "RSSI",
+          "txt_maxl": 5
+        },
+        "t5": {
+          "type": "text",
+          "x": 402,
+          "y": 225,
+          "w": 70,
+          "h": 18,
+          "font": "font-04",
+          "pco": "#40F840",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 8
+        },
+        "t307": {
+          "type": "text",
+          "x": 402,
+          "y": 244,
+          "w": 70,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "BER",
+          "txt_maxl": 4
+        },
+        "t7": {
+          "type": "text",
+          "x": 402,
+          "y": 260,
+          "w": 70,
+          "h": 16,
+          "font": "font-04",
+          "pco": "#40F840",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 6
+        },
+        "tolets0": {
+          "type": "text",
+          "x": 0,
+          "y": 310,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#000C28",
+          "bco": "#000C28",
+          "xcen": 0,
+          "note": "TS1 substr scratch - hidden"
+        },
+        "tolets2": {
+          "type": "text",
+          "x": 10,
+          "y": 310,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#000C28",
+          "bco": "#000C28",
+          "xcen": 0,
+          "note": "TS2 substr scratch - hidden"
+        },
+        "p0": {
+          "type": "picture",
+          "x": 24,
+          "y": 290,
+          "w": 96,
+          "h": 25,
+          "pic_png": "out-fb2/pic-DMR-p0.png",
+          "replaces": "picture-0007",
+          "note": "mode logo -> footer badge (crop of plate)"
+        }
+      }
+    },
+    "DStar": {
+      "bg": true,
+      "plate": "out-fb2/plate-DStar.png",
+      "keep": [
+        "FLAGCODE"
+      ],
+      "replace_pictures": {
+        "picture-0006": "out-fb2/pic-DStar-p0.png",
+        "picture-0019": "out-fb2/pic-flag-blank.png"
+      },
+      "components": {
+        "t0": {
+          "type": "text",
+          "x": 90,
+          "y": 91,
+          "w": 382,
+          "h": 44,
+          "font": "font-07",
+          "pco": "#F8F800",
+          "bco": "#001808",
+          "xcen": 0,
+          "txt_maxl": 35
+        },
+        "t200": {
+          "type": "text",
+          "x": 90,
+          "y": 137,
+          "w": 382,
+          "h": 24,
+          "font": "font-01",
+          "pco": "#F8FCF8",
+          "bco": "#001808",
+          "xcen": 0,
+          "txt_maxl": 30
+        },
+        "p1": {
+          "type": "picture",
+          "x": 10,
+          "y": 108,
+          "w": 72,
+          "h": 50,
+          "flag": true,
+          "note": "flag box (FLAGCODE timer); blank = picture-0019"
+        },
+        "tolets0": {
+          "type": "text",
+          "x": 0,
+          "y": 310,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#000C28",
+          "bco": "#000C28",
+          "xcen": 0,
+          "note": "substr scratch - hidden"
+        },
+        "p0": {
+          "type": "picture",
+          "x": 24,
+          "y": 290,
+          "w": 96,
+          "h": 25,
+          "pic_png": "out-fb2/pic-DStar-p0.png",
+          "replaces": "picture-0006",
+          "note": "mode logo -> footer badge (crop of plate)"
+        },
+        "t300": {
+          "type": "text",
+          "x": 134,
+          "y": 56,
+          "w": 64,
+          "h": 20,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "UR",
+          "txt_maxl": 6
+        },
+        "t1": {
+          "type": "text",
+          "x": 202,
+          "y": 50,
+          "w": 268,
+          "h": 32,
+          "font": "font-06",
+          "pco": "#F8FCF8",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 20
+        },
+        "t301": {
+          "type": "text",
+          "x": 266,
+          "y": 171,
+          "w": 200,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "VIA",
+          "txt_maxl": 6
+        },
+        "t2": {
+          "type": "text",
+          "x": 264,
+          "y": 189,
+          "w": 212,
+          "h": 34,
+          "font": "font-05",
+          "pco": "#F8FCF8",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 20
+        },
+        "t302": {
+          "type": "text",
+          "x": 8,
+          "y": 171,
+          "w": 136,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "RSSI",
+          "txt_maxl": 5
+        },
+        "t3": {
+          "type": "text",
+          "x": 6,
+          "y": 189,
+          "w": 140,
+          "h": 34,
+          "font": "font-06",
+          "pco": "#40F840",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 10
+        },
+        "t303": {
+          "type": "text",
+          "x": 154,
+          "y": 171,
+          "w": 100,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "BER",
+          "txt_maxl": 4
+        },
+        "t4": {
+          "type": "text",
+          "x": 152,
+          "y": 189,
+          "w": 104,
+          "h": 34,
+          "font": "font-06",
+          "pco": "#40F840",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 10
+        }
+      }
+    },
+    "YSF": {
+      "bg": true,
+      "plate": "out-fb2/plate-YSF.png",
+      "keep": [
+        "FLAGCODE"
+      ],
+      "replace_pictures": {
+        "picture-0008": "out-fb2/pic-YSF-p0.png",
+        "picture-0019": "out-fb2/pic-flag-blank.png"
+      },
+      "components": {
+        "t0": {
+          "type": "text",
+          "x": 90,
+          "y": 91,
+          "w": 382,
+          "h": 44,
+          "font": "font-07",
+          "pco": "#F8F800",
+          "bco": "#001808",
+          "xcen": 0,
+          "txt_maxl": 35
+        },
+        "t200": {
+          "type": "text",
+          "x": 90,
+          "y": 137,
+          "w": 382,
+          "h": 24,
+          "font": "font-01",
+          "pco": "#F8FCF8",
+          "bco": "#001808",
+          "xcen": 0,
+          "txt_maxl": 30
+        },
+        "p1": {
+          "type": "picture",
+          "x": 10,
+          "y": 108,
+          "w": 72,
+          "h": 50,
+          "flag": true,
+          "note": "flag box (FLAGCODE timer); blank = picture-0019"
+        },
+        "tolets0": {
+          "type": "text",
+          "x": 0,
+          "y": 310,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#000C28",
+          "bco": "#000C28",
+          "xcen": 0,
+          "note": "substr scratch - hidden"
+        },
+        "p0": {
+          "type": "picture",
+          "x": 24,
+          "y": 290,
+          "w": 96,
+          "h": 25,
+          "pic_png": "out-fb2/pic-YSF-p0.png",
+          "replaces": "picture-0008",
+          "note": "mode logo -> footer badge (crop of plate)"
+        },
+        "t201": {
+          "type": "text",
+          "x": 134,
+          "y": 56,
+          "w": 64,
+          "h": 20,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "DG-ID",
+          "txt_maxl": 6
+        },
+        "t1": {
+          "type": "text",
+          "x": 202,
+          "y": 50,
+          "w": 268,
+          "h": 32,
+          "font": "font-06",
+          "pco": "#F8FCF8",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 20
+        },
+        "t2": {
+          "type": "text",
+          "x": 264,
+          "y": 189,
+          "w": 212,
+          "h": 34,
+          "font": "font-05",
+          "pco": "#F8FCF8",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 20
+        },
+        "t202": {
+          "type": "text",
+          "x": 8,
+          "y": 171,
+          "w": 136,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "RSSI",
+          "txt_maxl": 5
+        },
+        "t3": {
+          "type": "text",
+          "x": 6,
+          "y": 189,
+          "w": 140,
+          "h": 34,
+          "font": "font-06",
+          "pco": "#40F840",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 10
+        },
+        "t203": {
+          "type": "text",
+          "x": 154,
+          "y": 171,
+          "w": 100,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "BER",
+          "txt_maxl": 4
+        },
+        "t4": {
+          "type": "text",
+          "x": 152,
+          "y": 189,
+          "w": 104,
+          "h": 34,
+          "font": "font-06",
+          "pco": "#40F840",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 10
+        }
+      }
+    },
+    "P25": {
+      "bg": true,
+      "plate": "out-fb2/plate-P25.png",
+      "keep": [
+        "FLAGCODE"
+      ],
+      "replace_pictures": {
+        "picture-0009": "out-fb2/pic-P25-p0.png",
+        "picture-0019": "out-fb2/pic-flag-blank.png"
+      },
+      "components": {
+        "t0": {
+          "type": "text",
+          "x": 90,
+          "y": 91,
+          "w": 382,
+          "h": 44,
+          "font": "font-07",
+          "pco": "#F8F800",
+          "bco": "#001808",
+          "xcen": 0,
+          "txt_maxl": 35
+        },
+        "t200": {
+          "type": "text",
+          "x": 90,
+          "y": 137,
+          "w": 382,
+          "h": 24,
+          "font": "font-01",
+          "pco": "#F8FCF8",
+          "bco": "#001808",
+          "xcen": 0,
+          "txt_maxl": 30
+        },
+        "p1": {
+          "type": "picture",
+          "x": 10,
+          "y": 108,
+          "w": 72,
+          "h": 50,
+          "flag": true,
+          "note": "flag box (FLAGCODE timer); blank = picture-0019"
+        },
+        "tolets0": {
+          "type": "text",
+          "x": 0,
+          "y": 310,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#000C28",
+          "bco": "#000C28",
+          "xcen": 0,
+          "note": "substr scratch - hidden"
+        },
+        "p0": {
+          "type": "picture",
+          "x": 24,
+          "y": 290,
+          "w": 96,
+          "h": 25,
+          "pic_png": "out-fb2/pic-P25-p0.png",
+          "replaces": "picture-0009",
+          "note": "mode logo -> footer badge (crop of plate)"
+        },
+        "t201": {
+          "type": "text",
+          "x": 134,
+          "y": 56,
+          "w": 64,
+          "h": 20,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "DEST",
+          "txt_maxl": 6
+        },
+        "t1": {
+          "type": "text",
+          "x": 202,
+          "y": 50,
+          "w": 268,
+          "h": 32,
+          "font": "font-06",
+          "pco": "#F8FCF8",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 20
+        },
+        "t202": {
+          "type": "text",
+          "x": 8,
+          "y": 171,
+          "w": 136,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "RSSI",
+          "txt_maxl": 5
+        },
+        "t2": {
+          "type": "text",
+          "x": 6,
+          "y": 189,
+          "w": 140,
+          "h": 34,
+          "font": "font-06",
+          "pco": "#40F840",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 10
+        },
+        "t203": {
+          "type": "text",
+          "x": 154,
+          "y": 171,
+          "w": 100,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "BER",
+          "txt_maxl": 4
+        },
+        "t3": {
+          "type": "text",
+          "x": 152,
+          "y": 189,
+          "w": 104,
+          "h": 34,
+          "font": "font-06",
+          "pco": "#40F840",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 10
+        }
+      }
+    },
+    "NXDN": {
+      "bg": true,
+      "plate": "out-fb2/plate-NXDN.png",
+      "keep": [
+        "FLAGCODE"
+      ],
+      "replace_pictures": {
+        "picture-0010": "out-fb2/pic-NXDN-p0.png",
+        "picture-0019": "out-fb2/pic-flag-blank.png"
+      },
+      "components": {
+        "t0": {
+          "type": "text",
+          "x": 90,
+          "y": 91,
+          "w": 382,
+          "h": 44,
+          "font": "font-07",
+          "pco": "#F8F800",
+          "bco": "#001808",
+          "xcen": 0,
+          "txt_maxl": 35
+        },
+        "t200": {
+          "type": "text",
+          "x": 90,
+          "y": 137,
+          "w": 382,
+          "h": 24,
+          "font": "font-01",
+          "pco": "#F8FCF8",
+          "bco": "#001808",
+          "xcen": 0,
+          "txt_maxl": 30
+        },
+        "p1": {
+          "type": "picture",
+          "x": 10,
+          "y": 108,
+          "w": 72,
+          "h": 50,
+          "flag": true,
+          "note": "flag box (FLAGCODE timer); blank = picture-0019"
+        },
+        "tolets0": {
+          "type": "text",
+          "x": 0,
+          "y": 310,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#000C28",
+          "bco": "#000C28",
+          "xcen": 0,
+          "note": "substr scratch - hidden"
+        },
+        "p0": {
+          "type": "picture",
+          "x": 24,
+          "y": 290,
+          "w": 96,
+          "h": 25,
+          "pic_png": "out-fb2/pic-NXDN-p0.png",
+          "replaces": "picture-0010",
+          "note": "mode logo -> footer badge (crop of plate)"
+        },
+        "t201": {
+          "type": "text",
+          "x": 134,
+          "y": 56,
+          "w": 64,
+          "h": 20,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "DEST",
+          "txt_maxl": 6
+        },
+        "t1": {
+          "type": "text",
+          "x": 202,
+          "y": 50,
+          "w": 268,
+          "h": 32,
+          "font": "font-06",
+          "pco": "#F8FCF8",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 20
+        },
+        "t202": {
+          "type": "text",
+          "x": 8,
+          "y": 171,
+          "w": 136,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "RSSI",
+          "txt_maxl": 5
+        },
+        "t2": {
+          "type": "text",
+          "x": 6,
+          "y": 189,
+          "w": 140,
+          "h": 34,
+          "font": "font-06",
+          "pco": "#40F840",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 10
+        },
+        "t203": {
+          "type": "text",
+          "x": 154,
+          "y": 171,
+          "w": 100,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "BER",
+          "txt_maxl": 4
+        },
+        "t3": {
+          "type": "text",
+          "x": 152,
+          "y": 189,
+          "w": 104,
+          "h": 34,
+          "font": "font-06",
+          "pco": "#40F840",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 10
+        }
+      }
+    },
+    "POCSAG": {
+      "bg": true,
+      "plate": "out-fb2/plate-POCSAG.png",
+      "replace_pictures": {
+        "picture-0011": "out-fb2/pic-POCSAG-p0.png"
+      },
+      "components": {
+        "t200": {
+          "type": "text",
+          "x": 10,
+          "y": 310,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#000C28",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "",
+          "txt_maxl": 4,
+          "note": "'RIC:' caption dropped (host text carries it); hidden"
+        },
+        "t0": {
+          "type": "text",
+          "x": 136,
+          "y": 50,
+          "w": 334,
+          "h": 32,
+          "font": "font-06",
+          "pco": "#F8F800",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 24
+        },
+        "t201": {
+          "type": "text",
+          "x": 14,
+          "y": 92,
+          "w": 120,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#40B8F8",
+          "bco": "#002058",
+          "xcen": 0,
+          "txt": "MESSAGE",
+          "txt_maxl": 7
+        },
+        "t1": {
+          "type": "text",
+          "x": 10,
+          "y": 114,
+          "w": 460,
+          "h": 162,
+          "font": "font-01",
+          "pco": "#F8FCF8",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 200,
+          "isbr": 1,
+          "note": "message up to 200 chars; word-wrap on; 6 lines of Jost 24"
+        },
+        "p0": {
+          "type": "picture",
+          "x": 24,
+          "y": 290,
+          "w": 96,
+          "h": 25,
+          "pic_png": "out-fb2/pic-POCSAG-p0.png",
+          "replaces": "picture-0011",
+          "note": "mode logo -> footer badge (crop of plate)"
+        }
+      }
+    },
+    "M17": {
+      "bg": true,
+      "plate": "out-fb2/plate-M17.png",
+      "keep": [
+        "FLAGCODE"
+      ],
+      "replace_pictures": {
+        "picture-0012": "out-fb2/pic-M17-p2.png",
+        "picture-0019": "out-fb2/pic-flag-blank.png"
+      },
+      "components": {
+        "t0": {
+          "type": "text",
+          "x": 90,
+          "y": 91,
+          "w": 382,
+          "h": 44,
+          "font": "font-07",
+          "pco": "#F8F800",
+          "bco": "#001808",
+          "xcen": 0,
+          "txt_maxl": 35
+        },
+        "t200": {
+          "type": "text",
+          "x": 90,
+          "y": 137,
+          "w": 382,
+          "h": 24,
+          "font": "font-01",
+          "pco": "#F8FCF8",
+          "bco": "#001808",
+          "xcen": 0,
+          "txt_maxl": 30
+        },
+        "p1": {
+          "type": "picture",
+          "x": 10,
+          "y": 108,
+          "w": 72,
+          "h": 50,
+          "flag": true,
+          "note": "flag box (FLAGCODE timer); blank = picture-0019"
+        },
+        "tolets0": {
+          "type": "text",
+          "x": 0,
+          "y": 310,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#000C28",
+          "bco": "#000C28",
+          "xcen": 0,
+          "note": "substr scratch - hidden"
+        },
+        "p2": {
+          "type": "picture",
+          "x": 24,
+          "y": 290,
+          "w": 96,
+          "h": 25,
+          "pic_png": "out-fb2/pic-M17-p2.png",
+          "replaces": "picture-0012",
+          "note": "mode logo -> footer badge (crop of plate)"
+        },
+        "t201": {
+          "type": "text",
+          "x": 134,
+          "y": 56,
+          "w": 64,
+          "h": 20,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "DEST",
+          "txt_maxl": 6
+        },
+        "t1": {
+          "type": "text",
+          "x": 202,
+          "y": 50,
+          "w": 268,
+          "h": 32,
+          "font": "font-06",
+          "pco": "#F8FCF8",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 20
+        },
+        "t202": {
+          "type": "text",
+          "x": 8,
+          "y": 171,
+          "w": 136,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "RSSI",
+          "txt_maxl": 5
+        },
+        "t2": {
+          "type": "text",
+          "x": 6,
+          "y": 189,
+          "w": 140,
+          "h": 34,
+          "font": "font-06",
+          "pco": "#40F840",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 10
+        },
+        "t203": {
+          "type": "text",
+          "x": 154,
+          "y": 171,
+          "w": 100,
+          "h": 16,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "BER",
+          "txt_maxl": 4
+        },
+        "t3": {
+          "type": "text",
+          "x": 152,
+          "y": 189,
+          "w": 104,
+          "h": 34,
+          "font": "font-06",
+          "pco": "#40F840",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt_maxl": 10
+        }
+      }
+    },
+    "Info": {
+      "bg": true,
+      "plate": "out-fb2/plate-Info.png",
+      "replace_pictures": {
+        "picture-0005": "out-fb2/btn-home.png"
+      },
+      "components": {
+        "b0": {
+          "type": "button",
+          "x": 6,
+          "y": 284,
+          "w": 35,
+          "h": 35,
+          "pic_png": "out-fb2/btn-home.png",
+          "replaces": "picture-0005",
+          "note": "on b0.up: page MMDVM"
+        },
+        "t200": {
+          "type": "text",
+          "x": 44,
+          "y": 291,
+          "w": 60,
+          "h": 20,
+          "font": "font-00",
+          "pco": "#88A8D0",
+          "bco": "#000C28",
+          "xcen": 0,
+          "txt": "Home"
+        }
+      }
+    },
+    "WPSD": {
+      "bg": false,
+      "plate": "out-fb2/plate-WPSD.png",
+      "replace_pictures": {
+        "picture-0001": "out-fb2/plate-WPSD.png"
+      },
+      "components": {
+        "p0": {
+          "type": "picture",
+          "x": 0,
+          "y": 0,
+          "w": 480,
+          "h": 320,
+          "pic_png": "out-fb2/plate-WPSD.png",
+          "replaces": "picture-0001",
+          "note": "full-page splash; WPSD.nx ramps dim 0->100"
+        }
+      }
+    }
+  }
+}

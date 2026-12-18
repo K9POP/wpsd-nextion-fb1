@@ -1,0 +1,1591 @@
+{
+  "size": [
+    480,
+    320
+  ],
+  "palette": {
+    "black": "#000000",
+    "text": "#C8CCC8",
+    "pale-canary": "#F8FC98",
+    "tanoi": "#F8CC98",
+    "golden-tanoi": "#F8CC60",
+    "neon-carrot": "#F89830",
+    "eggplant": "#604460",
+    "lilac": "#C898C8",
+    "anakiwa": "#98CCF8",
+    "mariner": "#3064C8",
+    "bahama-blue": "#006498",
+    "blue-bell": "#9898C8",
+    "melrose": "#9898F8",
+    "hopbush": "#C86498",
+    "chestnut-rose": "#C86460",
+    "danub": "#6088C8",
+    "orange": "#F89830",
+    "peach": "#F8CC98",
+    "gold": "#F8CC60",
+    "tan": "#C89860",
+    "ltblue": "#9898C8"
+  },
+  "palette_official": {
+    "black": "#000000",
+    "text": "#CCCCCC",
+    "pale-canary": "#FFFF99",
+    "tanoi": "#FFCC99",
+    "golden-tanoi": "#FFCC66",
+    "neon-carrot": "#FF9933",
+    "eggplant": "#664466",
+    "lilac": "#CC99CC",
+    "anakiwa": "#99CCFF",
+    "mariner": "#3366CC",
+    "bahama-blue": "#006699",
+    "blue-bell": "#9999CC",
+    "melrose": "#9999FF",
+    "hopbush": "#CC6699",
+    "chestnut-rose": "#CC6666",
+    "danub": "#6688CC",
+    "orange": "#FF9933",
+    "peach": "#FFCC99",
+    "gold": "#FFCC66",
+    "tan": "#CC9966",
+    "ltblue": "#9999CC"
+  },
+  "notes": [
+    "v2 - same schema as fb1/fb_all_layout.json; paths relative to this folder.",
+    "bg=true: insert the page plate as a full-page picture, FIRST (bottom) component.",
+    "MMDVM and WPSD: bg=false - p0 already is the full page; replace picture-0000/0001.",
+    "replace_pictures: overwrite in place (same index) - DMR.nx uses raw picture index 287, so never insert pictures mid-list; append new bg plates at the end.",
+    "Button / logo pictures are crops of the plate at the comp rect (w/h = png size).",
+    "new=true components do not exist in src35: add as text, txt=''.",
+    "Captions carry 'txt'; xcen=2 = right-aligned black text inside a colour block.",
+    "Hidden comps (t203-t205 MMDVM, t200 Info, tolets*) have pco == bco.",
+    "Timers (FLAGCODE, TS1_FLAGCODE, TS2_FLAGCODE) and tolets* must stay."
+  ],
+  "pages": {
+    "MMDVM": {
+      "bg": false,
+      "plate": "out-lcars-v2/plate-MMDVM.png",
+      "replace_pictures": {
+        "picture-0000": "out-lcars-v2/plate-MMDVM.png",
+        "picture-0002": "out-lcars-v2/lcarsbtn-MMDVM-b0.png",
+        "picture-0003": "out-lcars-v2/lcarsbtn-MMDVM-b1.png",
+        "picture-0004": "out-lcars-v2/lcarsbtn-MMDVM-b2.png"
+      },
+      "components": {
+        "t2": {
+          "type": "text",
+          "x": 208,
+          "y": 7,
+          "w": 166,
+          "h": 20,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#F8CC60",
+          "xcen": 2,
+          "txt_maxl": 20,
+          "note": "date+time '%x %X' live in the header segment"
+        },
+        "t0": {
+          "type": "text",
+          "x": 52,
+          "y": 32,
+          "w": 426,
+          "h": 38,
+          "font": "font-02",
+          "pco": "#F8FC98",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 30,
+          "note": "owner call + ID"
+        },
+        "t1": {
+          "type": "text",
+          "x": 52,
+          "y": 72,
+          "w": 230,
+          "h": 28,
+          "font": "font-01",
+          "pco": "#F8CC98",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 35,
+          "note": "status"
+        },
+        "t201": {
+          "type": "text",
+          "x": 66,
+          "y": 109,
+          "w": 34,
+          "h": 24,
+          "font": "font-01",
+          "pco": "#000000",
+          "bco": "#98CCF8",
+          "xcen": 2,
+          "txt": "RX",
+          "txt_maxl": 3
+        },
+        "t30": {
+          "type": "text",
+          "x": 108,
+          "y": 106,
+          "w": 136,
+          "h": 24,
+          "font": "font-05",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 15,
+          "note": "RX frequency"
+        },
+        "t200": {
+          "type": "text",
+          "x": 252,
+          "y": 109,
+          "w": 34,
+          "h": 24,
+          "font": "font-01",
+          "pco": "#000000",
+          "bco": "#C86498",
+          "xcen": 2,
+          "txt": "TX",
+          "txt_maxl": 3
+        },
+        "t32": {
+          "type": "text",
+          "x": 294,
+          "y": 106,
+          "w": 136,
+          "h": 24,
+          "font": "font-05",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 15,
+          "note": "TX frequency"
+        },
+        "t4": {
+          "type": "text",
+          "x": 118,
+          "y": 174,
+          "w": 172,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#F8FC98",
+          "bco": "#000000",
+          "xcen": 0,
+          "new": true,
+          "txt_maxl": 10,
+          "note": "owner call (layout>2); NOT in src35 - add"
+        },
+        "t5": {
+          "type": "text",
+          "x": 118,
+          "y": 200,
+          "w": 172,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "new": true,
+          "txt_maxl": 10,
+          "note": "owner DMR ID (layout>2); NOT in src35 - add"
+        },
+        "t31": {
+          "type": "text",
+          "x": 118,
+          "y": 226,
+          "w": 172,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 35
+        },
+        "t3": {
+          "type": "text",
+          "x": 118,
+          "y": 252,
+          "w": 172,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 35
+        },
+        "t202": {
+          "type": "text",
+          "x": 296,
+          "y": 176,
+          "w": 50,
+          "h": 18,
+          "font": "font-00",
+          "pco": "#C898C8",
+          "bco": "#000000",
+          "xcen": 2,
+          "txt": "TEMP",
+          "txt_maxl": 9,
+          "note": "CPU temperature caption"
+        },
+        "t20": {
+          "type": "text",
+          "x": 350,
+          "y": 174,
+          "w": 128,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 20
+        },
+        "t21": {
+          "type": "text",
+          "x": 350,
+          "y": 200,
+          "w": 128,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "new": true,
+          "txt_maxl": 20,
+          "note": "CPU clock (NextionDriver); NOT in src35"
+        },
+        "t22": {
+          "type": "text",
+          "x": 350,
+          "y": 226,
+          "w": 128,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "new": true,
+          "txt_maxl": 20,
+          "note": "load average (NextionDriver); NOT in src35"
+        },
+        "t23": {
+          "type": "text",
+          "x": 350,
+          "y": 252,
+          "w": 128,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "new": true,
+          "txt_maxl": 20,
+          "note": "disk free (NextionDriver); NOT in src35"
+        },
+        "b0": {
+          "type": "button",
+          "x": 148,
+          "y": 288,
+          "w": 100,
+          "h": 30,
+          "pic_png": "out-lcars-v2/lcarsbtn-MMDVM-b0.png",
+          "replaces": "picture-0002",
+          "note": "on b0: poweroff frame (critical colour); pic & pic2 = this block (crop of plate)"
+        },
+        "b1": {
+          "type": "button",
+          "x": 252,
+          "y": 288,
+          "w": 100,
+          "h": 30,
+          "pic_png": "out-lcars-v2/lcarsbtn-MMDVM-b1.png",
+          "replaces": "picture-0003",
+          "note": "on b1: reboot frame (warning colour); pic & pic2 = this block (crop of plate)"
+        },
+        "b2": {
+          "type": "button",
+          "x": 356,
+          "y": 288,
+          "w": 122,
+          "h": 30,
+          "pic_png": "out-lcars-v2/lcarsbtn-MMDVM-b2.png",
+          "replaces": "picture-0004",
+          "note": "on b2: page Info; pic & pic2 = this block (crop of plate)"
+        },
+        "t203": {
+          "type": "text",
+          "x": 6,
+          "y": 282,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#C898C8",
+          "bco": "#C898C8",
+          "xcen": 0,
+          "txt": "",
+          "note": "caption superseded by the labelled button - hidden in the elbow arm"
+        },
+        "t204": {
+          "type": "text",
+          "x": 18,
+          "y": 282,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#C898C8",
+          "bco": "#C898C8",
+          "xcen": 0,
+          "txt": "",
+          "note": "caption superseded by the labelled button - hidden in the elbow arm"
+        },
+        "t205": {
+          "type": "text",
+          "x": 30,
+          "y": 282,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#C898C8",
+          "bco": "#C898C8",
+          "xcen": 0,
+          "txt": "",
+          "note": "caption superseded by the labelled button - hidden in the elbow arm"
+        },
+        "p0": {
+          "type": "picture",
+          "x": 0,
+          "y": 0,
+          "w": 480,
+          "h": 320,
+          "pic_png": "out-lcars-v2/plate-MMDVM.png",
+          "replaces": "picture-0000",
+          "note": "p0 IS the full-page plate"
+        }
+      }
+    },
+    "DMR": {
+      "bg": true,
+      "plate": "out-lcars-v2/plate-DMR.png",
+      "keep": [
+        "TS1_FLAGCODE",
+        "TS2_FLAGCODE"
+      ],
+      "replace_pictures": {
+        "picture-0007": "out-lcars-v2/lcarspic-DMR-p0.png",
+        "picture-0019": "out-lcars-v2/lcarspic-flag-blank.png"
+      },
+      "components": {
+        "t300": {
+          "type": "text",
+          "x": 4,
+          "y": 64,
+          "w": 38,
+          "h": 26,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#6088C8",
+          "xcen": 2,
+          "txt": "TS1",
+          "txt_maxl": 4,
+          "note": "TS1 caption = the rail block"
+        },
+        "t301": {
+          "type": "text",
+          "x": 4,
+          "y": 94,
+          "w": 38,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#F8CC60",
+          "xcen": 2,
+          "txt": "TG",
+          "txt_maxl": 7,
+          "note": "TS1 TG caption in the elbow arm, level with t1"
+        },
+        "p1": {
+          "type": "picture",
+          "x": 52,
+          "y": 34,
+          "w": 72,
+          "h": 28,
+          "flag": true,
+          "note": "TS1 flag (TS1_FLAGCODE timer)"
+        },
+        "t0": {
+          "type": "text",
+          "x": 130,
+          "y": 30,
+          "w": 348,
+          "h": 34,
+          "font": "font-06",
+          "pco": "#F8FC98",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 35
+        },
+        "t9": {
+          "type": "text",
+          "x": 130,
+          "y": 66,
+          "w": 348,
+          "h": 16,
+          "font": "font-04",
+          "pco": "#F8CC98",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 40,
+          "new": true,
+          "note": "TS1 type + talker alias (layout>2); NOT in src35 - add"
+        },
+        "t200": {
+          "type": "text",
+          "x": 130,
+          "y": 84,
+          "w": 348,
+          "h": 18,
+          "font": "font-00",
+          "pco": "#98CCF8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 30
+        },
+        "t1": {
+          "type": "text",
+          "x": 130,
+          "y": 104,
+          "w": 150,
+          "h": 24,
+          "font": "font-05",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 16
+        },
+        "t10": {
+          "type": "text",
+          "x": 284,
+          "y": 106,
+          "w": 194,
+          "h": 18,
+          "font": "font-00",
+          "pco": "#98CCF8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 30,
+          "new": true,
+          "note": "TS1 talkgroup name (NextionDriver); NOT in src35 - add"
+        },
+        "t302": {
+          "type": "text",
+          "x": 130,
+          "y": 140,
+          "w": 46,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#6088C8",
+          "xcen": 2,
+          "txt": "RSSI",
+          "txt_maxl": 5
+        },
+        "t4": {
+          "type": "text",
+          "x": 184,
+          "y": 136,
+          "w": 106,
+          "h": 24,
+          "font": "font-05",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 10
+        },
+        "t303": {
+          "type": "text",
+          "x": 298,
+          "y": 140,
+          "w": 38,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#9898F8",
+          "xcen": 2,
+          "txt": "BER",
+          "txt_maxl": 4
+        },
+        "t6": {
+          "type": "text",
+          "x": 344,
+          "y": 136,
+          "w": 86,
+          "h": 24,
+          "font": "font-05",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 10
+        },
+        "tolets0": {
+          "type": "text",
+          "x": 94,
+          "y": 66,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#000000",
+          "xcen": 0,
+          "note": "TS1 substr scratch - hidden on black"
+        },
+        "tolets2": {
+          "type": "text",
+          "x": 110,
+          "y": 66,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#000000",
+          "xcen": 0,
+          "note": "TS2 substr scratch - hidden on black"
+        },
+        "t304": {
+          "type": "text",
+          "x": 4,
+          "y": 216,
+          "w": 38,
+          "h": 26,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#C898C8",
+          "xcen": 2,
+          "txt": "TS2",
+          "txt_maxl": 4,
+          "note": "TS2 caption = the elbow arm"
+        },
+        "p2": {
+          "type": "picture",
+          "x": 52,
+          "y": 186,
+          "w": 72,
+          "h": 50,
+          "flag": true,
+          "note": "TS2 flag (TS2_FLAGCODE timer)"
+        },
+        "t2": {
+          "type": "text",
+          "x": 130,
+          "y": 182,
+          "w": 348,
+          "h": 32,
+          "font": "font-06",
+          "pco": "#F8FC98",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 35
+        },
+        "t8": {
+          "type": "text",
+          "x": 130,
+          "y": 216,
+          "w": 348,
+          "h": 16,
+          "font": "font-04",
+          "pco": "#F8CC98",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 40,
+          "new": true,
+          "note": "TS2 type + talker alias (layout>2); NOT in src35 - add"
+        },
+        "t202": {
+          "type": "text",
+          "x": 130,
+          "y": 234,
+          "w": 348,
+          "h": 18,
+          "font": "font-00",
+          "pco": "#98CCF8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 30
+        },
+        "t3": {
+          "type": "text",
+          "x": 130,
+          "y": 252,
+          "w": 150,
+          "h": 24,
+          "font": "font-05",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 16
+        },
+        "t11": {
+          "type": "text",
+          "x": 284,
+          "y": 256,
+          "w": 194,
+          "h": 18,
+          "font": "font-00",
+          "pco": "#98CCF8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 30,
+          "new": true,
+          "note": "TS2 talkgroup name (NextionDriver); NOT in src35 - add"
+        },
+        "t305": {
+          "type": "text",
+          "x": 4,
+          "y": 258,
+          "w": 38,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#F8CC60",
+          "xcen": 2,
+          "txt": "TG",
+          "txt_maxl": 7,
+          "note": "TS2 TG caption in the elbow arm, level with t3"
+        },
+        "t306": {
+          "type": "text",
+          "x": 130,
+          "y": 292,
+          "w": 46,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#C898C8",
+          "xcen": 2,
+          "txt": "RSSI",
+          "txt_maxl": 5
+        },
+        "t5": {
+          "type": "text",
+          "x": 184,
+          "y": 288,
+          "w": 106,
+          "h": 24,
+          "font": "font-05",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 10
+        },
+        "t307": {
+          "type": "text",
+          "x": 298,
+          "y": 292,
+          "w": 38,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#9898F8",
+          "xcen": 2,
+          "txt": "BER",
+          "txt_maxl": 4
+        },
+        "t7": {
+          "type": "text",
+          "x": 344,
+          "y": 288,
+          "w": 86,
+          "h": 24,
+          "font": "font-05",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 10
+        },
+        "p0": {
+          "type": "picture",
+          "x": 436,
+          "y": 288,
+          "w": 42,
+          "h": 30,
+          "pic_png": "out-lcars-v2/lcarspic-DMR-p0.png",
+          "replaces": "picture-0007",
+          "note": "mode logo -> identity terminal of the bottom bar (crop of plate)"
+        }
+      }
+    },
+    "DStar": {
+      "bg": true,
+      "plate": "out-lcars-v2/plate-DStar.png",
+      "keep": [
+        "FLAGCODE"
+      ],
+      "replace_pictures": {
+        "picture-0006": "out-lcars-v2/lcarspic-DStar-p0.png",
+        "picture-0019": "out-lcars-v2/lcarspic-flag-blank.png"
+      },
+      "components": {
+        "p1": {
+          "type": "picture",
+          "x": 52,
+          "y": 36,
+          "w": 72,
+          "h": 50,
+          "flag": true,
+          "note": "flag (FLAGCODE timer); blank = picture-0019 (black)"
+        },
+        "t0": {
+          "type": "text",
+          "x": 130,
+          "y": 32,
+          "w": 348,
+          "h": 36,
+          "font": "font-06",
+          "pco": "#F8FC98",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 35
+        },
+        "t200": {
+          "type": "text",
+          "x": 130,
+          "y": 70,
+          "w": 348,
+          "h": 20,
+          "font": "font-00",
+          "pco": "#98CCF8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 30
+        },
+        "t302": {
+          "type": "text",
+          "x": 130,
+          "y": 98,
+          "w": 46,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#9898C8",
+          "xcen": 2,
+          "txt": "RSSI",
+          "txt_maxl": 5
+        },
+        "t3": {
+          "type": "text",
+          "x": 184,
+          "y": 94,
+          "w": 106,
+          "h": 24,
+          "font": "font-05",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 10
+        },
+        "t303": {
+          "type": "text",
+          "x": 298,
+          "y": 98,
+          "w": 38,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#9898F8",
+          "xcen": 2,
+          "txt": "BER",
+          "txt_maxl": 4
+        },
+        "t4": {
+          "type": "text",
+          "x": 344,
+          "y": 94,
+          "w": 86,
+          "h": 24,
+          "font": "font-05",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 10
+        },
+        "t300": {
+          "type": "text",
+          "x": 6,
+          "y": 165,
+          "w": 100,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#F8CC98",
+          "xcen": 2,
+          "txt": "UR",
+          "txt_maxl": 6
+        },
+        "t1": {
+          "type": "text",
+          "x": 118,
+          "y": 158,
+          "w": 360,
+          "h": 36,
+          "font": "font-06",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 20
+        },
+        "t301": {
+          "type": "text",
+          "x": 6,
+          "y": 205,
+          "w": 100,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#C898C8",
+          "xcen": 2,
+          "txt": "VIA",
+          "txt_maxl": 6
+        },
+        "t2": {
+          "type": "text",
+          "x": 118,
+          "y": 198,
+          "w": 360,
+          "h": 36,
+          "font": "font-06",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 20
+        },
+        "tolets0": {
+          "type": "text",
+          "x": 300,
+          "y": 260,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#000000",
+          "xcen": 0,
+          "note": "FLAGCODE substr scratch - hidden on black"
+        },
+        "p0": {
+          "type": "picture",
+          "x": 358,
+          "y": 292,
+          "w": 120,
+          "h": 26,
+          "pic_png": "out-lcars-v2/lcarspic-DStar-p0.png",
+          "replaces": "picture-0006",
+          "note": "mode logo -> identity terminal of the bottom bar (crop of plate)"
+        }
+      }
+    },
+    "YSF": {
+      "bg": true,
+      "plate": "out-lcars-v2/plate-YSF.png",
+      "keep": [
+        "FLAGCODE"
+      ],
+      "replace_pictures": {
+        "picture-0008": "out-lcars-v2/lcarspic-YSF-p0.png",
+        "picture-0019": "out-lcars-v2/lcarspic-flag-blank.png"
+      },
+      "components": {
+        "p1": {
+          "type": "picture",
+          "x": 52,
+          "y": 36,
+          "w": 72,
+          "h": 50,
+          "flag": true,
+          "note": "flag (FLAGCODE timer); blank = picture-0019 (black)"
+        },
+        "t0": {
+          "type": "text",
+          "x": 130,
+          "y": 32,
+          "w": 348,
+          "h": 36,
+          "font": "font-06",
+          "pco": "#F8FC98",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 35
+        },
+        "t200": {
+          "type": "text",
+          "x": 130,
+          "y": 70,
+          "w": 348,
+          "h": 20,
+          "font": "font-00",
+          "pco": "#98CCF8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 30
+        },
+        "t202": {
+          "type": "text",
+          "x": 130,
+          "y": 98,
+          "w": 46,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#9898C8",
+          "xcen": 2,
+          "txt": "RSSI",
+          "txt_maxl": 5
+        },
+        "t3": {
+          "type": "text",
+          "x": 184,
+          "y": 94,
+          "w": 106,
+          "h": 24,
+          "font": "font-05",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 10
+        },
+        "t203": {
+          "type": "text",
+          "x": 298,
+          "y": 98,
+          "w": 38,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#9898F8",
+          "xcen": 2,
+          "txt": "BER",
+          "txt_maxl": 4
+        },
+        "t4": {
+          "type": "text",
+          "x": 344,
+          "y": 94,
+          "w": 86,
+          "h": 24,
+          "font": "font-05",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 10
+        },
+        "t201": {
+          "type": "text",
+          "x": 6,
+          "y": 165,
+          "w": 100,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#F8CC98",
+          "xcen": 2,
+          "txt": "DG-ID",
+          "txt_maxl": 6
+        },
+        "t1": {
+          "type": "text",
+          "x": 118,
+          "y": 158,
+          "w": 360,
+          "h": 36,
+          "font": "font-06",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 20
+        },
+        "t2": {
+          "type": "text",
+          "x": 118,
+          "y": 198,
+          "w": 360,
+          "h": 36,
+          "font": "font-06",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 20
+        },
+        "tolets0": {
+          "type": "text",
+          "x": 300,
+          "y": 260,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#000000",
+          "xcen": 0,
+          "note": "FLAGCODE substr scratch - hidden on black"
+        },
+        "p0": {
+          "type": "picture",
+          "x": 358,
+          "y": 292,
+          "w": 120,
+          "h": 26,
+          "pic_png": "out-lcars-v2/lcarspic-YSF-p0.png",
+          "replaces": "picture-0008",
+          "note": "mode logo -> identity terminal of the bottom bar (crop of plate)"
+        }
+      }
+    },
+    "P25": {
+      "bg": true,
+      "plate": "out-lcars-v2/plate-P25.png",
+      "keep": [
+        "FLAGCODE"
+      ],
+      "replace_pictures": {
+        "picture-0009": "out-lcars-v2/lcarspic-P25-p0.png",
+        "picture-0019": "out-lcars-v2/lcarspic-flag-blank.png"
+      },
+      "components": {
+        "p1": {
+          "type": "picture",
+          "x": 52,
+          "y": 36,
+          "w": 72,
+          "h": 50,
+          "flag": true,
+          "note": "flag (FLAGCODE timer); blank = picture-0019 (black)"
+        },
+        "t0": {
+          "type": "text",
+          "x": 130,
+          "y": 32,
+          "w": 348,
+          "h": 36,
+          "font": "font-06",
+          "pco": "#F8FC98",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 35
+        },
+        "t200": {
+          "type": "text",
+          "x": 130,
+          "y": 70,
+          "w": 348,
+          "h": 20,
+          "font": "font-00",
+          "pco": "#98CCF8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 30
+        },
+        "t202": {
+          "type": "text",
+          "x": 130,
+          "y": 98,
+          "w": 46,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#9898C8",
+          "xcen": 2,
+          "txt": "RSSI",
+          "txt_maxl": 5
+        },
+        "t2": {
+          "type": "text",
+          "x": 184,
+          "y": 94,
+          "w": 106,
+          "h": 24,
+          "font": "font-05",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 10
+        },
+        "t203": {
+          "type": "text",
+          "x": 298,
+          "y": 98,
+          "w": 38,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#9898F8",
+          "xcen": 2,
+          "txt": "BER",
+          "txt_maxl": 4
+        },
+        "t3": {
+          "type": "text",
+          "x": 344,
+          "y": 94,
+          "w": 86,
+          "h": 24,
+          "font": "font-05",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 10
+        },
+        "t201": {
+          "type": "text",
+          "x": 6,
+          "y": 165,
+          "w": 100,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#F8CC98",
+          "xcen": 2,
+          "txt": "DEST",
+          "txt_maxl": 6
+        },
+        "t1": {
+          "type": "text",
+          "x": 118,
+          "y": 158,
+          "w": 360,
+          "h": 36,
+          "font": "font-06",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 20
+        },
+        "tolets0": {
+          "type": "text",
+          "x": 300,
+          "y": 260,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#000000",
+          "xcen": 0,
+          "note": "FLAGCODE substr scratch - hidden on black"
+        },
+        "p0": {
+          "type": "picture",
+          "x": 358,
+          "y": 292,
+          "w": 120,
+          "h": 26,
+          "pic_png": "out-lcars-v2/lcarspic-P25-p0.png",
+          "replaces": "picture-0009",
+          "note": "mode logo -> identity terminal of the bottom bar (crop of plate)"
+        }
+      }
+    },
+    "NXDN": {
+      "bg": true,
+      "plate": "out-lcars-v2/plate-NXDN.png",
+      "keep": [
+        "FLAGCODE"
+      ],
+      "replace_pictures": {
+        "picture-0010": "out-lcars-v2/lcarspic-NXDN-p0.png",
+        "picture-0019": "out-lcars-v2/lcarspic-flag-blank.png"
+      },
+      "components": {
+        "p1": {
+          "type": "picture",
+          "x": 52,
+          "y": 36,
+          "w": 72,
+          "h": 50,
+          "flag": true,
+          "note": "flag (FLAGCODE timer); blank = picture-0019 (black)"
+        },
+        "t0": {
+          "type": "text",
+          "x": 130,
+          "y": 32,
+          "w": 348,
+          "h": 36,
+          "font": "font-06",
+          "pco": "#F8FC98",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 35
+        },
+        "t200": {
+          "type": "text",
+          "x": 130,
+          "y": 70,
+          "w": 348,
+          "h": 20,
+          "font": "font-00",
+          "pco": "#98CCF8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 30
+        },
+        "t202": {
+          "type": "text",
+          "x": 130,
+          "y": 98,
+          "w": 46,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#9898C8",
+          "xcen": 2,
+          "txt": "RSSI",
+          "txt_maxl": 5
+        },
+        "t2": {
+          "type": "text",
+          "x": 184,
+          "y": 94,
+          "w": 106,
+          "h": 24,
+          "font": "font-05",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 10
+        },
+        "t203": {
+          "type": "text",
+          "x": 298,
+          "y": 98,
+          "w": 38,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#9898F8",
+          "xcen": 2,
+          "txt": "BER",
+          "txt_maxl": 4
+        },
+        "t3": {
+          "type": "text",
+          "x": 344,
+          "y": 94,
+          "w": 86,
+          "h": 24,
+          "font": "font-05",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 10
+        },
+        "t201": {
+          "type": "text",
+          "x": 6,
+          "y": 165,
+          "w": 100,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#F8CC98",
+          "xcen": 2,
+          "txt": "DEST",
+          "txt_maxl": 6
+        },
+        "t1": {
+          "type": "text",
+          "x": 118,
+          "y": 158,
+          "w": 360,
+          "h": 36,
+          "font": "font-06",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 20
+        },
+        "tolets0": {
+          "type": "text",
+          "x": 300,
+          "y": 260,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#000000",
+          "xcen": 0,
+          "note": "FLAGCODE substr scratch - hidden on black"
+        },
+        "p0": {
+          "type": "picture",
+          "x": 358,
+          "y": 292,
+          "w": 120,
+          "h": 26,
+          "pic_png": "out-lcars-v2/lcarspic-NXDN-p0.png",
+          "replaces": "picture-0010",
+          "note": "mode logo -> identity terminal of the bottom bar (crop of plate)"
+        }
+      }
+    },
+    "POCSAG": {
+      "bg": true,
+      "plate": "out-lcars-v2/plate-POCSAG.png",
+      "replace_pictures": {
+        "picture-0011": "out-lcars-v2/lcarspic-POCSAG-p0.png"
+      },
+      "components": {
+        "t200": {
+          "type": "text",
+          "x": 130,
+          "y": 38,
+          "w": 78,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#C86498",
+          "xcen": 2,
+          "txt": "ADDRESS",
+          "txt_maxl": 7
+        },
+        "t0": {
+          "type": "text",
+          "x": 216,
+          "y": 40,
+          "w": 218,
+          "h": 24,
+          "font": "font-05",
+          "pco": "#F8FC98",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 24
+        },
+        "t201": {
+          "type": "text",
+          "x": 6,
+          "y": 92,
+          "w": 100,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#F8CC98",
+          "xcen": 2,
+          "txt": "MESSAGE",
+          "txt_maxl": 7
+        },
+        "t1": {
+          "type": "text",
+          "x": 118,
+          "y": 66,
+          "w": 360,
+          "h": 222,
+          "font": "font-01",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 200,
+          "isbr": 1,
+          "note": "message up to 200 chars; word-wrap on; 9 lines of Jost 24"
+        },
+        "p0": {
+          "type": "picture",
+          "x": 358,
+          "y": 292,
+          "w": 120,
+          "h": 26,
+          "pic_png": "out-lcars-v2/lcarspic-POCSAG-p0.png",
+          "replaces": "picture-0011",
+          "note": "mode logo -> identity terminal of the bottom bar (crop of plate)"
+        }
+      }
+    },
+    "M17": {
+      "bg": true,
+      "plate": "out-lcars-v2/plate-M17.png",
+      "keep": [
+        "FLAGCODE"
+      ],
+      "replace_pictures": {
+        "picture-0012": "out-lcars-v2/lcarspic-M17-p2.png",
+        "picture-0019": "out-lcars-v2/lcarspic-flag-blank.png"
+      },
+      "components": {
+        "p1": {
+          "type": "picture",
+          "x": 52,
+          "y": 36,
+          "w": 72,
+          "h": 50,
+          "flag": true,
+          "note": "flag (FLAGCODE timer); blank = picture-0019 (black)"
+        },
+        "t0": {
+          "type": "text",
+          "x": 130,
+          "y": 32,
+          "w": 348,
+          "h": 36,
+          "font": "font-06",
+          "pco": "#F8FC98",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 35
+        },
+        "t200": {
+          "type": "text",
+          "x": 130,
+          "y": 70,
+          "w": 348,
+          "h": 20,
+          "font": "font-00",
+          "pco": "#98CCF8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 30
+        },
+        "t202": {
+          "type": "text",
+          "x": 130,
+          "y": 98,
+          "w": 46,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#9898C8",
+          "xcen": 2,
+          "txt": "RSSI",
+          "txt_maxl": 5
+        },
+        "t2": {
+          "type": "text",
+          "x": 184,
+          "y": 94,
+          "w": 106,
+          "h": 24,
+          "font": "font-05",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 10
+        },
+        "t203": {
+          "type": "text",
+          "x": 298,
+          "y": 98,
+          "w": 38,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#9898F8",
+          "xcen": 2,
+          "txt": "BER",
+          "txt_maxl": 4
+        },
+        "t3": {
+          "type": "text",
+          "x": 344,
+          "y": 94,
+          "w": 86,
+          "h": 24,
+          "font": "font-05",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 10
+        },
+        "t201": {
+          "type": "text",
+          "x": 6,
+          "y": 165,
+          "w": 100,
+          "h": 22,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#F8CC98",
+          "xcen": 2,
+          "txt": "DEST",
+          "txt_maxl": 6
+        },
+        "t1": {
+          "type": "text",
+          "x": 118,
+          "y": 158,
+          "w": 360,
+          "h": 36,
+          "font": "font-06",
+          "pco": "#C8CCC8",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 20
+        },
+        "tolets0": {
+          "type": "text",
+          "x": 300,
+          "y": 260,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#000000",
+          "xcen": 0,
+          "note": "FLAGCODE substr scratch - hidden on black"
+        },
+        "p2": {
+          "type": "picture",
+          "x": 358,
+          "y": 292,
+          "w": 120,
+          "h": 26,
+          "pic_png": "out-lcars-v2/lcarspic-M17-p2.png",
+          "replaces": "picture-0012",
+          "note": "mode logo -> identity terminal of the bottom bar (crop of plate)"
+        }
+      }
+    },
+    "Info": {
+      "bg": true,
+      "plate": "out-lcars-v2/plate-Info.png",
+      "replace_pictures": {
+        "picture-0005": "out-lcars-v2/lcarsbtn-Info-b0.png"
+      },
+      "components": {
+        "b0": {
+          "type": "button",
+          "x": 356,
+          "y": 288,
+          "w": 122,
+          "h": 30,
+          "pic_png": "out-lcars-v2/lcarsbtn-Info-b0.png",
+          "replaces": "picture-0005",
+          "note": "on b0.up: page MMDVM; pic = this block"
+        },
+        "t200": {
+          "type": "text",
+          "x": 6,
+          "y": 256,
+          "w": 10,
+          "h": 10,
+          "font": "font-00",
+          "pco": "#F8CC60",
+          "bco": "#F8CC60",
+          "xcen": 0,
+          "txt": "",
+          "note": "'Home' caption superseded by the HOME block - hidden in the arm"
+        }
+      }
+    },
+    "WPSD": {
+      "bg": false,
+      "plate": "out-lcars-v2/plate-WPSD.png",
+      "replace_pictures": {
+        "picture-0001": "out-lcars-v2/plate-WPSD.png"
+      },
+      "components": {
+        "p0": {
+          "type": "picture",
+          "x": 0,
+          "y": 0,
+          "w": 480,
+          "h": 320,
+          "pic_png": "out-lcars-v2/plate-WPSD.png",
+          "replaces": "picture-0001",
+          "note": "full-page splash; WPSD.nx dim ramp untouched"
+        }
+      }
+    }
+  }
+}
