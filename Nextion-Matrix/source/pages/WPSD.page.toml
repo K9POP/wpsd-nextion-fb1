@@ -1,0 +1,37 @@
+[page]
+name = "WPSD"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+bco = "#000000"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 480
+h = 320
+pic = "picture-0288"
+
+[[component]]
+name = "h0"
+type = "text"
+x = 205
+y = 141
+w = 70
+h = 38
+font = "ShareTechMono36"
+bco = "#000000"
+pco = "#008F11"
+xcen = 1
+txt = "WPSD"
+txt_maxl = 4
+
+[[component]]
+name = "tmRain"
+type = "timer"
+tim = 60
+en = 1

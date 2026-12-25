@@ -1,6 +1,6 @@
-# Nextion themes for WPSD / MMDVM hotspots — 3 layouts for a 3.5" NX4832K035
+# Nextion themes for WPSD / MMDVM hotspots — 6 themes for a 3.5" NX4832K035
 
-Three complete themes for the Nextion display of a **WPSD (MMDVM) hotspot**, all
+Six complete themes for the Nextion display of a **WPSD (MMDVM) hotspot**, all
 built on WPSD's 10-page Nextion contract
 (`MMDVM, DStar, DMR, YSF, P25, NXDN, POCSAG, M17, Info, WPSD`) for a
 **480×320 Nextion NX4832K035** (3.5" K-series, 90° rotation).
@@ -36,6 +36,7 @@ Built, flashed and tested on **exactly one panel**:
 | **LCARS 2** | `lcars2/` | LCARS v2 (rewritten after a blind-evaluation rubric review): two facing panels, rounded rail terminals, RSSI/BER readouts cut into the bars, official LCARS palette (neon-carrot / golden-tanoi / lilac / anakiwa …). Ships `blank-all.png` — the textless plates used for the structural check. | `lcars2/previews/preview-all.png` |
 | **fb2** | `fb2/` | Polished fb dashboard: aligned 7-mode tile grid, "Listening…" moved into a status strip below the panels, refitted callsign / YSF reflector fields; same dark-blue look as fb1. | `fb2/previews/preview-all.png` |
 | **LCARS 3** | `lcars3/` | LCARS 2 body + LCARS 1 top bar: full-width header on every page (orange elbow → black mode title → gold live-clock segment → peach bar → tan capsule); v1 colours in the v2 palette. Everything else is LCARS 2. | `lcars3/previews/preview-all.png` |
+| **Nextion-Matrix** | `Nextion-Matrix/` | Matrix digital rain: black + terminal green, Share Tech Mono, border-only boxes with the rain (480×1600 cycling picture, `tmRain` timer) falling through them, callsigns seeded into the rain pool, real-colour country flags. Single green palette; palette table left ready for a future colour switch. | `Nextion-Matrix/previews/preview-all.png` |
 
 Each theme folder contains:
 
@@ -90,7 +91,7 @@ nxwright upload --find --port /dev/ttyUSB0 fb1/tft/fb1.tft   # handshake, prints
 nxwright upload --yes  --port /dev/ttyUSB0 fb1/tft/fb1.tft   # ~20 min at 115200
 ```
 
-Theme TFTs: `fb1/tft/fb1.tft`, `fb2/tft/fb2.tft`, `lcars1/tft/lcars1-v1.tft`, `lcars2/tft/lcars1-v2.tft`, `lcars3/tft/lcars1-v3.tft`.
+Theme TFTs: `fb1/tft/fb1.tft`, `fb2/tft/fb2.tft`, `lcars1/tft/lcars1-v1.tft`, `lcars2/tft/lcars1-v2.tft`, `lcars3/tft/lcars1-v3.tft`, `Nextion-Matrix/tft/matrix.tft`.
 
 **B. SD card** — copy the `.tft` to a FAT32 microSD as `nx4832k035.tft`
 (exactly one .tft on the card), insert, power-cycle. (The serial route is the
@@ -115,12 +116,13 @@ nxwright compile <theme>/source out.tft --overwrite
 - **lcars2**: `lcars_plate_v2.py` → `lcars_layout_v2.json` → `apply_lcars_v2.py`.
 - **fb2**: `fb2_plate.py` → `fb2_layout.json` → `apply_fb2theme.py`.
 - **lcars3**: `lcars_plate_v2_bar.py` → `lcars_layout_v2.json` → `apply_v2bar.py`.
+- **Nextion-Matrix**: `gen_matrix.py` (one generator: `base-src35/` → `source/` + `previews/`; palette table, `CALLSIGNS`, `RAIN_TIM`/`RAIN_STEP` at the top) — notes in `tools/NOTES.md`, font metrics in `tools/font-metrics.txt`.
 
 Paths at the top of the apply scripts point at the author's local WPSD src35
 copy (`~/downloads/nextion/m17-official/src35`) — point them at your own.
 Per-theme notes (field map, traps, live vs decoration): `fb1/tools/fb_notes.md`,
 `fb2/tools/notes_fb2.md`, `lcars1/tools/notes.md`, `lcars2/tools/notes_v2.md`,
-`lcars3/tools/notes_v3.md`.
+`lcars3/tools/notes_v3.md`, `Nextion-Matrix/tools/notes_matrix.md`.
 `fb1/tools/inventory_all.json` = every component of the base WPSD src35 skin.
 
 ## Technical notes
@@ -131,7 +133,8 @@ Per-theme notes (field map, traps, live vs decoration): `fb1/tools/fb_notes.md`,
 - Pictures: DMR.nx sets `p2.pic = 287` by raw number. The themes replace
   pictures **in place** and append their background plates at the END of the
   picture list (picture-0287..0294).
-- Fonts: Jost + RobotoMono `.zi` fonts are shipped in `source/fonts`.
+- Fonts: Jost + RobotoMono `.zi` fonts are shipped in `source/fonts`
+  (Nextion-Matrix: Share Tech Mono, 16–36 px).
 - Samples/previews use N0CALL / 192.168.1.50 placeholders.
 
 ## Credits and license

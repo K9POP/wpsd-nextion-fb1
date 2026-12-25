@@ -1,0 +1,24 @@
+on POCSAG.load:
+  sys0=0
+
+on tmRain.timer:
+  sys0-=4
+  if(sys0<0)
+  {
+    sys0+=1280
+  }
+  sys1=sys0+0
+  xpic 0,0,8,320,0,sys1,p0.pic
+  xpic 8,0,62,1,8,sys1,p0.pic
+  xpic 70,0,210,24,70,sys1,p0.pic
+  xpic 280,0,192,98,280,sys1,p0.pic
+  xpic 472,0,8,320,472,sys1,p0.pic
+  sys1=sys0+23
+  xpic 8,23,62,1,8,sys1,p0.pic
+  sys1=sys0+58
+  xpic 8,58,72,11,8,sys1,p0.pic
+  xpic 80,58,200,40,80,sys1,p0.pic
+  sys1=sys0+91
+  xpic 8,91,72,7,8,sys1,p0.pic
+  sys1=sys0+268
+  xpic 8,268,464,52,8,sys1,p0.pic

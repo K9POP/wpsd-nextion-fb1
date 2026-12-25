@@ -1,0 +1,24 @@
+on WPSD.load:
+  sys0=0
+  dim=0
+
+on WPSD.loadend:
+  while(dim<100)
+  {
+    dim++
+    delay=30
+  }
+
+on tmRain.timer:
+  sys0-=4
+  if(sys0<0)
+  {
+    sys0+=1280
+  }
+  sys1=sys0+0
+  xpic 0,0,480,141,0,sys1,p0.pic
+  sys1=sys0+141
+  xpic 0,141,205,38,0,sys1,p0.pic
+  xpic 275,141,205,38,275,sys1,p0.pic
+  sys1=sys0+179
+  xpic 0,179,480,141,0,sys1,p0.pic

@@ -1,0 +1,385 @@
+[page]
+name = "DMR"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+bco = "#000000"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 480
+h = 320
+pic = "picture-0288"
+
+[[component]]
+name = "h0"
+type = "text"
+x = 8
+y = 1
+w = 32
+h = 22
+font = "ShareTechMono20"
+bco = "#000000"
+pco = "#00C832"
+xcen = 1
+txt = "DMR"
+txt_maxl = 3
+
+[[component]]
+name = "t300"
+type = "text"
+x = 8
+y = 29
+w = 32
+h = 22
+font = "ShareTechMono20"
+bco = "#000000"
+pco = "#00C832"
+xcen = 1
+txt = "TS1"
+txt_maxl = 3
+
+[[component]]
+name = "t0"
+type = "text"
+x = 56
+y = 24
+w = 336
+h = 30
+font = "ShareTechMono28"
+bco = "#000000"
+pco = "#5AFF82"
+xcen = 0
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "p1"
+type = "picture"
+x = 400
+y = 24
+w = 72
+h = 50
+pic = "picture-0019"
+
+[[component]]
+name = "t9"
+type = "text"
+x = 8
+y = 55
+w = 388
+h = 20
+font = "ShareTechMono18"
+bco = "#000000"
+pco = "#00DC37"
+xcen = 0
+txt = ""
+txt_maxl = 40
+
+[[component]]
+name = "t301"
+type = "text"
+x = 14
+y = 82
+w = 52
+h = 22
+font = "ShareTechMono20"
+bco = "#000000"
+pco = "#00FF41"
+xcen = 1
+txt = ">DEST"
+txt_maxl = 5
+
+[[component]]
+name = "t1"
+type = "text"
+x = 82
+y = 80
+w = 134
+h = 26
+font = "ShareTechMono24"
+bco = "#000000"
+pco = "#00FF41"
+xcen = 0
+txt = ""
+txt_maxl = 16
+
+[[component]]
+name = "t10"
+type = "text"
+x = 250
+y = 83
+w = 222
+h = 20
+font = "ShareTechMono18"
+bco = "#000000"
+pco = "#00C832"
+xcen = 0
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "t302"
+type = "text"
+x = 14
+y = 111
+w = 42
+h = 22
+font = "ShareTechMono20"
+bco = "#000000"
+pco = "#00FF41"
+xcen = 1
+txt = ">SIG"
+txt_maxl = 4
+
+[[component]]
+name = "t4"
+type = "text"
+x = 72
+y = 109
+w = 112
+h = 26
+font = "ShareTechMono24"
+bco = "#000000"
+pco = "#00FF41"
+xcen = 0
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "t303"
+type = "text"
+x = 254
+y = 109
+w = 35
+h = 26
+font = "ShareTechMono24"
+bco = "#000000"
+pco = "#00DC37"
+xcen = 1
+txt = "BER"
+txt_maxl = 3
+
+[[component]]
+name = "t6"
+type = "text"
+x = 300
+y = 109
+w = 79
+h = 26
+font = "ShareTechMono24"
+bco = "#000000"
+pco = "#00DC37"
+xcen = 0
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "t200"
+type = "text"
+x = 56
+y = 138
+w = 302
+h = 22
+font = "ShareTechMono20"
+bco = "#000000"
+pco = "#00C832"
+xcen = 0
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "t304"
+type = "text"
+x = 8
+y = 175
+w = 32
+h = 22
+font = "ShareTechMono20"
+bco = "#000000"
+pco = "#00C832"
+xcen = 1
+txt = "TS2"
+txt_maxl = 3
+
+[[component]]
+name = "t2"
+type = "text"
+x = 56
+y = 170
+w = 336
+h = 30
+font = "ShareTechMono28"
+bco = "#000000"
+pco = "#5AFF82"
+xcen = 0
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "p2"
+type = "picture"
+x = 400
+y = 170
+w = 72
+h = 50
+pic = "picture-0019"
+
+[[component]]
+name = "t8"
+type = "text"
+x = 8
+y = 201
+w = 388
+h = 20
+font = "ShareTechMono18"
+bco = "#000000"
+pco = "#00DC37"
+xcen = 0
+txt = ""
+txt_maxl = 40
+
+[[component]]
+name = "t305"
+type = "text"
+x = 14
+y = 228
+w = 52
+h = 22
+font = "ShareTechMono20"
+bco = "#000000"
+pco = "#00FF41"
+xcen = 1
+txt = ">DEST"
+txt_maxl = 5
+
+[[component]]
+name = "t3"
+type = "text"
+x = 82
+y = 226
+w = 134
+h = 26
+font = "ShareTechMono24"
+bco = "#000000"
+pco = "#00FF41"
+xcen = 0
+txt = ""
+txt_maxl = 16
+
+[[component]]
+name = "t11"
+type = "text"
+x = 250
+y = 229
+w = 222
+h = 20
+font = "ShareTechMono18"
+bco = "#000000"
+pco = "#00C832"
+xcen = 0
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "t306"
+type = "text"
+x = 14
+y = 257
+w = 42
+h = 22
+font = "ShareTechMono20"
+bco = "#000000"
+pco = "#00FF41"
+xcen = 1
+txt = ">SIG"
+txt_maxl = 4
+
+[[component]]
+name = "t5"
+type = "text"
+x = 72
+y = 255
+w = 112
+h = 26
+font = "ShareTechMono24"
+bco = "#000000"
+pco = "#00FF41"
+xcen = 0
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "t307"
+type = "text"
+x = 254
+y = 255
+w = 35
+h = 26
+font = "ShareTechMono24"
+bco = "#000000"
+pco = "#00DC37"
+xcen = 1
+txt = "BER"
+txt_maxl = 3
+
+[[component]]
+name = "t7"
+type = "text"
+x = 300
+y = 255
+w = 79
+h = 26
+font = "ShareTechMono24"
+bco = "#000000"
+pco = "#00DC37"
+xcen = 0
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "t202"
+type = "text"
+x = 56
+y = 284
+w = 302
+h = 22
+font = "ShareTechMono20"
+bco = "#000000"
+pco = "#00C832"
+xcen = 0
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "tolets0"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "tolets2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "TS1_FLAGCODE"
+type = "timer"
+
+[[component]]
+name = "TS2_FLAGCODE"
+type = "timer"
+
+[[component]]
+name = "tmRain"
+type = "timer"
+tim = 60
+en = 1

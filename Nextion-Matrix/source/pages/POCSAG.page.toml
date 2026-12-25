@@ -1,0 +1,81 @@
+[page]
+name = "POCSAG"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+bco = "#000000"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 480
+h = 320
+pic = "picture-0288"
+
+[[component]]
+name = "t200"
+type = "text"
+x = 8
+y = 1
+w = 62
+h = 22
+font = "ShareTechMono20"
+bco = "#000000"
+pco = "#00C832"
+xcen = 1
+txt = "POCSAG"
+txt_maxl = 6
+
+[[component]]
+name = "t0"
+type = "text"
+x = 8
+y = 24
+w = 272
+h = 34
+font = "ShareTechMono32"
+bco = "#000000"
+pco = "#5AFF82"
+xcen = 0
+txt = ""
+txt_maxl = 24
+
+[[component]]
+name = "t201"
+type = "text"
+x = 8
+y = 69
+w = 72
+h = 22
+font = "ShareTechMono20"
+bco = "#000000"
+pco = "#00C832"
+xcen = 1
+txt = "MESSAGE"
+txt_maxl = 7
+
+[[component]]
+name = "t1"
+type = "text"
+x = 8
+y = 98
+w = 464
+h = 170
+font = "ShareTechMono24"
+bco = "#000000"
+pco = "#00FF41"
+xcen = 0
+txt = ""
+txt_maxl = 200
+ycen = 0
+isbr = 1
+
+[[component]]
+name = "tmRain"
+type = "timer"
+tim = 60
+en = 1

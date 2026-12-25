@@ -1,0 +1,175 @@
+on b0.down:
+  printh 2A
+  printh F1
+  print "sudo poweroff"
+  printh FF
+  printh FF
+  printh FF
+
+on b1.down:
+  printh 2A
+  printh F1
+  print "sudo reboot"
+  printh FF
+  printh FF
+  printh FF
+
+on b2.up:
+  page Info
+
+on MMDVM.load:
+  sys0=0
+
+on MMDVM.loadend:
+  draw 8,99,52,122,1122
+  draw 246,99,290,122,1122
+  draw 8,138,71,164,1122
+  draw 74,138,137,164,1122
+  draw 140,138,203,164,1122
+  draw 206,138,269,164,1122
+  draw 272,138,335,164,1122
+  draw 338,138,401,164,1122
+  draw 404,138,467,164,1122
+  draw 8,276,173,306,2024
+  draw 180,276,315,306,2024
+  draw 322,276,472,306,2024
+
+on tmRain.timer:
+  sys0-=4
+  if(sys0<0)
+  {
+    sys0+=1280
+  }
+  sys1=sys0+0
+  xpic 0,0,480,1,0,sys1,p0.pic
+  sys1=sys0+1
+  xpic 0,1,8,22,0,sys1,p0.pic
+  xpic 60,1,210,22,60,sys1,p0.pic
+  xpic 472,1,8,22,472,sys1,p0.pic
+  sys1=sys0+23
+  xpic 0,23,480,1,0,sys1,p0.pic
+  sys1=sys0+24
+  xpic 0,24,8,38,0,sys1,p0.pic
+  xpic 282,24,198,38,282,sys1,p0.pic
+  sys1=sys0+62
+  xpic 0,62,480,1,0,sys1,p0.pic
+  sys1=sys0+63
+  xpic 0,63,8,30,0,sys1,p0.pic
+  xpic 283,63,197,30,283,sys1,p0.pic
+  sys1=sys0+93
+  xpic 0,93,480,1,0,sys1,p0.pic
+  sys1=sys0+94
+  xpic 0,94,60,5,0,sys1,p0.pic
+  xpic 244,94,54,5,244,sys1,p0.pic
+  xpic 472,94,8,34,472,sys1,p0.pic
+  sys1=sys0+99
+  xpic 0,99,8,24,0,sys1,p0.pic
+  xpic 53,99,7,24,53,sys1,p0.pic
+  xpic 244,99,2,24,244,sys1,p0.pic
+  xpic 291,99,7,24,291,sys1,p0.pic
+  sys1=sys0+100
+  xpic 9,100,5,22,9,sys1,p0.pic
+  xpic 46,100,6,22,46,sys1,p0.pic
+  xpic 247,100,5,22,247,sys1,p0.pic
+  xpic 284,100,6,22,284,sys1,p0.pic
+  sys1=sys0+123
+  xpic 0,123,60,5,0,sys1,p0.pic
+  xpic 244,123,54,5,244,sys1,p0.pic
+  sys1=sys0+128
+  xpic 0,128,480,10,0,sys1,p0.pic
+  sys1=sys0+138
+  xpic 0,138,8,27,0,sys1,p0.pic
+  xpic 72,138,2,27,72,sys1,p0.pic
+  xpic 138,138,2,27,138,sys1,p0.pic
+  xpic 204,138,2,27,204,sys1,p0.pic
+  xpic 270,138,2,27,270,sys1,p0.pic
+  xpic 336,138,2,27,336,sys1,p0.pic
+  xpic 402,138,2,27,402,sys1,p0.pic
+  xpic 468,138,12,27,468,sys1,p0.pic
+  sys1=sys0+139
+  xpic 9,139,62,3,9,sys1,p0.pic
+  xpic 75,139,62,3,75,sys1,p0.pic
+  xpic 141,139,62,3,141,sys1,p0.pic
+  xpic 207,139,62,3,207,sys1,p0.pic
+  xpic 273,139,62,3,273,sys1,p0.pic
+  xpic 339,139,62,3,339,sys1,p0.pic
+  xpic 405,139,62,3,405,sys1,p0.pic
+  sys1=sys0+142
+  xpic 9,142,18,18,9,sys1,p0.pic
+  xpic 53,142,18,18,53,sys1,p0.pic
+  xpic 75,142,6,18,75,sys1,p0.pic
+  xpic 131,142,6,18,131,sys1,p0.pic
+  xpic 141,142,18,18,141,sys1,p0.pic
+  xpic 185,142,18,18,185,sys1,p0.pic
+  xpic 207,142,18,18,207,sys1,p0.pic
+  xpic 251,142,18,18,251,sys1,p0.pic
+  xpic 273,142,14,18,273,sys1,p0.pic
+  xpic 321,142,14,18,321,sys1,p0.pic
+  xpic 339,142,6,18,339,sys1,p0.pic
+  xpic 395,142,6,18,395,sys1,p0.pic
+  xpic 405,142,18,18,405,sys1,p0.pic
+  xpic 449,142,18,18,449,sys1,p0.pic
+  sys1=sys0+160
+  xpic 9,160,62,4,9,sys1,p0.pic
+  xpic 75,160,62,4,75,sys1,p0.pic
+  xpic 141,160,62,4,141,sys1,p0.pic
+  xpic 207,160,62,4,207,sys1,p0.pic
+  xpic 273,160,62,4,273,sys1,p0.pic
+  xpic 339,160,62,4,339,sys1,p0.pic
+  xpic 405,160,62,4,405,sys1,p0.pic
+  sys1=sys0+165
+  xpic 0,165,480,4,0,sys1,p0.pic
+  sys1=sys0+169
+  xpic 0,169,8,22,0,sys1,p0.pic
+  xpic 50,169,30,22,50,sys1,p0.pic
+  xpic 246,169,6,22,246,sys1,p0.pic
+  xpic 294,169,10,22,294,sys1,p0.pic
+  xpic 472,169,8,22,472,sys1,p0.pic
+  sys1=sys0+191
+  xpic 0,191,480,4,0,sys1,p0.pic
+  sys1=sys0+195
+  xpic 0,195,8,22,0,sys1,p0.pic
+  xpic 70,195,10,22,70,sys1,p0.pic
+  xpic 246,195,6,22,246,sys1,p0.pic
+  xpic 284,195,20,22,284,sys1,p0.pic
+  xpic 472,195,8,22,472,sys1,p0.pic
+  sys1=sys0+217
+  xpic 0,217,480,4,0,sys1,p0.pic
+  sys1=sys0+221
+  xpic 0,221,8,22,0,sys1,p0.pic
+  xpic 40,221,40,22,40,sys1,p0.pic
+  xpic 246,221,6,22,246,sys1,p0.pic
+  xpic 294,221,10,22,294,sys1,p0.pic
+  xpic 472,221,8,22,472,sys1,p0.pic
+  sys1=sys0+243
+  xpic 0,243,480,4,0,sys1,p0.pic
+  sys1=sys0+247
+  xpic 0,247,8,22,0,sys1,p0.pic
+  xpic 30,247,50,22,30,sys1,p0.pic
+  xpic 246,247,6,22,246,sys1,p0.pic
+  xpic 294,247,10,22,294,sys1,p0.pic
+  xpic 472,247,8,22,472,sys1,p0.pic
+  sys1=sys0+269
+  xpic 0,269,480,7,0,sys1,p0.pic
+  sys1=sys0+276
+  xpic 0,276,8,31,0,sys1,p0.pic
+  xpic 174,276,6,31,174,sys1,p0.pic
+  xpic 316,276,6,31,316,sys1,p0.pic
+  xpic 473,276,7,31,473,sys1,p0.pic
+  sys1=sys0+277
+  xpic 9,277,164,3,9,sys1,p0.pic
+  xpic 181,277,134,3,181,sys1,p0.pic
+  xpic 323,277,149,3,323,sys1,p0.pic
+  sys1=sys0+280
+  xpic 9,280,26,22,9,sys1,p0.pic
+  xpic 147,280,26,22,147,sys1,p0.pic
+  xpic 181,280,21,22,181,sys1,p0.pic
+  xpic 294,280,21,22,294,sys1,p0.pic
+  xpic 323,280,43,22,323,sys1,p0.pic
+  xpic 428,280,44,22,428,sys1,p0.pic
+  sys1=sys0+302
+  xpic 9,302,164,4,9,sys1,p0.pic
+  xpic 181,302,134,4,181,sys1,p0.pic
+  xpic 323,302,149,4,323,sys1,p0.pic
+  sys1=sys0+307
+  xpic 0,307,480,13,0,sys1,p0.pic

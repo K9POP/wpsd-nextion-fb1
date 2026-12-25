@@ -1,0 +1,46 @@
+on b0.up:
+  page MMDVM
+
+on Info.load:
+  sys0=0
+
+on Info.loadend:
+  draw 322,276,472,306,2024
+
+on tmRain.timer:
+  sys0-=4
+  if(sys0<0)
+  {
+    sys0+=1280
+  }
+  sys1=sys0+0
+  xpic 0,0,8,320,0,sys1,p0.pic
+  xpic 8,0,42,1,8,sys1,p0.pic
+  xpic 50,0,257,29,50,sys1,p0.pic
+  xpic 307,0,83,61,307,sys1,p0.pic
+  xpic 390,0,30,101,390,sys1,p0.pic
+  xpic 420,0,53,276,420,sys1,p0.pic
+  xpic 473,0,7,320,473,sys1,p0.pic
+  sys1=sys0+23
+  xpic 8,23,42,6,8,sys1,p0.pic
+  sys1=sys0+55
+  xpic 8,55,299,6,8,sys1,p0.pic
+  sys1=sys0+83
+  xpic 8,83,382,18,8,sys1,p0.pic
+  sys1=sys0+123
+  xpic 8,123,232,4,8,sys1,p0.pic
+  xpic 240,123,82,197,240,sys1,p0.pic
+  xpic 322,123,98,153,322,sys1,p0.pic
+  sys1=sys0+149
+  xpic 8,149,192,18,8,sys1,p0.pic
+  xpic 200,149,40,171,200,sys1,p0.pic
+  sys1=sys0+189
+  xpic 8,189,192,131,8,sys1,p0.pic
+  sys1=sys0+277
+  xpic 323,277,43,29,323,sys1,p0.pic
+  xpic 366,277,62,3,366,sys1,p0.pic
+  xpic 428,277,44,29,428,sys1,p0.pic
+  sys1=sys0+302
+  xpic 366,302,62,4,366,sys1,p0.pic
+  sys1=sys0+307
+  xpic 322,307,151,13,322,sys1,p0.pic

@@ -1,0 +1,169 @@
+[page]
+name = "P25"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+bco = "#000000"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 480
+h = 320
+pic = "picture-0288"
+
+[[component]]
+name = "h0"
+type = "text"
+x = 8
+y = 1
+w = 32
+h = 22
+font = "ShareTechMono20"
+bco = "#000000"
+pco = "#00C832"
+xcen = 1
+txt = "P25"
+txt_maxl = 3
+
+[[component]]
+name = "t0"
+type = "text"
+x = 8
+y = 24
+w = 388
+h = 38
+font = "ShareTechMono36"
+bco = "#000000"
+pco = "#5AFF82"
+xcen = 0
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "p1"
+type = "picture"
+x = 400
+y = 22
+w = 72
+h = 50
+pic = "picture-0019"
+
+[[component]]
+name = "t200"
+type = "text"
+x = 8
+y = 63
+w = 302
+h = 22
+font = "ShareTechMono20"
+bco = "#000000"
+pco = "#00C832"
+xcen = 0
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "t201"
+type = "text"
+x = 14
+y = 98
+w = 52
+h = 22
+font = "ShareTechMono20"
+bco = "#000000"
+pco = "#00FF41"
+xcen = 1
+txt = ">DEST"
+txt_maxl = 5
+
+[[component]]
+name = "t1"
+type = "text"
+x = 82
+y = 94
+w = 262
+h = 30
+font = "ShareTechMono28"
+bco = "#000000"
+pco = "#00FF41"
+xcen = 0
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "t202"
+type = "text"
+x = 14
+y = 144
+w = 52
+h = 22
+font = "ShareTechMono20"
+bco = "#000000"
+pco = "#00FF41"
+xcen = 1
+txt = ">RSSI"
+txt_maxl = 5
+
+[[component]]
+name = "t2"
+type = "text"
+x = 82
+y = 140
+w = 132
+h = 30
+font = "ShareTechMono28"
+bco = "#000000"
+pco = "#00FF41"
+xcen = 0
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "t203"
+type = "text"
+x = 14
+y = 190
+w = 42
+h = 22
+font = "ShareTechMono20"
+bco = "#000000"
+pco = "#00FF41"
+xcen = 1
+txt = ">BER"
+txt_maxl = 4
+
+[[component]]
+name = "t3"
+type = "text"
+x = 72
+y = 186
+w = 132
+h = 30
+font = "ShareTechMono28"
+bco = "#000000"
+pco = "#00FF41"
+xcen = 0
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "tolets0"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "FLAGCODE"
+type = "timer"
+
+[[component]]
+name = "tmRain"
+type = "timer"
+tim = 60
+en = 1
