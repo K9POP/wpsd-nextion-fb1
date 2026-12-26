@@ -1,6 +1,6 @@
 # Nextion themes for WPSD / MMDVM hotspots — 3.5" themes + Nextion-Matrix-Colors for 2.4"–7.0"
 
-Seven complete themes for the Nextion display of a **WPSD (MMDVM) hotspot**, all
+Eight complete themes for the Nextion display of a **WPSD (MMDVM) hotspot**, all
 built on WPSD's 10-page Nextion contract
 (`MMDVM, DStar, DMR, YSF, P25, NXDN, POCSAG, M17, Info, WPSD`) for a
 **480×320 Nextion NX4832K035** (3.5" K-series, 90° rotation).
@@ -32,7 +32,7 @@ supported (no room for the rain pictures / different rendering).
 
 ## Supported display — read this first
 
-The **3.5" themes** (fb1, fb2, lcars1–3, Nextion-Matrix) are built, flashed and tested on
+The **3.5" themes** (fb1, fb2, lcars1–3, LCARS Ultra, Nextion-Matrix) are built, flashed and tested on
 **exactly one panel**:
 
 - **Nextion NX4832K035** — 3.5 inch, 480×320, Enhanced / "K" series (tested
@@ -65,6 +65,7 @@ models:**
 | **LCARS 2** | `lcars2/` | LCARS v2 (rewritten after a blind-evaluation rubric review): two facing panels, rounded rail terminals, RSSI/BER readouts cut into the bars, official LCARS palette (neon-carrot / golden-tanoi / lilac / anakiwa …). Ships `blank-all.png` — the textless plates used for the structural check. | `lcars2/previews/preview-all.png` |
 | **fb2** | `fb2/` | Polished fb dashboard: aligned 7-mode tile grid, "Listening…" moved into a status strip below the panels, refitted callsign / YSF reflector fields; same dark-blue look as fb1. | `fb2/previews/preview-all.png` |
 | **LCARS 3** | `lcars3/` | LCARS 2 body + LCARS 1 top bar: full-width header on every page (orange elbow → black mode title → gold live-clock segment → peach bar → tan capsule); v1 colours in the v2 palette. Bottom row is touch-responsive LCARS capsule buttons (pale-canary press face via `pic2`): `POWER` / `RESTART` / `INFO` / `SIZE`. `SIZE` cycles three text sizes — small (default) / medium / large — stored in the panel (EEPROM). Previews for all three tiers (`preview-all.png`, `-medium.png`, `-large.png`) plus `preview-MMDVM-pressed.png`. | `lcars3/previews/preview-all.png` |
+| **LCARS Ultra** | `LCARS-Ultra/` | A complete rework in the "LCARS Ultra" / FWD NAVIGATIONAL SCAN style: black plate, gold condensed titles, amber Roboto Mono data, the classic palette (lavender / violet / salmon / orange / gold / blue / peach), left rail of mode tabs, elbow bars with RSSI / BER / RX / TX set into them, 2×2 pills top-right (`SIZE` `INFO` / `POWER` `RESTART`, canary press face). Animated: data cascade, mode pointer, blinking indicators, idle channel scanner, boot bar. On the six voice pages the bottom **INCOMING TRANSMISSION** panel (LCARS-framed, purple COMM idle → light blue on air) plays the gif art while a station transmits and shows the mode (DMR TS1/TS2, D-STAR, …) and RF / NETWORK (host `R`/`N` prefix). `SIZE` cycles three text tiers — small (default) / medium / large (EEPROM 1012). Info credit: "LCARS Ultra design by K9POP". | `LCARS-Ultra/previews/preview-all.png` |
 | **Nextion-Matrix** | `Nextion-Matrix/` | Matrix digital rain: black + terminal green, Share Tech Mono, border-only boxes with the rain (480×1600 cycling picture, `tmRain` timer) falling through them, callsigns seeded into the rain pool, real-colour country flags. Single green palette; palette table left ready for a future colour switch. | `Nextion-Matrix/previews/preview-all.png` |
 | **Nextion-Matrix-Colors** | `Nextion-Matrix-Colors/` (3.5") + `-2.4/ -2.8/ -3.2/ -4.3/ -5.0/ -7.0/` | Nextion-Matrix with live colour switching and text-size tiers: the MMDVM `> SIZE` button cycles small / medium / large text (the rain glyphs scale with it), `> COLOR` cycles the palettes (8 on 3.5"/4.3", 4 on 2.4/2.8/3.2/5.0/7.0) across every page and is stored in the panel; no RESTART button, denser call-sign rain plus live caller lanes (24 h from last TX / keyed up), Info credit, no black boxes. | `Nextion-Matrix-Colors/previews/preview-all.png` |
 
@@ -121,7 +122,7 @@ nxwright upload --find --port /dev/ttyUSB0 fb1/tft/fb1.tft   # handshake, prints
 nxwright upload --yes  --port /dev/ttyUSB0 fb1/tft/fb1.tft   # ~20 min at 115200
 ```
 
-Theme TFTs: `fb1/tft/fb1.tft`, `fb2/tft/fb2.tft`, `lcars1/tft/lcars1-v1.tft`, `lcars2/tft/lcars1-v2.tft`, `lcars3/tft/lcars1-v3.tft`, `Nextion-Matrix/tft/matrix.tft`, `Nextion-Matrix-Colors/tft/matrix-colors.tft`, and per size `Nextion-Matrix-Colors-{2.4,2.8,3.2,4.3,5.0,7.0}/tft/matrix-colors-<size>.tft`.
+Theme TFTs: `fb1/tft/fb1.tft`, `fb2/tft/fb2.tft`, `lcars1/tft/lcars1-v1.tft`, `lcars2/tft/lcars1-v2.tft`, `lcars3/tft/lcars1-v3.tft`, `LCARS-Ultra/tft/lcars-ultra.tft`, `Nextion-Matrix/tft/matrix.tft`, `Nextion-Matrix-Colors/tft/matrix-colors.tft`, and per size `Nextion-Matrix-Colors-{2.4,2.8,3.2,4.3,5.0,7.0}/tft/matrix-colors-<size>.tft`.
 
 **B. SD card** — copy the `.tft` to a FAT32 microSD as `nx4832k035.tft`
 (exactly one .tft on the card), insert, power-cycle. (The serial route is the
@@ -156,6 +157,7 @@ nxwright compile <theme>/source out.tft --overwrite
 - **lcars2**: `lcars_plate_v2.py` → `lcars_layout_v2.json` → `apply_lcars_v2.py`.
 - **fb2**: `fb2_plate.py` → `fb2_layout.json` → `apply_fb2theme.py`.
 - **lcars3**: `lcars_plate_v2_bar.py` → `lcars_layout_v2.json` → `apply_v2bar.py`; the 16 extra fonts for the SIZE tiers are in `lcars3/tools/extra-fonts/` (copied into the project and added to `app.toml` by `apply_v2bar.py`).
+- **LCARS Ultra**: `lcars_plate_v2_bar.py` → `lcars_layout_v2.json` → `apply_v2bar.py`; its helpers are `lcars_kit.py` + `panel_font.py`, fonts in `extra-fonts/`, the incoming-transmission gif in `assets/incoming/` — notes in `LCARS-Ultra/tools/notes_lcars-ultra.md`.
 - **Nextion-Matrix**: `gen_matrix.py` (one generator: `base-src35/` → `source/` + `previews/`; palette table, `CALLSIGNS`, `RAIN_TIM`/`RAIN_STEP` at the top) — notes in `tools/notes_matrix.md`, font metrics in `tools/font-metrics.txt`.
 - **Nextion-Matrix-Colors**: the same generator with the 8 colour THEMES + live caller lanes + the bigger type — notes in `tools/notes_matrix-colors.md`.
 - **Nextion-Matrix-Colors-<size>**: one generator per layout family (`tools/gen_matrix.py`: `base-src*` → `source/` + `previews/`), notes in `tools/notes_*.md`.
@@ -164,7 +166,7 @@ Paths at the top of the apply scripts point at the author's local WPSD src35
 copy (`~/downloads/nextion/m17-official/src35`) — point them at your own.
 Per-theme notes (field map, traps, live vs decoration): `fb1/tools/fb_notes.md`,
 `fb2/tools/notes_fb2.md`, `lcars1/tools/notes.md`, `lcars2/tools/notes_v2.md`,
-`lcars3/tools/notes_v3.md`, `Nextion-Matrix/tools/notes_matrix.md`, `Nextion-Matrix-Colors/tools/notes_matrix-colors.md`, and per size `Nextion-Matrix-Colors-<size>/tools/notes_*.md`.
+`lcars3/tools/notes_v3.md`, `LCARS-Ultra/tools/notes_lcars-ultra.md`, `Nextion-Matrix/tools/notes_matrix.md`, `Nextion-Matrix-Colors/tools/notes_matrix-colors.md`, and per size `Nextion-Matrix-Colors-<size>/tools/notes_*.md`.
 `fb1/tools/inventory_all.json` = every component of the base WPSD src35 skin.
 
 ## Technical notes
