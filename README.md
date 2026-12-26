@@ -1,6 +1,6 @@
-# Nextion themes for WPSD / MMDVM hotspots — 6 themes for a 3.5" NX4832K035
+# Nextion themes for WPSD / MMDVM hotspots — 7 themes for a 3.5" NX4832K035
 
-Six complete themes for the Nextion display of a **WPSD (MMDVM) hotspot**, all
+Seven complete themes for the Nextion display of a **WPSD (MMDVM) hotspot**, all
 built on WPSD's 10-page Nextion contract
 (`MMDVM, DStar, DMR, YSF, P25, NXDN, POCSAG, M17, Info, WPSD`) for a
 **480×320 Nextion NX4832K035** (3.5" K-series, 90° rotation).
@@ -37,6 +37,7 @@ Built, flashed and tested on **exactly one panel**:
 | **fb2** | `fb2/` | Polished fb dashboard: aligned 7-mode tile grid, "Listening…" moved into a status strip below the panels, refitted callsign / YSF reflector fields; same dark-blue look as fb1. | `fb2/previews/preview-all.png` |
 | **LCARS 3** | `lcars3/` | LCARS 2 body + LCARS 1 top bar: full-width header on every page (orange elbow → black mode title → gold live-clock segment → peach bar → tan capsule); v1 colours in the v2 palette. Everything else is LCARS 2. | `lcars3/previews/preview-all.png` |
 | **Nextion-Matrix** | `Nextion-Matrix/` | Matrix digital rain: black + terminal green, Share Tech Mono, border-only boxes with the rain (480×1600 cycling picture, `tmRain` timer) falling through them, callsigns seeded into the rain pool, real-colour country flags. Single green palette; palette table left ready for a future colour switch. | `Nextion-Matrix/previews/preview-all.png` |
+| **Nextion-Matrix-Colors** | `Nextion-Matrix-Colors/` | Nextion-Matrix with live colour switching: the MMDVM `> COLOR` button cycles 8 palettes (green, amber, white, red, yellow, purple, pink, teal) across every page and is stored in the panel; text one size bigger, no RESTART button, denser call-sign rain plus live caller lanes (24 h from last TX / keyed up), Info credit, no black boxes. | `Nextion-Matrix-Colors/previews/preview-all.png` |
 
 Each theme folder contains:
 
@@ -91,7 +92,7 @@ nxwright upload --find --port /dev/ttyUSB0 fb1/tft/fb1.tft   # handshake, prints
 nxwright upload --yes  --port /dev/ttyUSB0 fb1/tft/fb1.tft   # ~20 min at 115200
 ```
 
-Theme TFTs: `fb1/tft/fb1.tft`, `fb2/tft/fb2.tft`, `lcars1/tft/lcars1-v1.tft`, `lcars2/tft/lcars1-v2.tft`, `lcars3/tft/lcars1-v3.tft`, `Nextion-Matrix/tft/matrix.tft`.
+Theme TFTs: `fb1/tft/fb1.tft`, `fb2/tft/fb2.tft`, `lcars1/tft/lcars1-v1.tft`, `lcars2/tft/lcars1-v2.tft`, `lcars3/tft/lcars1-v3.tft`, `Nextion-Matrix/tft/matrix.tft`, `Nextion-Matrix-Colors/tft/matrix-colors.tft`.
 
 **B. SD card** — copy the `.tft` to a FAT32 microSD as `nx4832k035.tft`
 (exactly one .tft on the card), insert, power-cycle. (The serial route is the
@@ -116,13 +117,14 @@ nxwright compile <theme>/source out.tft --overwrite
 - **lcars2**: `lcars_plate_v2.py` → `lcars_layout_v2.json` → `apply_lcars_v2.py`.
 - **fb2**: `fb2_plate.py` → `fb2_layout.json` → `apply_fb2theme.py`.
 - **lcars3**: `lcars_plate_v2_bar.py` → `lcars_layout_v2.json` → `apply_v2bar.py`.
-- **Nextion-Matrix**: `gen_matrix.py` (one generator: `base-src35/` → `source/` + `previews/`; palette table, `CALLSIGNS`, `RAIN_TIM`/`RAIN_STEP` at the top) — notes in `tools/NOTES.md`, font metrics in `tools/font-metrics.txt`.
+- **Nextion-Matrix**: `gen_matrix.py` (one generator: `base-src35/` → `source/` + `previews/`; palette table, `CALLSIGNS`, `RAIN_TIM`/`RAIN_STEP` at the top) — notes in `tools/notes_matrix.md`, font metrics in `tools/font-metrics.txt`.
+- **Nextion-Matrix-Colors**: the same generator with the 8 colour THEMES + live caller lanes + the bigger type — notes in `tools/notes_matrix-colors.md`.
 
 Paths at the top of the apply scripts point at the author's local WPSD src35
 copy (`~/downloads/nextion/m17-official/src35`) — point them at your own.
 Per-theme notes (field map, traps, live vs decoration): `fb1/tools/fb_notes.md`,
 `fb2/tools/notes_fb2.md`, `lcars1/tools/notes.md`, `lcars2/tools/notes_v2.md`,
-`lcars3/tools/notes_v3.md`, `Nextion-Matrix/tools/notes_matrix.md`.
+`lcars3/tools/notes_v3.md`, `Nextion-Matrix/tools/notes_matrix.md`, `Nextion-Matrix-Colors/tools/notes_matrix-colors.md`.
 `fb1/tools/inventory_all.json` = every component of the base WPSD src35 skin.
 
 ## Technical notes
@@ -134,7 +136,7 @@ Per-theme notes (field map, traps, live vs decoration): `fb1/tools/fb_notes.md`,
   pictures **in place** and append their background plates at the END of the
   picture list (picture-0287..0294).
 - Fonts: Jost + RobotoMono `.zi` fonts are shipped in `source/fonts`
-  (Nextion-Matrix: Share Tech Mono, 16–36 px).
+  (Nextion-Matrix / -Colors: Share Tech Mono, 16–44 px).
 - Samples/previews use N0CALL / 192.168.1.50 placeholders.
 
 ## Credits and license

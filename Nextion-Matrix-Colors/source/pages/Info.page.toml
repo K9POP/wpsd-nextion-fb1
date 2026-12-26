@@ -1,0 +1,313 @@
+[page]
+name = "Info"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+bco = "#000000"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 480
+h = 320
+pic = "picture-0288"
+
+[[component]]
+name = "t0"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "t1"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "t2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "t3"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "t4"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "t5"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "t20"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "t21"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "t22"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "t23"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "t30"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 15
+
+[[component]]
+name = "t31"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "t32"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 15
+
+[[component]]
+name = "h0"
+type = "variable"
+sta = 1
+txt = "INFO"
+txt_maxl = 4
+
+[[component]]
+name = "i0"
+type = "variable"
+sta = 1
+txt = "WPSD NEXTION THEME - MATRIX"
+txt_maxl = 27
+
+[[component]]
+name = "i1"
+type = "variable"
+sta = 1
+txt = "10 PAGES - NX4832K035 - SCREENLAYOUT=3"
+txt_maxl = 38
+
+[[component]]
+name = "i2"
+type = "variable"
+sta = 1
+txt = "PAGES: MMDVM  D-STAR  DMR  YSF  P25  NXDN"
+txt_maxl = 41
+
+[[component]]
+name = "i3"
+type = "variable"
+sta = 1
+txt = "POCSAG  M17  INFO  WPSD"
+txt_maxl = 23
+
+[[component]]
+name = "i4"
+type = "variable"
+sta = 1
+txt = "LIVE DATA FROM WPSD"
+txt_maxl = 19
+
+[[component]]
+name = "i5"
+type = "variable"
+sta = 1
+txt = "Matrix color nextion design by K9POP"
+txt_maxl = 36
+
+[[component]]
+name = "t200"
+type = "variable"
+sta = 1
+txt = "> HOME"
+txt_maxl = 6
+
+[[component]]
+name = "tmRain"
+type = "timer"
+tim = 100
+en = 1
+
+[[component]]
+name = "tmAge"
+type = "timer"
+tim = 1000
+en = 1
+
+[[component]]
+name = "cx"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "ly0"
+type = "variable"
+val = 9999
+
+[[component]]
+name = "w00"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w01"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w02"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w03"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w04"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w05"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w06"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w07"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "ly1"
+type = "variable"
+val = 9999
+
+[[component]]
+name = "w10"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w11"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w12"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w13"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w14"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w15"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w16"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w17"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "b0"
+type = "hotspot"
+x = 322
+y = 276
+w = 151
+h = 31

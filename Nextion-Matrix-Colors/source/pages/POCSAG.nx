@@ -1,0 +1,738 @@
+on POCSAG.load:
+  sys0=0
+  p0.pic=thm+288
+
+on POCSAG.loadend:
+  xstr 8,0,68,26,12,thLabel,0,1,1,3,t200.txt
+  xstr 8,28,410,38,15,thFocal,0,0,1,3,t0.txt
+  xstr 8,73,79,26,12,thLabel,0,1,1,3,t201.txt
+  xstr 8,103,457,30,13,thBright,0,0,1,3,ln0.txt
+  xstr 8,135,457,30,13,thBright,0,0,1,3,ln1.txt
+  xstr 8,167,457,30,13,thBright,0,0,1,3,ln2.txt
+  xstr 8,199,457,30,13,thBright,0,0,1,3,ln3.txt
+  xstr 8,231,457,30,13,thBright,0,0,1,3,ln4.txt
+  xstr 8,263,457,30,13,thBright,0,0,1,3,ln5.txt
+
+on tmAge.timer:
+  agSec++
+  if(agSec>59)
+  {
+    agSec=0
+    if(ag0>0)
+    {
+      ag0--
+      if(ag0==0)
+      {
+        MMDVM.dc0.txt=""
+      }
+    }
+    if(ag1>0)
+    {
+      ag1--
+      if(ag1==0)
+      {
+        MMDVM.dc1.txt=""
+      }
+    }
+    if(ag2>0)
+    {
+      ag2--
+      if(ag2==0)
+      {
+        MMDVM.dc2.txt=""
+      }
+    }
+    if(ag3>0)
+    {
+      ag3--
+      if(ag3==0)
+      {
+        MMDVM.dc3.txt=""
+      }
+    }
+    if(ag4>0)
+    {
+      ag4--
+      if(ag4==0)
+      {
+        MMDVM.dc4.txt=""
+      }
+    }
+    if(ag5>0)
+    {
+      ag5--
+      if(ag5==0)
+      {
+        MMDVM.dc5.txt=""
+      }
+    }
+    if(ag6>0)
+    {
+      ag6--
+      if(ag6==0)
+      {
+        MMDVM.dc6.txt=""
+      }
+    }
+    if(ag7>0)
+    {
+      ag7--
+      if(ag7==0)
+      {
+        MMDVM.dc7.txt=""
+      }
+    }
+    if(ag8>0)
+    {
+      ag8--
+      if(ag8==0)
+      {
+        MMDVM.dc8.txt=""
+      }
+    }
+    if(ag9>0)
+    {
+      ag9--
+      if(ag9==0)
+      {
+        MMDVM.dc9.txt=""
+      }
+    }
+    if(ag10>0)
+    {
+      ag10--
+      if(ag10==0)
+      {
+        MMDVM.dc10.txt=""
+      }
+    }
+    if(ag11>0)
+    {
+      ag11--
+      if(ag11==0)
+      {
+        MMDVM.dc11.txt=""
+      }
+    }
+  }
+
+on tmRain.timer:
+  tmRain.en=0
+  sys0-=10
+  if(sys0<0)
+  {
+    sys0+=1280
+  }
+  strlen t1.txt,sys2
+  ln0.txt=""
+  if(sys2>0)
+  {
+    substr t1.txt,ln0.txt,0,35
+  }
+  ln1.txt=""
+  if(sys2>35)
+  {
+    substr t1.txt,ln1.txt,35,35
+  }
+  ln2.txt=""
+  if(sys2>70)
+  {
+    substr t1.txt,ln2.txt,70,35
+  }
+  ln3.txt=""
+  if(sys2>105)
+  {
+    substr t1.txt,ln3.txt,105,35
+  }
+  ln4.txt=""
+  if(sys2>140)
+  {
+    substr t1.txt,ln4.txt,140,35
+  }
+  ln5.txt=""
+  if(sys2>175)
+  {
+    substr t1.txt,ln5.txt,175,35
+  }
+  sys1=sys0+0
+  xpic 0,0,8,320,0,sys1,p0.pic
+  xpic 8,0,68,26,8,sys1,p0.pic
+  xstr 8,0,68,26,12,thLabel,0,1,1,3,t200.txt
+  xpic 76,0,342,28,76,sys1,p0.pic
+  xpic 418,0,47,103,418,sys1,p0.pic
+  xpic 465,0,15,320,465,sys1,p0.pic
+  sys1=sys0+26
+  xpic 8,26,68,2,8,sys1,p0.pic
+  sys1=sys0+28
+  xpic 8,28,410,38,8,sys1,p0.pic
+  xstr 8,28,410,38,15,thFocal,0,0,1,3,t0.txt
+  sys1=sys0+66
+  xpic 8,66,79,7,8,sys1,p0.pic
+  xpic 87,66,331,37,87,sys1,p0.pic
+  sys1=sys0+73
+  xpic 8,73,79,26,8,sys1,p0.pic
+  xstr 8,73,79,26,12,thLabel,0,1,1,3,t201.txt
+  sys1=sys0+99
+  xpic 8,99,79,4,8,sys1,p0.pic
+  sys1=sys0+103
+  xpic 8,103,457,30,8,sys1,p0.pic
+  xstr 8,103,457,30,13,thBright,0,0,1,3,ln0.txt
+  sys1=sys0+133
+  xpic 8,133,457,2,8,sys1,p0.pic
+  sys1=sys0+135
+  xpic 8,135,457,30,8,sys1,p0.pic
+  xstr 8,135,457,30,13,thBright,0,0,1,3,ln1.txt
+  sys1=sys0+165
+  xpic 8,165,457,2,8,sys1,p0.pic
+  sys1=sys0+167
+  xpic 8,167,457,30,8,sys1,p0.pic
+  xstr 8,167,457,30,13,thBright,0,0,1,3,ln2.txt
+  sys1=sys0+197
+  xpic 8,197,457,2,8,sys1,p0.pic
+  sys1=sys0+199
+  xpic 8,199,457,30,8,sys1,p0.pic
+  xstr 8,199,457,30,13,thBright,0,0,1,3,ln3.txt
+  sys1=sys0+229
+  xpic 8,229,457,2,8,sys1,p0.pic
+  sys1=sys0+231
+  xpic 8,231,457,30,8,sys1,p0.pic
+  xstr 8,231,457,30,13,thBright,0,0,1,3,ln4.txt
+  sys1=sys0+261
+  xpic 8,261,457,2,8,sys1,p0.pic
+  sys1=sys0+263
+  xpic 8,263,457,30,8,sys1,p0.pic
+  xstr 8,263,457,30,13,thBright,0,0,1,3,ln5.txt
+  sys1=sys0+293
+  xpic 8,293,457,27,8,sys1,p0.pic
+  if(ly0.val<9999)
+  {
+    ly0.val+=10
+    sys1=ly0.val-0
+    if(w00.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=308)
+        {
+          xstr 0,sys1,7,12,8,thFocal,0,0,0,1,w00.txt
+        }
+      }
+    }
+    sys1=ly0.val-12
+    if(w01.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=308)
+        {
+          xstr 0,sys1,7,12,8,thBright,0,0,0,1,w01.txt
+        }
+      }
+    }
+    sys1=ly0.val-24
+    if(w02.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=308)
+        {
+          xstr 0,sys1,7,12,8,thSoft,0,0,0,1,w02.txt
+        }
+      }
+    }
+    sys1=ly0.val-36
+    if(w03.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=308)
+        {
+          xstr 0,sys1,7,12,8,thLabel,0,0,0,1,w03.txt
+        }
+      }
+    }
+    sys1=ly0.val-48
+    if(w04.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=308)
+        {
+          xstr 0,sys1,7,12,8,thMid,0,0,0,1,w04.txt
+        }
+      }
+    }
+    sys1=ly0.val-60
+    if(w05.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=308)
+        {
+          xstr 0,sys1,7,12,8,thMid,0,0,0,1,w05.txt
+        }
+      }
+    }
+    sys1=ly0.val-72
+    if(w06.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=308)
+        {
+          xstr 0,sys1,7,12,8,thDim,0,0,0,1,w06.txt
+        }
+      }
+    }
+    sys1=ly0.val-84
+    if(w07.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=308)
+        {
+          xstr 0,sys1,7,12,8,thDim,0,0,0,1,w07.txt
+        }
+      }
+    }
+    if(sys1>320)
+    {
+      ly0.val=9999
+    }
+  }
+  if(ly1.val<9999)
+  {
+    ly1.val+=10
+    sys1=ly1.val-0
+    if(w10.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=308)
+        {
+          xstr 472,sys1,7,12,8,thFocal,0,0,0,1,w10.txt
+        }
+      }
+    }
+    sys1=ly1.val-12
+    if(w11.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=308)
+        {
+          xstr 472,sys1,7,12,8,thBright,0,0,0,1,w11.txt
+        }
+      }
+    }
+    sys1=ly1.val-24
+    if(w12.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=308)
+        {
+          xstr 472,sys1,7,12,8,thSoft,0,0,0,1,w12.txt
+        }
+      }
+    }
+    sys1=ly1.val-36
+    if(w13.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=308)
+        {
+          xstr 472,sys1,7,12,8,thLabel,0,0,0,1,w13.txt
+        }
+      }
+    }
+    sys1=ly1.val-48
+    if(w14.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=308)
+        {
+          xstr 472,sys1,7,12,8,thMid,0,0,0,1,w14.txt
+        }
+      }
+    }
+    sys1=ly1.val-60
+    if(w15.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=308)
+        {
+          xstr 472,sys1,7,12,8,thMid,0,0,0,1,w15.txt
+        }
+      }
+    }
+    sys1=ly1.val-72
+    if(w16.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=308)
+        {
+          xstr 472,sys1,7,12,8,thDim,0,0,0,1,w16.txt
+        }
+      }
+    }
+    sys1=ly1.val-84
+    if(w17.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=308)
+        {
+          xstr 472,sys1,7,12,8,thDim,0,0,0,1,w17.txt
+        }
+      }
+    }
+    if(sys1>320)
+    {
+      ly1.val=9999
+    }
+  }
+  if(ly2.val<9999)
+  {
+    ly2.val+=10
+    sys1=ly2.val-0
+    if(w20.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=91)
+        {
+          xstr 424,sys1,7,12,8,thFocal,0,0,0,1,w20.txt
+        }
+      }
+    }
+    sys1=ly2.val-12
+    if(w21.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=91)
+        {
+          xstr 424,sys1,7,12,8,thBright,0,0,0,1,w21.txt
+        }
+      }
+    }
+    sys1=ly2.val-24
+    if(w22.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=91)
+        {
+          xstr 424,sys1,7,12,8,thSoft,0,0,0,1,w22.txt
+        }
+      }
+    }
+    sys1=ly2.val-36
+    if(w23.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=91)
+        {
+          xstr 424,sys1,7,12,8,thLabel,0,0,0,1,w23.txt
+        }
+      }
+    }
+    sys1=ly2.val-48
+    if(w24.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=91)
+        {
+          xstr 424,sys1,7,12,8,thMid,0,0,0,1,w24.txt
+        }
+      }
+    }
+    sys1=ly2.val-60
+    if(w25.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=91)
+        {
+          xstr 424,sys1,7,12,8,thMid,0,0,0,1,w25.txt
+        }
+      }
+    }
+    sys1=ly2.val-72
+    if(w26.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=91)
+        {
+          xstr 424,sys1,7,12,8,thDim,0,0,0,1,w26.txt
+        }
+      }
+    }
+    sys1=ly2.val-84
+    if(w27.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=91)
+        {
+          xstr 424,sys1,7,12,8,thDim,0,0,0,1,w27.txt
+        }
+      }
+    }
+    if(sys1>103)
+    {
+      ly2.val=9999
+    }
+  }
+  cx.txt=""
+  sys2=-1
+  if(ly0.val==9999)
+  {
+    sys2=0
+  }
+  if(ly1.val==9999)
+  {
+    sys2=1
+  }
+  if(ly2.val==9999)
+  {
+    sys2=2
+  }
+  if(sys2>=0)
+  {
+    lq++
+    if(lq>19)
+    {
+      lq=0
+    }
+    if(lq==0)
+    {
+      cx.txt=MMDVM.rc0.txt
+    }else if(lq==1)
+    {
+      cx.txt=MMDVM.rc1.txt
+    }else if(lq==2)
+    {
+      cx.txt=MMDVM.rc2.txt
+    }else if(lq==3)
+    {
+      cx.txt=MMDVM.rc3.txt
+    }else if(lq==4)
+    {
+      cx.txt=MMDVM.rc4.txt
+    }else if(lq==5)
+    {
+      cx.txt=MMDVM.rc5.txt
+    }else if(lq==6)
+    {
+      cx.txt=MMDVM.rc6.txt
+    }else if(lq==7)
+    {
+      cx.txt=MMDVM.rc7.txt
+    }else if(lq==8)
+    {
+      cx.txt=MMDVM.dc0.txt
+    }else if(lq==9)
+    {
+      cx.txt=MMDVM.dc1.txt
+    }else if(lq==10)
+    {
+      cx.txt=MMDVM.dc2.txt
+    }else if(lq==11)
+    {
+      cx.txt=MMDVM.dc3.txt
+    }else if(lq==12)
+    {
+      cx.txt=MMDVM.dc4.txt
+    }else if(lq==13)
+    {
+      cx.txt=MMDVM.dc5.txt
+    }else if(lq==14)
+    {
+      cx.txt=MMDVM.dc6.txt
+    }else if(lq==15)
+    {
+      cx.txt=MMDVM.dc7.txt
+    }else if(lq==16)
+    {
+      cx.txt=MMDVM.dc8.txt
+    }else if(lq==17)
+    {
+      cx.txt=MMDVM.dc9.txt
+    }else if(lq==18)
+    {
+      cx.txt=MMDVM.dc10.txt
+    }else if(lq==19)
+    {
+      cx.txt=MMDVM.dc11.txt
+    }
+  }
+  if(cx.txt!="")
+  {
+    strlen cx.txt,sys1
+    if(sys2==0)
+    {
+      ly0.val=-12
+      sys1--
+      w00.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w00.txt,sys1,1
+      }
+      sys1--
+      w01.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w01.txt,sys1,1
+      }
+      sys1--
+      w02.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w02.txt,sys1,1
+      }
+      sys1--
+      w03.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w03.txt,sys1,1
+      }
+      sys1--
+      w04.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w04.txt,sys1,1
+      }
+      sys1--
+      w05.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w05.txt,sys1,1
+      }
+      sys1--
+      w06.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w06.txt,sys1,1
+      }
+      sys1--
+      w07.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w07.txt,sys1,1
+      }
+    }
+    if(sys2==1)
+    {
+      ly1.val=-12
+      sys1--
+      w10.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w10.txt,sys1,1
+      }
+      sys1--
+      w11.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w11.txt,sys1,1
+      }
+      sys1--
+      w12.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w12.txt,sys1,1
+      }
+      sys1--
+      w13.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w13.txt,sys1,1
+      }
+      sys1--
+      w14.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w14.txt,sys1,1
+      }
+      sys1--
+      w15.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w15.txt,sys1,1
+      }
+      sys1--
+      w16.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w16.txt,sys1,1
+      }
+      sys1--
+      w17.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w17.txt,sys1,1
+      }
+    }
+    if(sys2==2)
+    {
+      ly2.val=-12
+      sys1--
+      w20.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w20.txt,sys1,1
+      }
+      sys1--
+      w21.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w21.txt,sys1,1
+      }
+      sys1--
+      w22.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w22.txt,sys1,1
+      }
+      sys1--
+      w23.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w23.txt,sys1,1
+      }
+      sys1--
+      w24.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w24.txt,sys1,1
+      }
+      sys1--
+      w25.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w25.txt,sys1,1
+      }
+      sys1--
+      w26.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w26.txt,sys1,1
+      }
+      sys1--
+      w27.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w27.txt,sys1,1
+      }
+    }
+  }
+  tmRain.en=1

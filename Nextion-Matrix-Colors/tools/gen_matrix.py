@@ -1,0 +1,1253 @@
+#!/usr/bin/env python3
+"""MATRIX theme generator: base-src35/ -> source/ (nxwright project) + previews/*.png
+
+    python3 gen_matrix.py
+
+Deterministic and re-runnable: source/ is rebuilt from base-src35/ on every run.
+Needs Python 3.8+ and Pillow. See NOTES.md for the design decisions and risks.
+"""
+import json
+import random
+import re
+import shutil
+import struct
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+# ============================================================================
+# PALETTE - the only place colours are defined (rain ramp included)
+# ============================================================================
+PALETTE = {
+    "bg":     (0, 0, 0),         # #000000
+    "bright": (0, 255, 65),      # #00FF41  values, button borders
+    "mid":    (0, 143, 17),      # #008F11  box borders, splash
+    "dim":    (0, 59, 0),        # #003B00  hairlines
+    "label":  (0, 200, 50),      # #00C832  captions, titles (mock: #00A828, too dark on glass)
+    "focal":  (90, 255, 130),    # #5AFF82  callsigns
+    "soft":   (0, 220, 55),      # #00DC37  secondary values (BER)
+    "ramp": [                    # rain: cursor head -> tail
+        (209, 255, 214), (0, 255, 65), (0, 220, 55), (0, 170, 40), (0, 128, 28),
+        (0, 143, 17), (0, 100, 20), (0, 70, 14), (0, 59, 0),
+    ],
+}
+
+
+def tinted(bright):
+    """A palette with green's brightness ladder, built from its one main colour."""
+    def dark(f):
+        return tuple(round(v * f) for v in bright)
+
+    def pale(f):
+        return tuple(round(v + (255 - v) * f) for v in bright)
+
+    return {"bg": (0, 0, 0), "bright": bright, "mid": dark(.56), "dim": dark(.23),
+            "label": dark(.78), "focal": pale(.40), "soft": dark(.86),
+            "ramp": [pale(.82), bright, dark(.86), dark(.67), dark(.50),
+                     dark(.56), dark(.40), dark(.28), dark(.23)]}
+
+
+# Cycle order of the colour button. A position is the theme number the panel stores.
+THEMES = {
+    "green":  PALETTE,
+    "amber":  tinted((255, 160, 0)),
+    "white":  tinted((225, 225, 225)),
+    "red":    tinted((255, 60, 50)),
+    "yellow": tinted((255, 240, 40)),
+    "purple": tinted((185, 95, 255)),
+    "pink":   tinted((255, 105, 180)),
+    "teal":   tinted((0, 225, 205)),
+}
+P = THEMES["green"]     # power-up default
+
+# On the panel the current colours are int variables (declared in program.nx), so all
+# drawing code follows the theme. `thm` is the theme number.
+COLOR_VARS = {"bright": "thBright", "mid": "thMid", "dim": "thDim",
+              "label": "thLabel", "focal": "thFocal", "soft": "thSoft"}
+EEPROM_ADDR = 1000          # 4 bytes hold EEPROM_MARK + theme number
+EEPROM_MARK = 1297000000    # tells our value from an empty or foreign one
+
+# ============================================================================
+# CALLSIGNS IN THE RAIN
+# ============================================================================
+CALLSIGNS = ["K9POP", "K9POP", "W1AW", "K5ABC", "N0CALL"]  # K9POP must ALWAYS be in the pool
+OWNER_CALL = "K9POP"  # the hotspot's own call (from config); always in the pool too
+CALL_SHARE = 0.5      # share of the rain's trails that carry a callsign
+
+# Live calls: heard by the panel at runtime and drawn into free rain columns
+LOCAL_SLOTS = 8       # stations heard by the hotspot's own radio: kept for good (EEPROM)
+RECENT_SLOTS = 12     # all other callers: dropped RECENT_MIN minutes after their last call
+RECENT_MIN = 24 * 60
+LIVE_LANES = 3        # calls falling at the same time, at most
+CALL_MAX = 8          # characters kept of a call
+LIVE_FONT = 14
+LIVE_PITCH = 12       # row height of the rain
+LIVE_IDLE = 9999      # position of a lane without a call
+LIVE_COLORS = ["focal", "bright", "soft", "label", "mid", "mid", "dim", "dim"]  # head -> tail
+LOCAL_ADDR, LOCAL_BYTES = 860, 16   # EEPROM: LOCAL_SLOTS x 16 bytes, 860-987
+LOCAL_MARK_ADDR = 992               # 4 bytes: LOCAL_MARK once calls have been stored
+LOCAL_MARK = 1297100000
+POOL = ["rc%d" % i for i in range(LOCAL_SLOTS)] + ["dc%d" % i for i in range(RECENT_SLOTS)]
+
+# ============================================================================
+# SCROLL
+# ============================================================================
+RAIN_TIM = 100    # ms of pause AFTER each tick: the time kept free for serial data
+RAIN_STEP = 10    # px per tick. Speed = step / (pause + drawing time); mock: 67 px/s
+RAIN_SEED = 7     # seed of the approved idle page
+RAIN_LEVEL = 1.0  # brightness of the whole rain. If text is hard to read on it, try 0.6
+FIELD_H = 1280    # one seamless cycle
+SCREEN_W, SCREEN_H = 480, 320
+
+# ============================================================================
+# PATHS / IDS
+# ============================================================================
+HERE = Path(__file__).resolve().parent
+BASE = HERE / "base-src35"
+OUT = HERE / "source"
+PREVIEWS = HERE / "previews"
+TTF_TEXT = "/home/zacquel/builds/themes/fonts/ShareTechMono.ttf"
+TTF_KANA = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+
+PAGE_ORDER = ["MMDVM", "DStar", "DMR", "YSF", "P25", "NXDN", "POCSAG", "M17", "Info", "WPSD"]
+BLANK_FLAG = "picture-0019"
+BLANK_ID, LAST_FLAG_ID = 19, 286     # ids are positions in app.toml (update_app_toml checks them)
+# The flag code contains a literal `p1.pic=287`, an id the base project does not
+# have. Id 287 is therefore a blank flag-sized picture, and the rain comes after it.
+PIC_287 = "picture-0287"
+RAIN_ID = 288                        # one rain picture per theme: ids 288, 289, ...
+PIC_RAINS = ["picture-%04d" % (RAIN_ID + i) for i in range(len(THEMES))]
+PIC_RAIN = PIC_RAINS[0]
+FLAG_SIZE = (72, 50)
+
+# Baseline components intentionally not carried over, none with host data: a decorative
+# logo, and the RESTART button with its caption.
+DROPPED = {"M17": {"p2"}, "MMDVM": {"b1", "t204"}}
+
+
+def hexcol(key):
+    return "#%02X%02X%02X" % P[key]
+
+
+def rgb565(color):
+    r, g, b = color
+    return (r >> 3) << 11 | (g >> 2) << 5 | b >> 3
+
+
+# ============================================================================
+# PANEL FONTS: the real .zi bitmaps (format: nxwright project/zi_font.py)
+# ============================================================================
+PAD = 1   # clear px kept around the glyph cell on every side of a text area
+
+
+class ZiFont:
+    """A version 6, one-byte .zi font. Every glyph cell is `height` px tall,
+    ascent and descent included."""
+    ENTRY = struct.Struct("<HBBBHBH")   # code, advance, overhangs, place (low, high), length
+    ROTATIONS = {0x0A: 0, 0x0B: 90, 0x0C: 180, 0x0D: 270}
+
+    def __init__(self, path):
+        self.data = data = path.read_bytes()
+        if (len(data) < 44 or data[0] != 4 or data[16] != 6 or data[4] != 3 or data[33] != 0
+                or data[3] not in self.ROTATIONS):
+            raise SystemExit("%s: not a version 6 iso-8859-1 .zi font" % path)
+        self.height = data[7]
+        self.rotation = self.ROTATIONS[data[3]]
+        self.table = 44 + data[17]
+        count, = struct.unpack_from("<I", data, 36)
+        self.entries = {}
+        for i in range(count):
+            entry = self.ENTRY.unpack_from(data, self.table + i * self.ENTRY.size)
+            self.entries[entry[0]] = entry[1:]
+        self.advance = max(self.entries[code][0] for code in range(0x20, 0x7F))
+        self.glyphs = {}
+
+    def glyph(self, code):
+        """(advance, left overhang, [(x, y, coverage 1..7)]), x counted from the pen.
+        The panel draws a character the font lacks as a space."""
+        if code not in self.entries:
+            code = 0x20
+        if code not in self.glyphs:
+            advance, left, right, low, high, length = self.entries[code]
+            start = self.table + (low | high << 16)
+            pixels = self._pixels(self.data[start:start + length])
+            w, h = advance + left + right, self.height
+            if len(pixels) != w * h:
+                raise SystemExit(".zi glyph %d decodes to %d px, not %dx%d"
+                                 % (code, len(pixels), w, h))
+            ink = []
+            for i, level in enumerate(pixels):
+                if not level:
+                    continue
+                if self.rotation == 0:
+                    y, x = divmod(i, w)
+                elif self.rotation == 90:       # columns from the left, each bottom up
+                    x, y = i // h, h - 1 - i % h
+                elif self.rotation == 180:
+                    y, x = divmod(w * h - 1 - i, w)
+                else:                           # columns from the right, each top down
+                    x, y = w - 1 - i // h, i % h
+                ink.append((x - left, y, level))
+            self.glyphs[code] = (advance, left, ink)
+        return self.glyphs[code]
+
+    @staticmethod
+    def _pixels(stream):
+        eight_levels, out = stream[0] == 3, []
+        for byte in stream[1:]:
+            kind, v = byte >> 6, byte & 0x3F
+            if kind == 0:
+                out += [7 if v & 0x20 else 0] * (v & 0x1F)
+            elif kind == 1:
+                out += [0] * (v & 0x1F) + [7] * (2 if v & 0x20 else 1)
+            elif eight_levels:
+                out += [0] * (v >> 3) + [v & 7] if kind == 2 else [v >> 3, v & 7]
+            elif kind == 2:
+                out += [0] * (v & 0x1F) + [7] * (4 if v & 0x20 else 3)
+            else:
+                out += [0] * (v >> 3) + [7] * (v & 7)
+        return out
+
+    def ink_rows(self, chars):
+        """First and last cell row with ink over `chars`."""
+        rows = [y for ch in chars for _, y, _ in self.glyph(ord(ch))[2]]
+        return min(rows), max(rows)
+
+
+_ZI = {}
+
+
+def zi(size):
+    if size not in _ZI:
+        _ZI[size] = ZiFont(BASE / "fonts" / ("ShareTechMono%d.zi" % size))
+    return _ZI[size]
+
+
+def font_size(c):
+    return int(c["font"].replace("ShareTechMono", ""))
+
+
+def text_w(chars, size):
+    """Text area width for `chars` characters (monospaced), PAD on both sides."""
+    return chars * zi(size).advance + 2 * PAD
+
+
+def aligned(mode, room, size):
+    """Start of a block in its area for xcen/ycen 0, 1, 2. A block larger than
+    the area starts at 0, so the panel cuts its far end."""
+    return max(0, {0: 0, 1: (room - size) // 2, 2: room - size}[mode])
+
+
+def text_block(c, txt):
+    """(width, height) of the glyph cells of `txt`, one line, in the font of area `c`."""
+    font = zi(font_size(c))
+    return sum(font.glyph(code)[0] for code in txt.encode("latin-1")), font.height
+
+
+def text_ink(c, txt):
+    """Inked pixels (x, y, coverage) relative to the text area, NOT clipped."""
+    font = zi(font_size(c))
+    bw, bh = text_block(c, txt)
+    pen, top = aligned(c["xcen"], c["w"], bw), aligned(1, c["h"], bh)
+    for code in txt.encode("latin-1"):
+        advance, _, ink = font.glyph(code)
+        for x, y, level in ink:
+            yield pen + x, top + y, level
+        pen += advance
+
+
+# ============================================================================
+# RAIN FIELD (mockup2.Rain, driven by PALETTE / CALLSIGNS)
+# ============================================================================
+def rain_words():
+    words = list(CALLSIGNS)
+    for must in ("K9POP", OWNER_CALL):
+        if must and must not in words:
+            words.append(must)
+    return words
+
+
+def make_rain_field(pal, colw=8, rowh=12):
+    """Cyclic 480x1280 field in palette `pal`; the glyphs are the same in every palette."""
+    img = Image.new("RGB", (SCREEN_W, FIELD_H), pal["bg"])
+    d = ImageDraw.Draw(img)
+    rnd = random.Random(RAIN_SEED)
+    font = ImageFont.truetype(TTF_KANA, 10)
+    kana = [chr(c) for c in range(0xFF66, 0xFF9D) if c != 0xFF70]
+    latin = "0123456789ABCDEFGHJKMNPQRSTUVWXYZ"
+    ramp = pal["ramp"]
+    cols = SCREEN_W // colw
+
+    def glyph(x, y, ch, fill):
+        fill = tuple(int(v * RAIN_LEVEL) for v in fill)
+        d.text((x, y), ch, font=font, fill=fill)
+        if y + 20 > FIELD_H:      # glyph cut by the bottom edge: finish it at the top
+            d.text((x, y - FIELD_H), ch, font=font, fill=fill)
+
+    words, placed = rain_words(), []
+    for c in range(cols):
+        used = bytearray(FIELD_H)
+        for _ in range(FIELD_H // SCREEN_H):
+            length = rnd.randint(5, 26)
+            dimc = rnd.choice([1.0, 1.0, 0.8, 0.65])
+            letters = {}                  # position in the trail -> character of the call
+            if rnd.random() < CALL_SHARE:
+                word, low = rnd.choice(words), rnd.randint(0, 3)
+                placed.append(word)
+                letters = {low + len(word) - 1 - i: ch for i, ch in enumerate(word)}
+                length = max(length, low + len(word) + 2)
+            for _ in range(20):           # prefer a place where no other trail is
+                head = rnd.randrange(FIELD_H)
+                rows = [(head - k * rowh) % FIELD_H for k in range(length)]
+                if not any(used[y] or used[(y + rowh - 1) % FIELD_H] for y in rows):
+                    break
+            for k, y in enumerate(rows):
+                for yy in range(y, y + rowh):
+                    used[yy % FIELD_H] = 1
+                ch = letters.get(k) or rnd.choice(kana if rnd.random() < 0.55 else latin)
+                col = ramp[min(k, len(ramp) - 1)]
+                glyph(c * colw, y, ch, tuple(int(v * dimc) for v in col))
+    if set(words) - set(placed):
+        raise SystemExit("callsigns missing from the rain: %s" % sorted(set(words) - set(placed)))
+
+    # faint CRT scanlines, every 3rd row
+    lines = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ld = ImageDraw.Draw(lines)
+    for y in range(0, FIELD_H, 3):
+        ld.line([(0, y), (SCREEN_W, y)], fill=(0, 0, 0, 46))
+    return Image.alpha_composite(img.convert("RGBA"), lines).convert("RGB")
+
+
+def make_rain_picture(pal):
+    """480x1600: the field, then its first screen again, so any window is seamless."""
+    field = make_rain_field(pal)
+    tall = Image.new("RGB", (SCREEN_W, FIELD_H + SCREEN_H), pal["bg"])
+    tall.paste(field, (0, 0))
+    tall.paste(field.crop((0, 0, SCREEN_W, SCREEN_H)), (0, FIELD_H))
+    return tall
+
+
+# ============================================================================
+# PAGE MODEL
+# ============================================================================
+class Page:
+    """No text component is used: on the K series one always paints its whole
+    rectangle. Every string (host field or caption) is an invisible string variable
+    with the original name, and `texts` says where and how `xstr` draws it."""
+    def __init__(self, name):
+        self.name = name
+        self.comps = []      # components (hotspots are emitted last)
+        self.texts = []      # text areas: name, x, y, w, h, font, color, xcen
+        self.split = {}      # text area name -> (host field, first character, count)
+        self.hotspots = []
+        self.borders = []    # (x1, y1, x2, y2, colour key), 1 px hollow rectangles
+        self.lines = []      # (x1, y, x2, colour key), 1 px horizontal lines
+        self.flags = []      # (picture id variable, country variable, x, y)
+        self.captions = []   # (caption component, host field beside it)
+        self.load = []       # extra code for the page load event
+        self.flagcode = {}   # flag timer -> (host field it parses, copy of its last value)
+        self.replaced = {}   # base event -> (event, code) in its place, or None: removed
+        self.first = {}      # event -> code to put before the base code
+        self.comps.append(dict(name="p0", type="picture", x=0, y=0,
+                               w=SCREEN_W, h=SCREEN_H, pic=PIC_RAIN))
+
+    # --- components ---------------------------------------------------------
+    def text(self, name, x, y, w, size, color, txt="", maxl=None, xcen=0, h=None):
+        """`y` is the top of the designed line, `size` px tall. The area is the
+        font's full glyph cell plus PAD above and below, centred on that line. An
+        explicit `h` is used as given, from `y`."""
+        if h is None:
+            h = zi(size).height + 2 * PAD
+            y -= (h - size) // 2
+        self.string(name, maxl or max(1, len(txt)), txt)
+        self.texts.append(dict(name=name, x=x, y=y, w=w, h=h, color=color, xcen=xcen,
+                               font="ShareTechMono%d" % size))
+
+    def label(self, name, x, y, txt, size, color="label"):
+        """Static caption."""
+        self.text(name, x, y, text_w(len(txt), size), size, color, txt, xcen=1)
+
+    def box(self, name, x, top, caption, size, field=None, line="mid"):
+        """'>CAPTION' in a border-only box, beside host field `field`; returns the
+        right edge. The text area is the whole inside of the border."""
+        txt = ">" + caption
+        w, h = text_w(len(txt), size), zi(size).height + 2 * PAD
+        self.text(name, x + 1, top + 1, w + 11, size, "bright", txt, xcen=1, h=h)
+        self.borders.append((x, top, x + w + 12, top + h + 1, line))
+        if field:
+            self.captions.append((name, field))
+        return x + w + 12
+
+    def centred(self, name, x1, y1, x2, y2, txt, size, line, color="bright"):
+        """Border-only rectangle with a centred caption."""
+        self.text(name, x1 + 1, y1 + 1, x2 - x1 - 1, size, color, txt, xcen=1, h=y2 - y1 - 1)
+        self.borders.append((x1, y1, x2, y2, line))
+
+    def button(self, name, caption_name, x, y, w, h, caption):
+        """See-through button: border + caption + invisible touch area."""
+        self.centred(caption_name, x, y, x + w, y + h, "> " + caption, 24, "bright")
+        self.hotspots.append(dict(name=name, type="hotspot", x=x, y=y, w=w + 1, h=h + 1))
+
+    def flag(self, pname, tname, x, y):
+        """The flag code stores a picture id in variable `pname`; the tick draws it."""
+        self.comps.append(dict(name=pname, type="variable", val=BLANK_ID))
+        self.flags.append((pname, tname, x, y))
+
+    def timer(self, name, **attrs):
+        self.comps.append(dict(name=name, type="timer", **attrs))
+
+    def string(self, name, maxl, txt="", **attrs):
+        self.comps.append(dict(name=name, type="variable", **attrs,
+                               sta=1, txt=txt, txt_maxl=maxl))
+
+    def flag_timer(self, name, field, last):
+        self.timer(name)
+        self.string(last, self.get(field)["txt_maxl"])
+        self.flagcode[name] = (field, last)
+
+    # --- geometry -----------------------------------------------------------
+    def get(self, name):
+        return next(c for c in self.comps + self.hotspots if c["name"] == name)
+
+    def reserved(self):
+        """Everything the plain rain windows leave out, as (what, x, y, w, h): borders
+        (never painted over), text areas and flags (repainted with their content)."""
+        out = [(c["name"], c["x"], c["y"], c["w"], c["h"]) for c in self.texts]
+        out += [(pname, x, y) + FLAG_SIZE for pname, _, x, y in self.flags]
+        for i, (x1, y1, x2, y2, _) in enumerate(self.borders):
+            w, h = x2 - x1 + 1, y2 - y1 + 1
+            out += [("border%d-top" % i, x1, y1, w, 1), ("border%d-bottom" % i, x1, y2, w, 1),
+                    ("border%d-left" % i, x1, y1 + 1, 1, h - 2),
+                    ("border%d-right" % i, x2, y1 + 1, 1, h - 2)]
+        for i, (x1, y, x2, _) in enumerate(self.lines):
+            out.append(("line%d" % i, x1, y, x2 - x1 + 1, 1))
+        return out
+
+    def lanes(self):
+        """Up to LIVE_LANES free column pieces (x, top, bottom) for the live calls: the
+        longest ones without text, border or flag, at least 40 px apart."""
+        w, found = zi(LIVE_FONT).advance, []
+        busy = [(x, y, x + bw, y + bh) for _, x, y, bw, bh in self.reserved()]
+        for x in sorted(set(range(0, SCREEN_W - w, 8)) | {SCREEN_W - w}):
+            blocks = sorted((y1, y2) for x1, y1, x2, y2 in busy if x1 < x + w and x2 > x)
+            top = 0
+            for y1, y2 in blocks + [(SCREEN_H, SCREEN_H)]:
+                if y1 - top >= 100:
+                    found.append((x, top, y1))
+                top = max(top, y2)
+        lanes = []
+        for lane in sorted(found, key=lambda f: (f[1] - f[2], f[0])):
+            if len(lanes) < LIVE_LANES and all(abs(lane[0] - o[0]) >= 40 for o in lanes):
+                lanes.append(lane)
+        return lanes
+
+    def windows(self):
+        """Free screen area as disjoint rectangles, plus an exact-cover check."""
+        grid = [bytearray(SCREEN_W) for _ in range(SCREEN_H)]
+        for what, x, y, w, h in self.reserved():
+            if x < 0 or y < 0 or w < 1 or h < 1 or x + w > SCREEN_W or y + h > SCREEN_H:
+                raise SystemExit("%s: %s is off screen (%d,%d %dx%d)"
+                                 % (self.name, what, x, y, w, h))
+            for yy in range(y, y + h):
+                if any(grid[yy][x:x + w]):
+                    raise SystemExit("%s: %s overlaps something at row %d"
+                                     % (self.name, what, yy))
+                grid[yy][x:x + w] = b"\x01" * w
+        by_rows = _free_rects(grid)
+        turned = [bytearray(col) for col in zip(*grid)]
+        by_cols = [(x, y, w, h) for y, x, h, w in _free_rects(turned)]
+        best = min(by_rows, by_cols, key=len)
+        for x, y, w, h in best:
+            for yy in range(y, y + h):
+                assert not any(grid[yy][x:x + w])
+                grid[yy][x:x + w] = b"\x01" * w
+        assert all(all(row) for row in grid), self.name
+        return sorted(best, key=lambda r: (r[1], r[0]))
+
+
+def _free_rects(grid):
+    """Decompose the zero cells into rectangles: row runs merged downwards."""
+    out, active = [], {}
+    for y, row in enumerate(list(grid) + [None]):
+        runs = set()
+        if row is not None:
+            x, n = 0, len(row)
+            while x < n:
+                if row[x]:
+                    x += 1
+                    continue
+                start = x
+                while x < n and not row[x]:
+                    x += 1
+                runs.add((start, x))
+        for run in [r for r in active if r not in runs]:
+            y0 = active.pop(run)
+            out.append((run[0], y0, run[1] - run[0], y - y0))
+        for run in runs:
+            active.setdefault(run, y)
+    return out
+
+
+# ============================================================================
+# LAYOUT (geometry from mockup2.page_mmdvm / pages2.py)
+# ============================================================================
+RIGHT = 472   # right margin
+
+
+def value(pg, name, x, y, chars, size, color="bright", maxl=None):
+    """Host value sized for `chars` characters, clamped to the right margin."""
+    pg.text(name, x, y, min(text_w(chars, size), RIGHT - x), size, color, maxl=maxl or chars)
+
+
+def color_caption(name):
+    return "COLOR"                                  # operator: just COLOR, no colour name on the button
+
+
+def theme_code():
+    """Set the colour variables for theme number `thm`."""
+    code = []
+    for i, pal in enumerate(THEMES.values()):
+        code += ["if(thm==%d)" % i, "{"]
+        code += ["  %s=%d" % (var, rgb565(pal[key])) for key, var in COLOR_VARS.items()]
+        code.append("}")
+    return code
+
+
+def page_mmdvm():
+    pg = Page("MMDVM")
+    pg.label("h0", 8, 1, "MMDVM", 24)
+    w = text_w(20, 24)                                     # "%x %X": up to 20 characters
+    pg.text("t2", RIGHT - w, 1, w, 24, "bright", maxl=20, xcen=2)
+    value(pg, "t0", 8, 27, 30, 40, "focal")                # clamped to the right margin
+    value(pg, "t1", 8, 69, 35, 32)
+
+    x2 = pg.box("t201", 8, 108, "RX", 24, "t30")
+    pg.text("t30", x2 + 8, 104, 244 - (x2 + 8), 36, "bright", maxl=15)
+    x2 = pg.box("t200", 246, 108, "TX", 24, "t32")
+    pg.text("t32", x2 + 8, 104, RIGHT - (x2 + 8), 36, "bright", maxl=15)
+
+    for i, mode in enumerate(["DMR", "D-STAR", "YSF", "P25", "NXDN", "POCSAG", "M17"]):
+        tx = 8 + i * 66
+        pg.centred("m%d" % i, tx, 143, tx + 63, 167, mode, 18, "mid")
+
+    left = [("l0", "CALL", "t4", 10), ("l1", "DMR ID", "t5", 10),
+            ("l2", "QTH", "t31", 35), ("l3", "IP", "t3", 35)]
+    right = [("t202", "TEMP", "t20", 20), ("l4", "CPU", "t21", 20),
+             ("l5", "LOAD", "t22", 20), ("l6", "DISK", "t23", 20)]
+    for i in range(4):
+        y = 171 + 26 * i
+        cap, txt, field, maxl = left[i]
+        pg.label(cap, 8, y, txt, 24)
+        pg.text(field, 80, y, 247 - 80, 24, "bright", maxl=maxl)
+        pg.captions.append((cap, field))
+        cap, txt, field, maxl = right[i]
+        pg.label(cap, 252, y, txt, 24)
+        pg.text(field, 304, y, RIGHT - 304, 24, "bright", maxl=maxl)
+        pg.captions.append((cap, field))
+
+    pg.button("b0", "t203", 8, 280, 227, 30, color_caption("green"))
+    pg.get("t203")["txt_maxl"] = max(len("> " + color_caption(name)) for name in THEMES)
+    for i, name in enumerate(THEMES):
+        pg.load += ["if(thm==%d)" % i, "{", '  t203.txt="> %s"' % color_caption(name), "}"]
+    # The colour button replaces the base "power off". Reloading the page redraws all of it
+    # in the new colours; the host fields keep their values because they are global.
+    pg.replaced["b0.down"] = ("b0.up", [
+        "thm++", "if(thm>%d)" % (len(THEMES) - 1), "{", "  thm=0", "}"] + theme_code() + [
+        "sys2=thm", "sys2+=%d" % EEPROM_MARK, "wepo sys2,%d" % EEPROM_ADDR, "page MMDVM"])
+    pg.replaced["b1.down"] = None                          # RESTART: button and action removed
+    pg.button("b2", "t205", 245, 280, 227, 30, "INFO")
+    for name in POOL:                                      # live calls, shared by all pages
+        pg.string(name, CALL_MAX, vscope=1)
+
+    # global variables of the baseline page
+    pg.comps.append(dict(name="screenLayout", type="variable", vscope=1, val=3))
+    pg.comps.append(dict(name="status", type="variable", vscope=1))
+    for i in range(9):
+        pg.string("va%d" % i, 30, vscope=1)
+    # Global scope: the values survive a page change. The host sends most of them only
+    # when it goes idle, and does not know that INFO or COLOR left this page.
+    for name in HOST_FIELDS["MMDVM"].split():
+        pg.get(name)["vscope"] = 1
+    return pg
+
+
+def page_mode(name, title, rows):
+    """rows: (caption component, caption, host field, characters)"""
+    pg = Page(name)
+    pg.label("h0", 8, 1, title, 24)
+    pg.text("t0", 8, 27, 388, 40, "focal", maxl=35)
+    pg.flag("p1", "t200", 400, 22)
+    value(pg, "t200", 8, 70, 30, 24, "label")
+    for i, (cap, caption, field, chars) in enumerate(rows):
+        y = 101 + 52 * i
+        x2 = pg.box(cap, 8, y + 2, caption, 24, field)
+        value(pg, field, x2 + 10, y, chars, 32)
+    pg.string("tolets0", 10)
+    pg.flag_timer("FLAGCODE", "t0", "last0")
+    return pg
+
+
+def page_dmr():
+    pg = Page("DMR")
+    pg.label("h0", 8, 1, "DMR", 24)
+    slots = [
+        # top, slot caption, source, alias, TG cap, TG, TG name, SIG cap, RSSI, BER cap, BER, flag, country
+        (27, "TS1", "t300", "t0", "t9", "t301", "t1", "t10", "t302", "t4", "t303", "t6", "p1", "t200"),
+        (172, "TS2", "t304", "t2", "t8", "t305", "t3", "t11", "t306", "t5", "t307", "t7", "p2", "t202"),
+    ]
+    for (b, slot, c_ts, src, alias, c_tg, tg, tgname, c_sig, rssi, c_ber, ber, flag, country) in slots:
+        pg.label(c_ts, 8, b + 5, slot, 24)
+        pg.text(src, 56, b + 1, 336, 32, "focal", maxl=35)
+        pg.flag(flag, country, 400, b)
+        pg.text(alias, 8, b + 35, 388, 20, "soft", maxl=40)
+        x2 = pg.box(c_tg, 8, b + 57, "DEST", 24, tg)       # host sends "TG<n>"
+        value(pg, tg, x2 + 10, b + 57, 11, 28, maxl=16)
+        pg.text(tgname, 240, b + 61, RIGHT - 240, 20, "label", maxl=30)
+        x2 = pg.box(c_sig, 8, b + 87, "SIG", 24, rssi)
+        value(pg, rssi, x2 + 10, b + 87, 10, 28)
+        pg.label(c_ber, 240, b + 87, "BER", 28, "soft")
+        value(pg, ber, 288, b + 87, 10, 28, "soft")
+        pg.captions.append((c_ber, ber))
+        value(pg, country, 56, b + 117, 30, 24, "label")
+    pg.lines.append((8, 170, 472, "dim"))
+    pg.string("tolets0", 10)
+    pg.string("tolets2", 10)
+    pg.flag_timer("TS1_FLAGCODE", "t0", "last0")
+    pg.flag_timer("TS2_FLAGCODE", "t2", "last2")
+    # the baseline load event only clears t0..t7
+    pg.load += ['t%d.txt=""' % i for i in (8, 9, 10, 11)]
+    return pg
+
+
+def page_pocsag():
+    pg = Page("POCSAG")
+    pg.label("t200", 8, 1, "POCSAG", 24)
+    value(pg, "t0", 8, 29, 24, 36, "focal")                # host sends "RIC: <n>"
+    pg.label("t201", 8, 74, "MESSAGE", 24)
+    # xstr draws one line, so the tick cuts the 200-character message into lines
+    pg.string("t1", 200)
+    per_line = (RIGHT - 8 - 2 * PAD) // zi(28).advance
+    for i in range((200 + per_line - 1) // per_line):
+        name = "ln%d" % i
+        value(pg, name, 8, 104 + 32 * i, per_line, 28)
+        pg.split[name] = ("t1", per_line * i, per_line)
+    return pg
+
+
+def page_info(mmdvm):
+    pg = Page("Info")
+    # The host believes MMDVM is still showing and keeps sending its fields. Catch them
+    # here under the same names, and hand them over on the way back.
+    pg.first["b0.up"] = []
+    for name in HOST_FIELDS["MMDVM"].split():
+        pg.string(name, mmdvm.get(name)["txt_maxl"])
+        pg.first["b0.up"] += ['if(%s.txt!="")' % name, "{",
+                              "  MMDVM.%s.txt=%s.txt" % (name, name), "}"]
+    pg.label("h0", 8, 1, "INFO", 24)
+    lines = [
+        (32, "WPSD NEXTION THEME - MATRIX", 28, "bright"),
+        (66, "10 PAGES - NX4832K035 - SCREENLAYOUT=3", 24, "label"),
+        (104, "PAGES: MMDVM  D-STAR  DMR  YSF  P25  NXDN", 24, "label"),
+        (132, "POCSAG  M17  INFO  WPSD", 24, "label"),
+        (170, "LIVE DATA FROM WPSD", 24, "label"),
+        (212, "Matrix color nextion design by K9POP", 28, "focal"),
+    ]
+    for i, (y, txt, size, color) in enumerate(lines):
+        pg.label("i%d" % i, 8, y, txt, size, color)
+    pg.button("b0", "t200", 322, 276, 150, 30, "HOME")
+    return pg
+
+
+def page_wpsd():
+    pg = Page("WPSD")
+    w = text_w(4, 40)
+    pg.text("h0", (SCREEN_W - w) // 2, 140, w, 40, "mid", "WPSD", xcen=1)
+    # First page after power-up: fetch the stored theme, green if there is none
+    pg.load += ["repo sys2,%d" % EEPROM_ADDR, "sys2-=%d" % EEPROM_MARK,
+                "if(sys2<0)", "{", "  sys2=0", "}",
+                "if(sys2>%d)" % (len(THEMES) - 1), "{", "  sys2=0", "}", "thm=sys2"]
+    pg.load += theme_code()
+    # and the stored local calls, if any were ever stored
+    pg.load += ["repo sys2,%d" % LOCAL_MARK_ADDR, "if(sys2==%d)" % LOCAL_MARK, "{"]
+    pg.load += ["  repo MMDVM.rc%d.txt,%d" % (i, LOCAL_ADDR + LOCAL_BYTES * i)
+                for i in range(LOCAL_SLOTS)] + ["}"]
+    return pg
+
+
+def build_pages():
+    # Captions must not repeat the host's own prefix: "via <ref>", "DG-ID <n>",
+    # "at <node>", "TG<n>" (check_captions).
+    short = [("t201", "DEST", "t1", 20), ("t202", "RSSI", "t2", 10), ("t203", "BER", "t3", 10)]
+    mmdvm = page_mmdvm()
+    pages = [
+        mmdvm,
+        page_mode("DStar", "D-STAR", [
+            ("t300", "UR", "t1", 20), ("t301", "LINK", "t2", 20),
+            ("t302", "RSSI", "t3", 10), ("t303", "BER", "t4", 10)]),
+        page_dmr(),
+        page_mode("YSF", "YSF", [
+            ("t201", "DEST", "t1", 20), ("t204", "NODE", "t2", 20),
+            ("t202", "RSSI", "t3", 10), ("t203", "BER", "t4", 10)]),
+        page_mode("P25", "P25", short),
+        page_mode("NXDN", "NXDN", short),
+        page_pocsag(),
+        page_mode("M17", "M17", short),
+        page_info(mmdvm),
+        page_wpsd(),
+    ]
+    assert [p.name for p in pages] == PAGE_ORDER
+    for pg in pages:
+        pg.timer("tmRain", tim=RAIN_TIM, en=1)
+        pg.timer("tmAge", tim=1000, en=1)
+        # live calls: `cx` is a work string; each lane has a position (of its lowest
+        # character) and one string per character, lowest first
+        pg.string("cx", CALL_MAX)
+        if pg.flagcode:
+            pg.string("cq", CALL_MAX + 1)
+        for n in range(len(pg.lanes())):
+            pg.comps.append(dict(name="ly%d" % n, type="variable", val=LIVE_IDLE))
+            for j in range(CALL_MAX):
+                pg.string("w%d%d" % (n, j), 1)
+    return pages
+
+
+# ============================================================================
+# EMIT: page toml
+# ============================================================================
+def toml_block(header, attrs):
+    out = [header]
+    for k, v in attrs.items():
+        out.append("%s = %s" % (k, json.dumps(v, ensure_ascii=False)))
+    return "\n".join(out) + "\n"
+
+
+def page_toml(pg):
+    head = dict(name=pg.name, type="page", x=0, y=0, w=SCREEN_W, h=SCREEN_H, bco=hexcol("bg"))
+    blocks = [toml_block("[page]", head)]
+    blocks += [toml_block("[[component]]", c) for c in pg.comps + pg.hotspots]
+    return "\n".join(blocks)
+
+
+# ============================================================================
+# EMIT: event code
+# ============================================================================
+def xstr(c, fonts):
+    """Draw a text area's string. The last-but-one argument, sta=3, means "no
+    background": only the glyphs are painted."""
+    if c["font"] not in fonts:
+        raise SystemExit("%s: font %s is not in app.toml" % (c["name"], c["font"]))
+    return "xstr %d,%d,%d,%d,%d,%s,0,%d,1,3,%s.txt" % (
+        c["x"], c["y"], c["w"], c["h"], fonts.index(c["font"]), COLOR_VARS[c["color"]],
+        c["xcen"], c["name"])
+
+
+def rain_code(pg, windows, fonts):
+    """One tick: the window moves upwards through the tall picture = rain falling.
+    p0.pic is the picture id. Each text area is repainted and its string redrawn
+    straight after, so its glyphs are missing for as short a time as possible.
+    The timer is stopped while the tick draws, so RAIN_TIM ms stay free after it even
+    if drawing is slow: otherwise ticks could follow each other without a gap and the
+    host's data would be lost."""
+    code = ["tmRain.en=0", "sys0-=%d" % RAIN_STEP,
+            "if(sys0<0)", "{", "  sys0+=%d" % FIELD_H, "}"]
+    for host in sorted({host for host, _, _ in pg.split.values()}):
+        code.append("strlen %s.txt,sys2" % host)
+        for name, (field, start, count) in pg.split.items():
+            if field == host:
+                code += ['%s.txt=""' % name, "if(sys2>%d)" % start, "{",
+                         "  substr %s.txt,%s.txt,%d,%d" % (host, name, start, count), "}"]
+    jobs = [(y, x, w, h, None) for x, y, w, h in windows]
+    jobs += [(c["y"], c["x"], c["w"], c["h"], c) for c in pg.texts]
+    last_y = None
+    for y, x, w, h, c in sorted(jobs, key=lambda job: job[:2]):
+        if y != last_y:
+            code.append("sys1=sys0+%d" % y)
+            last_y = y
+        code.append("xpic %d,%d,%d,%d,%d,sys1,p0.pic" % (x, y, w, h, x))
+        if c:
+            code.append(xstr(c, fonts))
+    for pname, tname, x, y in pg.flags:
+        # no country, blank flag, or an id that is not a flag: rain instead
+        code += ["sys2=%s.val" % pname,
+                 'if(%s.txt=="")' % tname, "{", "  sys2=%d" % BLANK_ID, "}",
+                 "if(sys2>%d)" % LAST_FLAG_ID, "{", "  sys2=%d" % BLANK_ID, "}",
+                 "if(sys2==%d)" % BLANK_ID, "{",
+                 "  sys1=sys0+%d" % y,
+                 "  xpic %d,%d,%d,%d,%d,sys1,p0.pic" % ((x, y) + FLAG_SIZE + (x,)),
+                 "}", "if(sys2!=%d)" % BLANK_ID, "{", "  pic %d,%d,sys2" % (x, y), "}"]
+    return code + live_code(pg, fonts) + ["tmRain.en=1"]
+
+
+def block(condition, body):
+    return ["if(%s)" % condition, "{"] + ["  " + line for line in body] + ["}"]
+
+
+def live_code(pg, fonts):
+    """The falling live calls, drawn after the rain of the same tick. Each character has
+    a cell in the rain's black, so it replaces the rain glyph under it. A lane is free of
+    text, borders and flags. Idle lanes take the next call of the pool, one per tick."""
+    lanes, w, font = pg.lanes(), zi(LIVE_FONT).advance, "ShareTechMono%d" % LIVE_FONT
+    if font not in fonts:
+        raise SystemExit("font %s is not in app.toml" % font)
+    code = []
+    for n, (x, top, bottom) in enumerate(lanes):
+        body = ["ly%d.val+=%d" % (n, RAIN_STEP)]
+        for j in range(CALL_MAX):
+            draw = "xstr %d,sys1,%d,%d,%d,%s,0,0,0,1,w%d%d.txt" % (
+                x, w, LIVE_PITCH, fonts.index(font), COLOR_VARS[LIVE_COLORS[j]], n, j)
+            body += ["sys1=ly%d.val-%d" % (n, LIVE_PITCH * j)]
+            body += block('w%d%d.txt!=""' % (n, j), block(
+                "sys1>=%d" % top, block("sys1<=%d" % (bottom - LIVE_PITCH), [draw])))
+        # sys1 is now the top end of the longest call
+        body += block("sys1>%d" % bottom, ["ly%d.val=%d" % (n, LIVE_IDLE)])
+        code += block("ly%d.val<%d" % (n, LIVE_IDLE), body)
+
+    pick = []
+    for i, name in enumerate(POOL):
+        pick += ["%sif(lq==%d)" % ("}else " if i else "", i), "{",
+                 "  cx.txt=MMDVM.%s.txt" % name]
+    pick.append("}")
+    code += ['cx.txt=""', "sys2=-1"]
+    for n in range(len(lanes)):
+        code += block("ly%d.val==%d" % (n, LIVE_IDLE), ["sys2=%d" % n])
+    code += block("sys2>=0", ["lq++"] + block("lq>%d" % (len(POOL) - 1), ["lq=0"]) + pick)
+    start = ["strlen cx.txt,sys1"]
+    for n, (x, top, bottom) in enumerate(lanes):
+        fill = ["ly%d.val=%d" % (n, top - LIVE_PITCH)]
+        for j in range(CALL_MAX):
+            fill += ["sys1--", 'w%d%d.txt=""' % (n, j)]
+            fill += block("sys1>=0", ["substr cx.txt,w%d%d.txt,sys1,1" % (n, j)])
+        start += block("sys2==%d" % n, fill)
+    return code + block('cx.txt!=""', start)
+
+
+def age_code():
+    """Once a second: every minute, take one minute off each recent call."""
+    body = ["agSec=0"]
+    for i in range(RECENT_SLOTS):
+        body += block("ag%d>0" % i, ["ag%d--" % i] + block(
+            "ag%d==0" % i, ['MMDVM.dc%d.txt=""' % i]))
+    return ["agSec++"] + block("agSec>59", body)
+
+
+def capture_code(field, at):
+    """Put the caller in host string `field` into the pool. The string is
+    '<R or N> <call> ...' and the call starts at character `at`; idle strings such as
+    'Listening' have no space before that place. Runs when the string changed."""
+    known = sorted({"K9POP", OWNER_CALL})
+    local = ["sys2=1"]                         # R: heard by the hotspot's own radio
+    for i in range(LOCAL_SLOTS):
+        local += block("MMDVM.rc%d.txt==cx.txt" % i, ["sys2=0"])
+    store = ["MMDVM.rc%d.txt=MMDVM.rc%d.txt" % (i, i + 1) for i in range(LOCAL_SLOTS - 1)]
+    store += ["MMDVM.rc%d.txt=cx.txt" % (LOCAL_SLOTS - 1)]
+    store += ["wepo MMDVM.rc%d.txt,%d" % (i, LOCAL_ADDR + LOCAL_BYTES * i)
+              for i in range(LOCAL_SLOTS)]
+    store += ["sys2=%d" % LOCAL_MARK, "wepo sys2,%d" % LOCAL_MARK_ADDR]
+    local += block("sys2==1", store)
+
+    recent = ["sys2=-1"]                       # its own slot, else the one nearest to expiry
+    for i in range(RECENT_SLOTS):
+        recent += block("MMDVM.dc%d.txt==cx.txt" % i, ["sys2=%d" % i])
+    oldest = ["sys1=%d" % (RECENT_MIN + 1)]
+    for i in range(RECENT_SLOTS):
+        oldest += block("ag%d<sys1" % i, ["sys1=ag%d" % i, "sys2=%d" % i])
+    recent += block("sys2<0", oldest)
+    for i in range(RECENT_SLOTS):
+        recent += block("sys2==%d" % i, ["MMDVM.dc%d.txt=cx.txt" % i, "ag%d=%d" % (i, RECENT_MIN)])
+
+    body = ["substr %s.txt,cq.txt,%d,%d" % (field, at, CALL_MAX), 'cq.txt+=" "',
+            'spstr cq.txt,cx.txt," ",0', "strlen cx.txt,sys2"]
+    for call in known:                         # always in the rain picture already
+        body += block('cx.txt=="%s"' % call, ["sys2=0"])
+    body += block("sys2>2", ["substr %s.txt,cq.txt,%d,1" % (field, at - 2)]
+                  + block('cq.txt=="R"', local) + block('cq.txt!="R"', recent))
+    return ["substr %s.txt,cx.txt,%d,1" % (field, at - 1)] + block('cx.txt==" "', body)
+
+
+def border_code(pg):
+    code = ["draw %d,%d,%d,%d,%s" % (x1, y1, x2, y2, COLOR_VARS[c])
+            for x1, y1, x2, y2, c in pg.borders]
+    code += ["line %d,%d,%d,%d,%s" % (x1, y, x2, y, COLOR_VARS[c]) for x1, y, x2, c in pg.lines]
+    return code
+
+
+def split_event(src, event):
+    """(code before the event, its body, code after it)."""
+    m = re.search(r"^on %s:[ \t]*\n(.*?)(?=^on |\Z)" % re.escape(event), src, re.M | re.S)
+    if not m:
+        raise SystemExit("base code has no event %s" % event)
+    return src[:m.start()], m.group(1), src[m.end():]
+
+
+def only_on_change(src, timer, field, last):
+    """Run a flag timer's long `if` chains only when the host field they parse changed,
+    then note the caller for the live calls."""
+    before, body, after = split_event(src, timer + ".timer")
+    # the flag code's first substr tells where the call starts in this page's string
+    at = re.search(r"^ *substr %s\.txt,\w+\.txt,(\d+),1$" % field, body, re.M)
+    if not at:
+        raise SystemExit("%s: cannot tell where the call starts in %s" % (timer, field))
+    capture = "\n".join("  " + line for line in capture_code(field, int(at.group(1))))
+    return "%son %s.timer:\n  if(%s.txt!=%s.txt)\n  {\n  %s.txt=%s.txt\n%s\n%s\n  }\n\n%s" % (
+        before, timer, field, last, last, field, body.rstrip("\n"), capture, after)
+
+
+def add_event(src, event, code):
+    """Put `code` first in an existing event, or append the event."""
+    if not code:
+        return src
+    body = "".join("  %s\n" % line for line in code)
+    m = re.search(r"^on %s:[ \t]*\n" % re.escape(event), src, re.M)
+    if m:
+        return src[:m.end()] + body + src[m.end():]
+    if src.strip():
+        src = src.rstrip("\n") + "\n\n"
+    else:
+        src = ""
+    return src + "on %s:\n%s" % (event, body)
+
+
+def page_nx(pg, base_src, windows, fonts):
+    src = base_src.replace("\r\n", "\n")
+    if re.search(r"\bsys[012]\b", src):
+        raise SystemExit("%s: base code already uses sys0-sys2, the tick needs them" % pg.name)
+    # The flag code stores the picture id in a variable; the tick draws it.
+    for pname, _, _, _ in pg.flags:
+        src = re.sub(r"\b%s\.pic\b" % pname, pname + ".val", src)
+    for timer, (field, last) in pg.flagcode.items():
+        src = only_on_change(src, timer, field, last)
+    for old, new in pg.replaced.items():
+        before, _, after = split_event(src, old)
+        src = add_event(before + after, *new) if new else before + after
+    for event, code in pg.first.items():
+        split_event(src, event)            # stops if the base event is missing
+        src = add_event(src, event, code)
+    # p0 paints picture rows 0..319 on page load; sys0=0 is that same window. Borders and
+    # text are drawn once here, so they do not wait for the first tick (on WPSD the base
+    # dim loop holds the timers back for 3 s).
+    src = add_event(src, pg.name + ".load",
+                    ["sys0=0"] + pg.load + ["p0.pic=thm+%d" % RAIN_ID])
+    src = add_event(src, pg.name + ".loadend",
+                    border_code(pg) + [xstr(c, fonts) for c in pg.texts])
+    src = add_event(src, "tmAge.timer", age_code())
+    return add_event(src, "tmRain.timer", rain_code(pg, windows, fonts))
+
+
+# ============================================================================
+# CONTRACT CHECK
+# ============================================================================
+def component_names(toml_text):
+    parts = toml_text.split("[[component]]")[1:]
+    return [re.search(r'^name = "([^"]+)"', part, re.M).group(1) for part in parts]
+
+
+HOST_FIELDS = {
+    "MMDVM": "t0 t1 t2 t3 t4 t5 t20 t21 t22 t23 t30 t31 t32",
+    "DStar": "t0 t1 t2 t3 t4",
+    "DMR": "t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11",
+    "YSF": "t0 t1 t2 t3 t4",
+    "P25": "t0 t1 t2 t3", "NXDN": "t0 t1 t2 t3", "M17": "t0 t1 t2 t3",
+    "POCSAG": "t0 t1", "Info": "", "WPSD": "",
+}
+
+
+def check_page(pg, base_toml, nx):
+    names = [c["name"] for c in pg.comps + pg.hotspots]
+    dup = {n for n in names if names.count(n) > 1}
+    if dup:
+        raise SystemExit("%s: duplicate component names %s" % (pg.name, sorted(dup)))
+    need = set(component_names(base_toml)) - DROPPED.get(pg.name, set())
+    need |= set(HOST_FIELDS[pg.name].split())
+    if need - set(names):
+        raise SystemExit("%s: missing components %s" % (pg.name, sorted(need - set(names))))
+    painting = [c["name"] for c in pg.comps + pg.hotspots
+                if c["type"] not in ("variable", "timer", "hotspot") and c["name"] != "p0"]
+    if painting:
+        raise SystemExit("%s: %s would paint an opaque box over the rain" % (pg.name, painting))
+    tick = nx.split("on tmRain.timer:\n", 1)[1]
+    for name in HOST_FIELDS[pg.name].split():
+        if not re.search(r"^ *(?:xstr|substr) .*\b%s\.txt\b" % name, tick, re.M):
+            raise SystemExit("%s.%s: host field is never drawn" % (pg.name, name))
+    for c in pg.texts:
+        txt = pg.get(c["name"])["txt"]
+        if txt and text_w(len(txt), font_size(c)) > c["w"]:
+            raise SystemExit("%s.%s: caption does not fit" % (pg.name, c["name"]))
+    if "poweroff" in nx or "reboot" in nx:
+        raise SystemExit("%s: a power-off or restart action is still there" % pg.name)
+    if re.search(r"^ *(?:(?:draw|line) .*,\d+$|xstr (?:\d+,){6})", nx, re.M):
+        raise SystemExit("%s: a fixed colour is drawn, it would not follow the theme" % pg.name)
+    check_glyphs(pg)
+    check_captions(pg)
+    events = re.findall(r"^on ([^:\n]+):", nx, re.M)
+    if len(events) != len(set(events)):
+        raise SystemExit("%s: an event is defined twice" % pg.name)
+    for ev in events:
+        if ev.split(".")[0] not in names + [pg.name]:
+            raise SystemExit("%s: event %s has no component" % (pg.name, ev))
+
+
+def check_glyphs(pg):
+    """No glyph box may exceed its text area: the panel cuts what does. Checked for
+    every text area, with its own caption or its sample host value."""
+    for c in pg.texts:
+        own = pg.get(c["name"])["txt"]
+        for txt in (own, sample_text(pg, c["name"])):
+            bw, bh = text_block(c, txt)        # one full cell even when the text is empty
+            if bw > c["w"] or bh > c["h"]:
+                raise SystemExit("%s.%s: glyph box %dx%d exceeds text area %dx%d (%r)"
+                                 % (pg.name, c["name"], bw, bh, c["w"], c["h"], txt))
+        # captions are ours: not even an overhanging glyph pixel may be cut
+        if any(not (0 <= x < c["w"] and 0 <= y < c["h"]) for x, y, _ in text_ink(c, own)):
+            raise SystemExit("%s.%s: a glyph pixel falls outside the text area"
+                             % (pg.name, c["name"]))
+
+
+def clipped_fields(pg):
+    """Host fields whose longest string (txt_maxl) is wider than their text area."""
+    out = []
+    for c in pg.texts:
+        longest, fits = pg.get(c["name"])["txt_maxl"], c["w"] // zi(font_size(c)).advance
+        if c["name"] in HOST_FIELDS[pg.name].split() and longest > fits:
+            out.append("%s %d of %d" % (c["name"], fits, longest))
+    return out
+
+
+def check_captions(pg):
+    """A caption must not repeat the prefix the host sends (">TG TG3100")."""
+    for cap, field in pg.captions:
+        word = pg.get(cap)["txt"].lstrip("> ").upper()
+        if SAMPLES[pg.name].get(field, "").upper().startswith(word):
+            raise SystemExit("%s.%s: caption %r repeats the host text of %s"
+                             % (pg.name, cap, word, field))
+
+
+# ============================================================================
+# PREVIEWS (text drawn from the .zi bitmaps, clipped to the text area)
+# ============================================================================
+SAMPLES = {
+    "MMDVM": {"t0": OWNER_CALL + " 1234567", "t1": "Listening", "t2": "12/25/26 14:32:07",
+              "t30": "445.0000", "t32": "440.0000", "t4": OWNER_CALL, "t5": "1234567",
+              "t31": "Mesa, AZ", "t3": "192.168.100.146", "t20": "42\u00b0C", "t21": "1200 MHz",
+              "t22": "0.42 0.37 0.21", "t23": "32%"},
+    "DStar": {"t0": "D W1AW    /W1AW", "t1": "CQCQCQ", "t2": "via REF030 C", "t3": "-84dBm",
+              "t4": "0.1%", "t200": "USA", "p1": "picture-0246"},
+    "DMR": {"t0": "1 R W1AW", "t9": "R HIRAM", "t1": "TG3100", "t10": "USA NATIONWIDE",
+            "t4": "-87dBm", "t6": "0.4%", "t200": "USA", "p1": "picture-0246",
+            "t2": "2 Listening"},                          # TS2 idle: rain fills the flag area
+    "YSF": {"t0": "N W1AW", "t1": "DG-ID 0", "t2": "at W1AW", "t3": "-80dBm", "t4": "0.2%",
+            "t200": "UNITED STATES", "p1": "picture-0246"},
+    "P25": {"t0": "N W1AW", "t1": "TG10100", "t2": "-88dBm", "t3": "0.8%",
+            "t200": "UNITED STATES", "p1": "picture-0246"},
+    "NXDN": {"t0": "N W1AW", "t1": "TG65000", "t2": "-91dBm", "t3": "1.0%",
+             "t200": "UNITED STATES", "p1": "picture-0246"},
+    "M17": {"t0": "N W1AW", "t1": "ALL", "t2": "-82dBm", "t3": "0.0%",
+            "t200": "UNITED STATES", "p1": "picture-0246"},
+    "POCSAG": {"t0": "RIC: 0244123", "t1": "TEST PAGE 1234 ALLSTAR 42032 CALL K9POP 73"},
+    "Info": {}, "WPSD": {},
+}
+
+
+LIVE_SAMPLE = ["W1AW", "K5ABC", "N0CALL"]      # live calls shown in the previews
+
+
+def sample_text(pg, name):
+    """The sample shown in text area `name`: a host value, a caption, or a split line."""
+    if name in pg.split:
+        host, start, count = pg.split[name]
+        return SAMPLES[pg.name].get(host, "")[start:start + count]
+    return SAMPLES[pg.name].get(name, pg.get(name)["txt"])
+
+
+def draw_text(img, c, txt, pal):
+    """Glyph ink only, blended with the rain already in `img`."""
+    ink = pal[c["color"]]
+    for x, y, level in text_ink(c, txt):
+        if 0 <= x < c["w"] and 0 <= y < c["h"]:             # the panel clips here too
+            at = (c["x"] + x, c["y"] + y)
+            back = img.getpixel(at)
+            img.putpixel(at, tuple((b * (7 - level) + f * level) // 7
+                                   for b, f in zip(back, ink)))
+
+
+def font_report():
+    """The .zi measurements the layout uses, one line per font size."""
+    lines = ["font  cell  advance  caps rows  ink rows (ASCII)  text area h"]
+    ascii_ink = [chr(code) for code in range(0x21, 0x7F)]
+    for size in (LIVE_FONT, 18, 20, 24, 28, 32, 36, 40, 44):
+        font = zi(size)
+        lines.append("%4d  %4d  %7d  %4d-%-4d  %7d-%-8d  %11d"
+                     % ((size, font.height, font.advance) + font.ink_rows("H")
+                        + font.ink_rows(ascii_ink) + (font.height + 2 * PAD,)))
+    return "\n".join(lines) + "\n"
+
+
+def render(pg, windows, tall, pictures, theme="green", sys0=FIELD_H // 2):
+    """One frame as the panel composes it: rain and borders at page load, then a timer
+    tick at another scroll offset, in the tick's order. A border the tick painted over
+    would be missing, and an area it does not cover would show frozen rain."""
+    img = tall.crop((0, 0, SCREEN_W, SCREEN_H))
+    d = ImageDraw.Draw(img)
+    sample, pal = SAMPLES[pg.name], THEMES[theme]
+    for x1, y1, x2, y2, col in pg.borders:
+        d.rectangle([x1, y1, x2, y2], outline=pal[col])
+    for x1, y, x2, col in pg.lines:
+        d.line([x1, y, x2, y], fill=pal[col])
+
+    def rain(x, y, w, h):
+        img.paste(tall.crop((x, sys0 + y, x + w, sys0 + y + h)), (x, y))
+
+    for window in windows:
+        rain(*window)
+    for c in pg.texts:
+        rain(c["x"], c["y"], c["w"], c["h"])
+        txt = sample_text(pg, c["name"])
+        if pg.name == "MMDVM" and c["name"] == "t203":
+            txt = "> " + color_caption(theme)
+        draw_text(img, c, txt, pal)
+    for pname, tname, x, y in pg.flags:
+        if sample.get(tname):
+            img.paste(Image.open(pictures / (sample[pname] + ".png")).convert("RGB"), (x, y))
+        else:
+            rain(x, y, *FLAG_SIZE)
+    w = zi(LIVE_FONT).advance
+    for n, (x, top, bottom) in enumerate(pg.lanes()):
+        head = (top + bottom) // 2 + 24 * n
+        for j, ch in enumerate(reversed(LIVE_SAMPLE[n % len(LIVE_SAMPLE)])):
+            y = head - LIVE_PITCH * j
+            if top <= y <= bottom - LIVE_PITCH:
+                img.paste(pal["bg"], (x, y, x + w, y + LIVE_PITCH))
+                draw_text(img, dict(x=x, y=y, w=w, h=LIVE_PITCH, xcen=0, color=LIVE_COLORS[j],
+                                    font="ShareTechMono%d" % LIVE_FONT), ch, pal)
+    return img
+
+
+def contact_sheet(images):
+    cw, ch, lab = SCREEN_W // 2, SCREEN_H // 2, 18
+    sheet = Image.new("RGB", (cw * 5, (ch + lab) * 2), P["bg"])
+    d = ImageDraw.Draw(sheet)
+    font = ImageFont.truetype(TTF_TEXT, 14)
+    for i, (name, im) in enumerate(images):
+        x, y = (i % 5) * cw, (i // 5) * (ch + lab)
+        sheet.paste(im.resize((cw, ch), Image.LANCZOS), (x, y + lab))
+        d.text((x + 6, y + 2), name, font=font, fill=P["bright"])
+    return sheet
+
+
+# ============================================================================
+# PROJECT
+# ============================================================================
+def write_text(path, text):
+    path.write_bytes(text.encode("utf-8"))
+
+
+def prepare_source():
+    if OUT.exists():
+        if not (OUT / "app.toml").exists():
+            raise SystemExit("%s exists but is not a generated project; not deleting it" % OUT)
+        shutil.rmtree(OUT)
+    shutil.copytree(BASE, OUT)
+
+
+def update_app_toml():
+    path = OUT / "app.toml"
+    app = path.read_text(encoding="utf-8")
+    m = re.search(r"^pictures = \[\n(.*?)^\]", app, re.M | re.S)
+    ids = re.findall(r'"([^"]+)"', m.group(1))
+    if len(ids) != 287:
+        raise SystemExit("base has %d pictures, expected 287: ids are positional" % len(ids))
+    if ids[BLANK_ID] != BLANK_FLAG:
+        raise SystemExit("picture id %d is %s, not the blank flag" % (BLANK_ID, ids[BLANK_ID]))
+    ids += [PIC_287] + PIC_RAINS
+    assert ids[RAIN_ID] == PIC_RAIN
+    block = "pictures = [\n" + "".join('    "%s",\n' % i for i in ids) + "]"
+    write_text(path, app[:m.start()] + block + app[m.end():])
+    pages = re.findall(r'"([^"]+)"', re.search(r"^pages = \[(.*?)^\]", app, re.M | re.S).group(1))
+    if pages != PAGE_ORDER:
+        raise SystemExit("unexpected page order in base app.toml: %s" % pages)
+    return re.findall(r'"([^"]+)"', re.search(r"^fonts = \[(.*?)^\]", app, re.M | re.S).group(1))
+
+
+def update_program():
+    """Declare the theme variables, starting with green, after the base `int` line."""
+    path = OUT / "program.nx"
+    src = path.read_bytes().decode("utf-8").replace("\r\n", "\n")
+    ints = ["thm=0"] + ["%s=%d" % (var, rgb565(P[key])) for key, var in COLOR_VARS.items()]
+    # live calls: pool position, seconds, and the minutes left for each recent call
+    live = ["lq=0", "agSec=0"] + ["ag%d=0" % i for i in range(RECENT_SLOTS)]
+    added = "int %s\nint %s\n" % (",".join(ints), ",".join(live))
+    src, count = re.subn(r"^int .*\n", lambda m: m.group(0) + added, src, count=1, flags=re.M)
+    if count != 1:
+        raise SystemExit("program.nx has no int line")
+    write_text(path, src)
+
+
+def check_themes():
+    """Every theme has every colour and the same background (the pages' own is fixed)."""
+    for name, pal in THEMES.items():
+        if set(pal) != set(PALETTE) or len(pal["ramp"]) != len(PALETTE["ramp"]):
+            raise SystemExit("theme %s: incomplete palette" % name)
+        if pal["bg"] != PALETTE["bg"]:
+            raise SystemExit("theme %s: the background must be the same in all themes" % name)
+
+
+def check_live():
+    """The live calls fit the rain's 8x12 cells, their tables and their EEPROM places."""
+    font = zi(LIVE_FONT)
+    if font.advance > 8 or font.ink_rows("ABCDEFGHIJKLMNOPRSTUVWXYZ0123456789")[1] >= LIVE_PITCH:
+        raise SystemExit("font %d does not fit the rain's cells" % LIVE_FONT)
+    if (len(LIVE_COLORS) != CALL_MAX or CALL_MAX + 1 > LOCAL_BYTES
+            or LOCAL_ADDR + LOCAL_SLOTS * LOCAL_BYTES > LOCAL_MARK_ADDR):
+        raise SystemExit("live calls: the settings do not match each other")
+
+
+def main():
+    check_themes()
+    check_live()
+    pages = build_pages()
+    room = next(c["w"] for c in pages[0].texts if c["name"] == "t203")
+    if text_w(pages[0].get("t203")["txt_maxl"], 24) > room:
+        raise SystemExit("a colour name does not fit the colour button")
+    prepare_source()
+    fonts = update_app_toml()
+    update_program()
+    pictures = OUT / "pictures"
+
+    talls = {name: make_rain_picture(pal) for name, pal in THEMES.items()}
+    for pic, image in zip(PIC_RAINS, talls.values()):
+        image.save(pictures / (pic + ".png"))
+    tall = talls["green"]
+    Image.new("RGB", FLAG_SIZE, P["bg"]).save(pictures / (PIC_287 + ".png"))
+
+    PREVIEWS.mkdir(exist_ok=True)
+    report = font_report()
+    write_text(PREVIEWS / "font-metrics.txt", report)
+    print(report)
+    images = []
+    for pg in pages:
+        toml_path = OUT / "pages" / (pg.name + ".page.toml")
+        nx_path = OUT / "pages" / (pg.name + ".nx")
+        base_toml = toml_path.read_text(encoding="utf-8")
+        windows = pg.windows()
+        nx = page_nx(pg, nx_path.read_bytes().decode("utf-8"), windows, fonts)
+        check_page(pg, base_toml, nx)
+        write_text(toml_path, page_toml(pg))
+        write_text(nx_path, nx)
+
+        img = render(pg, windows, tall, pictures)
+        img.save(PREVIEWS / (pg.name + ".png"))
+        images.append((pg.name, img))
+        print("%-7s %3d components, per tick: %3d rain copies + %2d texts, live lanes at x=%s%s"
+              % (pg.name, len(pg.comps) + len(pg.hotspots),
+                 len(windows) + len(pg.texts) + len(pg.flags), len(pg.texts),
+                 [lane[0] for lane in pg.lanes()],
+                 "; cut at maximum length: " + ", ".join(clipped_fields(pg))
+                 if clipped_fields(pg) else ""))
+    contact_sheet(images).save(PREVIEWS / "all-pages.png")
+    windows = pages[0].windows()
+    contact_sheet([(name.upper(), render(pages[0], windows, talls[name], pictures, name))
+                   for name in THEMES]).save(PREVIEWS / "MMDVM-colors.png")
+    print("wrote %s and %s" % (OUT, PREVIEWS))
+
+
+if __name__ == "__main__":
+    main()

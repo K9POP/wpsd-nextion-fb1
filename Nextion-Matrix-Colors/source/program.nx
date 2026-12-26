@@ -1,0 +1,8 @@
+int sys0=0,sys1=0,sys2=0
+int thm=0,thBright=2024,thMid=1122,thDim=448,thLabel=1606,thFocal=24560,thSoft=1766
+int lq=0,agSec=0,ag0=0,ag1=0,ag2=0,ag3=0,ag4=0,ag5=0,ag6=0,ag7=0,ag8=0,ag9=0,ag10=0,ag11=0
+baud=9600
+dim=100
+recmod=0
+printh 00 00 00 ff ff ff 88 ff ff ff
+page 9
