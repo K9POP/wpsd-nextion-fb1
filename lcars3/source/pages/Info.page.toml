@@ -19,19 +19,20 @@ pic = "picture-0294"
 [[component]]
 name = "b0"
 type = "button"
-x = 356
+x = 358
 y = 288
-w = 122
+w = 120
 h = 30
 sta = 2
 pic = "picture-0005"
 txt = ""
+pic2 = "picture-0300"
 
 [[component]]
 name = "t200"
 type = "text"
-x = 6
-y = 256
+x = 24
+y = 296
 w = 10
 h = 10
 font = "font-00"

@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""LCARS retheme v2 - plates + layout for all ten WPSD Nextion pages.
+"""lcars3 (LCARS 2 body + LCARS 1 top bar) - plates + layout for all ten WPSD pages.
 
-Usage:  python3 lcars_plate_v2.py
-Writes (under this folder; v1 in ./v1 is never touched):
+Usage:  python3 lcars_plate_v2_bar.py      (then apply_v2bar.py; see notes_v3.md)
+Reads the fonts (FONTS) and the base project src35 (read only).  Writes, under this folder:
   out-lcars-v2/plate-<Page>.png       480x320 background plate per page
   out-lcars-v2/preview-<Page>.png     plate + sample host text (samples live ONLY here)
+  out-lcars-v2/preview-<Page>-pressed.png  the same with one button held down
   out-lcars-v2/blank-<Page>.png       blank-text test: frame only, no text at all
   out-lcars-v2/preview-all.png, blank-all.png   contact sheets
   out-lcars-v2/lcarspic-*.png / lcarsbtn-*.png  logo / button pictures (plate crops)
-  lcars_layout_v2.json                same schema as fb1/fb_all_layout.json
+  out-lcars-v2/lcarsbtn-*-pressed.png pressed button faces (pic2)
+  ...-medium.png, ...-large.png       the same files for the bigger text size tiers
+  lcars_layout_v2.json                layout read by apply_v2bar.py
+out-lcars-v2/ is scratch output (git-ignored); the images worth keeping are copied
+to ../previews.
 
-What changed from v1 (see notes_v2.md), driven by addendum.md:
+What the v2 body changed from v1:
   * Two-panel Okuda composition: an upper panel closed by a bottom-left elbow
     and a lower panel opened by a top-left elbow, facing across a 6 px split.
     The rail starts with an exposed rounded terminal and every bar ends in one.
@@ -28,6 +33,7 @@ What changed from v1 (see notes_v2.md), driven by addendum.md:
 """
 import json
 import os
+import tomllib
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -36,8 +42,7 @@ OUT_REL = "out-lcars-v2"
 OUT = os.path.join(HERE, OUT_REL)
 LAYOUT_JSON = os.path.join(HERE, "lcars_layout_v2.json")
 FONTS = os.path.expanduser("~/builds/themes/fonts")
-SRC_PICS = os.path.expanduser("~/downloads/nextion/m17-official/src35/pictures")
-INVENTORY = os.path.expanduser("~/builds/themes/fb1/inventory_all.json")
+SRC = os.path.expanduser("~/downloads/nextion/m17-official/src35")   # base project, read only
 W, H, S = 480, 320, 3          # canvas, supersample factor
 
 
@@ -81,7 +86,8 @@ BLACK = P["black"]
 #   blue-bell / melrose  signal captions (RSSI / BER)
 #   hopbush  TX caption
 #   neon-carrot  WARNING only (RESTART)     chestnut-rose  CRITICAL only (POWER)
-#   pale-canary  primary values on black (callsigns, RIC)
+#   pale-canary  primary values on black (callsigns, RIC); also LIT, a button held down
+LIT = "pale-canary"
 MODE_ORDER = ["DMR", "DStar", "YSF", "P25", "NXDN", "POCSAG", "M17"]
 MODE_COL = {"DMR": "danub", "DStar": "blue-bell", "YSF": "pale-canary", "P25": "anakiwa",
             "NXDN": "melrose", "POCSAG": "hopbush", "M17": "lilac"}
@@ -114,9 +120,16 @@ def s(v):
 
 
 # ----------------------------------------------------------------- fonts ----
-FONTMAP = {"font-00": ("Jost", 16), "font-01": ("Jost", 24), "font-02": ("Jost", 32),
-           "font-03": ("Jost", 40), "font-04": ("RM", 16), "font-05": ("RM", 24),
-           "font-06": ("RM", 32), "font-07": ("RM", 40)}
+# Panel fonts by height, smallest first: 00-07 are in src35, 08-23 in extra-fonts/.
+HEIGHTS = range(16, 61, 4)
+LADDER = {"Jost": ["font-%02d" % i for i in (0, 8, 1, 9, 2, 10, 3, 11, 12, 13, 14, 15)],
+          "RM": ["font-%02d" % i for i in (4, 16, 5, 17, 6, 18, 7, 19, 20, 21, 22, 23)]}
+FONTMAP = {fid: (face, px) for face, fids in LADDER.items() for fid, px in zip(fids, HEIGHTS)}
+
+# Text size tiers of the SIZE button.  The layout is written in the small tier; medium and
+# large are up to one and two ladder steps (4 px each) bigger, see fit_tiers().
+TIERS = ["small", "medium", "large"]
+SUFFIX = ["", "-medium", "-large"]      # of the per-tier plate / button / preview files
 _fc, _pf = {}, {}
 
 
@@ -147,6 +160,8 @@ def pfont(fid):
 # ----------------------------------------------------------------- plate ----
 class Plate:
     NO_TEXT = False             # blank-text test switch
+    PRESSED = False             # draw the button blocks in their pressed (LIT) colour
+    TIER = 0                    # text size tier being drawn (index into TIERS)
 
     def __init__(self, page):
         self.page = page
@@ -204,10 +219,9 @@ class Plate:
             org = (s(cx), s(cy) - rr)
         self._paint(m, org, col)
 
-    def text(self, x, y, txt, px, col, ax="l", ay="mid", weight="SemiBold", cond=0.86,
-             track=0.0, within=None):
-        if Plate.NO_TEXT:
-            return
+    @staticmethod
+    def _set(x, y, txt, px, ax, ay, weight, cond, track):
+        """Typeset one line: (mask, paste x, paste y, ink box in px), None if no ink."""
         f = art_font(px, weight)
         asc, desc = f.getmetrics()
         pad = s(2)
@@ -221,7 +235,7 @@ class Plate:
             xx += cw + s(track)
         bb = m.getbbox()
         if not bb:
-            return
+            return None
         m = m.crop((bb[0], 0, bb[2], m.height))
         if cond != 1:
             m = m.resize((max(1, int(round(m.width * cond))), m.height), Image.LANCZOS)
@@ -230,8 +244,28 @@ class Plate:
         base = pad + asc
         oy = s(y) - (base - cap // 2 if ay == "mid" else base)
         ox = {"l": s(x), "r": s(x) - m.width, "m": s(x) - m.width // 2}[ax]
+        return m, ox, oy, (ox / S, (oy + bb[1]) / S, (ox + m.width) / S, (oy + bb[3]) / S)
+
+    def text(self, x, y, txt, px, col, ax="l", ay="mid", weight="SemiBold", cond=0.86,
+             track=0.0, within=None, grow=False):
+        """Baked text.  grow: in medium / large use the biggest size, up to 20 / 40 % more,
+        that keeps 3 px clear of `within`; it stays at `px` if nothing bigger fits."""
+        if Plate.NO_TEXT:
+            return
+        style = (ax, ay, weight, cond, track)
+        if grow and Plate.TIER:
+            wx, wy, ww, wh = within
+            for bigger in range(int(round(px * (1 + 0.2 * Plate.TIER))), px, -1):
+                put = self._set(x, y, txt, bigger, *style)
+                if put and (put[3][0] >= wx + 3 and put[3][1] >= wy + 3
+                            and put[3][2] <= wx + ww - 3 and put[3][3] <= wy + wh - 3):
+                    px = bigger
+                    break
+        put = self._set(x, y, txt, px, *style)
+        if not put:
+            return
+        m, ox, oy, ink = put
         self.im.paste(Image.new("RGB", m.size, rgb(col)), (ox, oy), m)
-        ink = (ox / S, (oy + bb[1]) / S, (ox + m.width) / S, (oy + bb[3]) / S)
         if ink[0] < 0 or ink[1] < 0 or ink[2] > W or ink[3] > H:
             self.probs.append(f"{self.page}: text '{txt}' off-canvas {ink}")
         if within:
@@ -240,23 +274,29 @@ class Plate:
                 self.probs.append(f"{self.page}: text '{txt}' overflows {within} "
                                   f"(ink {tuple(round(v, 1) for v in ink)})")
 
-    def label(self, rect, txt, px=12, pad=4, col=BLACK, ay="base", rcap=0, cond=0.86):
+    def label(self, rect, txt, px=12, pad=4, col=BLACK, ay="base", rcap=0, cond=0.86,
+              grow=True):
         """LCARS block label: black, right-aligned, bottom edge of the block."""
         x, y, w, h = rect
         right = x + w - pad - rcap
         yy = y + h - pad if ay == "base" else y + h / 2
-        self.text(right, yy, txt, px, col, ax="r", ay=ay, within=rect, cond=cond)
+        self.text(right, yy, txt, px, col, ax="r", ay=ay, within=rect, cond=cond, grow=grow)
 
-    def dev_caption(self, box, txt, col=BLACK):
-        """Static caption drawn like a device caption (Jost 16 regular, right-aligned)."""
+    def dev_caption(self, box, txt, like, col=BLACK):
+        """Static caption drawn like a device caption (Jost regular, right-aligned), in the
+        size that text component `like` has in this tier."""
         x, y, w, h = box
-        if pfont("font-00").getlength(txt) > w - 2:
+        fid = like["fonts"][Plate.TIER]
+        if pfont(fid).getlength(txt) > w - 2:
             self.probs.append(f"{self.page}: static caption '{txt}' too wide for {w}px")
-        self.text(x + w, y + h / 2, txt, 16, col, ax="r", weight=None, cond=1,
+        self.text(x + w, y + h / 2, txt, FONTMAP[fid][1], col, ax="r", weight=None, cond=1,
                   within=(x - 2, y, w + 2, h))
 
+    def image(self):
+        return self.im.resize((W, H), Image.BOX)    # BOX keeps flat areas exactly flat
+
     def save(self, path):
-        im = self.im.resize((W, H), Image.BOX)    # BOX keeps flat areas exactly flat
+        im = self.image()
         im.save(path)
         return im
 
@@ -306,20 +346,20 @@ def terminal(pl, x, y, h, col):
 
 def lead_title(pl, rect, title, px=20):
     x, y, w, h = rect
-    pl.text(x + w - 6, y + h / 2, title, px, BLACK, ax="r", within=rect)
+    pl.text(x + w - 6, y + h / 2, title, px, BLACK, ax="r", within=rect, grow=True)
 
 
-def segbar(pl, x0, x1, y, h, segs, px=13):
+def segbar(pl, x0, x1, y, h, segs, px=13, grow=True):
     """Squared segments with 4 px gaps; the last one is a rounded terminal."""
     fixed = sum(w for w, _, _ in segs if w) + GAP * (len(segs) - 1)
-    grow = max(0, (x1 - x0) - fixed)
+    rest = max(0, (x1 - x0) - fixed)
     rects, x = [], x0
     for i, (w, col, lab) in enumerate(segs):
-        w = w or grow
+        w = w or rest
         r = h / 2 if i == len(segs) - 1 else 0
         pl.block(x, y, w, h, col, tr=r, br=r)
         if lab:
-            pl.label((x, y, w, h), lab, px=px, rcap=r * 0.6)
+            pl.label((x, y, w, h), lab, px=px, rcap=r * 0.6, grow=grow)
         rects.append((x, y, w, h))
         x += w + GAP
     return rects
@@ -329,39 +369,43 @@ def header(pl, title, desc, seg_col, arm_bottom, seg1_w=172, lead_col="orange"):
     """v1-style top bar: elbow + black title segment + gold segment + capsule cap."""
     elbow_tl(pl, TOP, arm_bottom, TOP_BAR, LEAD_END, P[lead_col], R=22, fr=FR)
     pl.text(LEAD_END - 9, TOP + TOP_BAR / 2, title, 22, BLACK, ax="r",
-            within=(RAIL_R, TOP, LEAD_END - RAIL_R, TOP_BAR))
+            within=(RAIL_R, TOP, LEAD_END - RAIL_R, TOP_BAR), grow=True)
     return segbar(pl, LEAD_END + GAP, CR, TOP, TOP_BAR,
                   [(seg1_w, P[seg_col], desc), (60, P["peach"], None), (None, P["tan"], None)])
 
 
 def mode_strip(pl, x0, y, h, px=13):
-    """The 7 modes as the segments of an elbow bar (lead ends at x0-4)."""
+    """The 7 modes as the segments of an elbow bar (lead ends at x0-4).  The labels keep
+    one size in every tier: POCSAG already fills its segment."""
     n = len(MODE_ORDER)
     w = (CR - x0 - GAP * (n - 1)) // n
     segs = [(w, P[MODE_COL[k]], TITLE[k]) for k in MODE_ORDER]
     segs[-1] = (None, segs[-1][1], segs[-1][2])
-    segbar(pl, x0, CR, y, h, segs, px=px)
+    segbar(pl, x0, CR, y, h, segs, px=px, grow=False)
 
 
 def cap_window(pl, x, y, h, seg_w, win_w, col, open_side="top", strip=6, cap_font="font-00"):
     """Inset cutout: caption segment (full bar height) whose colour continues as a
     thin strip along the far side of a black window cut into the bar; a small
     concave fillet joins segment and strip.  The readout box sits in the window,
-    so the metric is part of the frame.  Returns (caption_box, value_box, next_x)."""
+    so the metric is part of the frame.  Returns (caption_box, value_box, next_x).
+
+    The value box reaches into the field for the bigger tiers: 4 px above the bar
+    (use ycen=2, bottom) or 2 px below it (use ycen=0, top)."""
     pl.block(x, y, seg_w, h, col)
     wx = x + seg_w
     if open_side == "top":           # field above: strip at the bottom
         sy = y + h - strip
         pl.block(wx, sy, win_w, strip, col)
         pl.fillet(wx, sy, 4, col, "bl")
-        vy = y
+        vy, vh = y - 4, h - strip + 4
     else:                            # field below: strip on top
         pl.block(wx, y, win_w, strip, col)
         pl.fillet(wx, y + strip, 4, col, "tl")
-        vy = y + strip
-    ch = 22 if cap_font == "font-00" else 24
-    cap_box = (x + 2, y + (h - ch) // 2, seg_w - 6, ch)
-    val_box = (wx + 4, vy, win_w - 6, h - strip)
+        vy, vh = y + strip, h - strip + 2
+    ch = 24 if cap_font == "font-00" else 28
+    cap_box = (x + 1, y + (h - ch) // 2, seg_w - 5, ch)
+    val_box = (wx + 4, vy, win_w - 4, vh)
     return cap_box, val_box, wx + win_w + GAP
 
 
@@ -392,6 +436,106 @@ def pic_name(page, comp):
     return f"{OUT_REL}/lcarspic-{page}-{comp}.png"
 
 
+def btn_col(col):
+    """Colour of a button block: its own, or LIT while the pressed faces are drawn."""
+    return P[LIT if Plate.PRESSED else col]
+
+
+def BTN(page, comp, rect, note, **extra):
+    """Button component.  faces: per tier, pic = crop of the plate and pic2 = the same
+    button lit up."""
+    x, y, w, h = rect
+    png = f"{OUT_REL}/lcarsbtn-{page}-{comp}"
+    return dict(type="button", x=x, y=y, w=w, h=h,
+                faces=[[f"{png}{sfx}.png", f"{png}{sfx}-pressed.png"] for sfx in SUFFIX],
+                note=note, **extra)
+
+
+BTN_PX = (17, 19, 21)           # button captions per tier: RESTART fills its pill at 21
+PILL_CAP, PILL_SLIT = 11, 2
+
+
+def pill(pl, rect, col, word):
+    """A button you press: a free-standing capsule, its left cap split off by a thin slit,
+    the caption centred in the body.  Nothing in the frame has this shape."""
+    x, y, w, h = rect
+    bx, bw = x + PILL_CAP + PILL_SLIT, w - PILL_CAP - PILL_SLIT
+    pl.block(x, y, PILL_CAP, h, btn_col(col), tl=h / 2, bl=h / 2)
+    pl.block(bx, y, bw, h, btn_col(col), tr=h / 2, br=h / 2)
+    pl.text(bx + bw / 2, y + h / 2, word, BTN_PX[Plate.TIER], BLACK, ax="m",
+            within=(bx + 3, y, bw - 6, h))
+
+
+def plates(page):
+    """Plate files of a page, one per tier.  The boot splash has only one."""
+    return [f"{OUT_REL}/plate-{page}{sfx}.png" for sfx in (SUFFIX if page != "WPSD" else [""])]
+
+
+# ------------------------------------------------------------ size tiers ----
+# Keys of a text component that only matter here (not written to the layout):
+#   grp    components that must stay in step (rows of a column, captions of a bar)
+#   tall   px the font cell may be taller than the box: capitals and digits leave the
+#          bottom of their cell empty, so nothing visible is cut
+#   slack  px a string may be wider than the box
+#   alt    shorter caption for medium and large
+TIER_KEYS = {"hidden", "grp", "tall", "slack", "alt"}
+
+
+def _fits(c, fid, txt):
+    f, px = pfont(fid), FONTMAP[fid][1]
+    if c.get("isbr"):
+        return len(wrap(f, txt, c["w"])) * px <= c["h"]
+    return px <= c["h"] + c.get("tall", 0) and f.getlength(txt) <= c["w"] + c.get("slack", 0)
+
+
+def _steps(c, fonts, texts):
+    """The most ladder steps, out of `fonts`, at which every string fits."""
+    return next((i for i in range(len(fonts) - 1, 0, -1)
+                 if all(_fits(c, fonts[i], t) for t in texts)), 0)
+
+
+def fit_tiers(comps, sample, worst):
+    """Give every visible text component `fonts` (and `txts` if its caption is shortened),
+    one entry per tier.  Positions cannot change at runtime, so the box is the limit: a tier
+    takes its full step if the longest expected string fits, else a smaller one.  If the
+    longest string allows no growth at all, the typical one decides and the panel cuts the
+    long one at the right."""
+    steps, groups = {}, {}
+    for name, c in comps.items():
+        if c["type"] != "text" or c.get("hidden"):
+            continue
+        if c.get("txt"):
+            usual = longest = [c.get("alt", c["txt"])]
+        else:
+            usual = [sample.get(name, "")]
+            longest = usual + ([worst[name]] if name in worst else [])
+        ladder = LADDER[FONTMAP[c["font"]][0]]
+        at = ladder.index(c["font"])
+        c["fonts"] = ladder[at:at + len(TIERS)]
+        steps[name] = [_steps(c, c["fonts"][:t + 1], longest) or _steps(c, c["fonts"][:t + 1], usual)
+                       for t in range(len(TIERS))]
+        groups.setdefault(c.get("grp", name), []).append(name)
+        if "alt" in c:
+            c["txts"] = [c["txt"]] + [c["alt"]] * (len(TIERS) - 1)
+    for names in groups.values():
+        low = [min(steps[n][t] for n in names) for t in range(len(TIERS))]
+        for n in names:
+            comps[n]["fonts"] = [comps[n]["fonts"][i] for i in low]
+
+
+def at_tier(comps, tier):
+    """The components as they are on the panel in `tier`."""
+    out = {}
+    for name, c in comps.items():
+        c = dict(c)
+        if "fonts" in c:
+            c["font"] = c["fonts"][tier]
+        if "txts" in c:
+            c["txt"] = c["txts"][tier]
+        out[name] = c
+    return out
+
+
 # ================================================================== pages ==
 # Each builder returns (Plate, components, extra_json, sample, worst)
 
@@ -409,21 +553,23 @@ def page_mmdvm():
     pl = Plate("MMDVM")
     comps = {}
     # v1-style top bar with date+time in the gold segment
-    segs = header(pl, "MMDVM", None, "gold", 100, seg1_w=176)
+    segs = header(pl, "MMDVM", None, "gold", 72, seg1_w=176)
     sx, sy, sw, sh = segs[0]
-    comps["t2"] = C(sx + 4, sy + 3, sw - 10, sh - 6, "font-00", "black", "gold", xcen=2,
+    comps["t2"] = C(sx, sy + 3, sw - 6, sh - 6, "font-00", "black", "gold", xcen=2,
                     txt_maxl=20, note="date+time '%x %X' live in the header segment")
     # upper panel: identity + status; RF readouts in the closing elbow bar
-    comps["t0"] = C(CX, 32, CR - CX, 38, "font-02", "pale-canary", "black", txt_maxl=30,
+    comps["t0"] = C(CX, 31, CR - CX, 40, "font-02", "pale-canary", "black", txt_maxl=30,
                     note="owner call + ID")
-    comps["t1"] = C(CX, 72, 230, 28, "font-01", "tanoi", "black", txt_maxl=35, note="status")
+    comps["t1"] = C(CX, 71, 230, 31, "font-01", "tanoi", "black", txt_maxl=35, note="status")
     elbow_bl(pl, 76, 106, 136, 60, P["tanoi"])
     cb, vb, x = cap_window(pl, 64, 106, 30, 40, 142, P["anakiwa"], cap_font="font-01")
-    comps["t201"] = CAP(cb, "RX", "anakiwa", fnt="font-01", txt_maxl=3)
-    comps["t30"] = C(*vb, "font-05", "text", "black", txt_maxl=15, note="RX frequency")
+    comps["t201"] = CAP(cb, "RX", "anakiwa", fnt="font-01", txt_maxl=3, grp="rxtx")
+    comps["t30"] = C(*vb, "font-05", "text", "black", txt_maxl=15, ycen=2, grp="freq",
+                     note="RX frequency")
     cb, vb, x = cap_window(pl, x, 106, 30, 40, 142, P["hopbush"], cap_font="font-01")
-    comps["t200"] = CAP(cb, "TX", "hopbush", fnt="font-01", txt_maxl=3)
-    comps["t32"] = C(*vb, "font-05", "text", "black", txt_maxl=15, note="TX frequency")
+    comps["t200"] = CAP(cb, "TX", "hopbush", fnt="font-01", txt_maxl=3, grp="rxtx")
+    comps["t32"] = C(*vb, "font-05", "text", "black", txt_maxl=15, ycen=2, grp="freq",
+                     note="TX frequency")
     terminal(pl, x, 106, 30, P["blue-bell"])
     # lower panel: the opening elbow bar IS the mode strip; station rows on rail tabs
     elbow_tl(pl, 142, 170, 20, 56, P["lilac"], fr=8)
@@ -437,43 +583,52 @@ def page_mmdvm():
             ("IP", "t3", "text", dict(txt_maxl=35))]
     for i, (y, (cap, fld, col, ex)) in enumerate(zip(rows, left)):
         tab(pl, y, 22, "tanoi" if i % 2 == 0 else "golden-tanoi")
-        pl.dev_caption((6, y + 2, 100, 18), cap)
-        comps[fld] = C(VX, y, 172, 22, "font-00", col, "black", **ex)
+        # the IP address needs more room than the others in large
+        comps[fld] = C(VX, y - 1, 184 if fld == "t3" else 172, 24, "font-00", col, "black",
+                       grp="left", **ex)
     right = [(None, "t20", dict(txt_maxl=20)),
              ("CPU", "t21", dict(new=True, txt_maxl=20, note="CPU clock (NextionDriver); NOT in src35")),
              ("LOAD", "t22", dict(new=True, txt_maxl=20, note="load average (NextionDriver); NOT in src35")),
              ("DISK", "t23", dict(new=True, txt_maxl=20, note="disk free (NextionDriver); NOT in src35"))]
     for y, (cap, fld, ex) in zip(rows, right):
+        if not cap:
+            comps["t202"] = C(292, y - 1, 54, 24, "font-00", "lilac", "black", xcen=2,
+                              txt="TEMP", txt_maxl=9, grp="right", note="CPU temperature caption")
+        # up to the screen edge: the load averages are the widest value.  In medium / large
+        # they may lose a pixel or two there.
+        comps[fld] = C(350, y - 1, W - 350, 24, "font-00", "text", "black", grp="right",
+                       slack=4 if fld == "t22" else 0, **ex)
+    # the baked captions follow the size the values beside them get
+    fit_tiers(comps, MMDVM_SAMPLE, MMDVM_WORST)
+    for y, (cap, fld, _, _) in zip(rows, left):
+        pl.dev_caption((6, y - 1, 100, 24), cap, comps[fld])
+    for y, (cap, fld, _) in zip(rows, right):
         if cap:
-            pl.dev_caption((296, y + 2, 50, 18), cap, col=P["lilac"])
-        else:
-            comps["t202"] = C(296, y + 2, 50, 18, "font-00", "lilac", "black", xcen=2,
-                              txt="TEMP", txt_maxl=9, note="CPU temperature caption")
-        comps[fld] = C(350, y, CR - 350, 22, "font-00", "text", "black", **ex)
-    # bottom elbow = control bar; buttons are labelled blocks (crops of the plate)
-    elbow_bl(pl, 278, 288, 318, 144, P["lilac"])
-    pl.label((RAIL_X, 288, 142, 30), "CONTROL", px=14, ay="mid", pad=8)
-    btns = [("b0", (148, 288, 100, 30), "chestnut-rose", "POWER", "picture-0002",
+            pl.dev_caption((280, y - 1, 66, 24), cap, comps[fld], col=P["lilac"])
+    # bottom row: the rail ends in a short elbow, then four free-standing buttons.  SIZE is
+    # beside INFO because POWER and RESTART act as soon as they are touched.
+    elbow_bl(pl, 278, 288, 318, 60, P["lilac"])
+    btns = [("b0", "chestnut-rose", "POWER", "picture-0002",
              "on b0: poweroff frame (critical colour)"),
-            ("b1", (252, 288, 100, 30), "neon-carrot", "RESTART", "picture-0003",
+            ("b1", "neon-carrot", "RESTART", "picture-0003",
              "on b1: reboot frame (warning colour)"),
-            ("b2", (356, 288, CR - 356, 30), "blue-bell", "INFO", "picture-0004",
-             "on b2: page Info")]
-    rp = {"picture-0000": f"{OUT_REL}/plate-MMDVM.png"}
-    for b, (x, y, w, h), col, word, pid, note in btns:
-        r = h / 2 if b == "b2" else 0
-        pl.block(x, y, w, h, P[col], tr=r, br=r)
-        pl.label((x, y, w, h), word, px=17, pad=8, ay="mid", rcap=r * 0.5)
-        png = f"{OUT_REL}/lcarsbtn-MMDVM-{b}.png"
-        comps[b] = dict(type="button", x=x, y=y, w=w, h=h, pic_png=png, replaces=pid,
-                        note=note + "; pic & pic2 = this block (crop of plate)")
-        rp[pid] = png
+            ("b2", "blue-bell", "INFO", "picture-0004", "on b2: page Info"),
+            ("b3", "anakiwa", "SIZE", None,
+             "on b3.up: next text size; NOT in src35 - add")]
+    rp = {"picture-0000": plates("MMDVM")[0]}
+    for i, (b, col, word, pid, note) in enumerate(btns):
+        x = 66 + i * 104
+        rect = (x, 288, 98 if i < 3 else CR - x, 30)
+        pill(pl, rect, col, word)
+        comps[b] = BTN("MMDVM", b, rect, note, **(dict(replaces=pid) if pid else dict(new=True)))
+        if pid:
+            rp[pid] = comps[b]["faces"][0][0]
     for i, n in enumerate(("t203", "t204", "t205")):
         comps[n] = HIDDEN(6 + i * 12, 282, "lilac", txt="",
                           note="caption superseded by the labelled button - hidden in the elbow arm")
     comps["p0"] = PIC(0, 0, W, H, pic_png=f"{OUT_REL}/plate-MMDVM.png", replaces="picture-0000",
                       note="p0 IS the full-page plate")
-    extra = {"bg": False, "plate": f"{OUT_REL}/plate-MMDVM.png", "replace_pictures": rp}
+    extra = {"bg": False, "plates": plates("MMDVM"), "replace_pictures": rp}
     return pl, comps, extra, dict(MMDVM_SAMPLE), dict(MMDVM_WORST)
 
 
@@ -510,11 +665,13 @@ ROW0, PITCH = 158, 40
 def signal_bar(pl, comps, y, rssi, ber, rssi_col, term_col):
     """Closing-bar readouts: RSSI + BER windows cut into the bar, then a terminal."""
     cb, vb, x = cap_window(pl, 128, y, 30, 52, 112, P[rssi_col])
-    comps[rssi[0]] = CAP(cb, "RSSI", rssi_col, txt_maxl=5)
-    comps[rssi[1]] = C(*vb, "font-05", "text", "black", txt_maxl=10)
+    comps[rssi[0]] = CAP(cb, "RSSI", rssi_col, txt_maxl=5, grp="sigcap")
+    # slack: below -99 dBm the last letter of the unit is cut in medium / large
+    comps[rssi[1]] = C(*vb, "font-05", "text", "black", txt_maxl=10, ycen=2, grp="sigval",
+                       slack=12)
     cb, vb, x = cap_window(pl, x, y, 30, 44, 92, P["melrose"])
-    comps[ber[0]] = CAP(cb, "BER", "melrose", txt_maxl=4)
-    comps[ber[1]] = C(*vb, "font-05", "text", "black", txt_maxl=10)
+    comps[ber[0]] = CAP(cb, "BER", "melrose", txt_maxl=4, grp="sigcap")
+    comps[ber[1]] = C(*vb, "font-05", "text", "black", txt_maxl=10, ycen=2, grp="sigval")
     return terminal(pl, x, y, 30, P[term_col])
 
 
@@ -538,12 +695,12 @@ def page_voice(key):
     pl = Plate(key)
     comps = {}
     # v1-style top bar
-    header(pl, TITLE[key], DESC[key], MODE_COL[key], 92)
-    pl.label((RAIL_X, TOP + TOP_BAR, RW, 92 - TOP - TOP_BAR), src_cap, px=14)
+    header(pl, TITLE[key], DESC[key], MODE_COL[key], 72)
+    pl.label((RAIL_X, TOP + TOP_BAR, RW, 72 - TOP - TOP_BAR), src_cap, px=14)
     # upper panel: caller; signal readouts tucked into its closing elbow bar
     comps["p1"] = PIC(CX, 36, 72, 50, flag=True,
                       note="flag (FLAGCODE timer); blank = picture-0019 (black)")
-    comps["t0"] = C(130, 32, CR - 130, 36, "font-06", "pale-canary", "black", txt_maxl=35)
+    comps["t0"] = C(130, 30, CR - 130, 40, "font-06", "pale-canary", "black", txt_maxl=35)
     comps["t200"] = C(130, 70, CR - 130, 20, "font-00", "anakiwa", "black", txt_maxl=30)
     elbow_bl(pl, 76, 94, 124, 124, P["tanoi"])
     lead_title(pl, (RAIL_R, 94, 124 - RAIL_R, 30), TITLE[key])
@@ -554,12 +711,14 @@ def page_voice(key):
     for i, (cname, ctxt, fld) in enumerate(rows):
         y = ROW0 + i * PITCH
         tab(pl, y, 36, tab_cols[i])
-        box = (6, y + 7, 100, 22)
         if cname:
-            comps[cname] = CAP(box, ctxt, tab_cols[i], txt_maxl=6)
-        else:
-            pl.dev_caption(box, ctxt)
-        comps[fld] = C(VX, y, CR - VX, 36, "font-06", "text", "black", txt_maxl=20)
+            comps[cname] = CAP((6, y + 4, 100, 28), ctxt, tab_cols[i], txt_maxl=6, grp="rowcap")
+        comps[fld] = C(VX, y - 2, CR - VX, 40, "font-06", "text", "black", txt_maxl=20,
+                       grp="rowval")
+    fit_tiers(comps, VOICE_SAMPLE[key], VOICE_WORST[key])
+    for i, (cname, ctxt, _) in enumerate(rows):
+        if not cname:                  # baked caption: same size as the component above it
+            pl.dev_caption((6, ROW0 + i * PITCH + 4, 100, 28), ctxt, comps[rows[0][0]])
     last = ROW0 + len(rows) * PITCH - (PITCH - 36)
     if 246 - (last + GAP) >= 8:
         rail(pl, last + GAP, 246, P["blue-bell"])
@@ -568,7 +727,7 @@ def page_voice(key):
     lc = LOGO_COMP[key]
     comps[lc] = PIC(*cap, pic_png=pic_name(key, lc), replaces=ORIG_LOGO[key],
                     note="mode logo -> identity terminal of the bottom bar (crop of plate)")
-    extra = {"bg": True, "plate": f"{OUT_REL}/plate-{key}.png", "keep": ["FLAGCODE"],
+    extra = {"bg": True, "plates": plates(key), "keep": ["FLAGCODE"],
              "replace_pictures": {ORIG_LOGO[key]: pic_name(key, lc),
                                   "picture-0019": f"{OUT_REL}/lcarspic-flag-blank.png"}}
     return pl, comps, extra, dict(VOICE_SAMPLE[key]), VOICE_WORST[key]
@@ -581,42 +740,49 @@ def page_dmr():
     ts_font = "font-01" if pfont("font-01").getlength("TS2") <= 34 else "font-00"
     # v1-style top bar
     header(pl, "DMR", DESC["DMR"], MODE_COL["DMR"], 60)
-    rail(pl, 60, 90, P["danub"])
+    rail(pl, 64, 90, P["danub"])
     # --- TS1 (upper panel) ---
     comps["t300"] = CAP((RAIL_X + 2, 64, RW - 6, 26), "TS1", "danub", fnt=ts_font, txt_maxl=4,
-                        note="TS1 caption = the rail block")
-    elbow_bl(pl, 92, 118, 148, 124, P["golden-tanoi"])
+                        grp="ts", note="TS1 caption = the rail block")
+    elbow_bl(pl, 94, 118, 148, 124, P["golden-tanoi"])
     comps["t301"] = CAP((RAIL_X + 2, 94, RW - 6, 22), "TG", "golden-tanoi", txt_maxl=7,
-                        note="TS1 TG caption in the elbow arm, level with t1")
+                        grp="tgcap", note="TS1 TG caption in the elbow arm, level with t1")
     lead_title(pl, (RAIL_R, 118, 124 - RAIL_R, 30), "DMR")
-    comps["p1"] = PIC(CX, 34, 72, 28, flag=True, note="TS1 flag (TS1_FLAGCODE timer)")
-    comps["t0"] = C(130, 30, CR - 130, 34, "font-06", "pale-canary", "black", txt_maxl=35)
-    comps["t9"] = C(130, 66, CR - 130, 16, "font-04", "tanoi", "black", txt_maxl=40, new=True,
-                    note="TS1 type + talker alias (layout>2); NOT in src35 - add")
-    comps["t200"] = C(130, 84, CR - 130, 18, "font-00", "anakiwa", "black", txt_maxl=30)
-    comps["t1"] = C(130, 104, 150, 24, "font-05", "text", "black", txt_maxl=16)
-    comps["t10"] = C(284, 106, CR - 284, 18, "font-00", "anakiwa", "black", txt_maxl=30, new=True,
-                     note="TS1 talkgroup name (NextionDriver); NOT in src35 - add")
+    comps["p1"] = PIC(CX, 34, 72, 50, flag=True, note="TS1 flag (TS1_FLAGCODE timer)")
+    # Tight stack: each box starts where the small text needs it and takes all the room there
+    # is below or above (ycen 0 = top, 1 = middle, 2 = bottom) for the bigger tiers.
+    comps["t0"] = C(130, 30, CR - 130, 34, "font-06", "pale-canary", "black", txt_maxl=35,
+                    grp="call", tall=2)
+    comps["t9"] = C(130, 64, CR - 130, 20, "font-04", "tanoi", "black", txt_maxl=40, new=True,
+                    grp="alias", note="TS1 type + talker alias (layout>2); NOT in src35 - add")
+    comps["t200"] = C(130, 85, CR - 130, 19, "font-00", "anakiwa", "black", txt_maxl=30, ycen=0,
+                      grp="country", tall=1)
+    comps["t1"] = C(130, 104, 154, 28, "font-05", "text", "black", txt_maxl=16, ycen=0, grp="tg")
+    comps["t10"] = C(284, 104, CR - 284, 22, "font-00", "anakiwa", "black", txt_maxl=30, new=True,
+                     grp="tgname", note="TS1 talkgroup name (NextionDriver); NOT in src35 - add")
     signal_bar(pl, comps, 136, ("t302", "t4"), ("t303", "t6"), "danub", "tanoi")
-    comps["tolets0"] = HIDDEN(94, 66, note="TS1 substr scratch - hidden on black")
-    comps["tolets2"] = HIDDEN(110, 66, note="TS2 substr scratch - hidden on black")
+    # below the 72x50 flag: the timers rewrite these, which would stamp black on it
+    comps["tolets0"] = HIDDEN(94, 92, note="TS1 substr scratch - hidden on black")
+    comps["tolets2"] = HIDDEN(110, 92, note="TS2 substr scratch - hidden on black")
     # --- TS2 (lower panel) ---
     elbow_tl(pl, 168, 246, 12, 200, P["lilac"], fr=8)
     segbar(pl, 204, CR, 168, 12, [(60, P["eggplant"], None), (150, P["danub"], None),
                                   (None, P["tanoi"], None)])
     comps["t304"] = CAP((RAIL_X + 2, 216, RW - 6, 26), "TS2", "lilac", fnt=ts_font, txt_maxl=4,
-                        note="TS2 caption = the elbow arm")
+                        grp="ts", note="TS2 caption = the elbow arm")
     comps["p2"] = PIC(CX, 186, 72, 50, flag=True, note="TS2 flag (TS2_FLAGCODE timer)")
-    comps["t2"] = C(130, 182, CR - 130, 32, "font-06", "pale-canary", "black", txt_maxl=35)
-    comps["t8"] = C(130, 216, CR - 130, 16, "font-04", "tanoi", "black", txt_maxl=40, new=True,
-                    note="TS2 type + talker alias (layout>2); NOT in src35 - add")
-    comps["t202"] = C(130, 234, CR - 130, 18, "font-00", "anakiwa", "black", txt_maxl=30)
-    comps["t3"] = C(130, 252, 150, 24, "font-05", "text", "black", txt_maxl=16)
-    comps["t11"] = C(284, 256, CR - 284, 18, "font-00", "anakiwa", "black", txt_maxl=30, new=True,
-                     note="TS2 talkgroup name (NextionDriver); NOT in src35 - add")
+    comps["t2"] = C(130, 180, CR - 130, 34, "font-06", "pale-canary", "black", txt_maxl=35,
+                    ycen=2, grp="call", tall=2)
+    comps["t8"] = C(130, 214, CR - 130, 20, "font-04", "tanoi", "black", txt_maxl=40, new=True,
+                    grp="alias", note="TS2 type + talker alias (layout>2); NOT in src35 - add")
+    comps["t202"] = C(130, 234, CR - 130, 18, "font-00", "anakiwa", "black", txt_maxl=30,
+                      grp="country", tall=2)
+    comps["t3"] = C(130, 252, 154, 28, "font-05", "text", "black", txt_maxl=16, ycen=0, grp="tg")
+    comps["t11"] = C(284, 254, CR - 284, 22, "font-00", "anakiwa", "black", txt_maxl=30, new=True,
+                     grp="tgname", note="TS2 talkgroup name (NextionDriver); NOT in src35 - add")
     elbow_bl(pl, 250, 288, BOT, 124, P["golden-tanoi"])
     comps["t305"] = CAP((RAIL_X + 2, 258, RW - 6, 22), "TG", "golden-tanoi", txt_maxl=7,
-                        note="TS2 TG caption in the elbow arm, level with t3")
+                        grp="tgcap", note="TS2 TG caption in the elbow arm, level with t3")
     cap = signal_bar(pl, comps, 288, ("t306", "t5"), ("t307", "t7"), "lilac", "danub")
     comps["p0"] = PIC(*cap, pic_png=pic_name("DMR", "p0"), replaces="picture-0007",
                       note="mode logo -> identity terminal of the bottom bar (crop of plate)")
@@ -624,13 +790,15 @@ def page_dmr():
               "t10": "USA Nationwide", "t4": "-78dBm", "t6": "0.4%",
               "t2": "2 R VA3XYZ", "t8": "R VA3XYZ Marie", "t202": "Canada", "t3": "TG 302",
               "t11": "Canada Wide", "t5": "-101dBm", "t7": "1.2%"}
-    worst = {"t0": "1 N VA3ABCDEFGHJ", "t2": "2 N VA3ABCDEFGHJ", "t1": "TG 3112345",
-             "t3": "TG 3112345", "t9": "N VA3ABCD Jonathan Smithson",
+    # MMDVMHost sends the talkgroup as "TG<id>", without a space
+    worst = {"t0": "1 N VA3ABCDEFGHJ", "t2": "2 N VA3ABCDEFGHJ", "t1": "TG3112345",
+             "t3": "TG3112345", "t9": "N VA3ABCD Jonathan Smithson",
              "t8": "N VA3ABCD Jonathan Smithson",
              "t10": "North America Regional", "t11": "North America Regional",
              "t200": "Unknown-Fusion Gateway", "t202": "Unknown-Fusion Gateway",
              "t4": "-101dBm", "t5": "-101dBm", "t6": "12.5%", "t7": "12.5%"}
-    extra = {"bg": True, "plate": f"{OUT_REL}/plate-DMR.png",
+    fit_tiers(comps, sample, worst)
+    extra = {"bg": True, "plates": plates("DMR"),
              "keep": ["TS1_FLAGCODE", "TS2_FLAGCODE"],
              "replace_pictures": {"picture-0007": pic_name("DMR", "p0"),
                                   "picture-0019": f"{OUT_REL}/lcarspic-flag-blank.png"}}
@@ -646,11 +814,11 @@ def page_pocsag():
     # RIC readout sits in a window cut into the header bar
     cb, vb, x = cap_window(pl, 128, 34, 30, 84, 224, P["hopbush"], open_side="bottom")
     # host sends "RIC: <n>" in t0, so the caption must not say RIC
-    comps["t200"] = CAP(cb, "ADDRESS", "hopbush", txt_maxl=7)
-    comps["t0"] = C(*vb, "font-05", "pale-canary", "black", txt_maxl=24)
+    comps["t200"] = CAP(cb, "ADDRESS", "hopbush", txt_maxl=7, alt="ADDR", grp="cap")
+    comps["t0"] = C(*vb, "font-05", "pale-canary", "black", txt_maxl=24, ycen=0, tall=2)
     terminal(pl, x, 34, 30, P["tanoi"])
     tab(pl, 88, 30, "tanoi")
-    comps["t201"] = CAP((6, 92, 100, 22), "MESSAGE", "tanoi", txt_maxl=7)
+    comps["t201"] = CAP((6, 91, 100, 24), "MESSAGE", "tanoi", txt_maxl=7, grp="cap")
     rail(pl, 122, 246, P["blue-bell"])
     comps["t1"] = C(VX, 66, CR - VX, 222, "font-01", "text", "black", txt_maxl=200, isbr=1,
                     note="message up to 200 chars; word-wrap on; 9 lines of Jost 24")
@@ -664,7 +832,8 @@ def page_pocsag():
              "t1": ("DAPNET: Severe weather watch for the county until 21:00 local. "
                     "Repeater net moved to TG 3100. Check in via RF or hotspot. "
                     "Emergency traffic has priority on all linked systems tonight. 73")[:200]}
-    extra = {"bg": True, "plate": f"{OUT_REL}/plate-POCSAG.png",
+    fit_tiers(comps, sample, worst)
+    extra = {"bg": True, "plates": plates("POCSAG"),
              "replace_pictures": {"picture-0011": pic_name("POCSAG", "p0")}}
     return pl, comps, extra, sample, worst
 
@@ -674,16 +843,17 @@ def page_info():
     pl = Plate("Info")
     comps = {}
     # v1-style top bar
-    header(pl, "INFO", "ABOUT THIS HOTSPOT", "ltblue", 120)
-    pl.label((RAIL_X, TOP + TOP_BAR, RW, 120 - TOP - TOP_BAR), "ABOUT", px=12)
-    pl.text(CX, 46, "WPSD DIGITAL VOICE HOTSPOT", 20, P["golden-tanoi"],
+    header(pl, "INFO", "ABOUT THIS HOTSPOT", "ltblue", 72)
+    pl.label((RAIL_X, TOP + TOP_BAR, RW, 72 - TOP - TOP_BAR), "ABOUT", px=12)
+    tier = Plate.TIER
+    pl.text(CX, 46, "WPSD DIGITAL VOICE HOTSPOT", (20, 21, 22)[tier], P["golden-tanoi"],
             within=(CX, 32, CR - CX, 22))
     lines = ["MMDVM multi-mode digital voice modem, WPSD dashboard.",
              "Web dashboard: browse to the IP shown on the Home page.",
              "Mode pages open automatically when a call is received",
              "and return to Home when the modem goes idle."]
     for i, t in enumerate(lines):
-        pl.text(CX, 66 + i * 16, t, 14, P["text"], weight=None, cond=1,
+        pl.text(CX, 66 + i * 16, t, (14, 15, 16)[tier], P["text"], weight=None, cond=1,
                 within=(CX, 56, CR - CX, 70))
     elbow_bl(pl, 76, 126, 146, 56, P["tanoi"])
     mode_strip(pl, 60, 126, 20)
@@ -691,31 +861,31 @@ def page_info():
     segbar(pl, 204, CR, 152, 12, [(60, P["eggplant"], None), (150, P["blue-bell"], None),
                                   (None, P["tanoi"], None)])
     rail(pl, 182, 204, P["blue-bell"])
-    pl.text(CX, 194, "HOME PAGE CONTROLS", 15, P["tanoi"], within=(CX, 184, 206, 20))
+    pl.text(CX, 194, "HOME PAGE CONTROLS", (15, 17, 19)[tier], P["tanoi"],
+            within=(CX, 184, 206, 20))
     for i, (col, word, what) in enumerate((("chestnut-rose", "POWER", "safe shutdown"),
                                            ("neon-carrot", "RESTART", "reboot the hotspot"),
-                                           ("blue-bell", "INFO", "this page"))):
+                                           ("anakiwa", "SIZE", "text size S / M / L"))):
         y = 208 + i * 24
         tab(pl, y, 20, col)
         pl.label((RAIL_X, y, TAB_R - RAIL_X, 20), word, px=13, ay="mid")
-        pl.text(VX, y + 10, what, 14, P["text"], weight=None, cond=1, within=(VX, y, 144, 20))
-    pl.text(266, 194, "CREDITS", 15, P["lilac"], within=(266, 184, CR - 266, 20))
+        pl.text(VX, y + 10, what, (14, 16, 18)[tier], P["text"], weight=None, cond=1,
+                within=(VX, y, 144, 20))
+    pl.text(266, 194, "CREDITS", (15, 17, 19)[tier], P["lilac"], within=(266, 184, CR - 266, 20))
     for i, t in enumerate(("MMDVMHost  ·  G4KLX", "WPSD  ·  W0CHP",
                            "Flags  ·  PD0DIB FLAG_CODE", "Fonts  ·  Jost, Roboto Mono")):
-        pl.text(266, 220 + i * 18, t, 13, P["text"], weight=None, cond=1,
+        pl.text(266, 220 + i * 18, t, (13, 15, 16)[tier], P["text"], weight=None, cond=1,
                 within=(266, 208, CR - 266, 80))
-    elbow_bl(pl, 252, 288, BOT, 248, P["golden-tanoi"])
+    elbow_bl(pl, 280, 288, BOT, 248, P["golden-tanoi"])      # starts below the last tab
     pl.label((RAIL_X, 288, 246, 30), "INFO", px=20, ay="mid", pad=8)
     pl.block(252, 288, 100, 30, P["tanoi"])
-    b = terminal(pl, 356, 288, 30, P["anakiwa"])
-    pl.label(b, "HOME", px=17, pad=8, ay="mid", rcap=7)
-    png = f"{OUT_REL}/lcarsbtn-Info-b0.png"
-    comps["b0"] = dict(type="button", x=b[0], y=b[1], w=b[2], h=b[3], pic_png=png,
-                       replaces="picture-0005", note="on b0.up: page MMDVM; pic = this block")
-    comps["t200"] = HIDDEN(6, 256, "golden-tanoi", txt="",
-                           note="'Home' caption superseded by the HOME block - hidden in the arm")
-    extra = {"bg": True, "plate": f"{OUT_REL}/plate-Info.png",
-             "replace_pictures": {"picture-0005": png}}
+    rect = (358, 288, CR - 358, 30)
+    pill(pl, rect, "anakiwa", "HOME")
+    comps["b0"] = BTN("Info", "b0", rect, "on b0.up: page MMDVM", replaces="picture-0005")
+    comps["t200"] = HIDDEN(24, 296, "golden-tanoi", txt="",
+                           note="'Home' caption superseded by the HOME block - hidden in the bar")
+    extra = {"bg": True, "plates": plates("Info"),
+             "replace_pictures": {"picture-0005": comps["b0"]["faces"][0][0]}}
     return pl, comps, extra, {}, {}
 
 
@@ -723,10 +893,10 @@ def page_info():
 def page_wpsd():
     pl = Plate("WPSD")
     # v1-style top bar
-    header(pl, "WPSD", "DIGITAL VOICE DASHBOARD", "ltblue", 120)
+    header(pl, "WPSD", "DIGITAL VOICE DASHBOARD", "ltblue", 72)
     pl.text(60, 102, "WPSD", 80, P["golden-tanoi"], ay="base", weight="Bold", cond=0.8,
             within=(CX, 36, CR - CX, 110))
-    pl.text(60, 122, "MMDVM MULTI-MODE DIGITAL VOICE MODEM", 18, P["tanoi"],
+    pl.text(60, 119, "MMDVM MULTI-MODE DIGITAL VOICE MODEM", 18, P["tanoi"],
             within=(CX, 110, CR - CX, 128))
     elbow_bl(pl, 76, 130, 150, 200, P["tanoi"])
     segbar(pl, 204, CR, 130, 20, [(110, P["golden-tanoi"], None), (60, P["eggplant"], None),
@@ -740,7 +910,7 @@ def page_wpsd():
     mode_strip(pl, 60, 292, 26)
     comps = {"p0": PIC(0, 0, W, H, pic_png=f"{OUT_REL}/plate-WPSD.png", replaces="picture-0001",
                        note="full-page splash; WPSD.nx dim ramp untouched")}
-    extra = {"bg": False, "plate": f"{OUT_REL}/plate-WPSD.png",
+    extra = {"bg": False, "plates": plates("WPSD"),
              "replace_pictures": {"picture-0001": f"{OUT_REL}/plate-WPSD.png"}}
     return pl, comps, extra, {}, {}
 
@@ -752,16 +922,19 @@ for _k in VOICE:
 
 
 # ================================================================ preview ===
-def sample_flag(w=72, h=50):
-    try:
-        return Image.open(os.path.join(SRC_PICS, "picture-0246.png")).convert("RGB").resize((w, h))
-    except Exception:
-        im = Image.new("RGB", (w, h), (178, 34, 52))
-        d = ImageDraw.Draw(im)
-        for i in range(0, h, 8):
-            d.rectangle((0, i + 4, w, i + 7), fill=(240, 240, 240))
-        d.rectangle((0, 0, 30, 26), fill=(60, 59, 110))
-        return im
+FLAG_SIZE = (72, 50)            # every flag picture in src35
+PRESSED_DEMO = {"MMDVM": "b3", "Info": "b0"}    # button held in preview-<Page>-pressed.png
+
+
+def sample_flag():
+    return Image.open(os.path.join(SRC, "pictures", "picture-0246.png")).convert("RGB")
+
+
+def base_components(page):
+    """Names of the visible components the base project has on a page."""
+    with open(os.path.join(SRC, "pages", page + ".page.toml"), "rb") as fh:
+        comps = tomllib.load(fh)["component"]
+    return {c["name"] for c in comps if c["type"] in ("text", "picture", "button")}
 
 
 def wrap(f, txt, width):
@@ -777,12 +950,14 @@ def wrap(f, txt, width):
     return lines
 
 
-def preview(plate, comps, sample):
+def preview(plate, comps, sample, tier=0, pressed=None):
+    """What the panel shows; `comps` as returned by at_tier()."""
     im = plate.copy()
     for name, c in comps.items():
         t = c.get("type")
         if t == "button":
-            im.paste(Image.open(os.path.join(HERE, c["pic_png"])).convert("RGB"), (c["x"], c["y"]))
+            png = c["faces"][tier][name == pressed]
+            im.paste(Image.open(os.path.join(HERE, png)).convert("RGB"), (c["x"], c["y"]))
             continue
         if t == "picture":
             if c.get("flag"):
@@ -799,7 +974,9 @@ def preview(plate, comps, sample):
         else:
             tw = f.getlength(txt)
             tx = {0: 1, 1: (c["w"] - tw) / 2, 2: c["w"] - tw - 1}[c.get("xcen", 0)]
-            td.text((tx, c["h"] / 2), txt, font=f, fill=rgb(c["pco"]), anchor="lm")
+            px, room = FONTMAP[c["font"]][1], c["h"] - FONTMAP[c["font"]][1]
+            top = max(0, {0: 0, 1: room // 2, 2: room}[c.get("ycen", 1)])
+            td.text((tx, top + px / 2), txt, font=f, fill=rgb(c["pco"]), anchor="lm")
         im.paste(box, (c["x"], c["y"]))
     return im
 
@@ -818,14 +995,16 @@ def sheet(images, path):
 
 
 # ================================================================== checks ==
-REQUIRED_NEW = {"MMDVM": {"t4", "t5", "t21", "t22", "t23"}, "DMR": {"t8", "t9", "t10", "t11"}}
+REQUIRED_NEW = {"MMDVM": {"t4", "t5", "t21", "t22", "t23", "b3"}, "DMR": {"t8", "t9", "t10", "t11"}}
 REQUIRED_PICS = {"MMDVM": {"picture-0000", "picture-0002", "picture-0003", "picture-0004"},
                  "Info": {"picture-0005"}, "WPSD": {"picture-0001"}}
 for _k, _p in ORIG_LOGO.items():
     REQUIRED_PICS[_k] = {_p} | ({"picture-0019"} if _k != "POCSAG" else set())
 
 
-def check(page, plate, comps, sample, worst, extra):
+def check(page, plate, comps, sample, worst, extra, tier=0):
+    """Checks one tier; `comps` as returned by at_tier().  What fits in medium and large is
+    decided by fit_tiers(), so there only a text that did not grow is reported."""
     probs = []
     px = plate.load()
     for name, c in comps.items():
@@ -847,6 +1026,14 @@ def check(page, plate, comps, sample, worst, extra):
                     probs.append(f"{page}.{name}: text on a colour block must be black")
         elif c.get("flag"):
             want = rgb(BLACK)
+            if (w, h) != FLAG_SIZE:      # a smaller box hides overlaps from this check
+                probs.append(f"{page}.{name}: flag box {w}x{h} != {FLAG_SIZE}")
+        elif c.get("type") == "button":
+            up, down = (Image.open(os.path.join(HERE, png)) for png in c["faces"][tier])
+            if up.size != (w, h) or down.size != (w, h):
+                probs.append(f"{page}.{name}: button png {up.size}/{down.size} != comp {w}x{h}")
+            elif up.tobytes() == down.tobytes():
+                probs.append(f"{page}.{name}: pressed picture equals the normal one")
         if want:
             bad = next(((xx, yy) for yy in range(y, y + h) for xx in range(x, x + w)
                         if px[xx, yy] != want), None)
@@ -856,6 +1043,9 @@ def check(page, plate, comps, sample, worst, extra):
             pim = Image.open(os.path.join(HERE, c["pic_png"]))
             if pim.size != (w, h):
                 probs.append(f"{page}.{name}: png {pim.size} != comp {w}x{h}")
+    if tier:
+        return probs + [f"{page}.{n}: text stays {FONTMAP[c['font']][1]} px, no room to grow"
+                        for n, c in comps.items() if "fonts" in c and c["font"] == c["fonts"][0]]
     names = [n for n in comps if not (page in ("MMDVM", "WPSD") and n == "p0")]
     for i, a in enumerate(names):
         A = comps[a]
@@ -912,28 +1102,43 @@ def check_fillets(page, blank, probes):
 def main():
     os.makedirs(OUT, exist_ok=True)
     Image.new("RGB", (72, 50), rgb(BLACK)).save(os.path.join(OUT, "lcarspic-flag-blank.png"))
-    inv = json.load(open(INVENTORY))
-    pages_json, problems, previews, blanks, ratios = {}, [], [], [], {}
+    pages_json, problems, blanks, ratios = {}, [], [], {}
+    previews = [[] for _ in TIERS]
     for page in PAGES:
-        Plate.NO_TEXT = False
-        pl, comps, extra, sample, worst = BUILDERS[page]()
-        problems += pl.probs
-        plate = pl.save(os.path.join(OUT, f"plate-{page}.png"))
-        for c in comps.values():       # logo pics + buttons are crops of the plate
-            png = c.get("pic_png", "")
-            if os.path.basename(png).startswith(("lcarspic-", "lcarsbtn-")):
-                plate.crop((c["x"], c["y"], c["x"] + c["w"], c["y"] + c["h"])).save(
+        for tier in range(len(plates(page))):
+            Plate.TIER = tier
+            pl, comps, extra, sample, worst = BUILDERS[page]()
+            problems += pl.probs
+            plate = pl.save(os.path.join(HERE, extra["plates"][tier]))
+            buttons = [c for c in comps.values() if c.get("type") == "button"]
+            crops = [(plate, c, c["faces"][tier][0]) for c in buttons]
+            if tier == 0:              # the logo terminals carry no text: one for all tiers
+                crops += [(plate, c, c["pic_png"]) for c in comps.values()
+                          if os.path.basename(c.get("pic_png", "")).startswith("lcarspic-")]
+            if buttons:                # pressed faces: same page, button blocks LIT
+                Plate.PRESSED = True
+                lit = BUILDERS[page]()[0].image()
+                Plate.PRESSED = False
+                crops += [(lit, c, c["faces"][tier][1]) for c in buttons]
+            for im, c, png in crops:
+                im.crop((c["x"], c["y"], c["x"] + c["w"], c["y"] + c["h"])).save(
                     os.path.join(HERE, png))
-        problems += check(page, plate, comps, sample, worst, extra)
-        missing = sorted({r["name"] for r in inv[page]} - set(comps))
+            now = at_tier(comps, tier)
+            problems += check(page, plate, now, sample, worst, extra, tier)
+            pv = preview(plate, now, sample, tier)
+            pv.save(os.path.join(OUT, f"preview-{page}{SUFFIX[tier]}.png"))
+            previews[tier].append((page, pv))
+            if tier == 0:
+                ratios[page] = pl.chrome_ratio()
+                if page in PRESSED_DEMO:
+                    preview(plate, now, sample, tier, PRESSED_DEMO[page]).save(
+                        os.path.join(OUT, f"preview-{page}-pressed.png"))
+        Plate.TIER = 0
+        missing = sorted(base_components(page) - set(comps))
         if missing:
-            problems.append(f"{page}: inventory components not laid out: {missing}")
-        ratios[page] = pl.chrome_ratio()
+            problems.append(f"{page}: base components not laid out: {missing}")
         if ratios[page] > 0.30:
             problems.append(f"{page}: chrome {ratios[page]:.0%} of frame (> 30 %)")
-        pv = preview(plate, comps, sample)
-        pv.save(os.path.join(OUT, f"preview-{page}.png"))
-        previews.append((page, pv))
         # blank-text test: same frame, every plate caption/label suppressed
         Plate.NO_TEXT = True
         bpl = BUILDERS[page]()[0]
@@ -941,9 +1146,11 @@ def main():
         blank = bpl.save(os.path.join(OUT, f"blank-{page}.png"))
         problems += check_fillets(page, blank, bpl.probes)
         blanks.append((page, blank))
-        comps_out = {n: {k: v for k, v in c.items() if k != "hidden"} for n, c in comps.items()}
+        comps_out = {n: {k: v for k, v in c.items() if k not in TIER_KEYS}
+                     for n, c in comps.items()}
         pages_json[page] = dict(extra, components=comps_out)
-    sheet(previews, os.path.join(OUT, "preview-all.png"))
+    for sfx, images in zip(SUFFIX, previews):
+        sheet(images, os.path.join(OUT, f"preview-all{sfx}.png"))
     sheet(blanks, os.path.join(OUT, "blank-all.png"))
 
     doc = {
@@ -951,12 +1158,15 @@ def main():
         "palette": P,
         "palette_official": LCARS,
         "notes": [
-            "v2 - same schema as fb1/fb_all_layout.json; paths relative to this folder.",
+            "Generated by lcars_plate_v2_bar.py; paths relative to this folder.",
             "bg=true: insert the page plate as a full-page picture, FIRST (bottom) component.",
             "MMDVM and WPSD: bg=false - p0 already is the full page; replace picture-0000/0001.",
             "replace_pictures: overwrite in place (same index) - DMR.nx uses raw picture index "
             "287, so never insert pictures mid-list; append new bg plates at the end.",
             "Button / logo pictures are crops of the plate at the comp rect (w/h = png size).",
+            "Lists of three are per text size tier: small, medium, large.",
+            "plates = page plate per tier (WPSD: one). fonts / txts = font / caption per tier.",
+            "faces = [pic, pic2] of a button per tier; pic2 is the pressed look.",
             "new=true components do not exist in src35: add as text, txt=''.",
             "Captions carry 'txt'; xcen=2 = right-aligned black text inside a colour block.",
             "Hidden comps (t203-t205 MMDVM, t200 Info, tolets*) have pco == bco.",

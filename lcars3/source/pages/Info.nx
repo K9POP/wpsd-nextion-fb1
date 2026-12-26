@@ -1,2 +1,22 @@
 on b0.up:
   page MMDVM
+
+on Info.load:
+  if(siz==0)
+  {
+    bg.pic=@pic(picture-0294)
+    b0.pic=@pic(picture-0005)
+    b0.pic2=@pic(picture-0300)
+  }
+  if(siz==1)
+  {
+    bg.pic=@pic(picture-0333)
+    b0.pic=@pic(picture-0335)
+    b0.pic2=@pic(picture-0336)
+  }
+  if(siz==2)
+  {
+    bg.pic=@pic(picture-0334)
+    b0.pic=@pic(picture-0337)
+    b0.pic2=@pic(picture-0338)
+  }

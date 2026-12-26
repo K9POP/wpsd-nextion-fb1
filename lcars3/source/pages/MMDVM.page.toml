@@ -19,36 +19,38 @@ pic = "picture-0000"
 name = "t0"
 type = "text"
 x = 52
-y = 32
+y = 31
 w = 426
-h = 38
+h = 40
 font = "font-02"
 bco = "#000000"
 pco = "#F8FC98"
 txt = ""
 txt_maxl = 30
 xcen = 0
+vscope = 1
 
 [[component]]
 name = "t31"
 type = "text"
 x = 118
-y = 226
+y = 225
 w = 172
-h = 22
+h = 24
 font = "font-00"
 bco = "#000000"
 pco = "#C8CCC8"
 txt = ""
 txt_maxl = 35
 xcen = 0
+vscope = 1
 
 [[component]]
 name = "t2"
 type = "text"
-x = 208
+x = 204
 y = 7
-w = 166
+w = 170
 h = 20
 font = "font-00"
 bco = "#F8CC60"
@@ -56,28 +58,30 @@ pco = "#000000"
 txt = ""
 txt_maxl = 20
 xcen = 2
+vscope = 1
 
 [[component]]
 name = "t3"
 type = "text"
 x = 118
-y = 252
-w = 172
-h = 22
+y = 251
+w = 184
+h = 24
 font = "font-00"
 bco = "#000000"
 pco = "#C8CCC8"
 txt = ""
 txt_maxl = 35
 xcen = 0
+vscope = 1
 
 [[component]]
 name = "t200"
 type = "text"
-x = 252
-y = 109
-w = 34
-h = 24
+x = 251
+y = 107
+w = 35
+h = 28
 font = "font-01"
 bco = "#C86498"
 pco = "#000000"
@@ -89,23 +93,25 @@ xcen = 2
 name = "t32"
 type = "text"
 x = 294
-y = 106
-w = 136
-h = 24
+y = 102
+w = 138
+h = 28
 font = "font-05"
 bco = "#000000"
 pco = "#C8CCC8"
 xcen = 0
 txt = ""
 txt_maxl = 15
+ycen = 2
+vscope = 1
 
 [[component]]
 name = "t201"
 type = "text"
-x = 66
-y = 109
-w = 34
-h = 24
+x = 65
+y = 107
+w = 35
+h = 28
 font = "font-01"
 bco = "#98CCF8"
 pco = "#000000"
@@ -117,26 +123,28 @@ xcen = 2
 name = "t30"
 type = "text"
 x = 108
-y = 106
-w = 136
-h = 24
+y = 102
+w = 138
+h = 28
 font = "font-05"
 bco = "#000000"
 pco = "#C8CCC8"
 xcen = 0
 txt = ""
 txt_maxl = 15
+ycen = 2
+vscope = 1
 
 [[component]]
 name = "b0"
 type = "button"
-x = 148
+x = 66
 y = 288
-w = 100
+w = 98
 h = 30
 sta = 2
 pic = "picture-0002"
-pic2 = "picture-0002"
+pic2 = "picture-0295"
 txt = ""
 
 [[component]]
@@ -156,13 +164,13 @@ xcen = 0
 [[component]]
 name = "b1"
 type = "button"
-x = 252
+x = 170
 y = 288
-w = 100
+w = 98
 h = 30
 sta = 2
 pic = "picture-0003"
-pic2 = "picture-0003"
+pic2 = "picture-0296"
 txt = ""
 
 [[component]]
@@ -196,22 +204,22 @@ xcen = 0
 [[component]]
 name = "b2"
 type = "button"
-x = 356
+x = 274
 y = 288
-w = 122
+w = 98
 h = 30
 sta = 2
 pic = "picture-0004"
-pic2 = "picture-0004"
+pic2 = "picture-0297"
 txt = ""
 
 [[component]]
 name = "t202"
 type = "text"
-x = 296
-y = 176
-w = 50
-h = 18
+x = 292
+y = 173
+w = 54
+h = 24
 font = "font-00"
 bco = "#000000"
 pco = "#C898C8"
@@ -223,29 +231,31 @@ xcen = 2
 name = "t20"
 type = "text"
 x = 350
-y = 174
-w = 128
-h = 22
+y = 173
+w = 130
+h = 24
 font = "font-00"
 bco = "#000000"
 pco = "#C8CCC8"
 xcen = 0
 txt = ""
 txt_maxl = 20
+vscope = 1
 
 [[component]]
 name = "t1"
 type = "text"
 x = 52
-y = 72
+y = 71
 w = 230
-h = 28
+h = 31
 font = "font-01"
 bco = "#000000"
 pco = "#F8CC98"
 txt = ""
 txt_maxl = 35
 xcen = 0
+vscope = 1
 
 [[component]]
 name = "screenLayout"
@@ -334,69 +344,86 @@ txt_maxl = 30
 name = "t4"
 type = "text"
 x = 118
-y = 174
+y = 173
 w = 172
-h = 22
+h = 24
 font = "font-00"
 bco = "#000000"
 pco = "#F8FC98"
 xcen = 0
 txt = ""
 txt_maxl = 10
+vscope = 1
 
 [[component]]
 name = "t5"
 type = "text"
 x = 118
-y = 200
+y = 199
 w = 172
-h = 22
+h = 24
 font = "font-00"
 bco = "#000000"
 pco = "#C8CCC8"
 xcen = 0
 txt = ""
 txt_maxl = 10
+vscope = 1
 
 [[component]]
 name = "t21"
 type = "text"
 x = 350
-y = 200
-w = 128
-h = 22
+y = 199
+w = 130
+h = 24
 font = "font-00"
 bco = "#000000"
 pco = "#C8CCC8"
 xcen = 0
 txt = ""
 txt_maxl = 20
+vscope = 1
 
 [[component]]
 name = "t22"
 type = "text"
 x = 350
-y = 226
-w = 128
-h = 22
+y = 225
+w = 130
+h = 24
 font = "font-00"
 bco = "#000000"
 pco = "#C8CCC8"
 xcen = 0
 txt = ""
 txt_maxl = 20
+vscope = 1
 
 [[component]]
 name = "t23"
 type = "text"
 x = 350
-y = 252
-w = 128
-h = 22
+y = 251
+w = 130
+h = 24
 font = "font-00"
 bco = "#000000"
 pco = "#C8CCC8"
 xcen = 0
 txt = ""
 txt_maxl = 20
+vscope = 1
+
+[[component]]
+name = "b3"
+type = "button"
+x = 378
+y = 288
+w = 100
+h = 30
+sta = 2
+pic = "picture-0298"
+pic2 = "picture-0299"
+txt = ""
 

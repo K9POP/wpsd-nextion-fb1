@@ -1,4 +1,15 @@
 on WPSD.load:
+  repo sys2,1008
+  sys2-=1297300000
+  if(sys2<0)
+  {
+    sys2=0
+  }
+  if(sys2>2)
+  {
+    sys2=0
+  }
+  siz=sys2
   dim=0
 
 on WPSD.loadend:
