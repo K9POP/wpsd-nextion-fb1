@@ -445,3 +445,16 @@ are drawn on top of it (pass 4, R3).
 3. **RAM.** MMDVM has the most variables. Its 13 host fields and the 20 stored calls use memory on every
    page. Check any memory figure the compiler reports.
 4. **Previews** follow nxwright's text rules, not a photo of the panel. They cannot show flicker.
+
+## Press feedback (2026-12-26)
+
+- Touch-down on every button (MMDVM b0/b1/b2, Info b0 HOME) now fills its caption area with the
+  border colour and draws the caption on top in the page background colour (`thBg`, added to
+  `COLOR_VARS` = 0). The release runs the button's own action, which ends with a page load that
+  redraws everything; no separate release code is needed.
+- New `check_buttons` gate in the generator: every touch area must have a `.down` event with a
+  `fill`, and its `.up` must end with `page ...`.
+- Tried and reverted: freezing the static captions (not repainting them each tick) cut the
+  per-tick copy on MMDVM from 98% to 72% of the screen, but it looked wrong on the glass —
+  the rain stands still in rectangles behind every label and the shorter tick runs faster, so
+  the screen read as flickering. Do not repeat without redesigning the rain.

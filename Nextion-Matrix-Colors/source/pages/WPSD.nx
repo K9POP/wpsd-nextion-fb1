@@ -19,6 +19,7 @@ on WPSD.load:
     thLabel=1606
     thFocal=24560
     thSoft=1766
+    thBg=0
   }
   if(thm==1)
   {
@@ -28,6 +29,7 @@ on WPSD.load:
     thLabel=50144
     thFocal=65068
     thSoft=56384
+    thBg=0
   }
   if(thm==2)
   {
@@ -37,6 +39,7 @@ on WPSD.load:
     thLabel=46486
     thFocal=61309
     thSoft=50712
+    thBg=0
   }
   if(thm==3)
   {
@@ -46,6 +49,7 @@ on WPSD.load:
     thLabel=49508
     thFocal=64592
     thSoft=55717
+    thBg=0
   }
   if(thm==4)
   {
@@ -55,6 +59,7 @@ on WPSD.load:
     thLabel=50627
     thFocal=65455
     thSoft=56932
+    thBg=0
   }
   if(thm==5)
   {
@@ -64,6 +69,7 @@ on WPSD.load:
     thLabel=37464
     thFocal=54527
     thSoft=39579
+    thBg=0
   }
   if(thm==6)
   {
@@ -73,6 +79,7 @@ on WPSD.load:
     thLabel=49809
     thFocal=64826
     thSoft=56019
+    thBg=0
   }
   if(thm==7)
   {
@@ -82,6 +89,7 @@ on WPSD.load:
     thLabel=1428
     thFocal=26492
     thSoft=1558
+    thBg=0
   }
   repo sys2,1004
   sys2-=1297200000

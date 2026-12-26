@@ -53,6 +53,10 @@ on b0.up:
   }
   page MMDVM
 
+on b0.down:
+  fill 267,212,122,25,thBright
+  xstr 267,212,122,25,fn18,thBg,0,1,1,3,t200.txt
+
 on Info.load:
   sys0=0
   p0.pic=siz*4+thm+288

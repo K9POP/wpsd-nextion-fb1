@@ -61,7 +61,8 @@ P = THEMES["green"]     # power-up default
 # On the panel the current colours are int variables (declared in program.nx), so all
 # drawing code follows the theme. `thm` is the theme number.
 COLOR_VARS = {"bright": "thBright", "mid": "thMid", "dim": "thDim",
-              "label": "thLabel", "focal": "thFocal", "soft": "thSoft"}
+              "label": "thLabel", "focal": "thFocal", "soft": "thSoft",
+              "bg": "thBg"}      # caption of a pressed button
 EEPROM_ADDR = 1000          # 4 bytes hold EEPROM_MARK + theme number
 EEPROM_MARK = 1297000000    # tells our value from an empty or foreign one
 
@@ -398,6 +399,7 @@ class Page:
         self.texts = []      # text areas: name, x, y, w, h, font (medium), color, xcen
         self.split = {}      # text area name -> (host field, line number)
         self.hotspots = []
+        self.buttons = []    # (hotspot, its caption)
         self.borders = []    # (x1, y1, x2, y2, colour key), 1 px hollow rectangles
         self.lines = []      # (x1, y, x2, colour key), 1 px horizontal lines
         self.flags = []      # (picture id variable, country variable, x, y)
@@ -444,6 +446,7 @@ class Page:
         """See-through button: border + caption + invisible touch area."""
         self.centred(caption_name, x, y, x + w, y + h, "> " + caption, 36, "bright")
         self.hotspots.append(dict(name=name, type="hotspot", x=x, y=y, w=w + 1, h=h + 1))
+        self.buttons.append((name, caption_name))
 
     def flag(self, pname, tname, x, y):
         """The flag code stores a picture id in variable `pname`; the tick draws it."""
@@ -963,6 +966,15 @@ def border_code(pg):
     return code
 
 
+def press_code(pg, caption):
+    """A button's touch-down code: its inside filled with the border colour, its caption on
+    top in the background colour. The caption is static, so the tick does not paint over
+    this; the button's up event ends with a page load, which redraws everything."""
+    c = next(c for c in pg.texts if c["name"] == caption)
+    return ["fill %d,%d,%d,%d,%s" % (c["x"], c["y"], c["w"], c["h"], COLOR_VARS["bright"]),
+            xstr(dict(c, color="bg"))]
+
+
 def split_event(src, event):
     """(code before the event, its body, code after it)."""
     m = re.search(r"^on %s:[ \t]*\n(.*?)(?=^on |\Z)" % re.escape(event), src, re.M | re.S)
@@ -1014,6 +1026,11 @@ def page_nx(pg, base_src, windows):
     for event, code in pg.first.items():
         split_event(src, event)            # stops if the base event is missing
         src = add_event(src, event, code)
+    # After `replaced`, which moved the base's own down code away
+    for hotspot, caption in pg.buttons:
+        if re.search(r"^on %s\.down:" % hotspot, src, re.M):
+            raise SystemExit("%s: %s.down already has code" % (pg.name, hotspot))
+        src = add_event(src, hotspot + ".down", press_code(pg, caption))
     # p0 paints the picture's first screen on page load; sys0=0 is that same window. Borders and
     # text are drawn once here, so they do not wait for the first tick (on WPSD the base
     # dim loop holds the timers back for 3 s).
@@ -1064,10 +1081,11 @@ def check_page(pg, base_toml, nx):
         raise SystemExit("%s: a fixed font is drawn, it would not follow the size" % pg.name)
     if "poweroff" in nx or "reboot" in nx:
         raise SystemExit("%s: a power-off or restart action is still there" % pg.name)
-    if re.search(r"^ *(?:(?:draw|line) .*,\d+$|xstr (?:[^,]+,){5}\d+,)", nx, re.M):
+    if re.search(r"^ *(?:(?:draw|line|fill) .*,\d+$|xstr (?:[^,]+,){5}\d+,)", nx, re.M):
         raise SystemExit("%s: a fixed colour is drawn, it would not follow the theme" % pg.name)
     if len(pg.lanes()) < 2:
         raise SystemExit("%s: fewer than 2 lanes for live calls" % pg.name)
+    check_buttons(pg, nx)
     check_glyphs(pg)
     check_captions(pg)
     events = re.findall(r"^on ([^:\n]+):", nx, re.M)
@@ -1076,6 +1094,18 @@ def check_page(pg, base_toml, nx):
     for ev in events:
         if ev.split(".")[0] not in names + [pg.name]:
             raise SystemExit("%s: event %s has no component" % (pg.name, ev))
+
+
+def check_buttons(pg, nx):
+    """Every touch area shows that it is pressed, and its release loads a page, the only
+    thing that clears the pressed look."""
+    if sorted(name for name, _ in pg.buttons) != sorted(c["name"] for c in pg.hotspots):
+        raise SystemExit("%s: a touch area has no pressed look" % pg.name)
+    for name, _ in pg.buttons:
+        if "fill " not in split_event(nx, name + ".down")[1]:
+            raise SystemExit("%s.%s: nothing shows that it is pressed" % (pg.name, name))
+        if not re.search(r"^  page \w+\s*\Z", split_event(nx, name + ".up")[1], re.M):
+            raise SystemExit("%s.%s: its release does not end with a page load" % (pg.name, name))
 
 
 def check_glyphs(pg):
