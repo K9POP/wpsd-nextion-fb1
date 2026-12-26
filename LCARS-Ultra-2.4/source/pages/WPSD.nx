@@ -1,0 +1,92 @@
+on WPSD.load:
+  fxtimer.tim=250
+  fxc0=0
+  fxs0=1
+  fxc1=0
+  fxs1=6
+  repo sys2,1012
+  sys2-=1297400000
+  if(sys2<0)
+  {
+    sys2=0
+  }
+  if(sys2>2)
+  {
+    sys2=0
+  }
+  siz=sys2
+  dim=0
+
+on WPSD.loadend:
+  while(dim<100)
+  {
+    dim++
+    delay=30
+  }
+
+on fxtimer.timer:
+  fxc0++
+  if(fxc0>=4)
+  {
+    fxc0=0
+    fxs0++
+    if(fxs0>1)
+    {
+      fxs0=0
+    }
+    if(fxs0==0)
+    {
+      xpic 116,101,8,6,116,101,p0.pic
+      xpic 116,92,8,6,0,0,347
+    }
+    if(fxs0==1)
+    {
+      xpic 116,92,8,6,116,92,p0.pic
+      xpic 116,101,8,6,0,0,347
+    }
+  }
+  fxc1++
+  if(fxc1>=1)
+  {
+    fxc1=0
+    fxs1++
+    if(fxs1>6)
+    {
+      fxs1=0
+    }
+    if(fxs1==0)
+    {
+      xpic 281,219,38,20,281,219,p0.pic
+      xpic 41,219,38,20,0,65,347
+    }
+    if(fxs1==1)
+    {
+      xpic 41,219,38,20,41,219,p0.pic
+      xpic 81,219,38,20,38,65,347
+    }
+    if(fxs1==2)
+    {
+      xpic 81,219,38,20,81,219,p0.pic
+      xpic 121,219,38,20,76,65,347
+    }
+    if(fxs1==3)
+    {
+      xpic 121,219,38,20,121,219,p0.pic
+      xpic 161,219,38,20,114,65,347
+    }
+    if(fxs1==4)
+    {
+      xpic 161,219,38,20,161,219,p0.pic
+      xpic 201,219,38,20,152,65,347
+    }
+    if(fxs1==5)
+    {
+      xpic 201,219,38,20,201,219,p0.pic
+      xpic 241,219,38,20,190,65,347
+    }
+    if(fxs1==6)
+    {
+      xpic 241,219,38,20,241,219,p0.pic
+      xpic 281,219,38,20,228,65,347
+    }
+  }

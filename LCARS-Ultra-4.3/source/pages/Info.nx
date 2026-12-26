@@ -1,0 +1,79 @@
+on b0.up:
+  page MMDVM
+
+on Info.load:
+  fxtimer.tim=250
+  fxc0=0
+  fxs0=1
+  fxc1=0
+  fxs1=3
+  if(siz==0)
+  {
+    bg.pic=@pic(picture-0302)
+    b0.pic=@pic(picture-0005)
+    b0.pic2=@pic(picture-0308)
+  }
+  if(siz==1)
+  {
+    bg.pic=@pic(picture-0341)
+    b0.pic=@pic(picture-0343)
+    b0.pic2=@pic(picture-0344)
+  }
+  if(siz==2)
+  {
+    bg.pic=@pic(picture-0342)
+    b0.pic=@pic(picture-0345)
+    b0.pic2=@pic(picture-0346)
+  }
+
+on fxtimer.timer:
+  fxc0++
+  if(fxc0>=4)
+  {
+    fxc0=0
+    fxs0++
+    if(fxs0>1)
+    {
+      fxs0=0
+    }
+    if(fxs0==0)
+    {
+      xpic 174,87,12,7,174,87,bg.pic
+      xpic 174,77,12,6,0,0,347
+    }
+    if(fxs0==1)
+    {
+      xpic 174,77,12,6,174,77,bg.pic
+      xpic 174,87,12,7,190,38,347
+    }
+  }
+  fxc1++
+  if(fxc1>=2)
+  {
+    fxc1=0
+    fxs1++
+    if(fxs1>3)
+    {
+      fxs1=0
+    }
+    if(fxs1==0)
+    {
+      xpic 62,66,240,4,62,66,bg.pic
+      xpic 62,48,240,4,0,73,347
+    }
+    if(fxs1==1)
+    {
+      xpic 62,48,240,4,62,48,bg.pic
+      xpic 62,54,240,4,240,73,347
+    }
+    if(fxs1==2)
+    {
+      xpic 62,54,240,4,62,54,bg.pic
+      xpic 62,60,240,4,0,77,347
+    }
+    if(fxs1==3)
+    {
+      xpic 62,60,240,4,62,60,bg.pic
+      xpic 62,66,240,4,240,77,347
+    }
+  }

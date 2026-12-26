@@ -1,0 +1,47 @@
+[page]
+name = "Info"
+type = "page"
+x = 0
+y = 0
+w = 800
+h = 480
+bco = "#000000"
+
+[[component]]
+name = "bg"
+type = "picture"
+x = 0
+y = 0
+w = 800
+h = 480
+pic = "picture-0302"
+
+[[component]]
+name = "b0"
+type = "button"
+x = 610
+y = 45
+w = 187
+h = 75
+sta = 2
+pic = "picture-0005"
+txt = ""
+pic2 = "picture-0308"
+
+[[component]]
+name = "t200"
+type = "text"
+x = 13
+y = 77
+w = 17
+h = 15
+font = "font-00"
+bco = "#8898F8"
+pco = "#8898F8"
+txt = ""
+xcen = 0
+
+[[component]]
+name = "fxtimer"
+type = "timer"
+

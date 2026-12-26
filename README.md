@@ -1,4 +1,4 @@
-# Nextion themes for WPSD / MMDVM hotspots — 3.5" themes + Nextion-Matrix-Colors for 2.4"–7.0"
+# Nextion themes for WPSD / MMDVM hotspots — 3.5" themes + Nextion-Matrix-Colors and LCARS Ultra for 2.4"–7.0"
 
 Eight complete themes for the Nextion display of a **WPSD (MMDVM) hotspot**, all
 built on WPSD's 10-page Nextion contract
@@ -30,6 +30,31 @@ pass `nxwright check` (0 errors / 0 warnings) and compile, but have not been run
 please report how they look. Basic T-series (4 MB flash) and Edge / Intelligent panels are not
 supported (no room for the rain pictures / different rendering).
 
+## Pick your screen size (LCARS Ultra family)
+
+The LCARS Ultra theme is built for every Nextion **K-series (Enhanced)** size used on MMDVM
+hotspots — one folder per panel:
+
+| Screen | Model | Landscape px | Folder | TFT | HMI | Tested on real glass? |
+|---|---|---|---|---|---|---|
+| 2.4" | NX3224K024 | 320×240 | `LCARS-Ultra-2.4/` | `tft/lcars-ultra-2.4.tft` | `hmi/lcars-ultra-2.4.hmi` | **no — untested** |
+| 2.8" | NX3224K028 | 320×240 | `LCARS-Ultra-2.8/` | `tft/lcars-ultra-2.8.tft` | `hmi/lcars-ultra-2.8.hmi` | **no — untested** |
+| 3.2" | NX4024K032 | 400×240 | `LCARS-Ultra-3.2/` | `tft/lcars-ultra-3.2.tft` | `hmi/lcars-ultra-3.2.hmi` | **no — untested** |
+| 3.5" | NX4832K035 | 480×320 | `LCARS-Ultra/` | `tft/lcars-ultra.tft` | `hmi/lcars-ultra.hmi` | **yes** — flashed and checked on a NX4832K035_011R |
+| 4.3" | NX4827K043 | 480×272 | `LCARS-Ultra-4.3/` | `tft/lcars-ultra-4.3.tft` | `hmi/lcars-ultra-4.3.hmi` | **no — untested** |
+| 5.0" | NX8048K050 | 800×480 | `LCARS-Ultra-5.0/` | `tft/lcars-ultra-5.0.tft` | `hmi/lcars-ultra-5.0.hmi` | **no — untested** |
+| 7.0" | NX8048K070 | 800×480 | `LCARS-Ultra-7.0/` | `tft/lcars-ultra-7.0.tft` | `hmi/lcars-ultra-7.0.hmi` | **no — untested** |
+
+> **We only own a 3.5" panel (NX4832K035) to test with, so we cannot confirm what LCARS
+> Ultra looks like on any other screen size.** Only the 3.5" build has been flashed and
+> checked on a real display. The 2.4", 2.8", 3.2", 4.3", 5.0" and 7.0" folders are the same
+> design scaled per canvas (same tools, one `tools/size_cfg.py` each: canvas, flag size,
+> tier steps): they pass `nxwright check` (0 errors / 0 warnings) and compile to an unlocked
+> hmi, and the images in `previews/` show what they are meant to look like — but nobody has
+> seen them on a real screen yet. Treat them as untested and please report how they look. On
+> the small screens a few fields cannot grow in the medium/large SIZE tiers (DMR RSSI/BER on
+> 3.2", several labels on 2.4") — the soft `no room to grow` generator warnings.
+
 ## Supported display — read this first
 
 The **3.5" themes** (fb1, fb2, lcars1–3, LCARS Ultra, Nextion-Matrix) are built, flashed and tested on
@@ -40,7 +65,8 @@ The **3.5" themes** (fb1, fb2, lcars1–3, LCARS Ultra, Nextion-Matrix) are buil
   `.tft` format (nxwright).
 
 The **Nextion-Matrix-Colors** family is built per K-series model — see the size table above
-(2.4"–7.0"). Each folder is for its own model only; a `.tft` compiled for one model is refused
+(2.4"–7.0"); the **LCARS Ultra** family has the same per-size folders (`LCARS-Ultra-<size>/`).
+Each folder is for its own model only; a `.tft` compiled for one model is refused
 by another.
 
 **The 3.5" themes (and any theme at a different size) are not compatible with other Nextion
@@ -65,7 +91,7 @@ models:**
 | **LCARS 2** | `lcars2/` | LCARS v2 (rewritten after a blind-evaluation rubric review): two facing panels, rounded rail terminals, RSSI/BER readouts cut into the bars, official LCARS palette (neon-carrot / golden-tanoi / lilac / anakiwa …). Ships `blank-all.png` — the textless plates used for the structural check. | `lcars2/previews/preview-all.png` |
 | **fb2** | `fb2/` | Polished fb dashboard: aligned 7-mode tile grid, "Listening…" moved into a status strip below the panels, refitted callsign / YSF reflector fields; same dark-blue look as fb1. | `fb2/previews/preview-all.png` |
 | **LCARS 3** | `lcars3/` | LCARS 2 body + LCARS 1 top bar: full-width header on every page (orange elbow → black mode title → gold live-clock segment → peach bar → tan capsule); v1 colours in the v2 palette. Bottom row is touch-responsive LCARS capsule buttons (pale-canary press face via `pic2`): `POWER` / `RESTART` / `INFO` / `SIZE`. `SIZE` cycles three text sizes — small (default) / medium / large — stored in the panel (EEPROM). Previews for all three tiers (`preview-all.png`, `-medium.png`, `-large.png`) plus `preview-MMDVM-pressed.png`. | `lcars3/previews/preview-all.png` |
-| **LCARS Ultra** | `LCARS-Ultra/` | A complete rework in the "LCARS Ultra" / FWD NAVIGATIONAL SCAN style: black plate, gold condensed titles, amber Roboto Mono data, the classic palette (lavender / violet / salmon / orange / gold / blue / peach), left rail of mode tabs, elbow bars with RSSI / BER / RX / TX set into them, 2×2 pills top-right (`SIZE` `INFO` / `POWER` `RESTART`, canary press face). Animated: data cascade, mode pointer, blinking indicators, idle channel scanner, boot bar. On the six voice pages the bottom **INCOMING TRANSMISSION** panel (LCARS-framed, purple COMM idle → light blue on air) plays the gif art while a station transmits and shows the mode (DMR TS1/TS2, D-STAR, …) and RF / NETWORK (host `R`/`N` prefix). `SIZE` cycles three text tiers — small (default) / medium / large (EEPROM 1012). Info credit: "LCARS Ultra design by K9POP". | `LCARS-Ultra/previews/preview-all.png` |
+| **LCARS Ultra** | `LCARS-Ultra/` | A complete rework in the "LCARS Ultra" / FWD NAVIGATIONAL SCAN style: black plate, gold condensed titles, amber Roboto Mono data, the classic palette (lavender / violet / salmon / orange / gold / blue / peach), left rail of mode tabs, elbow bars with RSSI / BER / RX / TX set into them, 2×2 pills top-right (`SIZE` `INFO` / `POWER` `RESTART`, canary press face). Animated: data cascade, mode pointer, blinking indicators, idle channel scanner, boot bar. On the six voice pages the bottom **INCOMING TRANSMISSION** panel (LCARS-framed, purple COMM idle → light blue on air) plays the gif art while a station transmits and shows the mode (DMR TS1/TS2, D-STAR, …) and RF / NETWORK (host `R`/`N` prefix). `SIZE` cycles three text tiers — small (default) / medium / large (EEPROM 1012). Info credit: "LCARS Ultra design by K9POP". **Only the 3.5" build has been tested on real glass — the 2.4"–7.0" size folders are untested (see the LCARS Ultra size table above).** | `LCARS-Ultra/previews/preview-all.png` |
 | **Nextion-Matrix** | `Nextion-Matrix/` | Matrix digital rain: black + terminal green, Share Tech Mono, border-only boxes with the rain (480×1600 cycling picture, `tmRain` timer) falling through them, callsigns seeded into the rain pool, real-colour country flags. Single green palette; palette table left ready for a future colour switch. | `Nextion-Matrix/previews/preview-all.png` |
 | **Nextion-Matrix-Colors** | `Nextion-Matrix-Colors/` (3.5") + `-2.4/ -2.8/ -3.2/ -4.3/ -5.0/ -7.0/` | Nextion-Matrix with live colour switching and text-size tiers: the MMDVM `> SIZE` button cycles small / medium / large text (the rain glyphs scale with it), `> COLOR` cycles the palettes (8 on 3.5"/4.3", 4 on 2.4/2.8/3.2/5.0/7.0) across every page and is stored in the panel; no RESTART button, denser call-sign rain plus live caller lanes (24 h from last TX / keyed up), Info credit, no black boxes. | `Nextion-Matrix-Colors/previews/preview-all.png` |
 
@@ -122,7 +148,7 @@ nxwright upload --find --port /dev/ttyUSB0 fb1/tft/fb1.tft   # handshake, prints
 nxwright upload --yes  --port /dev/ttyUSB0 fb1/tft/fb1.tft   # ~20 min at 115200
 ```
 
-Theme TFTs: `fb1/tft/fb1.tft`, `fb2/tft/fb2.tft`, `lcars1/tft/lcars1-v1.tft`, `lcars2/tft/lcars1-v2.tft`, `lcars3/tft/lcars1-v3.tft`, `LCARS-Ultra/tft/lcars-ultra.tft`, `Nextion-Matrix/tft/matrix.tft`, `Nextion-Matrix-Colors/tft/matrix-colors.tft`, and per size `Nextion-Matrix-Colors-{2.4,2.8,3.2,4.3,5.0,7.0}/tft/matrix-colors-<size>.tft`.
+Theme TFTs: `fb1/tft/fb1.tft`, `fb2/tft/fb2.tft`, `lcars1/tft/lcars1-v1.tft`, `lcars2/tft/lcars1-v2.tft`, `lcars3/tft/lcars1-v3.tft`, `LCARS-Ultra/tft/lcars-ultra.tft`, the per-size LCARS Ultra family `LCARS-Ultra-{2.4,2.8,3.2,4.3,5.0,7.0}/tft/lcars-ultra-<size>.tft`, `Nextion-Matrix/tft/matrix.tft`, `Nextion-Matrix-Colors/tft/matrix-colors.tft`, and per size `Nextion-Matrix-Colors-{2.4,2.8,3.2,4.3,5.0,7.0}/tft/matrix-colors-<size>.tft`.
 
 **B. SD card** — copy the `.tft` to a FAT32 microSD as `nx4832k035.tft`
 (exactly one .tft on the card), insert, power-cycle. (The serial route is the

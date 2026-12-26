@@ -1,0 +1,230 @@
+[page]
+name = "NXDN"
+type = "page"
+x = 0
+y = 0
+w = 400
+h = 240
+bco = "#000000"
+
+[[component]]
+name = "bg"
+type = "picture"
+x = 0
+y = 0
+w = 400
+h = 240
+pic = "picture-0299"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 2
+y = 2
+w = 38
+h = 15
+pic = "picture-0010"
+
+[[component]]
+name = "t0"
+type = "text"
+x = 118
+y = 21
+w = 280
+h = 35
+font = "font-06"
+bco = "#000000"
+pco = "#F8CC60"
+txt = ""
+xcen = 0
+txt_maxl = 35
+
+[[component]]
+name = "t201"
+type = "text"
+x = 7
+y = 53
+w = 8
+h = 8
+font = "font-00"
+bco = "#B8A4E0"
+pco = "#B8A4E0"
+txt = ""
+xcen = 0
+
+[[component]]
+name = "t1"
+type = "text"
+x = 52
+y = 120
+w = 346
+h = 48
+font = "font-18"
+bco = "#000000"
+pco = "#E89438"
+txt = ""
+xcen = 0
+txt_maxl = 20
+
+[[component]]
+name = "t202"
+type = "text"
+x = 18
+y = 53
+w = 8
+h = 8
+font = "font-00"
+bco = "#B8A4E0"
+pco = "#B8A4E0"
+txt = ""
+txt_maxl = 5
+xcen = 0
+
+[[component]]
+name = "t2"
+type = "text"
+x = 105
+y = 77
+w = 90
+h = 21
+font = "font-16"
+bco = "#000000"
+pco = "#E89438"
+txt = ""
+xcen = 0
+txt_maxl = 10
+
+[[component]]
+name = "t203"
+type = "text"
+x = 28
+y = 53
+w = 9
+h = 8
+font = "font-00"
+bco = "#B8A4E0"
+pco = "#B8A4E0"
+txt = ""
+txt_maxl = 4
+xcen = 0
+
+[[component]]
+name = "t3"
+type = "text"
+x = 237
+y = 77
+w = 68
+h = 21
+font = "font-16"
+bco = "#000000"
+pco = "#E89438"
+txt = ""
+xcen = 0
+txt_maxl = 10
+
+[[component]]
+name = "p1"
+type = "picture"
+x = 55
+y = 26
+w = 54
+h = 38
+pic = "picture-0019"
+
+[[component]]
+name = "t200"
+type = "text"
+x = 118
+y = 56
+w = 280
+h = 19
+font = "font-00"
+bco = "#000000"
+pco = "#B8A4E0"
+txt = ""
+txt_maxl = 30
+xcen = 0
+
+[[component]]
+name = "FLAGCODE"
+type = "timer"
+
+[[component]]
+name = "tolets0"
+type = "text"
+x = 18
+y = 63
+w = 8
+h = 8
+bco = "#B8A4E0"
+txt = ""
+font = "font-00"
+pco = "#B8A4E0"
+xcen = 0
+
+[[component]]
+name = "txpic"
+type = "picture"
+x = 0
+y = 189
+w = 290
+h = 50
+pic = "picture-0288"
+
+[[component]]
+name = "txmode"
+type = "text"
+x = 295
+y = 194
+w = 88
+h = 20
+font = "font-16"
+bco = "#000000"
+pco = "#F8C098"
+xcen = 0
+txt = "NXDN"
+txt_maxl = 10
+
+[[component]]
+name = "txsrc"
+type = "text"
+x = 295
+y = 214
+w = 88
+h = 19
+font = "font-16"
+bco = "#000000"
+pco = "#B8A4E0"
+xcen = 0
+txt = "STANDBY"
+txt_maxl = 10
+
+[[component]]
+name = "txkey"
+type = "text"
+x = 28
+y = 63
+w = 9
+h = 8
+font = "font-00"
+bco = "#B8A4E0"
+pco = "#B8A4E0"
+xcen = 0
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "txtimer"
+type = "timer"
+
+[[component]]
+name = "fxtimer"
+type = "timer"
+
+[[component]]
+name = "last0"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 35
+
