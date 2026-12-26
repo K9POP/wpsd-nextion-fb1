@@ -128,6 +128,16 @@ Theme TFTs: `fb1/tft/fb1.tft`, `fb2/tft/fb2.tft`, `lcars1/tft/lcars1-v1.tft`, `l
 tested one; the SD route failed on the author's panel.)
 
 **C. Nextion Editor (Windows)** — open `<theme>/hmi/*.hmi`, compile, upload.
+The shipped `.hmi` files have **no locked pages**, so every page/component can be
+selected and edited. Need to change the font binaries or copy the Editor's
+`ebm`/`zi` files? Everything in `source/` is plain text; `nxwright build
+<theme>/source out.hmi --overwrite --no-lock` rebuilds it.
+
+If you have an older copy of a `.hmi` from this repo and see a padlock over the
+canvas: that page is locked. Click the page in the **Page** pane (right side),
+then click **Unlock** on the toolbar (or right-click the page → Unlock). No
+password is set. (It was `nxwright build`'s default to lock pages; the repo
+HMIs are now built with `--no-lock`.)
 
 ## Rebuild from source
 
