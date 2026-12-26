@@ -1,4 +1,4 @@
-# Nextion themes for WPSD / MMDVM hotspots — 7 themes for a 3.5" NX4832K035
+# Nextion themes for WPSD / MMDVM hotspots — 3.5" themes + Nextion-Matrix-Colors for 2.4"–7.0"
 
 Seven complete themes for the Nextion display of a **WPSD (MMDVM) hotspot**, all
 built on WPSD's 10-page Nextion contract
@@ -7,15 +7,44 @@ built on WPSD's 10-page Nextion contract
 Every theme supports every mode WPSD offers (DMR, D-STAR, YSF, P25, NXDN,
 POCSAG, M17 + Info + boot splash).
 
+## Pick your screen size (Nextion-Matrix-Colors family)
+
+The Matrix Colours theme (3 buttons: `> SIZE` | `> COLOR` | `> INFO`) is built for every
+Nextion **K-series (Enhanced)** size used on MMDVM hotspots — one folder per panel:
+
+| Screen | Model | Landscape px | Folder | TFT | HMI |
+|---|---|---|---|---|---|
+| 2.4" | NX3224K024 | 320×240 | `Nextion-Matrix-Colors-2.4/` | `tft/matrix-colors-2.4.tft` | `hmi/matrix-colors-2.4.hmi` |
+| 2.8" | NX3224K028 | 320×240 | `Nextion-Matrix-Colors-2.8/` | `tft/matrix-colors-2.8.tft` | `hmi/matrix-colors-2.8.hmi` |
+| 3.2" | NX4024K032 | 400×240 | `Nextion-Matrix-Colors-3.2/` | `tft/matrix-colors-3.2.tft` | `hmi/matrix-colors-3.2.hmi` |
+| 3.5" | NX4832K035 | 480×320 | `Nextion-Matrix-Colors/` | `tft/matrix-colors.tft` | `hmi/matrix-colors.hmi` |
+| 4.3" | NX4827K043 | 480×272 | `Nextion-Matrix-Colors-4.3/` | `tft/matrix-colors-4.3.tft` | `hmi/matrix-colors-4.3.hmi` |
+| 5.0" | NX8048K050 | 800×480 | `Nextion-Matrix-Colors-5.0/` | `tft/matrix-colors-5.0.tft` | `hmi/matrix-colors-5.0.hmi` |
+| 7.0" | NX8048K070 | 800×480 | `Nextion-Matrix-Colors-7.0/` | `tft/matrix-colors-7.0.tft` | `hmi/matrix-colors-7.0.hmi` |
+
+Palettes: 8 on 3.5"/4.3" (green, amber, white, red, yellow, purple, pink, teal), 4 on the
+smaller-flash panels (green, amber, white, red — 16 MB / 800×480 picture budgets).
+
+**Only the 3.5" build has been flashed and tested on a real panel so far.** The other sizes
+pass `nxwright check` (0 errors / 0 warnings) and compile, but have not been run on glass —
+please report how they look. Basic T-series (4 MB flash) and Edge / Intelligent panels are not
+supported (no room for the rain pictures / different rendering).
+
 ## Supported display — read this first
 
-Built, flashed and tested on **exactly one panel**:
+The **3.5" themes** (fb1, fb2, lcars1–3, Nextion-Matrix) are built, flashed and tested on
+**exactly one panel**:
 
 - **Nextion NX4832K035** — 3.5 inch, 480×320, Enhanced / "K" series (tested
   unit: NX4832K035_011R), rotation 90°. Firmware base: NX4832K035 1.68.2
   `.tft` format (nxwright).
 
-**Not compatible with other Nextion models:**
+The **Nextion-Matrix-Colors** family is built per K-series model — see the size table above
+(2.4"–7.0"). Each folder is for its own model only; a `.tft` compiled for one model is refused
+by another.
+
+**The 3.5" themes (and any theme at a different size) are not compatible with other Nextion
+models:**
 
 - **different size/resolution** (2.8" NX4024K032, 4.3" NX8048K043, 5"
   NX8048K050, …) — the layout is 480×320 and will not fit.
@@ -37,7 +66,7 @@ Built, flashed and tested on **exactly one panel**:
 | **fb2** | `fb2/` | Polished fb dashboard: aligned 7-mode tile grid, "Listening…" moved into a status strip below the panels, refitted callsign / YSF reflector fields; same dark-blue look as fb1. | `fb2/previews/preview-all.png` |
 | **LCARS 3** | `lcars3/` | LCARS 2 body + LCARS 1 top bar: full-width header on every page (orange elbow → black mode title → gold live-clock segment → peach bar → tan capsule); v1 colours in the v2 palette. Everything else is LCARS 2. | `lcars3/previews/preview-all.png` |
 | **Nextion-Matrix** | `Nextion-Matrix/` | Matrix digital rain: black + terminal green, Share Tech Mono, border-only boxes with the rain (480×1600 cycling picture, `tmRain` timer) falling through them, callsigns seeded into the rain pool, real-colour country flags. Single green palette; palette table left ready for a future colour switch. | `Nextion-Matrix/previews/preview-all.png` |
-| **Nextion-Matrix-Colors** | `Nextion-Matrix-Colors/` | Nextion-Matrix with live colour switching: the MMDVM `> COLOR` button cycles 8 palettes (green, amber, white, red, yellow, purple, pink, teal) across every page and is stored in the panel; text one size bigger, no RESTART button, denser call-sign rain plus live caller lanes (24 h from last TX / keyed up), Info credit, no black boxes. | `Nextion-Matrix-Colors/previews/preview-all.png` |
+| **Nextion-Matrix-Colors** | `Nextion-Matrix-Colors/` (3.5") + `-2.4/ -2.8/ -3.2/ -4.3/ -5.0/ -7.0/` | Nextion-Matrix with live colour switching and text-size tiers: the MMDVM `> SIZE` button cycles small / medium / large text (the rain glyphs scale with it), `> COLOR` cycles the palettes (8 on 3.5"/4.3", 4 on 2.4/2.8/3.2/5.0/7.0) across every page and is stored in the panel; no RESTART button, denser call-sign rain plus live caller lanes (24 h from last TX / keyed up), Info credit, no black boxes. | `Nextion-Matrix-Colors/previews/preview-all.png` |
 
 Each theme folder contains:
 
@@ -92,7 +121,7 @@ nxwright upload --find --port /dev/ttyUSB0 fb1/tft/fb1.tft   # handshake, prints
 nxwright upload --yes  --port /dev/ttyUSB0 fb1/tft/fb1.tft   # ~20 min at 115200
 ```
 
-Theme TFTs: `fb1/tft/fb1.tft`, `fb2/tft/fb2.tft`, `lcars1/tft/lcars1-v1.tft`, `lcars2/tft/lcars1-v2.tft`, `lcars3/tft/lcars1-v3.tft`, `Nextion-Matrix/tft/matrix.tft`, `Nextion-Matrix-Colors/tft/matrix-colors.tft`.
+Theme TFTs: `fb1/tft/fb1.tft`, `fb2/tft/fb2.tft`, `lcars1/tft/lcars1-v1.tft`, `lcars2/tft/lcars1-v2.tft`, `lcars3/tft/lcars1-v3.tft`, `Nextion-Matrix/tft/matrix.tft`, `Nextion-Matrix-Colors/tft/matrix-colors.tft`, and per size `Nextion-Matrix-Colors-{2.4,2.8,3.2,4.3,5.0,7.0}/tft/matrix-colors-<size>.tft`.
 
 **B. SD card** — copy the `.tft` to a FAT32 microSD as `nx4832k035.tft`
 (exactly one .tft on the card), insert, power-cycle. (The serial route is the
@@ -119,12 +148,13 @@ nxwright compile <theme>/source out.tft --overwrite
 - **lcars3**: `lcars_plate_v2_bar.py` → `lcars_layout_v2.json` → `apply_v2bar.py`.
 - **Nextion-Matrix**: `gen_matrix.py` (one generator: `base-src35/` → `source/` + `previews/`; palette table, `CALLSIGNS`, `RAIN_TIM`/`RAIN_STEP` at the top) — notes in `tools/notes_matrix.md`, font metrics in `tools/font-metrics.txt`.
 - **Nextion-Matrix-Colors**: the same generator with the 8 colour THEMES + live caller lanes + the bigger type — notes in `tools/notes_matrix-colors.md`.
+- **Nextion-Matrix-Colors-<size>**: one generator per layout family (`tools/gen_matrix.py`: `base-src*` → `source/` + `previews/`), notes in `tools/notes_*.md`.
 
 Paths at the top of the apply scripts point at the author's local WPSD src35
 copy (`~/downloads/nextion/m17-official/src35`) — point them at your own.
 Per-theme notes (field map, traps, live vs decoration): `fb1/tools/fb_notes.md`,
 `fb2/tools/notes_fb2.md`, `lcars1/tools/notes.md`, `lcars2/tools/notes_v2.md`,
-`lcars3/tools/notes_v3.md`, `Nextion-Matrix/tools/notes_matrix.md`, `Nextion-Matrix-Colors/tools/notes_matrix-colors.md`.
+`lcars3/tools/notes_v3.md`, `Nextion-Matrix/tools/notes_matrix.md`, `Nextion-Matrix-Colors/tools/notes_matrix-colors.md`, and per size `Nextion-Matrix-Colors-<size>/tools/notes_*.md`.
 `fb1/tools/inventory_all.json` = every component of the base WPSD src35 skin.
 
 ## Technical notes
@@ -136,7 +166,7 @@ Per-theme notes (field map, traps, live vs decoration): `fb1/tools/fb_notes.md`,
   pictures **in place** and append their background plates at the END of the
   picture list (picture-0287..0294).
 - Fonts: Jost + RobotoMono `.zi` fonts are shipped in `source/fonts`
-  (Nextion-Matrix / -Colors: Share Tech Mono, 16–44 px).
+  (Nextion-Matrix / -Colors: Share Tech Mono, 12–60 px depending on the panel size).
 - Samples/previews use N0CALL / 192.168.1.50 placeholders.
 
 ## Credits and license

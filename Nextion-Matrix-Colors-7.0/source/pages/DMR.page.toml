@@ -1,0 +1,372 @@
+[page]
+name = "DMR"
+type = "page"
+x = 0
+y = 0
+w = 800
+h = 480
+bco = "#000000"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 800
+h = 480
+pic = "picture-0292"
+
+[[component]]
+name = "h0"
+type = "variable"
+sta = 1
+txt = "DMR"
+txt_maxl = 3
+
+[[component]]
+name = "t300"
+type = "variable"
+sta = 1
+txt = "TS1"
+txt_maxl = 3
+
+[[component]]
+name = "t0"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "p1"
+type = "variable"
+val = 19
+
+[[component]]
+name = "t9"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 40
+
+[[component]]
+name = "t301"
+type = "variable"
+sta = 1
+txt = ">DEST"
+txt_maxl = 5
+
+[[component]]
+name = "t1"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 16
+
+[[component]]
+name = "t10"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "t302"
+type = "variable"
+sta = 1
+txt = ">SIG"
+txt_maxl = 4
+
+[[component]]
+name = "t4"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "t303"
+type = "variable"
+sta = 1
+txt = "BER"
+txt_maxl = 3
+
+[[component]]
+name = "t6"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "t200"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "t304"
+type = "variable"
+sta = 1
+txt = "TS2"
+txt_maxl = 3
+
+[[component]]
+name = "t2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "p2"
+type = "variable"
+val = 19
+
+[[component]]
+name = "t8"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 40
+
+[[component]]
+name = "t305"
+type = "variable"
+sta = 1
+txt = ">DEST"
+txt_maxl = 5
+
+[[component]]
+name = "t3"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 16
+
+[[component]]
+name = "t11"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "t306"
+type = "variable"
+sta = 1
+txt = ">SIG"
+txt_maxl = 4
+
+[[component]]
+name = "t5"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "t307"
+type = "variable"
+sta = 1
+txt = "BER"
+txt_maxl = 3
+
+[[component]]
+name = "t7"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "t202"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "tolets0"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "tolets2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "TS1_FLAGCODE"
+type = "timer"
+
+[[component]]
+name = "last0"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "TS2_FLAGCODE"
+type = "timer"
+
+[[component]]
+name = "last2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "tmRain"
+type = "timer"
+tim = 100
+en = 1
+
+[[component]]
+name = "tmAge"
+type = "timer"
+tim = 1000
+en = 1
+
+[[component]]
+name = "cx"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "cq"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 9
+
+[[component]]
+name = "ly0"
+type = "variable"
+val = 9999
+
+[[component]]
+name = "w00"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w01"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w02"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w03"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w04"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w05"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w06"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w07"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "ly1"
+type = "variable"
+val = 9999
+
+[[component]]
+name = "w10"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w11"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w12"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w13"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w14"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w15"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w16"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w17"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1

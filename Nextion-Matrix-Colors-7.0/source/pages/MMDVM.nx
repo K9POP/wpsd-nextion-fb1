@@ -1,0 +1,795 @@
+on b2.up:
+  page Info
+
+on b0.up:
+  siz++
+  if(siz>2)
+  {
+    siz=0
+  }
+  if(siz==0)
+  {
+    fn32=13
+    fn36=14
+    fn40=15
+    fn44=16
+    fn48=17
+    fn52=18
+    fn56=19
+    lf=10
+    lp=19
+    cpl=40
+  }
+  if(siz==1)
+  {
+    fn32=14
+    fn36=15
+    fn40=16
+    fn44=17
+    fn48=18
+    fn52=19
+    fn56=20
+    lf=12
+    lp=27
+    cpl=36
+  }
+  if(siz==2)
+  {
+    fn32=15
+    fn36=16
+    fn40=17
+    fn44=18
+    fn48=19
+    fn52=20
+    fn56=21
+    lf=14
+    lp=34
+    cpl=33
+  }
+  sys2=siz
+  sys2+=1297200000
+  wepo sys2,1004
+  page MMDVM
+
+on b1.up:
+  thm++
+  if(thm>3)
+  {
+    thm=0
+  }
+  if(thm==0)
+  {
+    thBright=2024
+    thMid=1122
+    thDim=448
+    thLabel=1606
+    thFocal=24560
+    thSoft=1766
+  }
+  if(thm==1)
+  {
+    thBright=64768
+    thMid=35520
+    thDim=14624
+    thLabel=50144
+    thFocal=65068
+    thSoft=56384
+  }
+  if(thm==2)
+  {
+    thBright=59164
+    thMid=31727
+    thDim=12710
+    thLabel=46486
+    thFocal=61309
+    thSoft=50712
+  }
+  if(thm==3)
+  {
+    thBright=63974
+    thMid=35075
+    thDim=14433
+    thLabel=49508
+    thFocal=64592
+    thSoft=55717
+  }
+  sys2=thm
+  sys2+=1297000000
+  wepo sys2,1000
+  page MMDVM
+
+on MMDVM.load:
+  sys0=0
+  p0.pic=siz*4+thm+288
+
+on MMDVM.loadend:
+  draw 16,153,75,188,thMid
+  draw 404,153,463,188,thMid
+  draw 16,202,123,238,thMid
+  draw 126,202,233,238,thMid
+  draw 236,202,343,238,thMid
+  draw 346,202,453,238,thMid
+  draw 456,202,563,238,thMid
+  draw 566,202,673,238,thMid
+  draw 676,202,783,238,thMid
+  draw 16,436,267,478,thBright
+  draw 274,436,525,478,thBright
+  draw 532,436,783,478,thBright
+  xstr 16,0,87,34,fn32,thLabel,0,0,1,3,h0.txt
+  xstr 442,0,342,34,fn32,thBright,0,2,1,3,t2.txt
+  xstr 16,36,768,58,fn56,thFocal,0,0,1,3,t0.txt
+  xstr 16,96,768,46,fn44,thBright,0,0,1,3,t1.txt
+  xstr 17,154,58,34,fn32,thBright,0,1,1,3,t201.txt
+  xstr 83,146,313,50,fn48,thBright,0,0,1,3,t30.txt
+  xstr 405,154,58,34,fn32,thBright,0,1,1,3,t200.txt
+  xstr 471,146,313,50,fn48,thBright,0,0,1,3,t32.txt
+  xstr 17,203,106,35,fn32,thBright,0,1,1,3,m0.txt
+  xstr 127,203,106,35,fn32,thBright,0,1,1,3,m1.txt
+  xstr 237,203,106,35,fn32,thBright,0,1,1,3,m2.txt
+  xstr 347,203,106,35,fn32,thBright,0,1,1,3,m3.txt
+  xstr 457,203,106,35,fn32,thBright,0,1,1,3,m4.txt
+  xstr 567,203,106,35,fn32,thBright,0,1,1,3,m5.txt
+  xstr 677,203,106,35,fn32,thBright,0,1,1,3,m6.txt
+  xstr 16,247,78,38,fn36,thLabel,0,0,1,3,l0.txt
+  xstr 136,247,287,38,fn36,thBright,0,0,1,3,t4.txt
+  xstr 430,247,78,38,fn36,thLabel,0,0,1,3,t202.txt
+  xstr 514,247,270,38,fn36,thBright,0,0,1,3,t20.txt
+  xstr 16,293,116,38,fn36,thLabel,0,0,1,3,l1.txt
+  xstr 136,293,287,38,fn36,thBright,0,0,1,3,t5.txt
+  xstr 430,293,59,38,fn36,thLabel,0,0,1,3,l4.txt
+  xstr 514,293,270,38,fn36,thBright,0,0,1,3,t21.txt
+  xstr 16,339,59,38,fn36,thLabel,0,0,1,3,l2.txt
+  xstr 136,339,287,38,fn36,thBright,0,0,1,3,t31.txt
+  xstr 430,339,78,38,fn36,thLabel,0,0,1,3,l5.txt
+  xstr 514,339,270,38,fn36,thBright,0,0,1,3,t22.txt
+  xstr 16,385,40,38,fn36,thLabel,0,0,1,3,l3.txt
+  xstr 136,385,287,38,fn36,thBright,0,0,1,3,t3.txt
+  xstr 430,385,78,38,fn36,thLabel,0,0,1,3,l6.txt
+  xstr 514,385,270,38,fn36,thBright,0,0,1,3,t23.txt
+  xstr 17,437,250,41,fn36,thBright,0,1,1,3,t203.txt
+  xstr 275,437,250,41,fn36,thBright,0,1,1,3,t204.txt
+  xstr 533,437,250,41,fn36,thBright,0,1,1,3,t205.txt
+
+on tmAge.timer:
+  agSec++
+  if(agSec>59)
+  {
+    agSec=0
+    if(ag0>0)
+    {
+      ag0--
+      if(ag0==0)
+      {
+        MMDVM.dc0.txt=""
+      }
+    }
+    if(ag1>0)
+    {
+      ag1--
+      if(ag1==0)
+      {
+        MMDVM.dc1.txt=""
+      }
+    }
+    if(ag2>0)
+    {
+      ag2--
+      if(ag2==0)
+      {
+        MMDVM.dc2.txt=""
+      }
+    }
+    if(ag3>0)
+    {
+      ag3--
+      if(ag3==0)
+      {
+        MMDVM.dc3.txt=""
+      }
+    }
+    if(ag4>0)
+    {
+      ag4--
+      if(ag4==0)
+      {
+        MMDVM.dc4.txt=""
+      }
+    }
+    if(ag5>0)
+    {
+      ag5--
+      if(ag5==0)
+      {
+        MMDVM.dc5.txt=""
+      }
+    }
+    if(ag6>0)
+    {
+      ag6--
+      if(ag6==0)
+      {
+        MMDVM.dc6.txt=""
+      }
+    }
+    if(ag7>0)
+    {
+      ag7--
+      if(ag7==0)
+      {
+        MMDVM.dc7.txt=""
+      }
+    }
+    if(ag8>0)
+    {
+      ag8--
+      if(ag8==0)
+      {
+        MMDVM.dc8.txt=""
+      }
+    }
+    if(ag9>0)
+    {
+      ag9--
+      if(ag9==0)
+      {
+        MMDVM.dc9.txt=""
+      }
+    }
+    if(ag10>0)
+    {
+      ag10--
+      if(ag10==0)
+      {
+        MMDVM.dc10.txt=""
+      }
+    }
+    if(ag11>0)
+    {
+      ag11--
+      if(ag11==0)
+      {
+        MMDVM.dc11.txt=""
+      }
+    }
+  }
+
+on tmRain.timer:
+  tmRain.en=0
+  sys0-=15
+  if(sys0<0)
+  {
+    sys0+=720
+  }
+  sys1=sys0+0
+  xpic 0,0,16,34,0,sys1,p0.pic
+  xpic 16,0,87,34,16,sys1,p0.pic
+  xstr 16,0,87,34,fn32,thLabel,0,0,1,3,h0.txt
+  xpic 103,0,339,34,103,sys1,p0.pic
+  xpic 442,0,342,34,442,sys1,p0.pic
+  xstr 442,0,342,34,fn32,thBright,0,2,1,3,t2.txt
+  xpic 784,0,16,34,784,sys1,p0.pic
+  sys1=sys0+34
+  xpic 0,34,800,2,0,sys1,p0.pic
+  sys1=sys0+36
+  xpic 0,36,16,58,0,sys1,p0.pic
+  xpic 16,36,768,58,16,sys1,p0.pic
+  xstr 16,36,768,58,fn56,thFocal,0,0,1,3,t0.txt
+  xpic 784,36,16,58,784,sys1,p0.pic
+  sys1=sys0+94
+  xpic 0,94,800,2,0,sys1,p0.pic
+  sys1=sys0+96
+  xpic 0,96,16,46,0,sys1,p0.pic
+  xpic 16,96,768,46,16,sys1,p0.pic
+  xstr 16,96,768,46,fn44,thBright,0,0,1,3,t1.txt
+  xpic 784,96,16,46,784,sys1,p0.pic
+  sys1=sys0+142
+  xpic 0,142,800,4,0,sys1,p0.pic
+  sys1=sys0+146
+  xpic 0,146,83,7,0,sys1,p0.pic
+  xpic 83,146,313,50,83,sys1,p0.pic
+  xstr 83,146,313,50,fn48,thBright,0,0,1,3,t30.txt
+  xpic 396,146,75,7,396,sys1,p0.pic
+  xpic 471,146,313,50,471,sys1,p0.pic
+  xstr 471,146,313,50,fn48,thBright,0,0,1,3,t32.txt
+  xpic 784,146,16,50,784,sys1,p0.pic
+  sys1=sys0+153
+  xpic 0,153,16,36,0,sys1,p0.pic
+  xpic 76,153,7,36,76,sys1,p0.pic
+  xpic 396,153,8,36,396,sys1,p0.pic
+  xpic 464,153,7,36,464,sys1,p0.pic
+  sys1=sys0+154
+  xpic 17,154,58,34,17,sys1,p0.pic
+  xstr 17,154,58,34,fn32,thBright,0,1,1,3,t201.txt
+  xpic 405,154,58,34,405,sys1,p0.pic
+  xstr 405,154,58,34,fn32,thBright,0,1,1,3,t200.txt
+  sys1=sys0+189
+  xpic 0,189,83,7,0,sys1,p0.pic
+  xpic 396,189,75,7,396,sys1,p0.pic
+  sys1=sys0+196
+  xpic 0,196,800,6,0,sys1,p0.pic
+  sys1=sys0+202
+  xpic 0,202,16,37,0,sys1,p0.pic
+  xpic 124,202,2,37,124,sys1,p0.pic
+  xpic 234,202,2,37,234,sys1,p0.pic
+  xpic 344,202,2,37,344,sys1,p0.pic
+  xpic 454,202,2,37,454,sys1,p0.pic
+  xpic 564,202,2,37,564,sys1,p0.pic
+  xpic 674,202,2,37,674,sys1,p0.pic
+  xpic 784,202,16,37,784,sys1,p0.pic
+  sys1=sys0+203
+  xpic 17,203,106,35,17,sys1,p0.pic
+  xstr 17,203,106,35,fn32,thBright,0,1,1,3,m0.txt
+  xpic 127,203,106,35,127,sys1,p0.pic
+  xstr 127,203,106,35,fn32,thBright,0,1,1,3,m1.txt
+  xpic 237,203,106,35,237,sys1,p0.pic
+  xstr 237,203,106,35,fn32,thBright,0,1,1,3,m2.txt
+  xpic 347,203,106,35,347,sys1,p0.pic
+  xstr 347,203,106,35,fn32,thBright,0,1,1,3,m3.txt
+  xpic 457,203,106,35,457,sys1,p0.pic
+  xstr 457,203,106,35,fn32,thBright,0,1,1,3,m4.txt
+  xpic 567,203,106,35,567,sys1,p0.pic
+  xstr 567,203,106,35,fn32,thBright,0,1,1,3,m5.txt
+  xpic 677,203,106,35,677,sys1,p0.pic
+  xstr 677,203,106,35,fn32,thBright,0,1,1,3,m6.txt
+  sys1=sys0+239
+  xpic 0,239,800,8,0,sys1,p0.pic
+  sys1=sys0+247
+  xpic 0,247,16,38,0,sys1,p0.pic
+  xpic 16,247,78,38,16,sys1,p0.pic
+  xstr 16,247,78,38,fn36,thLabel,0,0,1,3,l0.txt
+  xpic 94,247,42,38,94,sys1,p0.pic
+  xpic 136,247,287,38,136,sys1,p0.pic
+  xstr 136,247,287,38,fn36,thBright,0,0,1,3,t4.txt
+  xpic 423,247,7,38,423,sys1,p0.pic
+  xpic 430,247,78,38,430,sys1,p0.pic
+  xstr 430,247,78,38,fn36,thLabel,0,0,1,3,t202.txt
+  xpic 508,247,6,38,508,sys1,p0.pic
+  xpic 514,247,270,38,514,sys1,p0.pic
+  xstr 514,247,270,38,fn36,thBright,0,0,1,3,t20.txt
+  xpic 784,247,16,38,784,sys1,p0.pic
+  sys1=sys0+285
+  xpic 0,285,800,8,0,sys1,p0.pic
+  sys1=sys0+293
+  xpic 0,293,16,38,0,sys1,p0.pic
+  xpic 16,293,116,38,16,sys1,p0.pic
+  xstr 16,293,116,38,fn36,thLabel,0,0,1,3,l1.txt
+  xpic 132,293,4,38,132,sys1,p0.pic
+  xpic 136,293,287,38,136,sys1,p0.pic
+  xstr 136,293,287,38,fn36,thBright,0,0,1,3,t5.txt
+  xpic 423,293,7,38,423,sys1,p0.pic
+  xpic 430,293,59,38,430,sys1,p0.pic
+  xstr 430,293,59,38,fn36,thLabel,0,0,1,3,l4.txt
+  xpic 489,293,25,38,489,sys1,p0.pic
+  xpic 514,293,270,38,514,sys1,p0.pic
+  xstr 514,293,270,38,fn36,thBright,0,0,1,3,t21.txt
+  xpic 784,293,16,38,784,sys1,p0.pic
+  sys1=sys0+331
+  xpic 0,331,800,8,0,sys1,p0.pic
+  sys1=sys0+339
+  xpic 0,339,16,38,0,sys1,p0.pic
+  xpic 16,339,59,38,16,sys1,p0.pic
+  xstr 16,339,59,38,fn36,thLabel,0,0,1,3,l2.txt
+  xpic 75,339,61,38,75,sys1,p0.pic
+  xpic 136,339,287,38,136,sys1,p0.pic
+  xstr 136,339,287,38,fn36,thBright,0,0,1,3,t31.txt
+  xpic 423,339,7,38,423,sys1,p0.pic
+  xpic 430,339,78,38,430,sys1,p0.pic
+  xstr 430,339,78,38,fn36,thLabel,0,0,1,3,l5.txt
+  xpic 508,339,6,38,508,sys1,p0.pic
+  xpic 514,339,270,38,514,sys1,p0.pic
+  xstr 514,339,270,38,fn36,thBright,0,0,1,3,t22.txt
+  xpic 784,339,16,38,784,sys1,p0.pic
+  sys1=sys0+377
+  xpic 0,377,800,8,0,sys1,p0.pic
+  sys1=sys0+385
+  xpic 0,385,16,38,0,sys1,p0.pic
+  xpic 16,385,40,38,16,sys1,p0.pic
+  xstr 16,385,40,38,fn36,thLabel,0,0,1,3,l3.txt
+  xpic 56,385,80,38,56,sys1,p0.pic
+  xpic 136,385,287,38,136,sys1,p0.pic
+  xstr 136,385,287,38,fn36,thBright,0,0,1,3,t3.txt
+  xpic 423,385,7,38,423,sys1,p0.pic
+  xpic 430,385,78,38,430,sys1,p0.pic
+  xstr 430,385,78,38,fn36,thLabel,0,0,1,3,l6.txt
+  xpic 508,385,6,38,508,sys1,p0.pic
+  xpic 514,385,270,38,514,sys1,p0.pic
+  xstr 514,385,270,38,fn36,thBright,0,0,1,3,t23.txt
+  xpic 784,385,16,38,784,sys1,p0.pic
+  sys1=sys0+423
+  xpic 0,423,800,13,0,sys1,p0.pic
+  sys1=sys0+436
+  xpic 0,436,16,43,0,sys1,p0.pic
+  xpic 268,436,6,43,268,sys1,p0.pic
+  xpic 526,436,6,43,526,sys1,p0.pic
+  xpic 784,436,16,43,784,sys1,p0.pic
+  sys1=sys0+437
+  xpic 17,437,250,41,17,sys1,p0.pic
+  xstr 17,437,250,41,fn36,thBright,0,1,1,3,t203.txt
+  xpic 275,437,250,41,275,sys1,p0.pic
+  xstr 275,437,250,41,fn36,thBright,0,1,1,3,t204.txt
+  xpic 533,437,250,41,533,sys1,p0.pic
+  xstr 533,437,250,41,fn36,thBright,0,1,1,3,t205.txt
+  sys1=sys0+479
+  xpic 0,479,800,1,0,sys1,p0.pic
+  if(ly0.val<9999)
+  {
+    ly0.val+=15
+    sys1=ly0.val
+    if(w00.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=446)
+        {
+          xstr 0,sys1,16,lp,lf,thFocal,0,0,0,1,w00.txt
+        }
+      }
+    }
+    sys1-=lp
+    if(w01.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=446)
+        {
+          xstr 0,sys1,16,lp,lf,thBright,0,0,0,1,w01.txt
+        }
+      }
+    }
+    sys1-=lp
+    if(w02.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=446)
+        {
+          xstr 0,sys1,16,lp,lf,thSoft,0,0,0,1,w02.txt
+        }
+      }
+    }
+    sys1-=lp
+    if(w03.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=446)
+        {
+          xstr 0,sys1,16,lp,lf,thLabel,0,0,0,1,w03.txt
+        }
+      }
+    }
+    sys1-=lp
+    if(w04.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=446)
+        {
+          xstr 0,sys1,16,lp,lf,thMid,0,0,0,1,w04.txt
+        }
+      }
+    }
+    sys1-=lp
+    if(w05.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=446)
+        {
+          xstr 0,sys1,16,lp,lf,thMid,0,0,0,1,w05.txt
+        }
+      }
+    }
+    sys1-=lp
+    if(w06.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=446)
+        {
+          xstr 0,sys1,16,lp,lf,thDim,0,0,0,1,w06.txt
+        }
+      }
+    }
+    sys1-=lp
+    if(w07.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=446)
+        {
+          xstr 0,sys1,16,lp,lf,thDim,0,0,0,1,w07.txt
+        }
+      }
+    }
+    sys1-=lp
+    if(sys1>480)
+    {
+      ly0.val=9999
+    }
+  }
+  if(ly1.val<9999)
+  {
+    ly1.val+=15
+    sys1=ly1.val
+    if(w10.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=446)
+        {
+          xstr 784,sys1,16,lp,lf,thFocal,0,0,0,1,w10.txt
+        }
+      }
+    }
+    sys1-=lp
+    if(w11.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=446)
+        {
+          xstr 784,sys1,16,lp,lf,thBright,0,0,0,1,w11.txt
+        }
+      }
+    }
+    sys1-=lp
+    if(w12.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=446)
+        {
+          xstr 784,sys1,16,lp,lf,thSoft,0,0,0,1,w12.txt
+        }
+      }
+    }
+    sys1-=lp
+    if(w13.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=446)
+        {
+          xstr 784,sys1,16,lp,lf,thLabel,0,0,0,1,w13.txt
+        }
+      }
+    }
+    sys1-=lp
+    if(w14.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=446)
+        {
+          xstr 784,sys1,16,lp,lf,thMid,0,0,0,1,w14.txt
+        }
+      }
+    }
+    sys1-=lp
+    if(w15.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=446)
+        {
+          xstr 784,sys1,16,lp,lf,thMid,0,0,0,1,w15.txt
+        }
+      }
+    }
+    sys1-=lp
+    if(w16.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=446)
+        {
+          xstr 784,sys1,16,lp,lf,thDim,0,0,0,1,w16.txt
+        }
+      }
+    }
+    sys1-=lp
+    if(w17.txt!="")
+    {
+      if(sys1>=0)
+      {
+        if(sys1<=446)
+        {
+          xstr 784,sys1,16,lp,lf,thDim,0,0,0,1,w17.txt
+        }
+      }
+    }
+    sys1-=lp
+    if(sys1>480)
+    {
+      ly1.val=9999
+    }
+  }
+  cx.txt=""
+  sys2=-1
+  if(ly0.val==9999)
+  {
+    sys2=0
+  }
+  if(ly1.val==9999)
+  {
+    sys2=1
+  }
+  if(sys2>=0)
+  {
+    lq++
+    if(lq>19)
+    {
+      lq=0
+    }
+    if(lq==0)
+    {
+      cx.txt=MMDVM.rc0.txt
+    }else if(lq==1)
+    {
+      cx.txt=MMDVM.rc1.txt
+    }else if(lq==2)
+    {
+      cx.txt=MMDVM.rc2.txt
+    }else if(lq==3)
+    {
+      cx.txt=MMDVM.rc3.txt
+    }else if(lq==4)
+    {
+      cx.txt=MMDVM.rc4.txt
+    }else if(lq==5)
+    {
+      cx.txt=MMDVM.rc5.txt
+    }else if(lq==6)
+    {
+      cx.txt=MMDVM.rc6.txt
+    }else if(lq==7)
+    {
+      cx.txt=MMDVM.rc7.txt
+    }else if(lq==8)
+    {
+      cx.txt=MMDVM.dc0.txt
+    }else if(lq==9)
+    {
+      cx.txt=MMDVM.dc1.txt
+    }else if(lq==10)
+    {
+      cx.txt=MMDVM.dc2.txt
+    }else if(lq==11)
+    {
+      cx.txt=MMDVM.dc3.txt
+    }else if(lq==12)
+    {
+      cx.txt=MMDVM.dc4.txt
+    }else if(lq==13)
+    {
+      cx.txt=MMDVM.dc5.txt
+    }else if(lq==14)
+    {
+      cx.txt=MMDVM.dc6.txt
+    }else if(lq==15)
+    {
+      cx.txt=MMDVM.dc7.txt
+    }else if(lq==16)
+    {
+      cx.txt=MMDVM.dc8.txt
+    }else if(lq==17)
+    {
+      cx.txt=MMDVM.dc9.txt
+    }else if(lq==18)
+    {
+      cx.txt=MMDVM.dc10.txt
+    }else if(lq==19)
+    {
+      cx.txt=MMDVM.dc11.txt
+    }
+  }
+  if(cx.txt!="")
+  {
+    strlen cx.txt,sys1
+    if(sys2==0)
+    {
+      ly0.val=-34
+      sys1--
+      w00.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w00.txt,sys1,1
+      }
+      sys1--
+      w01.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w01.txt,sys1,1
+      }
+      sys1--
+      w02.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w02.txt,sys1,1
+      }
+      sys1--
+      w03.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w03.txt,sys1,1
+      }
+      sys1--
+      w04.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w04.txt,sys1,1
+      }
+      sys1--
+      w05.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w05.txt,sys1,1
+      }
+      sys1--
+      w06.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w06.txt,sys1,1
+      }
+      sys1--
+      w07.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w07.txt,sys1,1
+      }
+    }
+    if(sys2==1)
+    {
+      ly1.val=-34
+      sys1--
+      w10.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w10.txt,sys1,1
+      }
+      sys1--
+      w11.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w11.txt,sys1,1
+      }
+      sys1--
+      w12.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w12.txt,sys1,1
+      }
+      sys1--
+      w13.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w13.txt,sys1,1
+      }
+      sys1--
+      w14.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w14.txt,sys1,1
+      }
+      sys1--
+      w15.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w15.txt,sys1,1
+      }
+      sys1--
+      w16.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w16.txt,sys1,1
+      }
+      sys1--
+      w17.txt=""
+      if(sys1>=0)
+      {
+        substr cx.txt,w17.txt,sys1,1
+      }
+    }
+  }
+  tmRain.en=1

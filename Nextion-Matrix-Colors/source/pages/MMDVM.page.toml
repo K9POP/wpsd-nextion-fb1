@@ -14,7 +14,7 @@ x = 0
 y = 0
 w = 480
 h = 320
-pic = "picture-0288"
+pic = "picture-0296"
 
 [[component]]
 name = "h0"
@@ -248,6 +248,13 @@ vscope = 1
 
 [[component]]
 name = "t203"
+type = "variable"
+sta = 1
+txt = "> SIZE"
+txt_maxl = 6
+
+[[component]]
+name = "t204"
 type = "variable"
 sta = 1
 txt = "> COLOR"
@@ -647,15 +654,23 @@ txt_maxl = 1
 [[component]]
 name = "b0"
 type = "hotspot"
-x = 8
+x = 10
 y = 280
-w = 228
+w = 150
+h = 31
+
+[[component]]
+name = "b1"
+type = "hotspot"
+x = 165
+y = 280
+w = 150
 h = 31
 
 [[component]]
 name = "b2"
 type = "hotspot"
-x = 245
+x = 320
 y = 280
-w = 228
+w = 150
 h = 31

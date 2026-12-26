@@ -1,6 +1,6 @@
 on P25.load:
   sys0=0
-  p0.pic=thm+288
+  p0.pic=siz*8+thm+288
   t0.txt=""
   t1.txt=""
   t2.txt=""
@@ -2719,18 +2719,18 @@ on FLAGCODE.timer:
   }
 
 on P25.loadend:
-  draw 8,103,77,130,thMid
-  draw 8,155,77,182,thMid
-  draw 8,207,66,234,thMid
-  xstr 8,0,35,26,12,thLabel,0,1,1,3,h0.txt
-  xstr 8,26,388,42,16,thFocal,0,0,1,3,t0.txt
-  xstr 8,69,332,26,12,thLabel,0,0,1,3,t200.txt
-  xstr 9,104,68,26,12,thBright,0,1,1,3,t201.txt
-  xstr 87,100,302,34,14,thBright,0,0,1,3,t1.txt
-  xstr 9,156,68,26,12,thBright,0,1,1,3,t202.txt
-  xstr 87,152,152,34,14,thBright,0,0,1,3,t2.txt
-  xstr 9,208,57,26,12,thBright,0,1,1,3,t203.txt
-  xstr 76,204,152,34,14,thBright,0,0,1,3,t3.txt
+  draw 10,103,79,130,thMid
+  draw 10,155,79,182,thMid
+  draw 10,207,68,234,thMid
+  xstr 10,0,41,26,fn24,thLabel,0,0,1,3,h0.txt
+  xstr 10,26,386,42,fn40,thFocal,0,0,1,3,t0.txt
+  xstr 10,69,392,26,fn24,thLabel,0,0,1,3,t200.txt
+  xstr 11,104,68,26,fn24,thBright,0,1,1,3,t201.txt
+  xstr 89,100,342,34,fn32,thBright,0,0,1,3,t1.txt
+  xstr 11,156,68,26,fn24,thBright,0,1,1,3,t202.txt
+  xstr 89,152,172,34,fn32,thBright,0,0,1,3,t2.txt
+  xstr 11,208,57,26,fn24,thBright,0,1,1,3,t203.txt
+  xstr 78,204,172,34,fn32,thBright,0,0,1,3,t3.txt
 
 on tmAge.timer:
   agSec++
@@ -2840,66 +2840,64 @@ on tmRain.timer:
   sys0-=10
   if(sys0<0)
   {
-    sys0+=1280
+    sys0+=768
   }
   sys1=sys0+0
-  xpic 0,0,8,320,0,sys1,p0.pic
-  xpic 8,0,35,26,8,sys1,p0.pic
-  xstr 8,0,35,26,12,thLabel,0,1,1,3,h0.txt
-  xpic 43,0,353,26,43,sys1,p0.pic
-  xpic 396,0,4,320,396,sys1,p0.pic
-  xpic 400,0,72,22,400,sys1,p0.pic
-  xpic 472,0,8,320,472,sys1,p0.pic
+  xpic 0,0,10,320,0,sys1,p0.pic
+  xpic 10,0,41,26,10,sys1,p0.pic
+  xstr 10,0,41,26,fn24,thLabel,0,0,1,3,h0.txt
+  xpic 51,0,345,26,51,sys1,p0.pic
+  xpic 396,0,2,69,396,sys1,p0.pic
+  xpic 398,0,72,19,398,sys1,p0.pic
+  xpic 470,0,10,320,470,sys1,p0.pic
   sys1=sys0+26
-  xpic 8,26,388,42,8,sys1,p0.pic
-  xstr 8,26,388,42,16,thFocal,0,0,1,3,t0.txt
+  xpic 10,26,386,42,10,sys1,p0.pic
+  xstr 10,26,386,42,fn40,thFocal,0,0,1,3,t0.txt
   sys1=sys0+68
-  xpic 8,68,332,1,8,sys1,p0.pic
-  xpic 340,68,49,32,340,sys1,p0.pic
-  xpic 389,68,7,252,389,sys1,p0.pic
+  xpic 10,68,386,1,10,sys1,p0.pic
   sys1=sys0+69
-  xpic 8,69,332,26,8,sys1,p0.pic
-  xstr 8,69,332,26,12,thLabel,0,0,1,3,t200.txt
-  sys1=sys0+72
-  xpic 400,72,72,248,400,sys1,p0.pic
+  xpic 10,69,392,26,10,sys1,p0.pic
+  xstr 10,69,392,26,fn24,thLabel,0,0,1,3,t200.txt
+  xpic 402,69,29,31,402,sys1,p0.pic
+  xpic 431,69,39,251,431,sys1,p0.pic
   sys1=sys0+95
-  xpic 8,95,70,8,8,sys1,p0.pic
-  xpic 78,95,9,109,78,sys1,p0.pic
-  xpic 87,95,253,5,87,sys1,p0.pic
+  xpic 10,95,70,8,10,sys1,p0.pic
+  xpic 80,95,9,109,80,sys1,p0.pic
+  xpic 89,95,313,5,89,sys1,p0.pic
   sys1=sys0+100
-  xpic 87,100,302,34,87,sys1,p0.pic
-  xstr 87,100,302,34,14,thBright,0,0,1,3,t1.txt
+  xpic 89,100,342,34,89,sys1,p0.pic
+  xstr 89,100,342,34,fn32,thBright,0,0,1,3,t1.txt
   sys1=sys0+104
-  xpic 9,104,68,26,9,sys1,p0.pic
-  xstr 9,104,68,26,12,thBright,0,1,1,3,t201.txt
+  xpic 11,104,68,26,11,sys1,p0.pic
+  xstr 11,104,68,26,fn24,thBright,0,1,1,3,t201.txt
   sys1=sys0+131
-  xpic 8,131,70,24,8,sys1,p0.pic
+  xpic 10,131,70,24,10,sys1,p0.pic
   sys1=sys0+134
-  xpic 87,134,152,18,87,sys1,p0.pic
-  xpic 239,134,150,186,239,sys1,p0.pic
+  xpic 89,134,172,18,89,sys1,p0.pic
+  xpic 261,134,170,186,261,sys1,p0.pic
   sys1=sys0+152
-  xpic 87,152,152,34,87,sys1,p0.pic
-  xstr 87,152,152,34,14,thBright,0,0,1,3,t2.txt
+  xpic 89,152,172,34,89,sys1,p0.pic
+  xstr 89,152,172,34,fn32,thBright,0,0,1,3,t2.txt
   sys1=sys0+156
-  xpic 9,156,68,26,9,sys1,p0.pic
-  xstr 9,156,68,26,12,thBright,0,1,1,3,t202.txt
+  xpic 11,156,68,26,11,sys1,p0.pic
+  xstr 11,156,68,26,fn24,thBright,0,1,1,3,t202.txt
   sys1=sys0+183
-  xpic 8,183,59,24,8,sys1,p0.pic
-  xpic 67,183,9,137,67,sys1,p0.pic
-  xpic 76,183,2,21,76,sys1,p0.pic
+  xpic 10,183,59,24,10,sys1,p0.pic
+  xpic 69,183,9,137,69,sys1,p0.pic
+  xpic 78,183,2,21,78,sys1,p0.pic
   sys1=sys0+186
-  xpic 87,186,141,18,87,sys1,p0.pic
-  xpic 228,186,11,134,228,sys1,p0.pic
+  xpic 89,186,161,18,89,sys1,p0.pic
+  xpic 250,186,11,134,250,sys1,p0.pic
   sys1=sys0+204
-  xpic 76,204,152,34,76,sys1,p0.pic
-  xstr 76,204,152,34,14,thBright,0,0,1,3,t3.txt
+  xpic 78,204,172,34,78,sys1,p0.pic
+  xstr 78,204,172,34,fn32,thBright,0,0,1,3,t3.txt
   sys1=sys0+208
-  xpic 9,208,57,26,9,sys1,p0.pic
-  xstr 9,208,57,26,12,thBright,0,1,1,3,t203.txt
+  xpic 11,208,57,26,11,sys1,p0.pic
+  xstr 11,208,57,26,fn24,thBright,0,1,1,3,t203.txt
   sys1=sys0+235
-  xpic 8,235,59,85,8,sys1,p0.pic
+  xpic 10,235,59,85,10,sys1,p0.pic
   sys1=sys0+238
-  xpic 76,238,152,82,76,sys1,p0.pic
+  xpic 78,238,172,82,78,sys1,p0.pic
   sys2=p1.val
   if(t200.txt=="")
   {
@@ -2911,104 +2909,105 @@ on tmRain.timer:
   }
   if(sys2==19)
   {
-    sys1=sys0+22
-    xpic 400,22,72,50,400,sys1,p0.pic
+    sys1=sys0+19
+    xpic 398,19,72,50,398,sys1,p0.pic
   }
   if(sys2!=19)
   {
-    pic 400,22,sys2
+    pic 398,19,sys2
   }
   if(ly0.val<9999)
   {
     ly0.val+=10
-    sys1=ly0.val-0
+    sys1=ly0.val
     if(w00.txt!="")
     {
       if(sys1>=0)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 0,sys1,7,12,8,thFocal,0,0,0,1,w00.txt
+          xstr 0,sys1,10,lp,lf,thFocal,0,0,0,1,w00.txt
         }
       }
     }
-    sys1=ly0.val-12
+    sys1-=lp
     if(w01.txt!="")
     {
       if(sys1>=0)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 0,sys1,7,12,8,thBright,0,0,0,1,w01.txt
+          xstr 0,sys1,10,lp,lf,thBright,0,0,0,1,w01.txt
         }
       }
     }
-    sys1=ly0.val-24
+    sys1-=lp
     if(w02.txt!="")
     {
       if(sys1>=0)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 0,sys1,7,12,8,thSoft,0,0,0,1,w02.txt
+          xstr 0,sys1,10,lp,lf,thSoft,0,0,0,1,w02.txt
         }
       }
     }
-    sys1=ly0.val-36
+    sys1-=lp
     if(w03.txt!="")
     {
       if(sys1>=0)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 0,sys1,7,12,8,thLabel,0,0,0,1,w03.txt
+          xstr 0,sys1,10,lp,lf,thLabel,0,0,0,1,w03.txt
         }
       }
     }
-    sys1=ly0.val-48
+    sys1-=lp
     if(w04.txt!="")
     {
       if(sys1>=0)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 0,sys1,7,12,8,thMid,0,0,0,1,w04.txt
+          xstr 0,sys1,10,lp,lf,thMid,0,0,0,1,w04.txt
         }
       }
     }
-    sys1=ly0.val-60
+    sys1-=lp
     if(w05.txt!="")
     {
       if(sys1>=0)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 0,sys1,7,12,8,thMid,0,0,0,1,w05.txt
+          xstr 0,sys1,10,lp,lf,thMid,0,0,0,1,w05.txt
         }
       }
     }
-    sys1=ly0.val-72
+    sys1-=lp
     if(w06.txt!="")
     {
       if(sys1>=0)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 0,sys1,7,12,8,thDim,0,0,0,1,w06.txt
+          xstr 0,sys1,10,lp,lf,thDim,0,0,0,1,w06.txt
         }
       }
     }
-    sys1=ly0.val-84
+    sys1-=lp
     if(w07.txt!="")
     {
       if(sys1>=0)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 0,sys1,7,12,8,thDim,0,0,0,1,w07.txt
+          xstr 0,sys1,10,lp,lf,thDim,0,0,0,1,w07.txt
         }
       }
     }
+    sys1-=lp
     if(sys1>320)
     {
       ly0.val=9999
@@ -3017,94 +3016,95 @@ on tmRain.timer:
   if(ly1.val<9999)
   {
     ly1.val+=10
-    sys1=ly1.val-0
+    sys1=ly1.val
     if(w10.txt!="")
     {
       if(sys1>=0)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 472,sys1,7,12,8,thFocal,0,0,0,1,w10.txt
+          xstr 470,sys1,10,lp,lf,thFocal,0,0,0,1,w10.txt
         }
       }
     }
-    sys1=ly1.val-12
+    sys1-=lp
     if(w11.txt!="")
     {
       if(sys1>=0)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 472,sys1,7,12,8,thBright,0,0,0,1,w11.txt
+          xstr 470,sys1,10,lp,lf,thBright,0,0,0,1,w11.txt
         }
       }
     }
-    sys1=ly1.val-24
+    sys1-=lp
     if(w12.txt!="")
     {
       if(sys1>=0)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 472,sys1,7,12,8,thSoft,0,0,0,1,w12.txt
+          xstr 470,sys1,10,lp,lf,thSoft,0,0,0,1,w12.txt
         }
       }
     }
-    sys1=ly1.val-36
+    sys1-=lp
     if(w13.txt!="")
     {
       if(sys1>=0)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 472,sys1,7,12,8,thLabel,0,0,0,1,w13.txt
+          xstr 470,sys1,10,lp,lf,thLabel,0,0,0,1,w13.txt
         }
       }
     }
-    sys1=ly1.val-48
+    sys1-=lp
     if(w14.txt!="")
     {
       if(sys1>=0)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 472,sys1,7,12,8,thMid,0,0,0,1,w14.txt
+          xstr 470,sys1,10,lp,lf,thMid,0,0,0,1,w14.txt
         }
       }
     }
-    sys1=ly1.val-60
+    sys1-=lp
     if(w15.txt!="")
     {
       if(sys1>=0)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 472,sys1,7,12,8,thMid,0,0,0,1,w15.txt
+          xstr 470,sys1,10,lp,lf,thMid,0,0,0,1,w15.txt
         }
       }
     }
-    sys1=ly1.val-72
+    sys1-=lp
     if(w16.txt!="")
     {
       if(sys1>=0)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 472,sys1,7,12,8,thDim,0,0,0,1,w16.txt
+          xstr 470,sys1,10,lp,lf,thDim,0,0,0,1,w16.txt
         }
       }
     }
-    sys1=ly1.val-84
+    sys1-=lp
     if(w17.txt!="")
     {
       if(sys1>=0)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 472,sys1,7,12,8,thDim,0,0,0,1,w17.txt
+          xstr 470,sys1,10,lp,lf,thDim,0,0,0,1,w17.txt
         }
       }
     }
+    sys1-=lp
     if(sys1>320)
     {
       ly1.val=9999
@@ -3113,94 +3113,95 @@ on tmRain.timer:
   if(ly2.val<9999)
   {
     ly2.val+=10
-    sys1=ly2.val-0
+    sys1=ly2.val
     if(w20.txt!="")
     {
-      if(sys1>=68)
+      if(sys1>=134)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 392,sys1,7,12,8,thFocal,0,0,0,1,w20.txt
+          xstr 264,sys1,10,lp,lf,thFocal,0,0,0,1,w20.txt
         }
       }
     }
-    sys1=ly2.val-12
+    sys1-=lp
     if(w21.txt!="")
     {
-      if(sys1>=68)
+      if(sys1>=134)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 392,sys1,7,12,8,thBright,0,0,0,1,w21.txt
+          xstr 264,sys1,10,lp,lf,thBright,0,0,0,1,w21.txt
         }
       }
     }
-    sys1=ly2.val-24
+    sys1-=lp
     if(w22.txt!="")
     {
-      if(sys1>=68)
+      if(sys1>=134)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 392,sys1,7,12,8,thSoft,0,0,0,1,w22.txt
+          xstr 264,sys1,10,lp,lf,thSoft,0,0,0,1,w22.txt
         }
       }
     }
-    sys1=ly2.val-36
+    sys1-=lp
     if(w23.txt!="")
     {
-      if(sys1>=68)
+      if(sys1>=134)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 392,sys1,7,12,8,thLabel,0,0,0,1,w23.txt
+          xstr 264,sys1,10,lp,lf,thLabel,0,0,0,1,w23.txt
         }
       }
     }
-    sys1=ly2.val-48
+    sys1-=lp
     if(w24.txt!="")
     {
-      if(sys1>=68)
+      if(sys1>=134)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 392,sys1,7,12,8,thMid,0,0,0,1,w24.txt
+          xstr 264,sys1,10,lp,lf,thMid,0,0,0,1,w24.txt
         }
       }
     }
-    sys1=ly2.val-60
+    sys1-=lp
     if(w25.txt!="")
     {
-      if(sys1>=68)
+      if(sys1>=134)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 392,sys1,7,12,8,thMid,0,0,0,1,w25.txt
+          xstr 264,sys1,10,lp,lf,thMid,0,0,0,1,w25.txt
         }
       }
     }
-    sys1=ly2.val-72
+    sys1-=lp
     if(w26.txt!="")
     {
-      if(sys1>=68)
+      if(sys1>=134)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 392,sys1,7,12,8,thDim,0,0,0,1,w26.txt
+          xstr 264,sys1,10,lp,lf,thDim,0,0,0,1,w26.txt
         }
       }
     }
-    sys1=ly2.val-84
+    sys1-=lp
     if(w27.txt!="")
     {
-      if(sys1>=68)
+      if(sys1>=134)
       {
-        if(sys1<=308)
+        if(sys1<=298)
         {
-          xstr 392,sys1,7,12,8,thDim,0,0,0,1,w27.txt
+          xstr 264,sys1,10,lp,lf,thDim,0,0,0,1,w27.txt
         }
       }
     }
+    sys1-=lp
     if(sys1>320)
     {
       ly2.val=9999
@@ -3294,7 +3295,7 @@ on tmRain.timer:
     strlen cx.txt,sys1
     if(sys2==0)
     {
-      ly0.val=-12
+      ly0.val=-22
       sys1--
       w00.txt=""
       if(sys1>=0)
@@ -3346,7 +3347,7 @@ on tmRain.timer:
     }
     if(sys2==1)
     {
-      ly1.val=-12
+      ly1.val=-22
       sys1--
       w10.txt=""
       if(sys1>=0)
@@ -3398,7 +3399,7 @@ on tmRain.timer:
     }
     if(sys2==2)
     {
-      ly2.val=56
+      ly2.val=112
       sys1--
       w20.txt=""
       if(sys1>=0)

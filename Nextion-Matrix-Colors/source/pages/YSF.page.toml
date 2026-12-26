@@ -14,7 +14,7 @@ x = 0
 y = 0
 w = 480
 h = 320
-pic = "picture-0288"
+pic = "picture-0296"
 
 [[component]]
 name = "h0"

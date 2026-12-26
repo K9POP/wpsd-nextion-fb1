@@ -14,7 +14,7 @@ x = 0
 y = 0
 w = 480
 h = 320
-pic = "picture-0288"
+pic = "picture-0296"
 
 [[component]]
 name = "t200"
@@ -49,42 +49,42 @@ name = "ln0"
 type = "variable"
 sta = 1
 txt = ""
-txt_maxl = 35
+txt_maxl = 41
 
 [[component]]
 name = "ln1"
 type = "variable"
 sta = 1
 txt = ""
-txt_maxl = 35
+txt_maxl = 41
 
 [[component]]
 name = "ln2"
 type = "variable"
 sta = 1
 txt = ""
-txt_maxl = 35
+txt_maxl = 41
 
 [[component]]
 name = "ln3"
 type = "variable"
 sta = 1
 txt = ""
-txt_maxl = 35
+txt_maxl = 41
 
 [[component]]
 name = "ln4"
 type = "variable"
 sta = 1
 txt = ""
-txt_maxl = 35
+txt_maxl = 41
 
 [[component]]
 name = "ln5"
 type = "variable"
 sta = 1
 txt = ""
-txt_maxl = 35
+txt_maxl = 41
 
 [[component]]
 name = "tmRain"
@@ -222,67 +222,6 @@ txt_maxl = 1
 
 [[component]]
 name = "w17"
-type = "variable"
-sta = 1
-txt = ""
-txt_maxl = 1
-
-[[component]]
-name = "ly2"
-type = "variable"
-val = 9999
-
-[[component]]
-name = "w20"
-type = "variable"
-sta = 1
-txt = ""
-txt_maxl = 1
-
-[[component]]
-name = "w21"
-type = "variable"
-sta = 1
-txt = ""
-txt_maxl = 1
-
-[[component]]
-name = "w22"
-type = "variable"
-sta = 1
-txt = ""
-txt_maxl = 1
-
-[[component]]
-name = "w23"
-type = "variable"
-sta = 1
-txt = ""
-txt_maxl = 1
-
-[[component]]
-name = "w24"
-type = "variable"
-sta = 1
-txt = ""
-txt_maxl = 1
-
-[[component]]
-name = "w25"
-type = "variable"
-sta = 1
-txt = ""
-txt_maxl = 1
-
-[[component]]
-name = "w26"
-type = "variable"
-sta = 1
-txt = ""
-txt_maxl = 1
-
-[[component]]
-name = "w27"
 type = "variable"
 sta = 1
 txt = ""

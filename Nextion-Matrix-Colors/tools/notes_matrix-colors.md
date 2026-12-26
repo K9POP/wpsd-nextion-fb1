@@ -1,9 +1,137 @@
 # MATRIX theme - build notes
 
 `gen_matrix.py` rebuilds `source/` from `base-src35/` and writes `previews/`.
-The parent has run and compiled repair passes 1 to 3 (pass 3: 15,927,844 bytes, not flashed yet).
-**Repair pass 4 is written but not run**: the generator, `nxwright check`/`compile` and the panel
-still have to confirm it. Until it is run, `source/` and `previews/` are still from pass 3.
+Passes 1 to 4 plus two operator tweaks (button reads `> COLOR`; Info credit line) are built and flashed
+(16,231,352 bytes). The parent has also built pass 5 (check 0/0, 29,147,972 bytes). **The pass 5 addendum is
+written but not run**: the generator, `nxwright check`/`compile` and the panel still have to confirm it.
+Until it is run, `source/` and `previews/` are from pass 5 without it.
+
+The sections are newest first. Where an older one disagrees with a newer one, the newer one is right.
+
+## Pass 5 addendum: bigger rain (REPAIR5-ADD.md, 2026-12-25)
+
+The operator found the rain too small at medium. The old medium rain is now small, and each step up is
+about 1.4 times bigger. Text sizes are unchanged.
+
+| | Rain glyph | Rain cell (column x row) | Live call font | Live call row |
+|---|---|---|---|---|
+| Small | 10 px | 8x12 | 14 | 12 |
+| Medium | 14 px | 11x17 | 16 | 17 |
+| Large | 20 px | 16x24 | 20 | 24 |
+
+- **Trails** are 60 to 312 px long in every size, so bigger glyphs mean fewer characters per trail.
+  `CALL_SHARE` stays at one half. Bigger columns also mean fewer trails, so fewer callsigns are visible at once:
+  roughly 70 per cycle in small, 50 in medium and 35 in large.
+- **Glyph wrap** at the bottom edge of the picture now follows the glyph size. In medium the last rain column is
+  cut by the right screen edge, because 480 is not a multiple of 11.
+- **Live lanes** are 10 px wide in all sizes, enough for the 20 px font. Their positions do not change with the
+  size; only font and row height do. The generator prints the positions, and now stops if a page has fewer than 2.
+- **Margins are 10 px instead of 8**, because the lanes at the screen edges need that room. This moved some
+  things by up to 3 px on all pages: buttons are at x = 10, 165 and 320, flags at x = 398, and on the
+  single-mode pages the flag is 3 px higher.
+- **Side effect:** a rain column can be wider than a lane, so a strip of a rain glyph may show beside a
+  live call, most likely in large.
+- **Text cut at maximum length:** MMDVM `t0` in large shows 21 characters instead of 22. By my calculation
+  nothing else changes; the table in pass 5 has the new value.
+- **Flash size:** the picture count and dimensions are the same, so the file should stay at about 29.1 MB.
+
+**Check on glass:** at medium, are rain and callsigns big enough, and is the text still easy to read
+over the bigger glyphs? If not, set `RAIN_LEVEL` to 0.6.
+
+## Repair pass 5 (REPAIR5.md, 2026-12-25)
+
+### R1. SIZE button
+The bottom row of MMDVM is now three equal boxes: `> COLOR` (`b0`/`t203`), `> SIZE` (`b1`/`t204`) and
+`> INFO` (`b2`/`t205`), each 150 px wide, at x = 10, 165 and 320. SIZE goes small, medium, large, small.
+
+### R2. What changes with the size
+- **Text.** Medium is the size that is on the panel now. Small and large are one step down and up:
+
+  | Medium | 18 | 20 | 24 | 28 | 32 | 36 | 40 |
+  |---|---|---|---|---|---|---|---|
+  | Small | 16 | 18 | 20 | 24 | 28 | 32 | 36 |
+  | Large | 20 | 24 | 28 | 32 | 36 | 40 | 44 |
+
+- **Fonts 48, 52, 56 and 60 are in the font table but not used.** The biggest medium text is 40 px, so one
+  step up needs only 44. They take flash space; removing them is the first way to save some. To do that, take them
+  out of `base-src35` and of `LADDER`.
+- **Rain and callsigns.** Each size has its own rain pictures, and the live calls follow. The sizes are in the
+  addendum above.
+- **Mechanism.** `program.nx` declares the size number `siz` (0, 1, 2) and the values that depend on it: a
+  font id for each medium size (`fn18` ... `fn40`), `lf`/`lp` (live calls) and `cpl` (POCSAG characters per
+  line). All `xstr` commands use these. A press sets them, stores `siz`, and reloads MMDVM. Every page picks
+  its rain with `p0.pic=siz*8+thm+288`.
+- **EEPROM address 1004**, 4 bytes (1297200000 + `siz`). It is restored on the WPSD start page together with
+  the colour (address 1000). An empty or foreign value gives medium.
+
+  | EEPROM address | Content |
+  |---|---|
+  | 860-987 | local calls |
+  | 992 | "calls stored" mark |
+  | 1000 | colour |
+  | 1004 | size |
+
+**Boxes and text areas are the same in all sizes.** To make room for large, some things moved for all sizes:
+- **Info** has shorter lines, and the credit is now on two lines: "Matrix color nextion design" and
+  "by K9POP". On one line it would not fit in large.
+- "DMR ID" on MMDVM reads "DMRID" in large only.
+- The DMR line and the HOME box end 1 px earlier, to keep the right edge free for live calls.
+- Captions sit up to 1 px further left.
+
+**Fields cut at their maximum length** (visible characters; calculated by hand from the font widths, the
+generator prints the real list; "fits" = all characters visible):
+
+| Page | Field | Max | Small | Medium | Large |
+|---|---|---|---|---|---|
+| MMDVM | t0 | 30 | 27 | 24 | 21 |
+| MMDVM | t1 status | 35 | fits | 30 | 27 |
+| MMDVM | t2 clock | 20 | fits | fits | 17 |
+| MMDVM | t30 / t32 frequency | 15 | 12 / 11 | 10 / 10 | 9 / 9 |
+| MMDVM | t31 QTH, t3 IP | 35 | 16 | 15 | 12 |
+| MMDVM | t20-t23 | 20 | 16 | 15 | 12 |
+| D-Star, YSF, P25, NXDN, M17 | t0 | 35 | 22 | 20 | 18 |
+| DMR | t0, t2 source | 35 | 25 | 22 | 19 |
+| DMR | t9, t8 alias | 40 | fits | 38 | 35 |
+| DMR | t1, t3 TG | 16 | 13 | 11 | 9 |
+| DMR | t10, t11 TG name | 30 | 25 | 23 | 21 |
+| POCSAG | t1 message | 200 | fits | fits | 180 |
+
+What the operator will notice in large:
+- **An IP address longer than 12 characters loses its end** (`192.168.100.146` shows as `192.168.100.`).
+- Three load values such as `0.42 0.37 0.21` lose the last two characters.
+- A clock text longer than 17 characters (for example with AM/PM) loses its end. `12/25/26 14:32:07` just fits.
+
+### R3. Flash size
+24 pictures (8 colours x 3 sizes), so I shortened the rain loop and kept all 8 colours: `FIELD_H` is 768
+instead of 1280, and each picture is 480x1088.
+
+| | Bytes |
+|---|---|
+| 24 x 480 x 1088 x 2 | 25,067,520 |
+| Everything else, from the pass 4 build | about 3,943,000 |
+| **Expected total** | **about 29.0 MB** |
+| **Compiled by the parent** | **29,147,972** |
+
+- The second line is the pass 4 file minus its 8 pictures.
+- If it is too big, lower `FIELD_H`: every 32 rows less save 0.74 MB.
+- The rain now repeats after 768 px instead of 1280, so the same pattern returns sooner. The density of the
+  trails is the same.
+- Flashing at 115200 baud takes roughly 42 minutes.
+
+### Gates and previews
+- Every size is checked: captions must fit in all three, sample host values in small and medium. In large,
+  host values may be cut at the right, as asked.
+- In large the glyph cell can be 2 px taller than its area. Only empty rows are lost; the generator stops if a
+  row with ink would be cut.
+- New: it stops if a fixed font is drawn, a font is missing, or EEPROM places overlap.
+- Previews: `<page>.png` is medium, `<page>-small.png` and `<page>-large.png` are the others, plus
+  `all-pages.png`, `all-pages-small.png` and `all-pages-large.png`.
+
+### Check on glass
+1. SIZE three times: do text and rain change together, and does it return to where it started?
+2. Choose large and a colour other than green, remove power, start again: are both kept?
+3. In large, look at every page, also with a call running: is any text cut that matters?
+4. Do the clock and call fields still update in all sizes?
 
 ## Repair pass 4 (REPAIR4.md, 2026-12-25)
 
@@ -252,25 +380,26 @@ rain, in the same order as the tick.
 1. `python3 gen_matrix.py` - stops with a message if a gate fails.
 2. `nxwright check source`, then `mkdir -p out && nxwright compile source out/matrix.tft`.
 3. Look at `previews/*.png`, especially how well the text reads on the rain.
-4. On glass: the pass 4 and pass 3 lists above, then:
+4. On glass: the pass 5, 4 and 3 lists above, then:
    - Is the area around the glyphs see-through? This depends on `xstr` mode 3 (Risks, 1).
    - Does text flicker? Does the rain move evenly?
    - Does the MMDVM clock keep counting without skipped seconds?
-   - Flag and country on a voice page, a POCSAG message, COLOR, INFO and Info HOME.
+   - Flag and country on a voice page, a POCSAG message, COLOR, SIZE, INFO and Info HOME.
 
 ## Two deviations from the brief
 
 ### 1. The rain scrolls with `xpic`, not by moving `p0.y` (R3)
 Code cannot change a component's `x`/`y` on the K series (nxwright `project/editor_limits.py`).
-- `picture-0288` is the 480x1600 picture from the brief (rows 0-1279 field, 1280-1599 = rows 0-319).
-- `p0` (480x320) shows its first screen when the page loads.
-- `tmRain` lowers `sys0`, wraps at 1280, and copies the matching part of the picture into each area
+- `picture-0288` to `picture-0311` are the rain pictures, 480x1088 (rows 0-767 field, 768-1087 = rows
+  0-319): 8 colours in small, then 8 in medium, then 8 in large. The brief had one of 480x1600.
+- `p0` (480x320) shows the first screen of the current one when the page loads.
+- `tmRain` lowers `sys0`, wraps at 768, and copies the matching part of the picture into each area
   with `xpic x,y,w,h,x,sys1,p0.pic`.
 
 ### 2. Borders are `draw` commands, not components (R4)
 Nextion has no rectangle or line component. They are drawn once in each page's `loadend`, are
-see-through, and take their colour from the theme variables. COLOR, INFO and HOME are `hotspot`
-components (base names `b0`, `b2` and Info `b0`), so the whole box is touchable.
+see-through, and take their colour from the theme variables. COLOR, SIZE, INFO and HOME are
+`hotspot` components (base names `b0`, `b1`, `b2` and Info `b0`), so the whole box is touchable.
 
 ## Differences from the mock
 
@@ -279,14 +408,14 @@ components (base names `b0`, `b2` and Info `b0`), so the whole box is touchable.
 - **DMR is respaced** to fit the alias (`t9`/`t8`), TG name (`t10`/`t11`), flag and country. Source
   is 32 px (mock 30).
 - **Flag and country** (`p1`/`t200`, DMR also `p2`/`t202`) are on all voice pages.
-- WPSD splash text is 40 px (mock 44), one step up from 36. Dashes on Info are ASCII, and its
+- WPSD splash text is 40 px in medium and 44 in large (mock 44). Dashes on Info are ASCII, and its
   "SAMPLE VALUES" line now reads "LIVE DATA FROM WPSD".
 - Host strings keep the host's case ("Listening", not "LISTENING").
 
 ## Contract details
 
-- All baseline component names are kept, except M17 `p2` (a logo) and MMDVM `b1`/`t204` (RESTART). The logo on `p0` of the other
-  mode pages is replaced by the rain.
+- All baseline component names are kept, except M17 `p2` (a logo). The logo on `p0` of the other mode pages
+  is replaced by the rain.
 - **Types changed in pass 2:** host fields, captions and countries are string variables (as
   `tolets0`/`tolets2` already were); `p1`/`p2` are number variables. Setting `.txt` works as before.
   Commands for `.pco`, `.font` or `.pic`, or `vis`/`ref` on these names, no longer have any effect.
@@ -294,8 +423,9 @@ components (base names `b0`, `b2` and Info `b0`), so the whole box is touchable.
 - In the flag code `p1.pic`/`p2.pic` is rewritten to `.val`, and the whole code is wrapped in a check
   that its source field changed. It contains `p1.pic=287` (PD0DIB), an id the base project lacks, so
   `picture-0287` is a blank filler and the rain starts at 0288.
-- `program.nx` gets two more `int` lines (theme number and colours; live-call counters). It still boots to page 9.
-- MMDVM `b0` no longer sends the power-off command (pass 3).
+- `program.nx` gets three more `int` lines (theme number and colours; size number and size values;
+  live-call counters). It still boots to page 9.
+- MMDVM `b0` no longer sends the power-off command (pass 3), and `b1` no longer restarts (passes 4 and 5).
 
 ## Callsigns in the rain
 
@@ -315,10 +445,3 @@ are drawn on top of it (pass 4, R3).
 3. **RAM.** MMDVM has the most variables. Its 13 host fields and the 20 stored calls use memory on every
    page. Check any memory figure the compiler reports.
 4. **Previews** follow nxwright's text rules, not a photo of the panel. They cannot show flicker.
-
-## Final operator tweaks before the first flash (2026-12-25)
-
-- The MMDVM `b0` button reads just `> COLOR` (no colour name) — `color_caption()` returns "COLOR".
-- The Info page credit line reads "Matrix color nextion design by K9POP" (`page_info()` lines).
-- Flashed 2026-12-25: tft 16,231,352 B, sha256 1094fd022bd25d99… — the panel restarted (page 9) and
-  was sent to page 0 over serial (9600 baud).

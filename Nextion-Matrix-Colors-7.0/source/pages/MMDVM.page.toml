@@ -1,0 +1,676 @@
+[page]
+name = "MMDVM"
+type = "page"
+x = 0
+y = 0
+w = 800
+h = 480
+bco = "#000000"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 800
+h = 480
+pic = "picture-0292"
+
+[[component]]
+name = "h0"
+type = "variable"
+sta = 1
+txt = "MMDVM"
+txt_maxl = 5
+
+[[component]]
+name = "t2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+vscope = 1
+
+[[component]]
+name = "t0"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 30
+vscope = 1
+
+[[component]]
+name = "t1"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 35
+vscope = 1
+
+[[component]]
+name = "t201"
+type = "variable"
+sta = 1
+txt = ">RX"
+txt_maxl = 3
+
+[[component]]
+name = "t30"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 15
+vscope = 1
+
+[[component]]
+name = "t200"
+type = "variable"
+sta = 1
+txt = ">TX"
+txt_maxl = 3
+
+[[component]]
+name = "t32"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 15
+vscope = 1
+
+[[component]]
+name = "m0"
+type = "variable"
+sta = 1
+txt = "DMR"
+txt_maxl = 3
+
+[[component]]
+name = "m1"
+type = "variable"
+sta = 1
+txt = "D-STAR"
+txt_maxl = 6
+
+[[component]]
+name = "m2"
+type = "variable"
+sta = 1
+txt = "YSF"
+txt_maxl = 3
+
+[[component]]
+name = "m3"
+type = "variable"
+sta = 1
+txt = "P25"
+txt_maxl = 3
+
+[[component]]
+name = "m4"
+type = "variable"
+sta = 1
+txt = "NXDN"
+txt_maxl = 4
+
+[[component]]
+name = "m5"
+type = "variable"
+sta = 1
+txt = "POCSAG"
+txt_maxl = 6
+
+[[component]]
+name = "m6"
+type = "variable"
+sta = 1
+txt = "M17"
+txt_maxl = 3
+
+[[component]]
+name = "l0"
+type = "variable"
+sta = 1
+txt = "CALL"
+txt_maxl = 4
+
+[[component]]
+name = "t4"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 10
+vscope = 1
+
+[[component]]
+name = "t202"
+type = "variable"
+sta = 1
+txt = "TEMP"
+txt_maxl = 4
+
+[[component]]
+name = "t20"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+vscope = 1
+
+[[component]]
+name = "l1"
+type = "variable"
+sta = 1
+txt = "DMR ID"
+txt_maxl = 6
+
+[[component]]
+name = "t5"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 10
+vscope = 1
+
+[[component]]
+name = "l4"
+type = "variable"
+sta = 1
+txt = "CPU"
+txt_maxl = 3
+
+[[component]]
+name = "t21"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+vscope = 1
+
+[[component]]
+name = "l2"
+type = "variable"
+sta = 1
+txt = "QTH"
+txt_maxl = 3
+
+[[component]]
+name = "t31"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 35
+vscope = 1
+
+[[component]]
+name = "l5"
+type = "variable"
+sta = 1
+txt = "LOAD"
+txt_maxl = 4
+
+[[component]]
+name = "t22"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+vscope = 1
+
+[[component]]
+name = "l3"
+type = "variable"
+sta = 1
+txt = "IP"
+txt_maxl = 2
+
+[[component]]
+name = "t3"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 35
+vscope = 1
+
+[[component]]
+name = "l6"
+type = "variable"
+sta = 1
+txt = "DISK"
+txt_maxl = 4
+
+[[component]]
+name = "t23"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+vscope = 1
+
+[[component]]
+name = "t203"
+type = "variable"
+sta = 1
+txt = "> SIZE"
+txt_maxl = 6
+
+[[component]]
+name = "t204"
+type = "variable"
+sta = 1
+txt = "> COLOR"
+txt_maxl = 7
+
+[[component]]
+name = "t205"
+type = "variable"
+sta = 1
+txt = "> INFO"
+txt_maxl = 6
+
+[[component]]
+name = "rc0"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "rc1"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "rc2"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "rc3"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "rc4"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "rc5"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "rc6"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "rc7"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "dc0"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "dc1"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "dc2"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "dc3"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "dc4"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "dc5"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "dc6"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "dc7"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "dc8"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "dc9"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "dc10"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "dc11"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "screenLayout"
+type = "variable"
+vscope = 1
+val = 3
+
+[[component]]
+name = "status"
+type = "variable"
+vscope = 1
+
+[[component]]
+name = "va0"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "va1"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "va2"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "va3"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "va4"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "va5"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "va6"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "va7"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "va8"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "tmRain"
+type = "timer"
+tim = 100
+en = 1
+
+[[component]]
+name = "tmAge"
+type = "timer"
+tim = 1000
+en = 1
+
+[[component]]
+name = "cx"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "ly0"
+type = "variable"
+val = 9999
+
+[[component]]
+name = "w00"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w01"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w02"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w03"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w04"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w05"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w06"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w07"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "ly1"
+type = "variable"
+val = 9999
+
+[[component]]
+name = "w10"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w11"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w12"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w13"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w14"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w15"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w16"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w17"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "b0"
+type = "hotspot"
+x = 16
+y = 436
+w = 252
+h = 43
+
+[[component]]
+name = "b1"
+type = "hotspot"
+x = 274
+y = 436
+w = 252
+h = 43
+
+[[component]]
+name = "b2"
+type = "hotspot"
+x = 532
+y = 436
+w = 252
+h = 43

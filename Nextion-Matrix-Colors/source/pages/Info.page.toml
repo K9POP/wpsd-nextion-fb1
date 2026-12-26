@@ -14,7 +14,7 @@ x = 0
 y = 0
 w = 480
 h = 320
-pic = "picture-0288"
+pic = "picture-0296"
 
 [[component]]
 name = "t0"
@@ -125,36 +125,50 @@ txt_maxl = 27
 name = "i1"
 type = "variable"
 sta = 1
-txt = "10 PAGES - NX4832K035 - SCREENLAYOUT=3"
-txt_maxl = 38
+txt = "10 PAGES - NX4832K035"
+txt_maxl = 21
 
 [[component]]
 name = "i2"
 type = "variable"
 sta = 1
-txt = "PAGES: MMDVM  D-STAR  DMR  YSF  P25  NXDN"
-txt_maxl = 41
+txt = "SCREENLAYOUT=3"
+txt_maxl = 14
 
 [[component]]
 name = "i3"
 type = "variable"
 sta = 1
-txt = "POCSAG  M17  INFO  WPSD"
-txt_maxl = 23
+txt = "PAGES: MMDVM D-STAR DMR YSF P25"
+txt_maxl = 31
 
 [[component]]
 name = "i4"
+type = "variable"
+sta = 1
+txt = "NXDN POCSAG M17 INFO WPSD"
+txt_maxl = 25
+
+[[component]]
+name = "i5"
 type = "variable"
 sta = 1
 txt = "LIVE DATA FROM WPSD"
 txt_maxl = 19
 
 [[component]]
-name = "i5"
+name = "i6"
 type = "variable"
 sta = 1
-txt = "Matrix color nextion design by K9POP"
-txt_maxl = 36
+txt = "Matrix color nextion design"
+txt_maxl = 27
+
+[[component]]
+name = "i7"
+type = "variable"
+sta = 1
+txt = "by K9POP"
+txt_maxl = 8
 
 [[component]]
 name = "t200"
@@ -305,9 +319,70 @@ txt = ""
 txt_maxl = 1
 
 [[component]]
+name = "ly2"
+type = "variable"
+val = 9999
+
+[[component]]
+name = "w20"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w21"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w22"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w23"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w24"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w25"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w26"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "w27"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
 name = "b0"
 type = "hotspot"
-x = 322
+x = 320
 y = 276
-w = 151
+w = 150
 h = 31
