@@ -33,7 +33,7 @@ cd <this dir>
 python3 lcars_plate_v2_bar.py       # plates -> out-lcars-v2/, lcars_layout_v2.json
 python3 apply_v2bar.py              # patches src35 copy -> ~/downloads/nextion/render/lcars1v2
 nxwright check <render dir>         # 0 errors, 0 warnings
-nxwright build <render dir> <out.hmi> --overwrite
+nxwright build <render dir> <out.hmi> --overwrite --no-lock   # --no-lock: pages stay editable in Nextion Editor
 nxwright compile <out.hmi> <out.tft> --overwrite
 ```
 

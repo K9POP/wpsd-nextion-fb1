@@ -9,7 +9,7 @@ NX4832K035_011R on 2026-12-25 (`tft/matrix.tft` 5,276,024 B, sha256 391e1e8c8ebe
 
 ```
 Nextion-Matrix/tft/matrix.tft        compiled .tft — flash this
-Nextion-Matrix/hmi/matrix.hmi        Nextion Editor project (built with nxwright build)
+Nextion-Matrix/hmi/matrix.hmi        Nextion Editor project (built with nxwright build --no-lock, pages unlocked)
 Nextion-Matrix/source/               nxwright source folder
 Nextion-Matrix/tools/gen_matrix.py   generator: base-src35/ -> source/ + previews/ (Python 3 + Pillow)
 Nextion-Matrix/tools/notes_matrix.md  this file
