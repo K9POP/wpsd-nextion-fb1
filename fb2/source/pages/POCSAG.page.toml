@@ -5,7 +5,7 @@ x = 0
 y = 0
 w = 480
 h = 320
-bco = "#000000"
+bco = "#000818"
 
 [[component]]
 name = "bg"
@@ -14,7 +14,7 @@ x = 0
 y = 0
 w = 480
 h = 320
-pic = "picture-0292"
+pic = "picture-0293"
 
 [[component]]
 name = "p0"
@@ -28,7 +28,7 @@ pic = "picture-0011"
 [[component]]
 name = "t200"
 type = "text"
-x = 10
+x = 0
 y = 310
 w = 10
 h = 10
@@ -56,24 +56,24 @@ txt_maxl = 24
 [[component]]
 name = "t201"
 type = "text"
-x = 14
-y = 92
-w = 120
-h = 16
+x = 10
+y = 310
+w = 10
+h = 10
 font = "font-00"
-bco = "#002058"
-pco = "#40B8F8"
-txt = "MESSAGE"
-txt_maxl = 7
+bco = "#000C28"
+pco = "#000C28"
+txt = ""
+txt_maxl = 4
 xcen = 0
 
 [[component]]
 name = "t1"
 type = "text"
 x = 10
-y = 114
+y = 112
 w = 460
-h = 162
+h = 164
 font = "font-01"
 bco = "#000C28"
 pco = "#F8FCF8"
@@ -81,4 +81,8 @@ txt = ""
 txt_maxl = 200
 isbr = 1
 xcen = 0
+ycen = 0
 
+[[component]]
+name = "fxtimer"
+type = "timer"

@@ -1,8 +1,20 @@
 #!/usr/bin/env python3
-"""Build the full fb1 theme (all 10 pages) from src35 + fb_all_layout.json.
+"""Patcher of the fb1 and fb2 themes, for every screen size: base project + layout = our project.
 
-Writes ~/downloads/nextion/render/fb1 (fresh copy of src35) and prints the
-per-page patch log.  Run `nxwright check` after it.
+A module; build.py in tools/ of the folder to build calls it after the generator.  It copies the
+base project src35, which is only read, to ~/downloads/nextion/render/<folder> (what was there is
+deleted) and changes the copy: pictures, fonts, page files, event code.  Run `nxwright check` on
+the result.
+
+Pictures are replaced in place or added at the END of the list, never in between: the flag code
+of the base shows some of them by number, and so does xpic.
+
+Event code added to that of the base:
+  - fxtimer on every page moves the lights round the top box, see fx_code(), and on the voice
+    pages it paints the RSSI bar, see meter_code();
+  - the flag timers search a table of some 2,400 lines every 400 ms.  guard_flags() lets them do
+    it only when the caller has changed, and makes sure that no old flag stays behind;
+  - fix_flags() corrects that table and adds what it lacks, from flag_table.py.
 """
 import json
 import os
@@ -12,154 +24,289 @@ import tomllib
 
 from PIL import Image
 
+import size_cfg
+from fb_plate import HOST, P, PANEL_FONTS, TOOLS
+from flag_table import FLAGS, NAMES, PREFIXES
+
 SRC = os.path.expanduser("~/downloads/nextion/m17-official/src35")
-HERE = os.path.dirname(os.path.abspath(__file__))
-OUTDIR = os.path.expanduser("~/downloads/nextion/render/fb1")
-# pages whose full-page picture already exists (overwrite in place)
-FULL_PIC = {"MMDVM": "picture-0000", "WPSD": "picture-0001"}
-SKIP_BG = set(FULL_PIC) | {"WPSD", "MMDVM"}
-TEXT_KEYS = ("font", "pco", "bco", "xcen", "ycen", "txt_maxl", "txt", "isbr")
-META_KEYS = {"type", "new", "note", "pic_png", "replaces"}
+OUTDIR = os.path.expanduser("~/downloads/nextion/render/" + size_cfg.RENDER)
+BASE_FONTS = [f"font-{i:02d}" for i in range(8)]
+BASE_FLAG = (72, 50)
+BLANK_FLAG = "picture-0019"     # shown while there is no caller
+# For one callsign the flag code shows raw picture 287, which the base does not have: it is the
+# first one we add.  It must be a blank flag, or a whole page would be drawn there.
+RAW_FLAG = 287
+
+BOX_KEYS = ("x", "y", "w", "h")
+TEXT_KEYS = ("font", "bco", "pco", "xcen", "ycen", "isbr", "txt", "txt_maxl")
+
+ONE_CALLER = {"FLAGCODE": ("t0", "p1", "t200")}     # timer: caller field, flag, country
+FLAG_TIMERS = {"DMR": {"TS1_FLAGCODE": ("t0", "p1", "t200"), "TS2_FLAGCODE": ("t2", "p2", "t202")},
+               **dict.fromkeys(("DStar", "YSF", "P25", "NXDN", "M17"), ONE_CALLER)}
+# The flag table is a chain of "else if" for each length of prefix, 1, 2, 3, 4 and 6 characters.
+# CHAIN: its first line, that length, its entries.  ENTRY: a prefix, picture and country, and what
+# stands between them.
+CHAIN = re.compile(r"([ \t]*substr t\d\.txt,tolets\d\.txt,\d,(\d)[ \t]*\n)(.*?)"
+                   r"(?=\n[ \t]*\}[ \t]*(?:\n|\Z))", re.S)
+ENTRY = re.compile(r'(tolets\d\.txt==")([^"]*)("\))[^\n]*(\n\s*\{\s*p\d\.pic=)(\S+)'
+                   r'(\s+t20\d\.txt=")([^"]*)"')
 
 
-def fmt_val(v):
-    if isinstance(v, bool):
-        return "true" if v else "false"
-    if isinstance(v, int):
-        return str(v)
-    if isinstance(v, float):
-        return repr(v)
-    if isinstance(v, str):
-        return json.dumps(v)
-    if isinstance(v, list):
-        return "[" + ", ".join(fmt_val(x) for x in v) + "]"
-    raise TypeError(type(v))
+# ------------------------------------------------------------------- files ----
+def read(path):
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
+def write(path, text):
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+
+
+def nx(page):
+    return os.path.join(OUTDIR, "pages", page + ".nx")
 
 
 def dump_page(page, comps):
-    out = ["[page]"]
-    for k, v in page.items():
-        out.append(f"{k} = {fmt_val(v)}")
-    out.append("")
-    for c in comps:
-        out.append("[[component]]")
-        for k, v in c.items():
-            out.append(f"{k} = {fmt_val(v)}")
-        out.append("")
-    return "\n".join(out)
+    """The text of a .page.toml file.  All values are numbers or strings, as in JSON."""
+    blocks = [("[page]", page)] + [("[[component]]", c) for c in comps]
+    return "\n".join(head + "\n" + "".join(f"{k} = {json.dumps(v)}\n" for k, v in body.items())
+                     for head, body in blocks)
 
 
-def apply_page(comps, layout_comps, page_name):
-    names = {c["name"] for c in comps}
-    for c in comps:
-        L = layout_comps.get(c["name"])
-        if not L:
-            continue
-        for k in ("x", "y", "w", "h"):
-            if k in L:
-                c[k] = L[k]
-        if c["type"] == "text":
-            for k in TEXT_KEYS:
-                if k in L:
-                    c[k] = L[k]
-    for n, L in layout_comps.items():
-        if n in names or not L.get("new"):
-            continue
-        if L.get("type", "text") != "text":
-            print(f"  ! {page_name}: new non-text {n} ignored")
-            continue
-        newc = {"name": n, "type": "text", "x": L["x"], "y": L["y"], "w": L["w"], "h": L["h"],
-                "font": L.get("font", "font-00"), "bco": L["bco"], "pco": L["pco"]}
-        if "xcen" in L:
-            newc["xcen"] = L["xcen"]
-        newc["txt"] = L.get("txt", "")
-        newc["txt_maxl"] = L.get("txt_maxl", 20)
-        if L.get("isbr"):
-            newc["isbr"] = L["isbr"]
-        comps.append(newc)
-        print(f"  + {page_name}: added {n}")
+def set_key(app, key, value):
+    app, n = re.subn(r"^%s = .*$" % key, f"{key} = {json.dumps(value)}", app, count=1, flags=re.M)
+    assert n == 1, f"app.toml has no {key}"
+    return app
 
 
-def main():
-    lay = json.load(open(os.path.join(HERE, "fb_all_layout.json")))["pages"]
+def set_list(app, key, names):
+    lines = "".join(f'    "{name}",\n' for name in names)
+    app, n = re.subn(r"^%s = \[.*?\]" % key, f"{key} = [\n{lines}]", app, count=1,
+                     flags=re.M | re.S)
+    assert n == 1, f"app.toml has no {key} list"
+    return app
+
+
+# -------------------------------------------------------------- components ----
+def place(page, comps, layout):
+    """Move the components of a page to their places in the layout and add the missing ones."""
+    by_name = {c["name"]: c for c in comps}
+    for name, new in layout.items():
+        if new.get("new"):
+            by_name[name] = {"name": name, "type": new["type"], "txt": "", "txt_maxl": 10}
+            comps.append(by_name[name])
+            print(f"  {page}: added {name}")
+        c = by_name[name]
+        assert c["type"] == new["type"], f"{page}.{name} is a {c['type']}, not a {new['type']}"
+        c.update({k: new[k] for k in BOX_KEYS + TEXT_KEYS if k in new})
+        if c["type"] == "text" and "isbr" not in new:
+            c.pop("isbr", None)                 # some captions of the base wrap
+        if c["type"] == "button":
+            c["pic2"] = c["pic"]
+    if page == "MMDVM":
+        # The host sends most of these once.  Global fields keep them while Info is open.
+        for name in HOST[page]:
+            by_name[name]["vscope"] = 1
+
+
+# -------------------------------------------------------------- event code ----
+def block(condition, body):
+    return [f"if({condition})", "{"] + ["  " + line for line in body] + ["}"]
+
+
+def add_event(page, event, code):
+    """Put code first in an event of the page, or add the event."""
+    src = read(nx(page)) if os.path.exists(nx(page)) else ""
+    body = "".join(f"  {line}\n" for line in code)
+    m = re.search(r"^on %s:[ \t]*\n" % re.escape(event), src, re.M)
+    if m:
+        src = src[:m.end()] + body + src[m.end():]
+    else:
+        src = (src.rstrip("\n") + "\n\n" if src.strip() else "") + f"on {event}:\n{body}"
+    write(nx(page), src)
+
+
+def fx_code(steps, atlas):
+    """fxtimer.  Each tick paints one step: for both lights one crop of the picture `atlas` per
+    edge of the box they lie on.  Steps come in groups of ten, so a tick compares some thirty
+    times at most, not once per step."""
+    code = ["fxs0++"] + block(f"fxs0>={len(steps)}", ["fxs0=0"])
+    for first in range(0, len(steps), 10):
+        group = []
+        for n in range(first, min(first + 10, len(steps))):
+            group += block(f"fxs0=={n}", [f"xpic {crop},{atlas}" for crop in steps[n]])
+        code += block(f"fxs0>={first}", block(f"fxs0<{first + 10}", group))
+    return code
+
+
+def meter_code(field, levels, meter, atlas):
+    """RSSI bar of a field, painted only when its text has changed.  "-78dBm": the first digit, or
+    the first two if it begins with 1, are looked up in `meter`, which gives the lit segments.  An
+    empty text, or one it does not know, leaves the bar dark."""
+    last = "rssi" + field[1:]
+    code = [f"{last}.txt={field}.txt", 'digits.txt=""', f"substr {field}.txt,digits.txt,1,1"]
+    code += block('digits.txt=="1"', [f"substr {field}.txt,digits.txt,1,2"]) + ["fxs1=0"]
+    for digits, lit in meter.items():
+        code += block(f'digits.txt=="{digits}"', [f"fxs1={lit}"])
+    for lit, crops in levels.items():
+        code += block(f"fxs1=={lit}", [f"xpic {crop},{atlas}" for crop in crops])
+    return block(f"{field}.txt!={last}.txt", code)
+
+
+def guard_flags(page, timer, caller, flag, country):
+    """Wrap the event of a flag timer: nothing to do unless the caller has changed.  The table
+    leaves flag and country alone when it does not know a prefix, so they are cleared first."""
+    src = read(nx(page))
+    m = re.search(r"^on %s\.timer:[ \t]*\n(.*?)(?=^on |\Z)" % timer, src, re.M | re.S)
+    assert m and f"substr {caller}.txt," in m[1], f"{page}.nx: {timer} does not read {caller}"
+    last = "last" + caller[1:]
+    head = "".join(f"  {line}\n" for line in (
+        f"if({caller}.txt!={last}.txt)", "{", f"{last}.txt={caller}.txt",
+        f"{flag}.pic=@pic({BLANK_FLAG})", f'{country}.txt=""'))
+    write(nx(page), f"{src[:m.start(1)]}{head}{m[1].rstrip()}\n  }}\n\n{src[m.end():]}")
+
+
+def fix_flags(page):
+    """Compare every entry of the flag table with flag_table.py, and add the prefixes it lacks.
+    Returns how many entries were corrected and added."""
+    fixed = added = 0
+
+    def chain(m):
+        nonlocal fixed, added
+        seen = set()
+
+        def entry(e):
+            nonlocal fixed
+            prefix = PREFIXES.get(e[2], e[2])
+            seen.add(prefix)
+            picture, country = FLAGS.get(prefix, (e[5], NAMES.get(e[7], e[7])))
+            if (prefix, picture, country) == (e[2], e[5], e[7]):
+                return e[0]
+            fixed += 1
+            return f'{e[1]}{prefix}{e[3]}//{country}{e[4]}{picture}{e[6]}{country}"'
+
+        body = ENTRY.sub(entry, m[3])
+        like = ENTRY.search(body)               # new entries are written like the first one
+        for prefix, (picture, country) in FLAGS.items():
+            if len(prefix) == int(m[2]) and prefix not in seen:
+                added += 1
+                body += (f"\n  }}else if({like[1]}{prefix}{like[3]}//{country}"
+                         f'{like[4]}{picture}{like[6]}{country}"')
+        return m[1] + body
+
+    src = CHAIN.sub(chain, read(nx(page)))
+    assert fixed and added, f"{page}.nx: this is not the flag table of the base"
+    write(nx(page), src)
+    return fixed, added
+
+
+def clear_dmr():
+    """The load event of DMR empties t0-t7.  t8-t11 are new."""
+    old = "on DMR.load:" + "".join(f'\n  t{i}.txt=""' for i in range(8))
+    src = read(nx("DMR"))
+    assert old in src, "DMR.load does not clear t0-t7 as expected"
+    new = old + "".join(f'\n  t{i}.txt=""' for i in range(8, 12))
+    write(nx("DMR"), src.replace(old, new, 1))
+
+
+# -------------------------------------------------------------------- main ----
+def apply(layout_name):
+    layout = json.loads(read(os.path.join(TOOLS, layout_name)))
+    pages, (width, height), flag = layout["pages"], layout["size"], tuple(layout["flag"])
+    used = {c["font"] for info in pages.values() for c in info["components"].values() if "font" in c}
+    fonts = sorted(used | set(BASE_FONTS))
+    # everything needed must be there before the last result is deleted
+    for path in [os.path.join(SRC, "app.toml")] + [os.path.join(PANEL_FONTS, f + ".zi") for f in fonts]:
+        if not os.path.exists(path):
+            raise SystemExit(f"missing: {path}")
 
     if os.path.exists(OUTDIR):
         shutil.rmtree(OUTDIR)
     shutil.copytree(SRC, OUTDIR)
-    pics = os.path.join(OUTDIR, "pictures")
-    app_path = os.path.join(OUTDIR, "app.toml")
-    app_txt = open(app_path).read()
-    app = tomllib.loads(app_txt)
-    have = list(app["pictures"])
-    next_id = max(int(x.split("-")[1]) for x in have) + 1
+    app = read(os.path.join(OUTDIR, "app.toml"))
+    base = tomllib.loads(app)
+    assert base["fonts"] == BASE_FONTS, f"unexpected fonts in src35: {base['fonts']}"
+    pictures = list(base["pictures"])
 
-    # 1. in-place picture replacements (map id -> png) + full-page plates
-    for pg, info in lay.items():
-        for pid, rel in (info.get("replace_pictures") or {}).items():
-            p = os.path.join(HERE, rel)
-            if not os.path.exists(p):
-                print(f"  ! missing {rel}")
+    def picture(name):
+        return os.path.join(OUTDIR, "pictures", name + ".png")
+
+    # flags of the base, scaled in place
+    scaled = 0
+    for name in pictures if flag != BASE_FLAG else ():
+        with Image.open(picture(name)) as im:
+            if im.size != BASE_FLAG:
                 continue
-            Image.open(p).convert("RGB").save(os.path.join(pics, pid + ".png"))
-        if pg in FULL_PIC:
-            plate = os.path.join(HERE, info.get("plate", f"out/plate-{pg}.png"))
-            im = Image.open(plate).convert("RGB")
-            assert im.size == (480, 320), (pg, im.size)
-            im.save(os.path.join(pics, FULL_PIC[pg] + ".png"))
+            small = im.convert("RGB").resize(flag, Image.LANCZOS)
+        small.save(picture(name))
+        scaled += 1
+    # pictures of the base we use for something else: full pages, buttons, mode logos
+    shutil.copyfile(os.path.join(TOOLS, layout["blank_flag"]), picture(BLANK_FLAG))
+    for info in pages.values():
+        for name, png in info["replace"].items():
+            shutil.copyfile(os.path.join(TOOLS, png), picture(name))
 
-    # 2. new background pictures appended at END of list (flag numbering!)
-    page_files = {}
-    for fn in os.listdir(os.path.join(OUTDIR, "pages")):
-        if fn.endswith(".page.toml"):
-            page_files[fn[:-10]] = os.path.join(OUTDIR, "pages", fn)
-    bg_pic = {}
-    for pg, info in lay.items():
-        if pg in SKIP_BG or not info.get("bg"):
-            continue
-        pid = f"picture-{next_id:04d}"
-        next_id += 1
-        plate = os.path.join(HERE, info.get("plate", f"out/plate-{pg}.png"))
-        Image.open(plate).convert("RGB").save(os.path.join(pics, pid + ".png"))
-        have.append(pid)
-        bg_pic[pg] = pid
-    if bg_pic:
-        lst = "pictures = [\n" + "".join(f'    "{p}",\n' for p in have) + "]"
-        app_txt2 = re.sub(r"pictures = \[.*?\]", lst, app_txt, count=1, flags=re.S)
-        assert app_txt2 != app_txt
-        open(app_path, "w").write(app_txt2)
+    # new pictures: blank flag, page plates, lights
+    def append(png):
+        name = f"picture-{len(pictures):04d}"
+        assert name not in pictures, f"{name} exists already"
+        shutil.copyfile(os.path.join(TOOLS, png), picture(name))
+        pictures.append(name)
+        return name
 
-    # 3. page tomls
-    for pg, path in page_files.items():
-        d = tomllib.load(open(path, "rb"))
-        page, comps = d["page"], d.get("component", [])
-        touched = False
-        if pg in lay and lay[pg].get("components"):
-            rem = set(lay[pg].get("remove") or [])
-            if rem:
-                keep = [c for c in comps if c["name"] not in rem]
-                print(f"  - {pg}: removed {sorted(rem)} ({len(comps)}->{len(keep)})")
-                comps = keep
-            apply_page(comps, lay[pg]["components"], pg)
-            touched = True
-        if pg in bg_pic and all(c["name"] != "bg" for c in comps):
-            comps.insert(0, {"name": "bg", "type": "picture", "x": 0, "y": 0,
-                             "w": 480, "h": 320, "pic": bg_pic[pg]})
-            touched = True
-        if touched:
-            open(path, "w").write(dump_page(page, comps) + "\n")
-            print("wrote", pg, len(comps), "components; bg:", bg_pic.get(pg, "-"))
+    assert len(pictures) == RAW_FLAG, f"src35 has {len(pictures)} pictures, expected {RAW_FLAG}"
+    append(layout["blank_flag"])
+    plates = {page: append(info["plate"]) for page, info in pages.items() if info["bg"]}
+    append(layout["anim"]["atlas"])
+    atlas = len(pictures) - 1                   # xpic wants the number in the list
 
-    # 4. DMR.nx: clear the new alias / TG-name fields on page load too
-    dmr_nx = os.path.join(OUTDIR, "pages", "DMR.nx")
-    if os.path.exists(dmr_nx) and "DMR" in lay:
-        txt = open(dmr_nx).read()
-        old = 'on DMR.load:\n  t0.txt=""\n  t1.txt=""\n  t2.txt=""\n  t3.txt=""\n  t4.txt=""\n  t5.txt=""\n  t6.txt=""\n  t7.txt=""'
-        new = old + '\n  t8.txt=""\n  t9.txt=""\n  t10.txt=""\n  t11.txt=""'
-        if old in txt:
-            txt = txt.replace(old, new, 1)
-            open(dmr_nx, "w").write(txt)
-            print("patched DMR.nx load-clear (t8-t11)")
+    for name in fonts:      # all of them: the fonts of the base are turned for its own screen
+        shutil.copyfile(os.path.join(PANEL_FONTS, name + ".zi"),
+                        os.path.join(OUTDIR, "fonts", name + ".zi"))
+    app = set_key(set_key(app, "screen", layout["model"]), "rotation", layout["rotation"])
+    write(os.path.join(OUTDIR, "app.toml"),
+          set_list(set_list(app, "pictures", pictures), "fonts", fonts))
+    print(f"{layout['name']}: {scaled} flags scaled, pictures {RAW_FLAG}..{atlas} added, "
+          f"fonts {fonts[0]}..{fonts[-1]} ({len(fonts)})")
 
+    program = os.path.join(OUTDIR, "program.nx")
+    src = read(program)
+    assert src.startswith("int sys0=0,sys1=0,sys2=0\n"), "program.nx does not start as expected"
+    write(program, src.replace("\n", "\nint fxs0=0,fxs1=0\n", 1))   # step of the lights, RSSI bar
 
-if __name__ == "__main__":
-    main()
+    clear_dmr()
+    for page, info in pages.items():
+        path = os.path.join(OUTDIR, "pages", page + ".page.toml")
+        doc = tomllib.loads(read(path))
+        head, comps = doc["page"], doc["component"]
+        head.update(w=width, h=height, bco=P["bg"])
+        place(page, comps, info["components"])
+        if page in plates:
+            comps.insert(0, {"name": "bg", "type": "picture", "x": 0, "y": 0, "w": width,
+                             "h": height, "pic": plates[page]})
+
+        def note(name, maxl):
+            """A string variable of the page: a text as it was last time, or a scratch one."""
+            comps.append({"name": name, "type": "variable", "sta": 1, "txt": "", "txt_maxl": maxl})
+
+        flags = ""
+        for timer, (caller, flag_comp, country) in FLAG_TIMERS.get(page, {}).items():
+            guard_flags(page, timer, caller, flag_comp, country)
+            note("last" + caller[1:], info["components"][caller]["txt_maxl"])
+        if page in FLAG_TIMERS:
+            flags = ", flag table: {} entries corrected, {} added".format(*fix_flags(page))
+        steps = layout["anim"]["laps"][info["lap"]]
+        code = fx_code(steps, atlas)
+        for field, levels in info["meters"].items():
+            code += meter_code(field, levels, layout["anim"]["meter"], atlas)
+            note("rssi" + field[1:], info["components"][field]["txt_maxl"])
+        if info["meters"]:
+            note("digits", 2)
+        comps.append({"name": "fxtimer", "type": "timer"})
+        write(path, dump_page(head, comps))
+        add_event(page, page + ".load", [f"fxtimer.tim={layout['anim']['ms']}"])
+        add_event(page, "fxtimer.timer", code)
+        print(f"  {page}: {len(comps)} components, lights in {len(steps)} steps, "
+              f"RSSI bars: {len(info['meters'])}{flags}")
+    print("wrote", OUTDIR)

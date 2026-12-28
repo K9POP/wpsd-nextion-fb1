@@ -1,0 +1,21 @@
+[page]
+name = "WPSD"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 272
+bco = "#000818"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 480
+h = 272
+pic = "picture-0001"
+
+[[component]]
+name = "fxtimer"
+type = "timer"

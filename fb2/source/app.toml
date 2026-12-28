@@ -312,6 +312,8 @@ pictures = [
     "picture-0292",
     "picture-0293",
     "picture-0294",
+    "picture-0295",
+    "picture-0296",
 ]
 fonts = [
     "font-00",
@@ -322,4 +324,5 @@ fonts = [
     "font-05",
     "font-06",
     "font-07",
+    "font-08",
 ]

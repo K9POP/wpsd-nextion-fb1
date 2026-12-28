@@ -5,7 +5,7 @@ x = 0
 y = 0
 w = 480
 h = 320
-bco = "#000000"
+bco = "#000818"
 
 [[component]]
 name = "p0"
@@ -16,3 +16,6 @@ w = 480
 h = 320
 pic = "picture-0001"
 
+[[component]]
+name = "fxtimer"
+type = "timer"

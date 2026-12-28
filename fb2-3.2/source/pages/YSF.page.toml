@@ -1,0 +1,203 @@
+[page]
+name = "YSF"
+type = "page"
+x = 0
+y = 0
+w = 400
+h = 240
+bco = "#000818"
+
+[[component]]
+name = "bg"
+type = "picture"
+x = 0
+y = 0
+w = 400
+h = 240
+pic = "picture-0290"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 20
+y = 218
+w = 80
+h = 18
+pic = "picture-0008"
+
+[[component]]
+name = "t0"
+type = "text"
+x = 75
+y = 68
+w = 317
+h = 34
+font = "font-06"
+bco = "#001808"
+pco = "#F8F800"
+txt = ""
+xcen = 0
+txt_maxl = 35
+
+[[component]]
+name = "t201"
+type = "text"
+x = 112
+y = 42
+w = 51
+h = 15
+font = "font-00"
+bco = "#000C28"
+pco = "#88A8D0"
+txt = "DEST"
+xcen = 0
+txt_maxl = 6
+
+[[component]]
+name = "t1"
+type = "text"
+x = 167
+y = 38
+w = 225
+h = 24
+font = "font-05"
+bco = "#000C28"
+pco = "#F8FCF8"
+txt = ""
+xcen = 0
+txt_maxl = 20
+
+[[component]]
+name = "t2"
+type = "text"
+x = 220
+y = 143
+w = 176
+h = 25
+font = "font-05"
+bco = "#000C28"
+pco = "#F8FCF8"
+txt = ""
+xcen = 0
+txt_maxl = 20
+
+[[component]]
+name = "t202"
+type = "text"
+x = 7
+y = 128
+w = 113
+h = 15
+font = "font-00"
+bco = "#000C28"
+pco = "#88A8D0"
+txt = "RSSI"
+txt_maxl = 5
+xcen = 0
+
+[[component]]
+name = "t3"
+type = "text"
+x = 7
+y = 143
+w = 113
+h = 25
+font = "font-05"
+bco = "#000C28"
+pco = "#40F840"
+txt = ""
+xcen = 0
+txt_maxl = 10
+
+[[component]]
+name = "t203"
+type = "text"
+x = 128
+y = 128
+w = 84
+h = 15
+font = "font-00"
+bco = "#000C28"
+pco = "#88A8D0"
+txt = "BER"
+txt_maxl = 5
+xcen = 0
+
+[[component]]
+name = "t4"
+type = "text"
+x = 128
+y = 143
+w = 84
+h = 25
+font = "font-05"
+bco = "#000C28"
+pco = "#40F840"
+txt = ""
+xcen = 0
+txt_maxl = 10
+
+[[component]]
+name = "p1"
+type = "picture"
+x = 11
+y = 81
+w = 54
+h = 38
+pic = "picture-0019"
+
+[[component]]
+name = "t200"
+type = "text"
+x = 75
+y = 104
+w = 317
+h = 17
+font = "font-00"
+bco = "#001808"
+pco = "#F8FCF8"
+txt = ""
+txt_maxl = 30
+xcen = 0
+
+[[component]]
+name = "tolets0"
+type = "text"
+x = 0
+y = 233
+w = 8
+h = 7
+bco = "#000C28"
+txt = ""
+font = "font-00"
+pco = "#000C28"
+xcen = 0
+
+[[component]]
+name = "FLAGCODE"
+type = "timer"
+
+[[component]]
+name = "last0"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "rssi3"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "digits"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 2
+
+[[component]]
+name = "fxtimer"
+type = "timer"

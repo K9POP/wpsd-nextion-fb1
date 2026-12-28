@@ -1,4 +1,5 @@
 on DStar.load:
+  fxtimer.tim=200
   t0.txt=""
   t1.txt=""
   t2.txt=""
@@ -6,6 +7,11 @@ on DStar.load:
   t4.txt=""
 
 on FLAGCODE.timer:
+  if(t0.txt!=last0.txt)
+  {
+  last0.txt=t0.txt
+  p1.pic=@pic(picture-0019)
+  t200.txt=""
   // (c)2018-2020 All rights reserved PD0DIB | Rob van Rheenen
   // NOT FOR COMMERCIAL PURPOSES
   // FLAG_CODE
@@ -43,18 +49,18 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0123)
     t200.txt="ITALY"
-  }else if(tolets0.txt=="L")//Luxembourg
+  }else if(tolets0.txt=="U")//RUSSIA
   {
-    p1.pic=@pic(picture-0142)
-    t200.txt="LUXEMBOURG"
+    p1.pic=@pic(picture-0194)
+    t200.txt="RUSSIA"
   }else if(tolets0.txt=="R")//RUSSIA
   {
     p1.pic=@pic(picture-0194)
     t200.txt="RUSSIA"
-  }else if(tolets0.txt=="L")//Luxembourg
+  }else if(tolets0.txt=="U")//RUSSIA
   {
-    p1.pic=@pic(picture-0142)
-    t200.txt="LUXEMBOURG"
+    p1.pic=@pic(picture-0194)
+    t200.txt="RUSSIA"
   }else if(tolets0.txt=="B")//China
   {
     p1.pic=@pic(picture-0067)
@@ -106,18 +112,18 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0026)
     t200.txt="ANGOLA"
-  }else if(tolets0.txt=="V2")//Antiga & Barbuda
+  }else if(tolets0.txt=="V2")//ANTIGUA/BARBUDA
   {
     p1.pic=@pic(picture-0029)
-    t200.txt="ANTICA/BARBUDA"
-  }else if(tolets0.txt=="S0")//Arab Democratic Rep
+    t200.txt="ANTIGUA/BARBUDA"
+  }else if(tolets0.txt=="S0")//WESTERN SAHARA
   {
-    p1.pic=@pic(picture-0018)
-    t200.txt="Arab Dem. Rep."
-  }else if(tolets0.txt=="A6")//Arabic Emirates
+    p1.pic=@pic(picture-0276)
+    t200.txt="WESTERN SAHARA"
+  }else if(tolets0.txt=="A6")//ARAB EMIRATES
   {
     p1.pic=@pic(picture-0030)
-    t200.txt="ARABIC EMIRATES"
+    t200.txt="ARAB EMIRATES"
   }else if(tolets0.txt=="LU")//Argentina
   {
     p1.pic=@pic(picture-0031)
@@ -142,14 +148,14 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0036)
     t200.txt="AUSTRIA"
-  }else if(tolets0.txt=="4K")//Azerbaidjan
+  }else if(tolets0.txt=="4K")//AZERBAIJAN
   {
     p1.pic=@pic(picture-0037)
-    t200.txt="AZERBAIDJAN"
-  }else if(tolets0.txt=="4J")//Azerbaidjan
+    t200.txt="AZERBAIJAN"
+  }else if(tolets0.txt=="4J")//AZERBAIJAN
   {
     p1.pic=@pic(picture-0037)
-    t200.txt="AZERBAIDJAN"
+    t200.txt="AZERBAIJAN"
   }else if(tolets0.txt=="CU")//Azores Isl
   {
     p1.pic=@pic(picture-0038)
@@ -226,10 +232,10 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0050)
     t200.txt="BOLIVIA"
-  }else if(tolets0.txt=="T9")//Bosnia-Herzegovina
+  }else if(tolets0.txt=="E7")//BOSNIA-HERZEGOVINA
   {
     p1.pic=@pic(picture-0051)
-    t200.txt="BOSNIA-HERZEGVINA"
+    t200.txt="BOSNIA-HERZEGOVINA"
   }else if(tolets0.txt=="A2")//Botswana
   {
     p1.pic=@pic(picture-0052)
@@ -282,10 +288,10 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0055)
     t200.txt="BULGARIA"
-  }else if(tolets0.txt=="XT")//Burkino Fasso
+  }else if(tolets0.txt=="XT")//BURKINA FASO
   {
     p1.pic=@pic(picture-0056)
-    t200.txt="BURKINO FASSO"
+    t200.txt="BURKINA FASO"
   }else if(tolets0.txt=="9U")//Burundi
   {
     p1.pic=@pic(picture-0057)
@@ -366,14 +372,14 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0067)
     t200.txt="CHINA"
-  }else if(tolets0.txt=="BX")//China
+  }else if(tolets0.txt=="BX")//TAIWAN
+  {
+    p1.pic=@pic(picture-0227)
+    t200.txt="TAIWAN"
+  }else if(tolets0.txt=="BY")//CHINA
   {
     p1.pic=@pic(picture-0067)
     t200.txt="CHINA"
-  }else if(tolets0.txt=="BY")//China
-  {
-    p1.pic=@pic(picture-0067)
-    t200.txt="CHNIA"
   }else if(tolets0.txt=="BZ")//China
   {
     p1.pic=@pic(picture-0067)
@@ -394,14 +400,14 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0071)
     t200.txt="CONGO"
-  }else if(tolets0.txt=="9Q")//Congo Rep
+  }else if(tolets0.txt=="9Q")//CONGO Dem.Rep
   {
     p1.pic=@pic(picture-0018)
-    t200.txt="CONGO Rep"
-  }else if(tolets0.txt=="9T")//Congo Rep
+    t200.txt="CONGO Dem.Rep"
+  }else if(tolets0.txt=="9T")//CONGO Dem.Rep
   {
     p1.pic=@pic(picture-0018)
-    t200.txt="CONGO Rep"
+    t200.txt="CONGO Dem.Rep"
   }else if(tolets0.txt=="TK")//Corsica
   {
     p1.pic=@pic(picture-0073)
@@ -414,18 +420,18 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0074)
     t200.txt="COSTA RICA"
-  }else if(tolets0.txt=="SV")//Creece
+  }else if(tolets0.txt=="SV")//GREECE
   {
     p1.pic=@pic(picture-0075)
-    t200.txt="CREECE"
-  }else if(tolets0.txt=="SZ")//Creece
+    t200.txt="GREECE"
+  }else if(tolets0.txt=="SZ")//GREECE
   {
     p1.pic=@pic(picture-0075)
-    t200.txt="CREECE"
-  }else if(tolets0.txt=="J4")//Creece
+    t200.txt="GREECE"
+  }else if(tolets0.txt=="J4")//GREECE
   {
     p1.pic=@pic(picture-0075)
-    t200.txt="CREECE"
+    t200.txt="GREECE"
   }else if(tolets0.txt=="9A")//Croatia
   {
     p1.pic=@pic(picture-0076)
@@ -466,18 +472,18 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0081)
     t200.txt="DJIBOUTI"
-  }else if(tolets0.txt=="HI")//Dominican Rep
+  }else if(tolets0.txt=="HI")//DOMINICAN Rep
+  {
+    p1.pic=@pic(picture-0267)
+    t200.txt="DOMINICAN Rep"
+  }else if(tolets0.txt=="J7")//DOMINICA
   {
     p1.pic=@pic(picture-0082)
-    t200.txt="DOMINICAN Rep"
-  }else if(tolets0.txt=="J7")//Dominican Rep
+    t200.txt="DOMINICA"
+  }else if(tolets0.txt=="J8")//St VINCENT/GRENADINES
   {
-    p1.pic=@pic(picture-0082)
-    t200.txt="DOMINICAN Rep"
-  }else if(tolets0.txt=="J8")//Dt. Vincent & Granadina
-  {
-    p1.pic=@pic(picture-0018)
-    t200.txt="Det VINCENT/GRANADINA"
+    p1.pic=@pic(picture-0281)
+    t200.txt="St VINCENT/GRENADINES"
   }else if(tolets0.txt=="HC")//Ecuador
   {
     p1.pic=@pic(picture-0084)
@@ -510,10 +516,10 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0088)
     t200.txt="Equat.GUINEA"
-  }else if(tolets0.txt=="E3")//Erythrea
+  }else if(tolets0.txt=="E3")//ERITREA
   {
     p1.pic=@pic(picture-0089)
-    t200.txt="ERYTHREA"
+    t200.txt="ERITREA"
   }else if(tolets0.txt=="ES")//Estonia
   {
     p1.pic=@pic(picture-0090)
@@ -570,10 +576,10 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0096)
     t200.txt="FRANCE"
-  }else if(tolets0.txt=="FJ")//French St. Martin (St. Maarten)
+  }else if(tolets0.txt=="FJ")//St BARTHELEMY
   {
     p1.pic=@pic(picture-0018)
-    t200.txt="Fr.St. MARTIN"
+    t200.txt="St BARTHELEMY"
   }else if(tolets0.txt=="FS")//French St. Martin (St. Maarten)
   {
     p1.pic=@pic(picture-0018)
@@ -646,22 +652,22 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0101)
     t200.txt="GERMANY"
-  }else if(tolets0.txt=="GU")//Guernsey-UK
+  }else if(tolets0.txt=="GU")//GUERNSEY-UK
   {
-    p1.pic=549
-    t200.txt="GUERNSNEY-UK"
-  }else if(tolets0.txt=="MU")//Guernsey-UK
+    p1.pic=@pic(picture-0284)
+    t200.txt="GUERNSEY-UK"
+  }else if(tolets0.txt=="MU")//GUERNSEY-UK
   {
-    p1.pic=549
-    t200.txt="GUERNSNEY-UK"
-  }else if(tolets0.txt=="GP")//Guernsey-UK
+    p1.pic=@pic(picture-0284)
+    t200.txt="GUERNSEY-UK"
+  }else if(tolets0.txt=="GP")//GUERNSEY-UK
   {
-    p1.pic=549
-    t200.txt="GUERNSNEY-UK"
-  }else if(tolets0.txt=="MP")//Guernsey-UK
+    p1.pic=@pic(picture-0284)
+    t200.txt="GUERNSEY-UK"
+  }else if(tolets0.txt=="MP")//GUERNSEY-UK
   {
-    p1.pic=549
-    t200.txt="GUERNSNEY-UK"
+    p1.pic=@pic(picture-0284)
+    t200.txt="GUERNSEY-UK"
   }else if(tolets0.txt=="DW")//PHILIPPINES
   {
     p1.pic=@pic(picture-0185)
@@ -678,25 +684,25 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0104)
     t200.txt="GRENADA"
-  }else if(tolets0.txt=="FG")//Guadaloupe
+  }else if(tolets0.txt=="FG")//GUADELOUPE
   {
     p1.pic=@pic(picture-0018)
-    t200.txt="GUADALOUPE"
-  }else if(tolets0.txt=="TG")//Guatamala
+    t200.txt="GUADELOUPE"
+  }else if(tolets0.txt=="TG")//GUATEMALA
   {
     p1.pic=@pic(picture-0105)
-    t200.txt="GUATAMALA"
-  }else if(tolets0.txt=="TD")//Guatamala
+    t200.txt="GUATEMALA"
+  }else if(tolets0.txt=="TD")//GUATEMALA
   {
     p1.pic=@pic(picture-0105)
-    t200.txt="GUATAMALA"
-  }else if(tolets0.txt=="3X")//Guinea
-  {
-    p1.pic=@pic(picture-0107)
-    t200.txt="GUINEA"
-  }else if(tolets0.txt=="J5")//Guinea Bissau
+    t200.txt="GUATEMALA"
+  }else if(tolets0.txt=="3X")//GUINEA
   {
     p1.pic=@pic(picture-0108)
+    t200.txt="GUINEA"
+  }else if(tolets0.txt=="J5")//GUINEA BISSAU
+  {
+    p1.pic=@pic(picture-0107)
     t200.txt="GUINEA BISSAU"
   }else if(tolets0.txt=="8R")//Guyana
   {
@@ -910,10 +916,10 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0127)
     t200.txt="JORDAN"
-  }else if(tolets0.txt=="XU")//Kampuchea
+  }else if(tolets0.txt=="XU")//CAMBODIA
   {
     p1.pic=@pic(picture-0128)
-    t200.txt="KAMPUCHEA"
+    t200.txt="CAMBODIA"
   }else if(tolets0.txt=="UN")//Kazakhstan
   {
     p1.pic=@pic(picture-0129)
@@ -922,30 +928,30 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0129)
     t200.txt="KAZAKHSTAN"
-  }else if(tolets0.txt=="UP")//Kazakhstan
+  }else if(tolets0.txt=="UP")//KAZAKHSTAN
   {
     p1.pic=@pic(picture-0129)
-    t200.txt="KZAKHSTAN"
-  }else if(tolets0.txt=="UQ")//Kazakhstan
+    t200.txt="KAZAKHSTAN"
+  }else if(tolets0.txt=="UQ")//KAZAKHSTAN
   {
     p1.pic=@pic(picture-0129)
-    t200.txt="KZAKHSTAN"
+    t200.txt="KAZAKHSTAN"
   }else if(tolets0.txt=="5Y")//Kenya
   {
     p1.pic=@pic(picture-0130)
     t200.txt="KENYA"
-  }else if(tolets0.txt=="5Z")//Kenya
+  }else if(tolets0.txt=="5Z")//KENYA
   {
-    p1.pic=@pic(picture-0131)
+    p1.pic=@pic(picture-0130)
     t200.txt="KENYA"
   }else if(tolets0.txt=="9K")//Kuwait
   {
     p1.pic=@pic(picture-0132)
     t200.txt="KUWAIT"
-  }else if(tolets0.txt=="EX")//Kyrzygstan
+  }else if(tolets0.txt=="EX")//KYRGYZSTAN
   {
     p1.pic=@pic(picture-0133)
-    t200.txt="KYRZYGSTAN"
+    t200.txt="KYRGYZSTAN"
   }else if(tolets0.txt=="XW")//Laos
   {
     p1.pic=@pic(picture-0134)
@@ -982,29 +988,29 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0142)
     t200.txt="LUXEMBOURG"
-  }else if(tolets0.txt=="Z3")//Macedonia
+  }else if(tolets0.txt=="Z3")//NORTH MACEDONIA
   {
     p1.pic=@pic(picture-0144)
-    t200.txt="MACEDONIA"
+    t200.txt="NORTH MACEDONIA"
   }else if(tolets0.txt=="5R")//Madagascar
   {
     p1.pic=@pic(picture-0145)
     t200.txt="MADAGASCAR"
-  }else if(tolets0.txt=="5S")//Madagascar
+  }else if(tolets0.txt=="5S")//MADAGASCAR
   {
-    p1.pic=@pic(picture-0146)
+    p1.pic=@pic(picture-0145)
     t200.txt="MADAGASCAR"
   }else if(tolets0.txt=="7Q")//Malawi
   {
     p1.pic=@pic(picture-0147)
     t200.txt="MALAWI"
-  }else if(tolets0.txt=="8Q")//Maldives
-  {
-    p1.pic=@pic(picture-0148)
-    t200.txt="MALDIVES"
-  }else if(tolets0.txt=="TZ")//Mali
+  }else if(tolets0.txt=="8Q")//MALDIVES
   {
     p1.pic=@pic(picture-0149)
+    t200.txt="MALDIVES"
+  }else if(tolets0.txt=="TZ")//MALI
+  {
+    p1.pic=@pic(picture-0150)
     t200.txt="MALI"
   }else if(tolets0.txt=="9H")//Malta
   {
@@ -1058,10 +1064,10 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0157)
     t200.txt="MEXICO"
-  }else if(tolets0.txt=="V6")//Micronesia-French
+  }else if(tolets0.txt=="V6")//MICRONESIA
   {
     p1.pic=@pic(picture-0158)
-    t200.txt="MICRONESIA (French)"
+    t200.txt="MICRONESIA"
   }else if(tolets0.txt=="ER")//Moldova
   {
     p1.pic=@pic(picture-0159)
@@ -1078,18 +1084,18 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0161)
     t200.txt="MONGOLIA"
-  }else if(tolets0.txt=="4O")//MONTE NEGRO
+  }else if(tolets0.txt=="4O")//MONTENEGRO
   {
     p1.pic=@pic(picture-0162)
-    t200.txt="MONTE NEGRO"
+    t200.txt="MONTENEGRO"
   }else if(tolets0.txt=="CN")//MOROCCO
   {
     p1.pic=@pic(picture-0164)
     t200.txt="MOROCCO"
-  }else if(tolets0.txt=="SY")//MOUNT ATHOS (GREECE)
+  }else if(tolets0.txt=="SY")//GREECE
   {
     p1.pic=@pic(picture-0075)
-    t200.txt="Mt.ATHOS (GREECE)"
+    t200.txt="GREECE"
   }else if(tolets0.txt=="C9")//MOZAMBIQUE
   {
     p1.pic=@pic(picture-0165)
@@ -1106,7 +1112,7 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0167)
     t200.txt="NAMIBIA"
-  }else if(tolets0.txt=="c2")//NAURU Rep
+  }else if(tolets0.txt=="C2")//NAURU Rep
   {
     p1.pic=@pic(picture-0168)
     t200.txt="NAURU Rep"
@@ -1129,7 +1135,7 @@ on FLAGCODE.timer:
   }else if(tolets0.txt=="YN")//NICARAGUA
   {
     p1.pic=@pic(picture-0172)
-    t200.txt="NIGARAGUA"
+    t200.txt="NICARAGUA"
   }else if(tolets0.txt=="5U")//NIGER
   {
     p1.pic=@pic(picture-0173)
@@ -1140,7 +1146,7 @@ on FLAGCODE.timer:
     t200.txt="NIGERIA"
   }else if(tolets0.txt=="5O")//NIGERIA
   {
-    p1.pic=@pic(picture-0175)
+    p1.pic=@pic(picture-0174)
     t200.txt="NIGERIA"
   }else if(tolets0.txt=="P5")//NORTH KOREA
   {
@@ -1190,10 +1196,10 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0179)
     t200.txt="PAKISTAN"
-  }else if(tolets0.txt=="E4")//PALESTINA
+  }else if(tolets0.txt=="E4")//PALESTINE
   {
     p1.pic=@pic(picture-0180)
-    t200.txt="PALESTINA"
+    t200.txt="PALESTINE"
   }else if(tolets0.txt=="HP")//PANAMA
   {
     p1.pic=@pic(picture-0181)
@@ -1286,10 +1292,10 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0191)
     t200.txt="QATAR"
-  }else if(tolets0.txt=="FR")//RÉUNION
+  }else if(tolets0.txt=="FR")//REUNION
   {
     p1.pic=@pic(picture-0192)
-    t200.txt="RÉUNION"
+    t200.txt="REUNION"
   }else if(tolets0.txt=="YO")//ROMANIA
   {
     p1.pic=@pic(picture-0193)
@@ -1326,18 +1332,18 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0195)
     t200.txt="RWANDA"
-  }else if(tolets0.txt=="5W")//Western SAMOA
+  }else if(tolets0.txt=="5W")//SAMOA
   {
     p1.pic=@pic(picture-0197)
-    t200.txt="Western SAMOA"
+    t200.txt="SAMOA"
   }else if(tolets0.txt=="T7")//SAN MARINO
   {
-    p1.pic=@pic(picture-0198)
+    p1.pic=@pic(picture-0199)
     t200.txt="SAN MARINO"
   }else if(tolets0.txt=="S9")//SAO TOME & PRINCIPE
   {
     p1.pic=@pic(picture-0200)
-    t200.txt="SAN TOME & PRINCIPE"
+    t200.txt="SAO TOME & PRINCIPE"
   }else if(tolets0.txt=="HZ")//SAUDI ARABIA
   {
     p1.pic=@pic(picture-0202)
@@ -1422,10 +1428,10 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0213)
     t200.txt="SOUTH AFRICA"
-  }else if(tolets0.txt=="LU")//SOUTH GEORGIE Isl
+  }else if(tolets0.txt=="LU")//SOUTH GEORGIA Isl
   {
     p1.pic=@pic(picture-0018)
-    t200.txt="SOUTH GEORGIE Isl"
+    t200.txt="SOUTH GEORGIA Isl"
   }else if(tolets0.txt=="HL")//SOUTH KOREA
   {
     p1.pic=@pic(picture-0214)
@@ -1518,9 +1524,9 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0217)
     t200.txt="SRI LANKA"
-  }else if(tolets0.txt=="FP")//ST PIERERE & MIQUELON
+  }else if(tolets0.txt=="FP")//ST PIERRE & MIQUELON
   {
-    p1.pic=@pic(picture-0018)
+    p1.pic=@pic(picture-0277)
     t200.txt="ST PIERRE & MIQUELON"
   }else if(tolets0.txt=="J6")//ST LUCIA
   {
@@ -1534,10 +1540,10 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0220)
     t200.txt="SUDAN"
-  }else if(tolets0.txt=="PZ")//SURINAM
+  }else if(tolets0.txt=="PZ")//SURINAME
   {
     p1.pic=@pic(picture-0221)
-    t200.txt="SURINAM"
+    t200.txt="SURINAME"
   }else if(tolets0.txt=="JW")//SVALBARS Isl (SPITSBERGEN)
   {
     p1.pic=@pic(picture-0018)
@@ -1546,7 +1552,7 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0223)
     t200.txt="SWEDEN"
-  }else if(tolets0.txt=="S")//SWEDEN
+  }else if(tolets0.txt=="SB")//SWEDEN
   {
     p1.pic=@pic(picture-0223)
     t200.txt="SWEDEN"
@@ -1594,10 +1600,10 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0223)
     t200.txt="SWEDEN"
-  }else if(tolets0.txt=="HB")//Switzerland
+  }else if(tolets0.txt=="HB")//SWITZERLAND
   {
     p1.pic=@pic(picture-0224)
-    t200.txt="Switzerland"
+    t200.txt="SWITZERLAND"
   }else if(tolets0.txt=="YK")//SYRIA
   {
     p1.pic=@pic(picture-0225)
@@ -1666,14 +1672,14 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0236)
     t200.txt="TRINIDAD/TOBAGO"
-  }else if(tolets0.txt=="9Z")//TRINIDAD & TOBAGO
+  }else if(tolets0.txt=="9Z")//TRINIDAD/TOBAGO
   {
-    p1.pic=@pic(picture-0226)
+    p1.pic=@pic(picture-0236)
     t200.txt="TRINIDAD/TOBAGO"
-  }else if(tolets0.txt=="3V")//TUNESIA
+  }else if(tolets0.txt=="3V")//TUNISIA
   {
     p1.pic=@pic(picture-0237)
-    t200.txt="TUNESIA"
+    t200.txt="TUNISIA"
   }else if(tolets0.txt=="TA")//TURKEY
   {
     p1.pic=@pic(picture-0238)
@@ -1708,7 +1714,7 @@ on FLAGCODE.timer:
     t200.txt="UKRAINE"
   }else if(tolets0.txt=="UT")//UKRAINE
   {
-    p1.pic=424
+    p1.pic=@pic(picture-0242)
     t200.txt="UKRAINE"
   }else if(tolets0.txt=="UU")//UKRAINE
   {
@@ -1862,26 +1868,26 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0254)
     t200.txt="WALES-UK"
-  }else if(tolets0.txt=="FW")//WALLIS & FUTUNA Isl
+  }else if(tolets0.txt=="FW")//WALLIS/FUTUNA Isl
   {
-    p1.pic=@pic(picture-0254)
+    p1.pic=@pic(picture-0255)
     t200.txt="WALLIS/FUTUNA Isl"
   }else if(tolets0.txt=="7O")//YEMEN Rep
   {
     p1.pic=@pic(picture-0257)
     t200.txt="YEMEN Rep"
-  }else if(tolets0.txt=="YU")//YUGOSLAVIA
+  }else if(tolets0.txt=="YU")//SERBIA
   {
-    p1.pic=@pic(picture-0018)
-    t200.txt="YUGOSLAVIA"
-  }else if(tolets0.txt=="YT")//YUGOSLAVIA
+    p1.pic=@pic(picture-0205)
+    t200.txt="SERBIA"
+  }else if(tolets0.txt=="YT")//SERBIA
   {
-    p1.pic=@pic(picture-0018)
-    t200.txt="YUGOSLAVIA"
-  }else if(tolets0.txt=="4N")//YUGOSLAVIA
+    p1.pic=@pic(picture-0205)
+    t200.txt="SERBIA"
+  }else if(tolets0.txt=="4N")//SERBIA
   {
-    p1.pic=@pic(picture-0018)
-    t200.txt="YUGOSLAVIA"
+    p1.pic=@pic(picture-0205)
+    t200.txt="SERBIA"
   }else if(tolets0.txt=="4O")//YUGOSLAVIA
   {
     p1.pic=@pic(picture-0018)
@@ -1898,6 +1904,214 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0260)
     t200.txt="ZIMBABWE"
+  }else if(tolets0.txt=="Z6")//KOSOVO
+  {
+    p1.pic=@pic(picture-0018)
+    t200.txt="KOSOVO"
+  }else if(tolets0.txt=="E6")//NIUE
+  {
+    p1.pic=@pic(picture-0018)
+    t200.txt="NIUE"
+  }else if(tolets0.txt=="T6")//AFGHANISTAN
+  {
+    p1.pic=@pic(picture-0020)
+    t200.txt="AFGHANISTAN"
+  }else if(tolets0.txt=="AL")//ALASKA
+  {
+    p1.pic=@pic(picture-0022)
+    t200.txt="ALASKA"
+  }else if(tolets0.txt=="E5")//COOK Isl
+  {
+    p1.pic=@pic(picture-0072)
+    t200.txt="COOK Isl"
+  }else if(tolets0.txt=="SW")//GREECE
+  {
+    p1.pic=@pic(picture-0075)
+    t200.txt="GREECE"
+  }else if(tolets0.txt=="CL")//CUBA
+  {
+    p1.pic=@pic(picture-0077)
+    t200.txt="CUBA"
+  }else if(tolets0.txt=="OU")//DENMARK
+  {
+    p1.pic=@pic(picture-0080)
+    t200.txt="DENMARK"
+  }else if(tolets0.txt=="OV")//DENMARK
+  {
+    p1.pic=@pic(picture-0080)
+    t200.txt="DENMARK"
+  }else if(tolets0.txt=="5P")//DENMARK
+  {
+    p1.pic=@pic(picture-0080)
+    t200.txt="DENMARK"
+  }else if(tolets0.txt=="5Q")//DENMARK
+  {
+    p1.pic=@pic(picture-0080)
+    t200.txt="DENMARK"
+  }else if(tolets0.txt=="DN")//GERMANY
+  {
+    p1.pic=@pic(picture-0101)
+    t200.txt="GERMANY"
+  }else if(tolets0.txt=="DP")//GERMANY
+  {
+    p1.pic=@pic(picture-0101)
+    t200.txt="GERMANY"
+  }else if(tolets0.txt=="DQ")//GERMANY
+  {
+    p1.pic=@pic(picture-0101)
+    t200.txt="GERMANY"
+  }else if(tolets0.txt=="DR")//GERMANY
+  {
+    p1.pic=@pic(picture-0101)
+    t200.txt="GERMANY"
+  }else if(tolets0.txt=="FY")//FRENCH GUIANA
+  {
+    p1.pic=@pic(picture-0106)
+    t200.txt="FRENCH GUIANA"
+  }else if(tolets0.txt=="2D")//Isl of MAN
+  {
+    p1.pic=@pic(picture-0121)
+    t200.txt="Isl of MAN"
+  }else if(tolets0.txt=="7J")//JAPAN
+  {
+    p1.pic=@pic(picture-0126)
+    t200.txt="JAPAN"
+  }else if(tolets0.txt=="7K")//JAPAN
+  {
+    p1.pic=@pic(picture-0126)
+    t200.txt="JAPAN"
+  }else if(tolets0.txt=="7L")//JAPAN
+  {
+    p1.pic=@pic(picture-0126)
+    t200.txt="JAPAN"
+  }else if(tolets0.txt=="7M")//JAPAN
+  {
+    p1.pic=@pic(picture-0126)
+    t200.txt="JAPAN"
+  }else if(tolets0.txt=="7N")//JAPAN
+  {
+    p1.pic=@pic(picture-0126)
+    t200.txt="JAPAN"
+  }else if(tolets0.txt=="8J")//JAPAN
+  {
+    p1.pic=@pic(picture-0126)
+    t200.txt="JAPAN"
+  }else if(tolets0.txt=="8N")//JAPAN
+  {
+    p1.pic=@pic(picture-0126)
+    t200.txt="JAPAN"
+  }else if(tolets0.txt=="9M")//MALAYSIA
+  {
+    p1.pic=@pic(picture-0148)
+    t200.txt="MALAYSIA"
+  }else if(tolets0.txt=="9W")//MALAYSIA
+  {
+    p1.pic=@pic(picture-0148)
+    t200.txt="MALAYSIA"
+  }else if(tolets0.txt=="LB")//NORWAY
+  {
+    p1.pic=@pic(picture-0177)
+    t200.txt="NORWAY"
+  }else if(tolets0.txt=="DX")//PHILIPPINES
+  {
+    p1.pic=@pic(picture-0185)
+    t200.txt="PHILIPPINES"
+  }else if(tolets0.txt=="DY")//PHILIPPINES
+  {
+    p1.pic=@pic(picture-0185)
+    t200.txt="PHILIPPINES"
+  }else if(tolets0.txt=="4D")//PHILIPPINES
+  {
+    p1.pic=@pic(picture-0185)
+    t200.txt="PHILIPPINES"
+  }else if(tolets0.txt=="4E")//PHILIPPINES
+  {
+    p1.pic=@pic(picture-0185)
+    t200.txt="PHILIPPINES"
+  }else if(tolets0.txt=="4F")//PHILIPPINES
+  {
+    p1.pic=@pic(picture-0185)
+    t200.txt="PHILIPPINES"
+  }else if(tolets0.txt=="4G")//PHILIPPINES
+  {
+    p1.pic=@pic(picture-0185)
+    t200.txt="PHILIPPINES"
+  }else if(tolets0.txt=="4H")//PHILIPPINES
+  {
+    p1.pic=@pic(picture-0185)
+    t200.txt="PHILIPPINES"
+  }else if(tolets0.txt=="4I")//PHILIPPINES
+  {
+    p1.pic=@pic(picture-0185)
+    t200.txt="PHILIPPINES"
+  }else if(tolets0.txt=="Z8")//SOUTH SUDAN
+  {
+    p1.pic=@pic(picture-0215)
+    t200.txt="SOUTH SUDAN"
+  }else if(tolets0.txt=="BM")//TAIWAN
+  {
+    p1.pic=@pic(picture-0227)
+    t200.txt="TAIWAN"
+  }else if(tolets0.txt=="BN")//TAIWAN
+  {
+    p1.pic=@pic(picture-0227)
+    t200.txt="TAIWAN"
+  }else if(tolets0.txt=="BO")//TAIWAN
+  {
+    p1.pic=@pic(picture-0227)
+    t200.txt="TAIWAN"
+  }else if(tolets0.txt=="BP")//TAIWAN
+  {
+    p1.pic=@pic(picture-0227)
+    t200.txt="TAIWAN"
+  }else if(tolets0.txt=="BQ")//TAIWAN
+  {
+    p1.pic=@pic(picture-0227)
+    t200.txt="TAIWAN"
+  }else if(tolets0.txt=="BU")//TAIWAN
+  {
+    p1.pic=@pic(picture-0227)
+    t200.txt="TAIWAN"
+  }else if(tolets0.txt=="BW")//TAIWAN
+  {
+    p1.pic=@pic(picture-0227)
+    t200.txt="TAIWAN"
+  }else if(tolets0.txt=="PC")//THE NETHERLANDS
+  {
+    p1.pic=@pic(picture-0231)
+    t200.txt="THE NETHERLANDS"
+  }else if(tolets0.txt=="PF")//THE NETHERLANDS
+  {
+    p1.pic=@pic(picture-0231)
+    t200.txt="THE NETHERLANDS"
+  }else if(tolets0.txt=="PG")//THE NETHERLANDS
+  {
+    p1.pic=@pic(picture-0231)
+    t200.txt="THE NETHERLANDS"
+  }else if(tolets0.txt=="AG")//USA
+  {
+    p1.pic=@pic(picture-0246)
+    t200.txt="USA"
+  }else if(tolets0.txt=="T8")//PALAU
+  {
+    p1.pic=@pic(picture-0274)
+    t200.txt="PALAU"
+  }else if(tolets0.txt=="2U")//GUERNSEY-UK
+  {
+    p1.pic=@pic(picture-0284)
+    t200.txt="GUERNSEY-UK"
+  }else if(tolets0.txt=="MJ")//JERSEY-UK
+  {
+    p1.pic=@pic(picture-0285)
+    t200.txt="JERSEY-UK"
+  }else if(tolets0.txt=="2J")//JERSEY-UK
+  {
+    p1.pic=@pic(picture-0285)
+    t200.txt="JERSEY-UK"
+  }else if(tolets0.txt=="2I")//NORTHERN IRELAND
+  {
+    p1.pic=@pic(picture-0286)
+    t200.txt="NORTHERN IRELAND"
   }
   //************************************************************** 3 character prefix* 3 3 3 3 3*********************
   substr t0.txt,tolets0.txt,2,3
@@ -1909,33 +2123,33 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0018)
     t200.txt="AGALEGA & St.BRANDON"
-  }else if(tolets0.txt=="OH0")//Aland Isl
+  }else if(tolets0.txt=="OH0")//ALAND Isl
   {
-    p1.pic=@pic(picture-0031)
+    p1.pic=@pic(picture-0021)
     t200.txt="ALAND Isl"
-  }else if(tolets0.txt=="KL7")//Alaska
+  }else if(tolets0.txt=="KL7")//ALASKA
   {
-    p1.pic=@pic(picture-0032)
+    p1.pic=@pic(picture-0022)
     t200.txt="ALASKA"
-  }else if(tolets0.txt=="KH8")//American Samoa
+  }else if(tolets0.txt=="KH8")//AMERICAN SAMOA
   {
     p1.pic=@pic(picture-0246)
-    t200.txt="USA SAMOA"
+    t200.txt="AMERICAN SAMOA"
   }else if(tolets0.txt=="VU4")//Andaman & Nicobar Isl
   {
     p1.pic=@pic(picture-0018)
     t200.txt="ANDAMAN&NICOBAR Isl"
-  }else if(tolets0.txt=="3C0")//Annoban Isl (Pagalu Isl)
+  }else if(tolets0.txt=="3C0")//ANNOBON/PAGALU Isl
   {
     p1.pic=@pic(picture-0018)
-    t200.txt="ANNABAN/PAGALU Isl"
-  }else if(tolets0.txt=="CE9")//Antarctica
+    t200.txt="ANNOBON/PAGALU Isl"
+  }else if(tolets0.txt=="CE9")//ANTARCTICA
   {
-    p1.pic=@pic(picture-0028)
+    p1.pic=@pic(picture-0027)
     t200.txt="ANTARCTICA"
-  }else if(tolets0.txt=="ZD8")//Ascension Isl
+  }else if(tolets0.txt=="ZD8")//ASCENSION Isl
   {
-    p1.pic=@pic(picture-0018)
+    p1.pic=@pic(picture-0263)
     t200.txt="ASCENSION Isl"
   }else if(tolets0.txt=="ZL9")//Auckland & Campbell Isl
   {
@@ -1945,10 +2159,10 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0034)
     t200.txt="AUSTRAL Isl"
-  }else if(tolets0.txt=="YV0")//AVES/FALKLAND/MALVINAS Isl
+  }else if(tolets0.txt=="YV0")//AVES Isl
   {
-    p1.pic=@pic(picture-0069)
-    t200.txt="AVES/FALKLAND Isl"
+    p1.pic=@pic(picture-0250)
+    t200.txt="AVES Isl"
   }else if(tolets0.txt=="KH1")//Baker & Howland Isl
   {
     p1.pic=@pic(picture-0018)
@@ -2033,53 +2247,53 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0060)
     t200.txt="CANARY Isl"
-  }else if(tolets0.txt=="EA9")//Ceuta & Mellila
+  }else if(tolets0.txt=="EA9")//CEUTA/MELILLA
   {
     p1.pic=@pic(picture-0064)
-    t200.txt="CEUTA/MELLILA"
-  }else if(tolets0.txt=="EB9")//Ceuta & Mellila
+    t200.txt="CEUTA/MELILLA"
+  }else if(tolets0.txt=="EB9")//CEUTA/MELILLA
   {
     p1.pic=@pic(picture-0064)
-    t200.txt="CEUTA/MELLILA"
-  }else if(tolets0.txt=="EC9")//Ceuta & Mellila
-  {
-    p1.pic=@pic(picture-0054)
-    t200.txt="CEUTA/MELLILA"
-  }else if(tolets0.txt=="ED9")//Ceuta & Mellila
+    t200.txt="CEUTA/MELILLA"
+  }else if(tolets0.txt=="EC9")//CEUTA/MELILLA
   {
     p1.pic=@pic(picture-0064)
-    t200.txt="CEUTA/MELLILA"
-  }else if(tolets0.txt=="EE9")//Ceuta & Mellila
+    t200.txt="CEUTA/MELILLA"
+  }else if(tolets0.txt=="ED9")//CEUTA/MELILLA
   {
     p1.pic=@pic(picture-0064)
-    t200.txt="CEUTA/MELLILA"
-  }else if(tolets0.txt=="EF9")//Ceuta & Mellila
+    t200.txt="CEUTA/MELILLA"
+  }else if(tolets0.txt=="EE9")//CEUTA/MELILLA
   {
     p1.pic=@pic(picture-0064)
-    t200.txt="CEUTA/MELLILA"
-  }else if(tolets0.txt=="EG9")//Ceuta & Mellila
+    t200.txt="CEUTA/MELILLA"
+  }else if(tolets0.txt=="EF9")//CEUTA/MELILLA
   {
     p1.pic=@pic(picture-0064)
-    t200.txt="CEUTA/MELLILA"
-  }else if(tolets0.txt=="EH9")//Ceuta & Mellila
+    t200.txt="CEUTA/MELILLA"
+  }else if(tolets0.txt=="EG9")//CEUTA/MELILLA
   {
     p1.pic=@pic(picture-0064)
-    t200.txt="CEUTA/MELLILA"
-  }else if(tolets0.txt=="VQ9")//Chagos
+    t200.txt="CEUTA/MELILLA"
+  }else if(tolets0.txt=="EH9")//CEUTA/MELILLA
   {
-    p1.pic=@pic(picture-0018)
+    p1.pic=@pic(picture-0064)
+    t200.txt="CEUTA/MELILLA"
+  }else if(tolets0.txt=="VQ9")//CHAGOS
+  {
+    p1.pic=@pic(picture-0262)
     t200.txt="CHAGOS"
-  }else if(tolets0.txt=="ZL7")//Chatman Isl
+  }else if(tolets0.txt=="ZL7")//CHATHAM Isl
   {
     p1.pic=@pic(picture-0018)
-    t200.txt="CHATMAN Isl"
+    t200.txt="CHATHAM Isl"
   }else if(tolets0.txt=="FO0")//Clipperton Isl
   {
     p1.pic=@pic(picture-0018)
     t200.txt="CLIPPERTON Isl"
-  }else if(tolets0.txt=="TI9")//Cocos Isl
+  }else if(tolets0.txt=="TI9")//COCOS Isl
   {
-    p1.pic=@pic(picture-0068)
+    p1.pic=@pic(picture-0074)
     t200.txt="COCOS Isl"
   }else if(tolets0.txt=="SV9")//Crete
   {
@@ -2089,14 +2303,14 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0018)
     t200.txt="CRETE"
-  }else if(tolets0.txt=="KP5")//Desecho Isl
+  }else if(tolets0.txt=="KP5")//DESECHEO Isl
   {
     p1.pic=@pic(picture-0018)
-    t200.txt="DESECHO Isl"
-  }else if(tolets0.txt=="SV5")//Dodecanes/Rhodos
+    t200.txt="DESECHEO Isl"
+  }else if(tolets0.txt=="SV5")//DODECANESE/RHODES
   {
     p1.pic=@pic(picture-0075)
-    t200.txt="DODECANES/RHODOS"
+    t200.txt="DODECANESE/RHODES"
   }else if(tolets0.txt=="CE0")//Easter Isl
   {
     p1.pic=@pic(picture-0083)
@@ -2109,10 +2323,10 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0094)
     t200.txt="FIJI Isl"
-  }else if(tolets0.txt=="HC8")//GALAPGOS Isl
+  }else if(tolets0.txt=="HC8")//GALAPAGOS Isl
   {
     p1.pic=@pic(picture-0098)
-    t200.txt="GALAPGOS Isl"
+    t200.txt="GALAPAGOS Isl"
   }else if(tolets0.txt=="HD8")//Galapagos Isl
   {
     p1.pic=@pic(picture-0098)
@@ -2125,10 +2339,10 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0018)
     t200.txt="GUAM"
-  }else if(tolets0.txt=="KG4")//Guantanamo Bay (USA)
+  }else if(tolets0.txt=="KG4")//USA
   {
     p1.pic=@pic(picture-0246)
-    t200.txt="Guantanamo Bay (USA)"
+    t200.txt="USA"
   }else if(tolets0.txt=="KH6")//Hawaii
   {
     p1.pic=@pic(picture-0111)
@@ -2169,10 +2383,10 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0131)
     t200.txt="KIRIBATI-WEST"
-  }else if(tolets0.txt=="T32")//Kiribati-East
+  }else if(tolets0.txt=="T32")//KIRIBATI-EAST
   {
     p1.pic=@pic(picture-0131)
-    t200.txt="LIRIBATI-EAST"
+    t200.txt="KIRIBATI-EAST"
   }else if(tolets0.txt=="T31")//Kiribati-Central
   {
     p1.pic=@pic(picture-0131)
@@ -2213,9 +2427,9 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0148)
     t200.txt="MALAYSIA-West"
-  }else if(tolets0.txt=="KH0")//Mariana Isl
+  }else if(tolets0.txt=="KH0")//MARIANA Isl
   {
-    p1.pic=@pic(picture-0018)
+    p1.pic=@pic(picture-0271)
     t200.txt="MARIANA Isl"
   }else if(tolets0.txt=="ZS8")//Marion & Pr.Edward Isl
   {
@@ -2243,11 +2457,11 @@ on FLAGCODE.timer:
     t200.txt="NAVASSA Isl"
   }else if(tolets0.txt=="PJ4")//BONAIRE
   {
-    p1.pic=@pic(picture-0018)
+    p1.pic=@pic(picture-0261)
     t200.txt="BONAIRE"
-  }else if(tolets0.txt=="PJ2")//CURACAU
+  }else if(tolets0.txt=="PJ2")//CURACAO
   {
-    p1.pic=@pic(picture-0018)
+    p1.pic=@pic(picture-0266)
     t200.txt="CURACAO"
   }else if(tolets0.txt=="ZK2")//NIUE
   {
@@ -2277,9 +2491,9 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0018)
     t200.txt="SABLE Isl"
-  }else if(tolets0.txt=="KK0S")//SAN ANDRES & PROVIDENCIA
+  }else if(tolets0.txt=="HK0")//SAN ANDRES
   {
-    p1.pic=@pic(picture-0018)
+    p1.pic=@pic(picture-0198)
     t200.txt="SAN ANDRES"
   }else if(tolets0.txt=="IS0")//SARDINIA
   {
@@ -2293,26 +2507,26 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0018)
     t200.txt="SCARBOROUGH REEF"
-  }else if(tolets0.txt=="VP8")//SOUTH GEORGIE Isl
+  }else if(tolets0.txt=="VP8")//SOUTH GEORGIA Isl
   {
     p1.pic=@pic(picture-0018)
-    t200.txt="SOUTH GEORGIE Isl"
+    t200.txt="SOUTH GEORGIA Isl"
   }else if(tolets0.txt=="ZD7")//ST HELENA
   {
     p1.pic=@pic(picture-0018)
     t200.txt="ST HELENA"
-  }else if(tolets0.txt=="CY9")//St.PAULS Isl
+  }else if(tolets0.txt=="CY9")//St.PAUL Isl
   {
-    p1.pic=@pic(picture-0219)
+    p1.pic=@pic(picture-0059)
     t200.txt="St.PAUL Isl"
-  }else if(tolets0.txt=="3D6")//SWAZILAND
+  }else if(tolets0.txt=="3DA")//ESWATINI
   {
     p1.pic=@pic(picture-0222)
-    t200.txt="SWAZILAND"
-  }else if(tolets0.txt=="H40")//TEMOTO PROVINCE
+    t200.txt="ESWATINI"
+  }else if(tolets0.txt=="H40")//TEMOTU PROVINCE
   {
     p1.pic=@pic(picture-0018)
-    t200.txt="TEMOTO PROBINCE"
+    t200.txt="TEMOTU PROVINCE"
   }else if(tolets0.txt=="ZK3")//TOKELAU
   {
     p1.pic=@pic(picture-0234)
@@ -2321,14 +2535,30 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0018)
     t200.txt="TURKS/CAICOS Isl"
-  }else if(tolets0.txt=="KP2")//VIRGIN Isl
+  }else if(tolets0.txt=="KP2")//VIRGIN Isl (USA)
   {
-    p1.pic=@pic(picture-0252)
-    t200.txt="VIRGIN Isl"
+    p1.pic=@pic(picture-0253)
+    t200.txt="VIRGIN Isl (USA)"
   }else if(tolets0.txt=="KH9")//WAKE Isl
   {
     p1.pic=@pic(picture-0018)
     t200.txt="WAKE Isl"
+  }else if(tolets0.txt=="ZD9")//TRISTAN da CUNHA
+  {
+    p1.pic=@pic(picture-0264)
+    t200.txt="TRISTAN da CUNHA"
+  }else if(tolets0.txt=="PJ6")//SABA
+  {
+    p1.pic=@pic(picture-0275)
+    t200.txt="SABA"
+  }else if(tolets0.txt=="PJ5")//ST EUSTATIUS
+  {
+    p1.pic=@pic(picture-0278)
+    t200.txt="ST EUSTATIUS"
+  }else if(tolets0.txt=="PJ7")//SINT MAARTEN
+  {
+    p1.pic=@pic(picture-0279)
+    t200.txt="SINT MAARTEN"
   }
   //************************************************************** 4 character prefix* 4 4 4 4 4 *********************
   substr t0.txt,tolets0.txt,2,4
@@ -2336,17 +2566,17 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0219)
     t200.txt="AMSTERDAM&St.PAUL isl"
-  }else if(tolets0.txt=="VP2E")//Anguilla
+  }else if(tolets0.txt=="VP2E")//ANGUILLA
   {
     p1.pic=@pic(picture-0018)
-    t200.txt="AGUILLA"
+    t200.txt="ANGUILLA"
   }else if(tolets0.txt=="VK9X")//Christmas Isl
   {
     p1.pic=@pic(picture-0273)
     t200.txt="CHRISTMAS Isl"
-  }else if(tolets0.txt=="VK9C")//Cocos Keeling Isl
+  }else if(tolets0.txt=="VK9C")//COCOS KEELING Isl
   {
-    p1.pic=@pic(picture-0018)
+    p1.pic=@pic(picture-0068)
     t200.txt="COCOS KEELING Isl"
   }else if(tolets0.txt=="3D2C")//Conway Reef
   {
@@ -2400,10 +2630,10 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0018)
     t200.txt="MALYJ VYSOTSKIJ Isl"
-  }else if(tolets0.txt=="OH0M")//Market Reef
+  }else if(tolets0.txt=="OH0M")//ALAND Isl
   {
-    p1.pic=@pic(picture-0018)
-    t200.txt="MARKET REEF"
+    p1.pic=@pic(picture-0021)
+    t200.txt="ALAND Isl"
   }else if(tolets0.txt=="VK9M")//Mellish Reef
   {
     p1.pic=@pic(picture-0018)
@@ -2412,14 +2642,14 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0018)
     t200.txt="MINAMI TORISHIMA"
-  }else if(tolets0.txt=="VP2M")//MONT SERRAT
+  }else if(tolets0.txt=="VP2M")//MONTSERRAT
   {
     p1.pic=@pic(picture-0163)
-    t200.txt="MONT SERRAT"
-  }else if(tolets0.txt=="SC2A")//MOUNT ATHOS (GREECE)
+    t200.txt="MONTSERRAT"
+  }else if(tolets0.txt=="SC2A")//SWEDEN
   {
-    p1.pic=@pic(picture-0075)
-    t200.txt="Mt.ATHOS (CREECE)"
+    p1.pic=@pic(picture-0223)
+    t200.txt="SWEDEN"
   }else if(tolets0.txt=="VK9N")//NORFOLK Isl
   {
     p1.pic=@pic(picture-0175)
@@ -2432,14 +2662,18 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0018)
     t200.txt="ROTUMA Isl"
-  }else if(tolets0.txt=="VP2V")//BRITTISH VIRGIN Isl
+  }else if(tolets0.txt=="VP2V")//VIRGIN Isl (UK)
   {
-    p1.pic=@pic(picture-0253)
+    p1.pic=@pic(picture-0252)
     t200.txt="VIRGIN Isl (UK)"
   }else if(tolets0.txt=="VK9W")//WILLIS Isl
   {
-    p1.pic=@pic(picture-0256)
+    p1.pic=@pic(picture-0035)
     t200.txt="WILLIS Isl"
+  }else if(tolets0.txt=="PY0F")//FERNANDO NORONHA
+  {
+    p1.pic=@pic(picture-0269)
+    t200.txt="FERNANDO NORONHA"
   }
   //************************************************************** 6 character SPECIAL CALLS *********************
   substr t0.txt,tolets0.txt,2,6
@@ -2462,4 +2696,653 @@ on FLAGCODE.timer:
   {
     p1.pic=@pic(picture-0019)
     t200.txt=""
+  }
+  }
+
+on fxtimer.timer:
+  fxs0++
+  if(fxs0>=88)
+  {
+    fxs0=0
+  }
+  if(fxs0>=0)
+  {
+    if(fxs0<10)
+    {
+      if(fxs0==0)
+      {
+        xpic 0,0,72,2,0,0,296
+        xpic 408,42,72,2,0,6,296
+      }
+      if(fxs0==1)
+      {
+        xpic 12,0,72,2,0,0,296
+        xpic 396,42,72,2,0,6,296
+      }
+      if(fxs0==2)
+      {
+        xpic 24,0,72,2,0,0,296
+        xpic 384,42,72,2,0,6,296
+      }
+      if(fxs0==3)
+      {
+        xpic 36,0,72,2,0,0,296
+        xpic 372,42,72,2,0,6,296
+      }
+      if(fxs0==4)
+      {
+        xpic 48,0,72,2,0,0,296
+        xpic 360,42,72,2,0,6,296
+      }
+      if(fxs0==5)
+      {
+        xpic 60,0,72,2,0,0,296
+        xpic 348,42,72,2,0,6,296
+      }
+      if(fxs0==6)
+      {
+        xpic 72,0,72,2,0,0,296
+        xpic 336,42,72,2,0,6,296
+      }
+      if(fxs0==7)
+      {
+        xpic 84,0,72,2,0,0,296
+        xpic 324,42,72,2,0,6,296
+      }
+      if(fxs0==8)
+      {
+        xpic 96,0,72,2,0,0,296
+        xpic 312,42,72,2,0,6,296
+      }
+      if(fxs0==9)
+      {
+        xpic 108,0,72,2,0,0,296
+        xpic 300,42,72,2,0,6,296
+      }
+    }
+  }
+  if(fxs0>=10)
+  {
+    if(fxs0<20)
+    {
+      if(fxs0==10)
+      {
+        xpic 120,0,72,2,0,0,296
+        xpic 288,42,72,2,0,6,296
+      }
+      if(fxs0==11)
+      {
+        xpic 132,0,72,2,0,0,296
+        xpic 276,42,72,2,0,6,296
+      }
+      if(fxs0==12)
+      {
+        xpic 144,0,72,2,0,0,296
+        xpic 264,42,72,2,0,6,296
+      }
+      if(fxs0==13)
+      {
+        xpic 156,0,72,2,0,0,296
+        xpic 252,42,72,2,0,6,296
+      }
+      if(fxs0==14)
+      {
+        xpic 168,0,72,2,0,0,296
+        xpic 240,42,72,2,0,6,296
+      }
+      if(fxs0==15)
+      {
+        xpic 180,0,72,2,0,0,296
+        xpic 228,42,72,2,0,6,296
+      }
+      if(fxs0==16)
+      {
+        xpic 192,0,72,2,0,0,296
+        xpic 216,42,72,2,0,6,296
+      }
+      if(fxs0==17)
+      {
+        xpic 204,0,72,2,0,0,296
+        xpic 204,42,72,2,0,6,296
+      }
+      if(fxs0==18)
+      {
+        xpic 216,0,72,2,0,0,296
+        xpic 192,42,72,2,0,6,296
+      }
+      if(fxs0==19)
+      {
+        xpic 228,0,72,2,0,0,296
+        xpic 180,42,72,2,0,6,296
+      }
+    }
+  }
+  if(fxs0>=20)
+  {
+    if(fxs0<30)
+    {
+      if(fxs0==20)
+      {
+        xpic 240,0,72,2,0,0,296
+        xpic 168,42,72,2,0,6,296
+      }
+      if(fxs0==21)
+      {
+        xpic 252,0,72,2,0,0,296
+        xpic 156,42,72,2,0,6,296
+      }
+      if(fxs0==22)
+      {
+        xpic 264,0,72,2,0,0,296
+        xpic 144,42,72,2,0,6,296
+      }
+      if(fxs0==23)
+      {
+        xpic 276,0,72,2,0,0,296
+        xpic 132,42,72,2,0,6,296
+      }
+      if(fxs0==24)
+      {
+        xpic 288,0,72,2,0,0,296
+        xpic 120,42,72,2,0,6,296
+      }
+      if(fxs0==25)
+      {
+        xpic 300,0,72,2,0,0,296
+        xpic 108,42,72,2,0,6,296
+      }
+      if(fxs0==26)
+      {
+        xpic 312,0,72,2,0,0,296
+        xpic 96,42,72,2,0,6,296
+      }
+      if(fxs0==27)
+      {
+        xpic 324,0,72,2,0,0,296
+        xpic 84,42,72,2,0,6,296
+      }
+      if(fxs0==28)
+      {
+        xpic 336,0,72,2,0,0,296
+        xpic 72,42,72,2,0,6,296
+      }
+      if(fxs0==29)
+      {
+        xpic 348,0,72,2,0,0,296
+        xpic 60,42,72,2,0,6,296
+      }
+    }
+  }
+  if(fxs0>=30)
+  {
+    if(fxs0<40)
+    {
+      if(fxs0==30)
+      {
+        xpic 360,0,72,2,0,0,296
+        xpic 48,42,72,2,0,6,296
+      }
+      if(fxs0==31)
+      {
+        xpic 372,0,72,2,0,0,296
+        xpic 36,42,72,2,0,6,296
+      }
+      if(fxs0==32)
+      {
+        xpic 384,0,72,2,0,0,296
+        xpic 24,42,72,2,0,6,296
+      }
+      if(fxs0==33)
+      {
+        xpic 396,0,72,2,0,0,296
+        xpic 12,42,72,2,0,6,296
+      }
+      if(fxs0==34)
+      {
+        xpic 408,0,72,2,0,0,296
+        xpic 0,42,72,2,0,6,296
+      }
+      if(fxs0==35)
+      {
+        xpic 420,0,60,2,0,0,296
+        xpic 478,2,2,10,0,58,296
+        xpic 0,42,60,2,12,6,296
+        xpic 0,32,2,10,6,8,296
+      }
+      if(fxs0==36)
+      {
+        xpic 432,0,48,2,0,0,296
+        xpic 478,2,2,20,0,48,296
+        xpic 0,42,48,2,24,6,296
+        xpic 0,22,2,20,6,8,296
+      }
+      if(fxs0==37)
+      {
+        xpic 444,0,36,2,0,0,296
+        xpic 478,2,2,30,0,38,296
+        xpic 0,42,36,2,36,6,296
+        xpic 0,12,2,30,6,8,296
+      }
+      if(fxs0==38)
+      {
+        xpic 456,0,24,2,0,0,296
+        xpic 478,2,2,40,0,28,296
+        xpic 0,42,24,2,48,6,296
+        xpic 0,2,2,40,6,8,296
+      }
+      if(fxs0==39)
+      {
+        xpic 468,0,12,2,0,0,296
+        xpic 478,2,2,40,0,18,296
+        xpic 468,42,12,2,0,2,296
+        xpic 0,42,12,2,60,6,296
+        xpic 0,2,2,40,6,18,296
+        xpic 0,0,12,2,60,4,296
+      }
+    }
+  }
+  if(fxs0>=40)
+  {
+    if(fxs0<50)
+    {
+      if(fxs0==40)
+      {
+        xpic 478,2,2,40,0,8,296
+        xpic 456,42,24,2,0,2,296
+        xpic 0,2,2,40,6,28,296
+        xpic 0,0,24,2,48,4,296
+      }
+      if(fxs0==41)
+      {
+        xpic 478,12,2,30,0,8,296
+        xpic 444,42,36,2,0,2,296
+        xpic 0,2,2,30,6,38,296
+        xpic 0,0,36,2,36,4,296
+      }
+      if(fxs0==42)
+      {
+        xpic 478,22,2,20,0,8,296
+        xpic 432,42,48,2,0,2,296
+        xpic 0,2,2,20,6,48,296
+        xpic 0,0,48,2,24,4,296
+      }
+      if(fxs0==43)
+      {
+        xpic 478,32,2,10,0,8,296
+        xpic 420,42,60,2,0,2,296
+        xpic 0,2,2,10,6,58,296
+        xpic 0,0,60,2,12,4,296
+      }
+      if(fxs0==44)
+      {
+        xpic 408,42,72,2,0,2,296
+        xpic 0,0,72,2,0,4,296
+      }
+      if(fxs0==45)
+      {
+        xpic 396,42,72,2,0,2,296
+        xpic 12,0,72,2,0,4,296
+      }
+      if(fxs0==46)
+      {
+        xpic 384,42,72,2,0,2,296
+        xpic 24,0,72,2,0,4,296
+      }
+      if(fxs0==47)
+      {
+        xpic 372,42,72,2,0,2,296
+        xpic 36,0,72,2,0,4,296
+      }
+      if(fxs0==48)
+      {
+        xpic 360,42,72,2,0,2,296
+        xpic 48,0,72,2,0,4,296
+      }
+      if(fxs0==49)
+      {
+        xpic 348,42,72,2,0,2,296
+        xpic 60,0,72,2,0,4,296
+      }
+    }
+  }
+  if(fxs0>=50)
+  {
+    if(fxs0<60)
+    {
+      if(fxs0==50)
+      {
+        xpic 336,42,72,2,0,2,296
+        xpic 72,0,72,2,0,4,296
+      }
+      if(fxs0==51)
+      {
+        xpic 324,42,72,2,0,2,296
+        xpic 84,0,72,2,0,4,296
+      }
+      if(fxs0==52)
+      {
+        xpic 312,42,72,2,0,2,296
+        xpic 96,0,72,2,0,4,296
+      }
+      if(fxs0==53)
+      {
+        xpic 300,42,72,2,0,2,296
+        xpic 108,0,72,2,0,4,296
+      }
+      if(fxs0==54)
+      {
+        xpic 288,42,72,2,0,2,296
+        xpic 120,0,72,2,0,4,296
+      }
+      if(fxs0==55)
+      {
+        xpic 276,42,72,2,0,2,296
+        xpic 132,0,72,2,0,4,296
+      }
+      if(fxs0==56)
+      {
+        xpic 264,42,72,2,0,2,296
+        xpic 144,0,72,2,0,4,296
+      }
+      if(fxs0==57)
+      {
+        xpic 252,42,72,2,0,2,296
+        xpic 156,0,72,2,0,4,296
+      }
+      if(fxs0==58)
+      {
+        xpic 240,42,72,2,0,2,296
+        xpic 168,0,72,2,0,4,296
+      }
+      if(fxs0==59)
+      {
+        xpic 228,42,72,2,0,2,296
+        xpic 180,0,72,2,0,4,296
+      }
+    }
+  }
+  if(fxs0>=60)
+  {
+    if(fxs0<70)
+    {
+      if(fxs0==60)
+      {
+        xpic 216,42,72,2,0,2,296
+        xpic 192,0,72,2,0,4,296
+      }
+      if(fxs0==61)
+      {
+        xpic 204,42,72,2,0,2,296
+        xpic 204,0,72,2,0,4,296
+      }
+      if(fxs0==62)
+      {
+        xpic 192,42,72,2,0,2,296
+        xpic 216,0,72,2,0,4,296
+      }
+      if(fxs0==63)
+      {
+        xpic 180,42,72,2,0,2,296
+        xpic 228,0,72,2,0,4,296
+      }
+      if(fxs0==64)
+      {
+        xpic 168,42,72,2,0,2,296
+        xpic 240,0,72,2,0,4,296
+      }
+      if(fxs0==65)
+      {
+        xpic 156,42,72,2,0,2,296
+        xpic 252,0,72,2,0,4,296
+      }
+      if(fxs0==66)
+      {
+        xpic 144,42,72,2,0,2,296
+        xpic 264,0,72,2,0,4,296
+      }
+      if(fxs0==67)
+      {
+        xpic 132,42,72,2,0,2,296
+        xpic 276,0,72,2,0,4,296
+      }
+      if(fxs0==68)
+      {
+        xpic 120,42,72,2,0,2,296
+        xpic 288,0,72,2,0,4,296
+      }
+      if(fxs0==69)
+      {
+        xpic 108,42,72,2,0,2,296
+        xpic 300,0,72,2,0,4,296
+      }
+    }
+  }
+  if(fxs0>=70)
+  {
+    if(fxs0<80)
+    {
+      if(fxs0==70)
+      {
+        xpic 96,42,72,2,0,2,296
+        xpic 312,0,72,2,0,4,296
+      }
+      if(fxs0==71)
+      {
+        xpic 84,42,72,2,0,2,296
+        xpic 324,0,72,2,0,4,296
+      }
+      if(fxs0==72)
+      {
+        xpic 72,42,72,2,0,2,296
+        xpic 336,0,72,2,0,4,296
+      }
+      if(fxs0==73)
+      {
+        xpic 60,42,72,2,0,2,296
+        xpic 348,0,72,2,0,4,296
+      }
+      if(fxs0==74)
+      {
+        xpic 48,42,72,2,0,2,296
+        xpic 360,0,72,2,0,4,296
+      }
+      if(fxs0==75)
+      {
+        xpic 36,42,72,2,0,2,296
+        xpic 372,0,72,2,0,4,296
+      }
+      if(fxs0==76)
+      {
+        xpic 24,42,72,2,0,2,296
+        xpic 384,0,72,2,0,4,296
+      }
+      if(fxs0==77)
+      {
+        xpic 12,42,72,2,0,2,296
+        xpic 396,0,72,2,0,4,296
+      }
+      if(fxs0==78)
+      {
+        xpic 0,42,72,2,0,2,296
+        xpic 408,0,72,2,0,4,296
+      }
+      if(fxs0==79)
+      {
+        xpic 0,42,60,2,12,2,296
+        xpic 0,32,2,10,2,8,296
+        xpic 420,0,60,2,0,4,296
+        xpic 478,2,2,10,4,58,296
+      }
+    }
+  }
+  if(fxs0>=80)
+  {
+    if(fxs0<90)
+    {
+      if(fxs0==80)
+      {
+        xpic 0,42,48,2,24,2,296
+        xpic 0,22,2,20,2,8,296
+        xpic 432,0,48,2,0,4,296
+        xpic 478,2,2,20,4,48,296
+      }
+      if(fxs0==81)
+      {
+        xpic 0,42,36,2,36,2,296
+        xpic 0,12,2,30,2,8,296
+        xpic 444,0,36,2,0,4,296
+        xpic 478,2,2,30,4,38,296
+      }
+      if(fxs0==82)
+      {
+        xpic 0,42,24,2,48,2,296
+        xpic 0,2,2,40,2,8,296
+        xpic 456,0,24,2,0,4,296
+        xpic 478,2,2,40,4,28,296
+      }
+      if(fxs0==83)
+      {
+        xpic 0,42,12,2,60,2,296
+        xpic 0,2,2,40,2,18,296
+        xpic 0,0,12,2,60,0,296
+        xpic 468,0,12,2,0,4,296
+        xpic 478,2,2,40,4,18,296
+        xpic 468,42,12,2,0,6,296
+      }
+      if(fxs0==84)
+      {
+        xpic 0,2,2,40,2,28,296
+        xpic 0,0,24,2,48,0,296
+        xpic 478,2,2,40,4,8,296
+        xpic 456,42,24,2,0,6,296
+      }
+      if(fxs0==85)
+      {
+        xpic 0,2,2,30,2,38,296
+        xpic 0,0,36,2,36,0,296
+        xpic 478,12,2,30,4,8,296
+        xpic 444,42,36,2,0,6,296
+      }
+      if(fxs0==86)
+      {
+        xpic 0,2,2,20,2,48,296
+        xpic 0,0,48,2,24,0,296
+        xpic 478,22,2,20,4,8,296
+        xpic 432,42,48,2,0,6,296
+      }
+      if(fxs0==87)
+      {
+        xpic 0,2,2,10,2,58,296
+        xpic 0,0,60,2,12,0,296
+        xpic 478,32,2,10,4,8,296
+        xpic 420,42,60,2,0,6,296
+      }
+    }
+  }
+  if(t3.txt!=rssi3.txt)
+  {
+    rssi3.txt=t3.txt
+    digits.txt=""
+    substr t3.txt,digits.txt,1,1
+    if(digits.txt=="1")
+    {
+      substr t3.txt,digits.txt,1,2
+    }
+    fxs1=0
+    if(digits.txt=="2")
+    {
+      fxs1=22
+    }
+    if(digits.txt=="3")
+    {
+      fxs1=22
+    }
+    if(digits.txt=="4")
+    {
+      fxs1=22
+    }
+    if(digits.txt=="5")
+    {
+      fxs1=20
+    }
+    if(digits.txt=="6")
+    {
+      fxs1=17
+    }
+    if(digits.txt=="7")
+    {
+      fxs1=14
+    }
+    if(digits.txt=="8")
+    {
+      fxs1=11
+    }
+    if(digits.txt=="9")
+    {
+      fxs1=8
+    }
+    if(digits.txt=="10")
+    {
+      fxs1=5
+    }
+    if(digits.txt=="11")
+    {
+      fxs1=3
+    }
+    if(digits.txt=="12")
+    {
+      fxs1=1
+    }
+    if(digits.txt=="13")
+    {
+      fxs1=1
+    }
+    if(fxs1==0)
+    {
+      xpic 173,295,154,14,0,83,296
+    }
+    if(fxs1==1)
+    {
+      xpic 173,295,7,14,0,68,296
+      xpic 180,295,147,14,7,83,296
+    }
+    if(fxs1==3)
+    {
+      xpic 173,295,21,14,0,68,296
+      xpic 194,295,133,14,21,83,296
+    }
+    if(fxs1==5)
+    {
+      xpic 173,295,35,14,0,68,296
+      xpic 208,295,119,14,35,83,296
+    }
+    if(fxs1==8)
+    {
+      xpic 173,295,56,14,0,68,296
+      xpic 229,295,98,14,56,83,296
+    }
+    if(fxs1==11)
+    {
+      xpic 173,295,77,14,0,68,296
+      xpic 250,295,77,14,77,83,296
+    }
+    if(fxs1==14)
+    {
+      xpic 173,295,98,14,0,68,296
+      xpic 271,295,56,14,98,83,296
+    }
+    if(fxs1==17)
+    {
+      xpic 173,295,119,14,0,68,296
+      xpic 292,295,35,14,119,83,296
+    }
+    if(fxs1==20)
+    {
+      xpic 173,295,140,14,0,68,296
+      xpic 313,295,14,14,140,83,296
+    }
+    if(fxs1==22)
+    {
+      xpic 173,295,154,14,0,68,296
+    }
   }

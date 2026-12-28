@@ -1,0 +1,88 @@
+[page]
+name = "POCSAG"
+type = "page"
+x = 0
+y = 0
+w = 800
+h = 480
+bco = "#000818"
+
+[[component]]
+name = "bg"
+type = "picture"
+x = 0
+y = 0
+w = 800
+h = 480
+pic = "picture-0293"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 40
+y = 435
+w = 160
+h = 38
+pic = "picture-0011"
+
+[[component]]
+name = "t200"
+type = "text"
+x = 0
+y = 465
+w = 17
+h = 15
+font = "font-00"
+bco = "#000C28"
+pco = "#000C28"
+txt = ""
+txt_maxl = 4
+xcen = 0
+
+[[component]]
+name = "t0"
+type = "text"
+x = 227
+y = 75
+w = 556
+h = 48
+font = "font-07"
+bco = "#000C28"
+pco = "#F8F800"
+txt = ""
+xcen = 0
+txt_maxl = 24
+
+[[component]]
+name = "t201"
+type = "text"
+x = 17
+y = 465
+w = 16
+h = 15
+font = "font-00"
+bco = "#000C28"
+pco = "#000C28"
+txt = ""
+txt_maxl = 4
+xcen = 0
+
+[[component]]
+name = "t1"
+type = "text"
+x = 17
+y = 168
+w = 766
+h = 246
+font = "font-03"
+bco = "#000C28"
+pco = "#F8FCF8"
+txt = ""
+txt_maxl = 200
+isbr = 1
+xcen = 0
+ycen = 0
+
+[[component]]
+name = "fxtimer"
+type = "timer"

@@ -5,7 +5,7 @@ x = 0
 y = 0
 w = 480
 h = 320
-bco = "#000000"
+bco = "#000818"
 
 [[component]]
 name = "bg"
@@ -14,7 +14,7 @@ x = 0
 y = 0
 w = 480
 h = 320
-pic = "picture-0289"
+pic = "picture-0290"
 
 [[component]]
 name = "p0"
@@ -29,9 +29,9 @@ pic = "picture-0008"
 name = "t0"
 type = "text"
 x = 90
-y = 91
-w = 382
-h = 44
+y = 90
+w = 380
+h = 46
 font = "font-07"
 bco = "#001808"
 pco = "#F8F800"
@@ -44,21 +44,21 @@ name = "t201"
 type = "text"
 x = 134
 y = 56
-w = 64
+w = 62
 h = 20
 font = "font-00"
 bco = "#000C28"
 pco = "#88A8D0"
-txt = "DG-ID"
+txt = "DEST"
 xcen = 0
 txt_maxl = 6
 
 [[component]]
 name = "t1"
 type = "text"
-x = 202
+x = 200
 y = 50
-w = 268
+w = 270
 h = 32
 font = "font-06"
 bco = "#000C28"
@@ -71,10 +71,10 @@ txt_maxl = 20
 name = "t2"
 type = "text"
 x = 264
-y = 189
-w = 212
+y = 190
+w = 211
 h = 34
-font = "font-05"
+font = "font-06"
 bco = "#000C28"
 pco = "#F8FCF8"
 txt = ""
@@ -85,9 +85,9 @@ txt_maxl = 20
 name = "t202"
 type = "text"
 x = 8
-y = 171
+y = 170
 w = 136
-h = 16
+h = 20
 font = "font-00"
 bco = "#000C28"
 pco = "#88A8D0"
@@ -98,9 +98,9 @@ xcen = 0
 [[component]]
 name = "t3"
 type = "text"
-x = 6
-y = 189
-w = 140
+x = 8
+y = 190
+w = 136
 h = 34
 font = "font-06"
 bco = "#000C28"
@@ -113,22 +113,22 @@ txt_maxl = 10
 name = "t203"
 type = "text"
 x = 154
-y = 171
+y = 170
 w = 100
-h = 16
+h = 20
 font = "font-00"
 bco = "#000C28"
 pco = "#88A8D0"
 txt = "BER"
-txt_maxl = 4
+txt_maxl = 5
 xcen = 0
 
 [[component]]
 name = "t4"
 type = "text"
-x = 152
-y = 189
-w = 104
+x = 154
+y = 190
+w = 100
 h = 34
 font = "font-06"
 bco = "#000C28"
@@ -150,9 +150,9 @@ pic = "picture-0019"
 name = "t200"
 type = "text"
 x = 90
-y = 137
-w = 382
-h = 24
+y = 139
+w = 380
+h = 22
 font = "font-01"
 bco = "#001808"
 pco = "#F8FCF8"
@@ -177,3 +177,27 @@ xcen = 0
 name = "FLAGCODE"
 type = "timer"
 
+[[component]]
+name = "last0"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "rssi3"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "digits"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 2
+
+[[component]]
+name = "fxtimer"
+type = "timer"

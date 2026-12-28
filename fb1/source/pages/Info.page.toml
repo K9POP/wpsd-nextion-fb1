@@ -5,7 +5,7 @@ x = 0
 y = 0
 w = 480
 h = 320
-bco = "#000000"
+bco = "#000818"
 
 [[component]]
 name = "bg"
@@ -14,18 +14,19 @@ x = 0
 y = 0
 w = 480
 h = 320
-pic = "picture-0294"
+pic = "picture-0295"
 
 [[component]]
 name = "b0"
 type = "button"
 x = 6
-y = 284
-w = 35
-h = 35
+y = 283
+w = 36
+h = 36
 sta = 2
 pic = "picture-0005"
 txt = ""
+pic2 = "picture-0005"
 
 [[component]]
 name = "t200"
@@ -40,3 +41,6 @@ pco = "#88A8D0"
 txt = "Home"
 xcen = 0
 
+[[component]]
+name = "fxtimer"
+type = "timer"

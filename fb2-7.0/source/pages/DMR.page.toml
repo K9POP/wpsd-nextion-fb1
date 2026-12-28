@@ -1,0 +1,425 @@
+[page]
+name = "DMR"
+type = "page"
+x = 0
+y = 0
+w = 800
+h = 480
+bco = "#000818"
+
+[[component]]
+name = "bg"
+type = "picture"
+x = 0
+y = 0
+w = 800
+h = 480
+pic = "picture-0288"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 40
+y = 435
+w = 160
+h = 38
+pic = "picture-0007"
+
+[[component]]
+name = "t0"
+type = "text"
+x = 147
+y = 173
+w = 423
+h = 57
+font = "font-07"
+bco = "#001808"
+pco = "#F8F800"
+txt = ""
+txt_maxl = 35
+xcen = 0
+
+[[component]]
+name = "t300"
+type = "text"
+x = 160
+y = 84
+w = 50
+h = 30
+font = "font-01"
+bco = "#000C28"
+pco = "#20E040"
+txt = "TS1"
+txt_maxl = 4
+xcen = 0
+
+[[component]]
+name = "t301"
+type = "text"
+x = 130
+y = 137
+w = 40
+h = 30
+font = "font-01"
+bco = "#001808"
+pco = "#88A8D0"
+txt = "TG"
+txt_maxl = 7
+xcen = 0
+
+[[component]]
+name = "t1"
+type = "text"
+x = 215
+y = 75
+w = 243
+h = 48
+font = "font-07"
+bco = "#000C28"
+pco = "#F8FCF8"
+txt = ""
+xcen = 0
+txt_maxl = 16
+
+[[component]]
+name = "t302"
+type = "text"
+x = 580
+y = 186
+w = 57
+h = 30
+font = "font-01"
+bco = "#001808"
+pco = "#88A8D0"
+txt = "RSSI"
+txt_maxl = 5
+xcen = 0
+
+[[component]]
+name = "t4"
+type = "text"
+x = 637
+y = 183
+w = 153
+h = 36
+font = "font-06"
+bco = "#001808"
+pco = "#40F840"
+txt = ""
+txt_maxl = 8
+xcen = 2
+
+[[component]]
+name = "t303"
+type = "text"
+x = 652
+y = 234
+w = 46
+h = 30
+font = "font-01"
+bco = "#001808"
+pco = "#88A8D0"
+txt = "BER"
+txt_maxl = 5
+xcen = 0
+
+[[component]]
+name = "t6"
+type = "text"
+x = 698
+y = 231
+w = 92
+h = 36
+font = "font-06"
+bco = "#001808"
+pco = "#40F840"
+txt = ""
+txt_maxl = 8
+xcen = 2
+
+[[component]]
+name = "t304"
+type = "text"
+x = 480
+y = 84
+w = 50
+h = 30
+font = "font-01"
+bco = "#000C28"
+pco = "#2080F8"
+txt = "TS2"
+txt_maxl = 4
+xcen = 0
+
+[[component]]
+name = "t2"
+type = "text"
+x = 147
+y = 320
+w = 423
+h = 57
+font = "font-07"
+bco = "#000C28"
+pco = "#F8F800"
+txt = ""
+txt_maxl = 35
+xcen = 0
+
+[[component]]
+name = "t305"
+type = "text"
+x = 130
+y = 284
+w = 40
+h = 30
+font = "font-01"
+bco = "#000C28"
+pco = "#88A8D0"
+txt = "TG"
+txt_maxl = 7
+xcen = 0
+
+[[component]]
+name = "t3"
+type = "text"
+x = 535
+y = 75
+w = 243
+h = 48
+font = "font-07"
+bco = "#000C28"
+pco = "#F8FCF8"
+txt = ""
+xcen = 0
+txt_maxl = 16
+
+[[component]]
+name = "t306"
+type = "text"
+x = 580
+y = 333
+w = 57
+h = 30
+font = "font-01"
+bco = "#000C28"
+pco = "#88A8D0"
+txt = "RSSI"
+txt_maxl = 5
+xcen = 0
+
+[[component]]
+name = "t5"
+type = "text"
+x = 637
+y = 330
+w = 153
+h = 36
+font = "font-06"
+bco = "#000C28"
+pco = "#40F840"
+txt = ""
+txt_maxl = 8
+xcen = 2
+
+[[component]]
+name = "t307"
+type = "text"
+x = 652
+y = 381
+w = 46
+h = 30
+font = "font-01"
+bco = "#000C28"
+pco = "#88A8D0"
+txt = "BER"
+txt_maxl = 5
+xcen = 0
+
+[[component]]
+name = "t7"
+type = "text"
+x = 698
+y = 378
+w = 92
+h = 36
+font = "font-06"
+bco = "#000C28"
+pco = "#40F840"
+txt = ""
+txt_maxl = 8
+xcen = 2
+
+[[component]]
+name = "p1"
+type = "picture"
+x = 23
+y = 180
+w = 108
+h = 75
+pic = "picture-0019"
+
+[[component]]
+name = "t200"
+type = "text"
+x = 470
+y = 137
+w = 313
+h = 30
+font = "font-01"
+bco = "#001808"
+pco = "#F8FCF8"
+txt = ""
+txt_maxl = 30
+xcen = 0
+
+[[component]]
+name = "p2"
+type = "picture"
+x = 23
+y = 327
+w = 108
+h = 75
+pic = "picture-0019"
+
+[[component]]
+name = "t202"
+type = "text"
+x = 470
+y = 284
+w = 313
+h = 30
+font = "font-01"
+bco = "#000C28"
+pco = "#F8FCF8"
+txt = ""
+txt_maxl = 30
+xcen = 0
+
+[[component]]
+name = "TS1_FLAGCODE"
+type = "timer"
+
+[[component]]
+name = "tolets0"
+type = "text"
+x = 0
+y = 465
+w = 17
+h = 15
+bco = "#000C28"
+txt = ""
+font = "font-00"
+pco = "#000C28"
+xcen = 0
+
+[[component]]
+name = "TS2_FLAGCODE"
+type = "timer"
+
+[[component]]
+name = "tolets2"
+type = "text"
+x = 17
+y = 465
+w = 16
+h = 15
+bco = "#000C28"
+txt = ""
+font = "font-00"
+pco = "#000C28"
+xcen = 0
+
+[[component]]
+name = "t10"
+type = "text"
+txt = ""
+txt_maxl = 30
+x = 173
+y = 137
+w = 287
+h = 30
+font = "font-01"
+bco = "#001808"
+pco = "#40B8F8"
+xcen = 0
+
+[[component]]
+name = "t9"
+type = "text"
+txt = ""
+txt_maxl = 40
+x = 147
+y = 231
+w = 500
+h = 36
+font = "font-02"
+bco = "#001808"
+pco = "#F8FCF8"
+xcen = 0
+
+[[component]]
+name = "t11"
+type = "text"
+txt = ""
+txt_maxl = 30
+x = 173
+y = 284
+w = 287
+h = 30
+font = "font-01"
+bco = "#000C28"
+pco = "#40B8F8"
+xcen = 0
+
+[[component]]
+name = "t8"
+type = "text"
+txt = ""
+txt_maxl = 40
+x = 147
+y = 378
+w = 500
+h = 36
+font = "font-02"
+bco = "#000C28"
+pco = "#F8FCF8"
+xcen = 0
+
+[[component]]
+name = "last0"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "last2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "rssi4"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "rssi5"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "digits"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 2
+
+[[component]]
+name = "fxtimer"
+type = "timer"

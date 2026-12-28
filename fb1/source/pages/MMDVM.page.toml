@@ -5,6 +5,7 @@ x = 0
 y = 0
 w = 480
 h = 320
+bco = "#000818"
 
 [[component]]
 name = "p0"
@@ -16,54 +17,72 @@ h = 320
 pic = "picture-0000"
 
 [[component]]
+name = "t0"
+type = "text"
+x = 290
+y = 70
+w = 185
+h = 30
+font = "font-01"
+bco = "#200000"
+pco = "#F8F800"
+txt = ""
+txt_maxl = 30
+xcen = 0
+vscope = 1
+
+[[component]]
 name = "t31"
 type = "text"
-x = 104
-y = 192
-w = 370
-h = 26
+x = 90
+y = 193
+w = 204
+h = 25
 font = "font-01"
 bco = "#000C28"
 pco = "#F8FCF8"
 txt = ""
 txt_maxl = 35
 xcen = 0
+vscope = 1
 
 [[component]]
 name = "t2"
 type = "text"
-x = 307
-y = 5
-w = 166
-h = 18
+x = 324
+y = 6
+w = 148
+h = 20
 font = "font-00"
 bco = "#000818"
 pco = "#F8FCF8"
 txt = ""
-txt_maxl = 20
+txt_maxl = 24
 xcen = 1
+vscope = 1
 
 [[component]]
 name = "t3"
 type = "text"
-x = 104
-y = 222
-w = 370
-h = 26
+x = 90
+y = 223
+w = 204
+h = 25
 font = "font-01"
 bco = "#000C28"
 pco = "#F8FCF8"
 txt = ""
 txt_maxl = 35
 xcen = 0
+vscope = 1
 
 [[component]]
 name = "t200"
 type = "text"
-x = 316
-y = 288
+x = 44
+y = 311
 w = 10
-h = 10
+h = 9
 font = "font-00"
 bco = "#000C28"
 pco = "#000C28"
@@ -74,24 +93,25 @@ xcen = 0
 [[component]]
 name = "t32"
 type = "text"
-x = 294
-y = 102
-w = 176
-h = 30
+x = 290
+y = 101
+w = 154
+h = 31
 font = "font-06"
 bco = "#200000"
 pco = "#F8FCF8"
 xcen = 0
 txt = ""
 txt_maxl = 15
+vscope = 1
 
 [[component]]
 name = "t201"
 type = "text"
-x = 304
-y = 288
+x = 56
+y = 311
 w = 10
-h = 10
+h = 9
 font = "font-00"
 bco = "#000C28"
 pco = "#000C28"
@@ -103,15 +123,16 @@ xcen = 0
 name = "t30"
 type = "text"
 x = 8
-y = 102
-w = 178
-h = 30
+y = 101
+w = 154
+h = 31
 font = "font-06"
 bco = "#001808"
 pco = "#F8FCF8"
 xcen = 0
 txt = ""
 txt_maxl = 15
+vscope = 1
 
 [[component]]
 name = "b0"
@@ -162,7 +183,7 @@ font = "font-00"
 bco = "#000C28"
 pco = "#88A8D0"
 txt = "Restart"
-txt_maxl = 7
+txt_maxl = 9
 xcen = 0
 
 [[component]]
@@ -176,7 +197,7 @@ font = "font-00"
 bco = "#000C28"
 pco = "#88A8D0"
 txt = "Info"
-txt_maxl = 4
+txt_maxl = 9
 xcen = 0
 
 [[component]]
@@ -194,10 +215,10 @@ txt = ""
 [[component]]
 name = "t202"
 type = "text"
-x = 328
-y = 288
+x = 68
+y = 311
 w = 10
-h = 10
+h = 9
 font = "font-00"
 bco = "#000C28"
 pco = "#000C28"
@@ -208,16 +229,17 @@ xcen = 0
 [[component]]
 name = "t20"
 type = "text"
-x = 104
-y = 252
-w = 370
-h = 26
-font = "font-01"
+x = 386
+y = 193
+w = 86
+h = 25
+font = "font-09"
 bco = "#000C28"
 pco = "#40F840"
 xcen = 0
 txt = ""
 txt_maxl = 20
+vscope = 1
 
 [[component]]
 name = "t1"
@@ -226,12 +248,13 @@ x = 8
 y = 70
 w = 180
 h = 30
-font = "font-02"
+font = "font-01"
 bco = "#001808"
 pco = "#F8FCF8"
 txt = ""
 txt_maxl = 35
 xcen = 0
+vscope = 1
 
 [[component]]
 name = "screenLayout"
@@ -319,14 +342,78 @@ txt_maxl = 30
 [[component]]
 name = "t4"
 type = "text"
-x = 294
-y = 70
-w = 176
-h = 30
-font = "font-02"
-bco = "#200000"
-pco = "#F8F800"
-xcen = 0
 txt = ""
-txt_maxl = 10
+txt_maxl = 12
+x = 144
+y = 3
+w = 170
+h = 28
+font = "font-02"
+bco = "#001030"
+pco = "#F8FCF8"
+xcen = 1
+vscope = 1
 
+[[component]]
+name = "t5"
+type = "text"
+txt = ""
+txt_maxl = 12
+x = 368
+y = 49
+w = 72
+h = 18
+font = "font-00"
+bco = "#200000"
+pco = "#F8FCF8"
+xcen = 0
+vscope = 1
+
+[[component]]
+name = "t21"
+type = "text"
+txt = ""
+txt_maxl = 12
+x = 386
+y = 223
+w = 86
+h = 25
+font = "font-01"
+bco = "#000C28"
+pco = "#F8FCF8"
+xcen = 0
+vscope = 1
+
+[[component]]
+name = "t22"
+type = "text"
+txt = ""
+txt_maxl = 20
+x = 90
+y = 253
+w = 204
+h = 25
+font = "font-01"
+bco = "#000C28"
+pco = "#F8FCF8"
+xcen = 0
+vscope = 1
+
+[[component]]
+name = "t23"
+type = "text"
+txt = ""
+txt_maxl = 12
+x = 386
+y = 253
+w = 86
+h = 25
+font = "font-01"
+bco = "#000C28"
+pco = "#F8FCF8"
+xcen = 0
+vscope = 1
+
+[[component]]
+name = "fxtimer"
+type = "timer"

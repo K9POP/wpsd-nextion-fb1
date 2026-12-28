@@ -1,0 +1,189 @@
+[page]
+name = "P25"
+type = "page"
+x = 0
+y = 0
+w = 800
+h = 480
+bco = "#000818"
+
+[[component]]
+name = "bg"
+type = "picture"
+x = 0
+y = 0
+w = 800
+h = 480
+pic = "picture-0291"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 40
+y = 435
+w = 160
+h = 38
+pic = "picture-0009"
+
+[[component]]
+name = "t0"
+type = "text"
+x = 150
+y = 135
+w = 633
+h = 69
+font = "font-28"
+bco = "#001808"
+pco = "#F8F800"
+txt = ""
+xcen = 0
+txt_maxl = 35
+
+[[component]]
+name = "t201"
+type = "text"
+x = 223
+y = 84
+w = 104
+h = 30
+font = "font-01"
+bco = "#000C28"
+pco = "#88A8D0"
+txt = "DEST"
+xcen = 0
+txt_maxl = 6
+
+[[component]]
+name = "t1"
+type = "text"
+x = 333
+y = 75
+w = 450
+h = 48
+font = "font-07"
+bco = "#000C28"
+pco = "#F8FCF8"
+txt = ""
+xcen = 0
+txt_maxl = 20
+
+[[component]]
+name = "t202"
+type = "text"
+x = 13
+y = 255
+w = 227
+h = 30
+font = "font-01"
+bco = "#000C28"
+pco = "#88A8D0"
+txt = "RSSI"
+txt_maxl = 5
+xcen = 0
+
+[[component]]
+name = "t2"
+type = "text"
+x = 13
+y = 285
+w = 227
+h = 51
+font = "font-07"
+bco = "#000C28"
+pco = "#40F840"
+txt = ""
+xcen = 0
+txt_maxl = 10
+
+[[component]]
+name = "t203"
+type = "text"
+x = 257
+y = 255
+w = 166
+h = 30
+font = "font-01"
+bco = "#000C28"
+pco = "#88A8D0"
+txt = "BER"
+txt_maxl = 5
+xcen = 0
+
+[[component]]
+name = "t3"
+type = "text"
+x = 257
+y = 285
+w = 166
+h = 51
+font = "font-07"
+bco = "#000C28"
+pco = "#40F840"
+txt = ""
+xcen = 0
+txt_maxl = 10
+
+[[component]]
+name = "p1"
+type = "picture"
+x = 23
+y = 162
+w = 108
+h = 75
+pic = "picture-0019"
+
+[[component]]
+name = "t200"
+type = "text"
+x = 150
+y = 209
+w = 633
+h = 33
+font = "font-02"
+bco = "#001808"
+pco = "#F8FCF8"
+txt = ""
+txt_maxl = 30
+xcen = 0
+
+[[component]]
+name = "tolets0"
+type = "text"
+x = 0
+y = 465
+w = 17
+h = 15
+bco = "#000C28"
+txt = ""
+font = "font-00"
+pco = "#000C28"
+xcen = 0
+
+[[component]]
+name = "FLAGCODE"
+type = "timer"
+
+[[component]]
+name = "last0"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "rssi2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "digits"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 2
+
+[[component]]
+name = "fxtimer"
+type = "timer"

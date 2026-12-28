@@ -1,628 +1,433 @@
 #!/usr/bin/env python3
-"""fb theme, design pass 2: plates + component layout for ALL ten src35 pages.
+"""fb1 theme: the ten pages of the dark-blue dashboard, for every screen size.
 
-Usage:  python3 fb_plate_all.py
-Writes (under this folder):
-  out/plate-<Page>.png      480x320 background plate for every page
-  out/preview-<Page>.png    plate + sample host text (sample values live ONLY here)
-  out/preview-all.png       contact sheet of all previews
-  out/pic-<Page>-p0.png     replacement for each mode page's logo picture (a crop
-                            of the plate, so p0 blends into the footer badge)
-  out/pic-flag-blank.png    replacement for picture-0019 (blank flag = flag well)
-  out/btn-home.png          replacement for picture-0005 (Info page Home button)
-  fb_all_layout.json        component geometry/colours for every page
+Usage:  python3 build.py          in tools/ of the folder to build: this script, then the patcher
+        python3 fb_plate_all.py   plates, previews and layout of the 3.5" build only
+Writes, in tools/ of that folder (F.TOOLS):
+  out/                      plates and component pictures (scratch, git-ignored)
+  fb_all_layout.json        layout read by apply_fb2.py
+  fields.md                 every live field with its box, font and room on this screen
+and ../previews/:
+  preview-<Page>.png        the page with sample text; preview-all.png is the contact sheet
+  preview-anim-<Page>.png   six moments of the lights of the top box; preview-anim.gif in motion
+  plate-<Page>.png          background plate without live text
 
-Imports palette + drawing kit from fb_plate.py (pass 1). The MMDVM plate is the
-pass-1 plate with a 7-tile mode strip (POCSAG added).
+All coordinates are design units, the pixels of the 3.5" build; fb_plate.py maps them to the
+screen.  Sample texts exist only in the previews.
 """
-import json, os
-from PIL import Image, ImageDraw
+import sys
+from functools import partial
 
 import fb_plate as F
-from fb_plate import P, Plate, rgb, s, font, W, H
+from fb_plate import C, HIDDEN, P, PIC, Pen, Plate
 
-HERE = F.HERE
-OUT = F.OUT
-SRC_PICS = os.path.expanduser("~/downloads/nextion/m17-official/src35/pictures")
-
-# extra palette entries (all exact RGB565)
-P.update({
-    "black":   "#000000",   # flag well (matches pic-flag-blank.png)
-    "rx_dim":  "#106020",
-    "ts2":     "#2080F8",   # DMR TS2 frame
-    "ts2_dim": "#103070",
-    "rule":    "#0C2048",
-})
-
-FOOT_MODE = 285            # footer top on mode pages (DMR needs 2 x 116 px cards)
-PAGES = ["MMDVM", "DMR", "DStar", "YSF", "P25", "NXDN", "POCSAG", "M17", "Info", "WPSD"]
-
-# mode tile styles: label, fill, border, text colour
-MODES = {
-    "DMR":    ("DMR", "#0838A0", "#4890F8", P["white"]),
-    "DStar":  ("D-STAR", P["tile"], "#384868", P["white"]),
-    "YSF":    ("YSF", P["tile"], "#384868", P["amber"]),
-    "P25":    ("P25", P["tile"], "#384868", P["white"]),
-    "NXDN":   ("NXDN", "#301060", "#7048C0", P["white"]),
-    "POCSAG": ("POCSAG", "#402000", "#C88020", P["amber"]),
-    "M17":    ("M17", "#E8ECE8", "#F8FCF8", "#C80010"),
-}
+LAYOUT = "fb_all_layout.json"
 MODE_ORDER = ["DMR", "DStar", "YSF", "P25", "NXDN", "POCSAG", "M17"]
+LABEL = {"DMR": "DMR", "DStar": "D-STAR", "YSF": "YSF", "P25": "P25", "NXDN": "NXDN",
+         "POCSAG": "POCSAG", "M17": "M17"}
+# The logo picture of a mode page becomes the badge in the footer.  It is p0, but p2 on M17.
+LOGO_PIC = {"DMR": "picture-0007", "DStar": "picture-0006", "YSF": "picture-0008",
+            "P25": "picture-0009", "NXDN": "picture-0010", "POCSAG": "picture-0011",
+            "M17": "picture-0012"}
+LOGO_COMP = {key: "p2" if key == "M17" else "p0" for key in LOGO_PIC}
+BADGE = (24, 290, 96, 25)
+TILE = {    # fill, border, lettering
+    "DMR": ("#0838A0", "#4890F8", P["white"]), "DStar": (P["tile"], "#384868", P["white"]),
+    "YSF": (P["tile"], "#384868", P["amber"]), "P25": (P["tile"], "#384868", P["white"]),
+    "NXDN": ("#301060", "#7048C0", P["white"]), "POCSAG": ("#402000", "#C88020", P["amber"]),
+    "M17": ("#E8ECE8", "#F8FCF8", "#C80010")}
 
-DESC = {   # <= ~20 chars: must end before the tagline (~x 325)
-    "DMR": "Digital Mobile Radio",
-    "DStar": "D-STAR Digital Voice",
-    "YSF": "System Fusion C4FM",
-    "P25": "APCO Project 25",
-    "NXDN": "NXDN Narrowband",
-    "POCSAG": "POCSAG Paging",
-    "M17": "M17 Open Radio",
-}
-ORIG_LOGO = {"DMR": "picture-0007", "DStar": "picture-0006", "YSF": "picture-0008",
-             "P25": "picture-0009", "NXDN": "picture-0010", "POCSAG": "picture-0011",
-             "M17": "picture-0012"}
-# the logo picture is p0 on every mode page except M17, where src35 named it p2
-LOGO_COMP = {k: ("p2" if k == "M17" else "p0") for k in ORIG_LOGO}
+# ------------------------------------------------- texts of the host (also fb2) ----
+# SAMPLE: a typical text, for the previews.  WORST: the longest ones that must be shown in full.
+# LONG: free text that may be cut at the right; fields.md says where.
+HOME_MAXL = {"t0": 30, "t1": 35, "t2": 24, "t3": 35, "t4": 12, "t5": 12, "t20": 20, "t21": 12,
+             "t22": 20, "t23": 12, "t30": 15, "t31": 35, "t32": 15}
+HOME_SAMPLE = {"t0": "N0CALL/1234567", "t1": "Listening...", "t2": "12/17/26 13:45:22",
+               "t3": "192.168.1.50", "t4": "N0CALL", "t5": "1234567", "t20": "42.5 °C",
+               "t21": "1200 MHz", "t22": "0.42 0.37 0.21", "t23": "32%", "t30": "445.0000",
+               "t31": "Hometown, USA", "t32": "440.0000"}
+HOME_WORST = {"t0": "VA3ABCD/302123401", "t1": "MMDVM STOPPED",
+              "t2": ("12/17/2026 13:45:22", "12/17/2026 01:45:22 PM"),
+              "t3": "wlan0:192.168.100.200", "t4": "VA3ABCDEFG", "t5": "302123401",
+              "t20": "107.6 °F", "t21": "2400 MHz", "t22": "10.42 10.37 10.21",
+              "t23": "117.6 GB", "t30": "439.987500", "t31": "Grand Rapids, Michigan",
+              "t32": "439.987500"}
+HOME_LONG = {"t30": "1296.000000", "t31": "Rancho Santa Margarita, California",
+             "t32": "1296.000000"}
+
+COUNTRIES = ("Unknown-Fusion Gateway", "AMSTERDAM&St.PAUL isl", "AGALEGA & St.BRANDON",
+             "St VINCENT/GRENADINES")
+
+# Single-caller pages.  RSSI and BER have other numbers on DStar and YSF than on the rest.
+VOICE = {   # what t0 is; rows: caption component or None, caption, field or None; RSSI; BER
+    "DStar": ("MY CALL", (("t300", "UR", "t1"), ("t301", "VIA", "t2")),
+              ("t302", "t3"), ("t303", "t4")),
+    "YSF": ("SOURCE", (("t201", "DEST", "t1"), (None, "ORIGIN", "t2")),
+            ("t202", "t3"), ("t203", "t4")),
+    "P25": ("SOURCE", (("t201", "DEST", "t1"), (None, "MODE", None)),
+            ("t202", "t2"), ("t203", "t3")),
+    "NXDN": ("SOURCE", (("t201", "DEST", "t1"), (None, "MODE", None)),
+             ("t202", "t2"), ("t203", "t3")),
+    "M17": ("SOURCE", (("t201", "DEST", "t1"), (None, "MODE", None)),
+            ("t202", "t2"), ("t203", "t3"))}
+MODE_FULL = {"P25": "APCO Project 25", "NXDN": "NXDN  6.25 kHz", "M17": "M17  4FSK"}
+VOICE_SAMPLE = {
+    "DStar": {"t0": "N N0CALL  /ID51", "t1": "CQCQCQ", "t2": "via REF030 C"},
+    "YSF": {"t0": "N N0CALL", "t1": "DG-ID 0", "t2": "at AMERICALINK"},
+    "P25": {"t0": "N N0CALL", "t1": "TG10200"},
+    "NXDN": {"t0": "N N0CALL", "t1": "TG65000"},
+    "M17": {"t0": "N N0CALL", "t1": "M17-USA A"}}
+VOICE_WORST = {
+    "DStar": {"t0": "N VA3ABCDE/ID51", "t1": "VA3ABCDE", "t2": "via XLX307 D"},
+    "YSF": {"t0": "N VA3ABCDEFG", "t1": "DG-ID 127", "t2": "at VA3ABCDEFG"},
+    "P25": {"t0": "N VA3ABCDEFG", "t1": "TG1234567"},
+    "NXDN": {"t0": "N VA3ABCDEFG", "t1": "TG65519"},
+    "M17": {"t0": "N VA3ABCDEF", "t1": "M17-USA A"}}
+
+# DMR: t9 belongs to slot 1 and t8 to slot 2.  t8-t11 do not exist in src35.
+SLOTS = (
+    dict(look="rx", fill="rx_fill", ts="t300", call="t0", alias="t9", country="t200", flag="p1",
+         dest="t1", name="t10", rssi="t4", ber="t6", caps=("t301", "t302", "t303")),
+    dict(look="ts2", fill="panel", ts="t304", call="t2", alias="t8", country="t202", flag="p2",
+         dest="t3", name="t11", rssi="t5", ber="t7", caps=("t305", "t306", "t307")))
+DMR_SAMPLE = {"t0": "1 N N0CALL", "t9": "N Alex Phoenix", "t200": "USA", "t1": "TG3100",
+              "t10": "USA Nationwide", "t4": "-78dBm", "t6": "0.4%",
+              "t2": "2 R N0CALL", "t8": "R Marie Toronto", "t202": "CANADA", "t3": "TG302",
+              "t11": "Canada Wide", "t5": "-101dBm", "t7": "1.2%"}
+# A talker alias has up to 27 characters, or 31 in the 7-bit format.  "N " comes in front.
+DMR_WORST = {"t0": "1 N VA3ABCDEFGHJ", "t2": "2 N VA3ABCDEFGHJ", "t1": "TG3112345",
+             "t3": "TG3112345", "t9": "N VA3ABCD Jonathan Smith Ohio",
+             "t8": "N VA3ABCD Jonathan Smith Ohio", "t10": "North America Regional",
+             "t11": "North America Regional", "t200": COUNTRIES, "t202": COUNTRIES,
+             "t4": "-101dBm", "t5": "-101dBm", "t6": "12.5%", "t7": "12.5%"}
+DMR_LONG = {"t9": "N VA3ABCD Jonathan Smithson, Ohio", "t8": "N VA3ABCD Jonathan Smithson, Ohio",
+            "t10": "Pacific Northwest Digital Net", "t11": "Pacific Northwest Digital Net"}
+
+POCSAG_SAMPLE = {"t0": "RIC: 0224", "t1": "DAPNET: Net tonight 19:00 local on TG 3100, all welcome. "
+                                          "Check in via RF or hotspot."}
+POCSAG_WORST = {"t0": "RIC: 2504009",
+                "t1": ("DAPNET: Severe weather watch for the county until 21:00 local. Repeater net "
+                       "moved to TG 3100. Check in via RF or hotspot. Emergency traffic has "
+                       "priority on all linked systems tonight. Stay safe, 73 to all.")[:200]}
 
 
-def C(x, y, w, h, fnt, pco, bco, xcen=0, **extra):
-    d = dict(type="text", x=x, y=y, w=w, h=h, font=fnt, pco=P[pco], bco=P[bco], xcen=xcen)
-    d.update(extra)
-    return d
+def voice_texts(pl, key):
+    """Sample and longest texts of a single-caller page."""
+    rssi, ber = VOICE[key][2][1], VOICE[key][3][1]
+    pl.sample = {**VOICE_SAMPLE[key], rssi: "-78dBm", ber: "0.4%", "t200": "USA"}
+    pl.worst = {**VOICE_WORST[key], rssi: "-101dBm", ber: "12.5%", "t200": COUNTRIES}
 
 
-def PIC(x, y, w, h, **extra):
-    d = dict(type="picture", x=x, y=y, w=w, h=h)
-    d.update(extra)
-    return d
+# -------------------------------------------------------- pieces (also fb2) ----
+def home_page():
+    """An empty MMDVM page, and the function that puts a live field on it."""
+    pl = Plate("MMDVM")
+    pl.sample, pl.worst, pl.long = HOME_SAMPLE, HOME_WORST, HOME_LONG
+
+    def live(name, *box, **extra):
+        pl.comps[name] = C(*box, txt_maxl=HOME_MAXL[name], **extra)
+    return pl, live
 
 
-# ------------------------------------------------------------- art pieces --
-def chrome(pl, cx, cy, txt, px, italic=0.2):
-    """Chrome-blue wordmark (same treatment as the MMDVM logo), centred."""
-    f = font(px, bold=True)
-    face = F.vgrad(10, 64, [(0, "#FFFFFF"), (0.45, "#C8E0F8"), (0.55, "#5898F0"), (1, "#1848B0")])
-    lay, cw, ch = pl._text_layer(txt, f, "#FFFFFF", italic, 0, None, 0, fill_img=face)
-    org = (s(cx) - cw // 2 - pl.PAD, s(cy) - ch // 2 - pl.PAD)
-    for col, st in (("#000818", 3), (P["logo"], 1.4)):
-        o, _, _ = pl._text_layer(txt, f, col, italic, st, None, 0)
-        pl.im.paste(o, org, o)
-    pl.im.paste(lay, org, lay)
+def home_bar(pl, live, ink, sub, px):
+    """Top box of MMDVM: the owner's call over `sub` in the middle, the clock on the right."""
+    F.bar(pl)
+    pl.vline(316, 6, 32, P["line"])
+    live("t4", 144, 3, 170, 28, "Jost", 32, ink, "bar", 1)
+    # Half a unit lower at 800x480, or the round letters of "HOTSPOT" reach the box of t4.  A
+    # smaller radius below 320x240 scale, or the corner of the well reaches the box of the clock.
+    pl.text(229, 36 if F.K > 1 else 35.5, sub, px, P["cyan"], "m", track=1.6, max_w=164)
+    pl.box(320, 4, 156, 24, P["well"], P["line"], 1, 3 if F.K < 0.7 else 5)
+    live("t2", 324, 6, 148, 20, "Jost", 20, "white", "well", 1)
+    F.glyphs(pl, (338, 349, 379, 392, 406, 416, 458), 35, 11)
 
 
+def title_bar(pl, title, sub, accent, px=27):
+    """Top box of all pages but MMDVM and WPSD: the host sends nothing for it there."""
+    F.bar(pl)
+    pl.vline(340, 6, 32, P["line"])
+    pl.chrome(241, 18, title, px, max_w=186)
+    pl.text(241, 35.5, sub, 8.5, accent, "m", track=1.4, max_w=190)
+    F.glyphs(pl, (356, 368, 398, 410, 424, 434, 471), 22, 10)
+
+
+def home_buttons(pl):
+    """Left part of the footer on MMDVM: three buttons with their captions.  The captions of
+    src35 for TX, RX and CPU Temp are art now; their components wait below, invisible."""
+    for name, cap, x, w, word, kind, pic in (
+            ("b0", "t203", 6, 70, "Power Off", "power", "picture-0002"),
+            ("b1", "t204", 118, 60, "Restart", "restart", "picture-0003"),
+            ("b2", "t205", 220, 40, "Info", "info", "picture-0004")):
+        F.button(pl, name, x, kind, pic)
+        pl.comps[cap] = C(x + 38, 291, w, 20, "Jost", 20, "label", "panel", txt=word, txt_maxl=9,
+                          grp="foot")
+    for x in (114, 216, 300):
+        pl.vline(x, 288, 26, P["rule"])
+    for i, name in enumerate(("t200", "t201", "t202")):
+        pl.comps[name] = HIDDEN(44 + 12 * i, 311, "panel", 9)
+
+
+def mode_footer(pl, key, draw, word="RSSI"):
+    """Footer of a mode page: badge, RSSI bar with the caption `word`, or one bar per slot, slogan.
+    draw: the tile of the theme."""
+    F.footer(pl, 285)
+    draw(pl, *BADGE, key)
+    pl.vline(128, 291, 23, P["rule"])
+    if key == "DMR":
+        for i, s in enumerate(SLOTS):
+            F.meter(pl, 133, 290 + i * 14, 9, f"TS{i + 1}", s["rssi"], s["look"])
+    elif key in VOICE:
+        F.meter(pl, 133, 295, 14, word, VOICE[key][2][1])
+    else:                       # the host has no RSSI for a page
+        pl.text(137, 302.5, "POCSAG Paging", 11, P["label"], max_w=185)
+    F.tagline(pl, 285)
+    pl.comps[LOGO_COMP[key]] = PIC(*BADGE, replaces=LOGO_PIC[key])
+
+
+def message(pl, y, h, col):
+    """Message panel of POCSAG.  The panel wraps the text after any character."""
+    F.panel(pl, 2, y, 476, h, "Message")
+    pen = Pen(pl, 457, y + 9.5)
+    pen.box(-11, -5.5, 22, 11, None, col, 1, 2)
+    pen.box(-8, -3.5, 10, 4, col)
+    pen.dot(6, 0, 1.4, col)
+    pl.comps["t1"] = C(10, y + 22, 460, h - 26, "Jost", 28, "white", "panel", txt_maxl=200,
+                       isbr=1, ycen=0)
+
+
+def about(pl, draw, skin):
+    """Everything below the top box on Info."""
+    F.panel(pl, 2, 47, 476, 108, "WPSD Digital Voice Hotspot")
+    for i, (line, ink) in enumerate((
+            ("MMDVM Multi-Mode Digital Voice Modem  ·  WPSD dashboard", "white"),
+            ("Web dashboard: browse to the IP shown on the Home page.", "label"),
+            ("Mode pages open automatically when a call is received", "label"),
+            ("and return to Home when the modem goes idle.", "label"))):
+        pl.text(12, 80 + i * 19, line, 13.5, P[ink], bold=False, max_w=456)
+    for i, key in enumerate(MODE_ORDER):
+        draw(pl, 4 + i * 68, 159, 64, 26, key)
+    F.panel(pl, 2, 190, 236, 89, "Home page buttons")
+    for i, (kind, word, what) in enumerate((("power", "Power Off", "safe shutdown"),
+                                            ("restart", "Restart", "reboot the hotspot"),
+                                            ("info", "Info", "this page"))):
+        y = 222 + i * 19
+        Pen(pl, 17, y).oval(0, 0, 5, 5, None, F.BUTTONS[kind], 1.6)
+        pl.text(28, y, word, 13.5, P["white"], bold=False, max_w=66)
+        pl.text(98, y, what, 13.5, P["label"], bold=False, max_w=132)
+    F.panel(pl, 242, 190, 236, 89, "Credits")
+    pl.text(252, 220, f"{skin} design by K9POP", 14.5, P["white"], max_w=218)
+    for i, line in enumerate(("MMDVMHost by G4KLX  ·  WPSD by W0CHP", "Flags: PD0DIB FLAG_CODE",
+                              "Fonts: Jost, Roboto Mono")):
+        pl.text(252, 236 + i * 16, line, 12.5, P["label"], bold=False, max_w=218)
+    F.footer(pl, 282)
+    F.button(pl, "b0", 6, "home", "picture-0005")
+    pl.comps["t200"] = C(44, 291, 60, 20, "Jost", 20, "label", "panel", txt="Home")
+    pl.vline(114, 288, 26, P["rule"])
+    F.tagline(pl, 282)
+
+
+def splash(draw, x, w, step):
+    """Boot page: the logo in the box the lights run round, the name, seven tiles from x."""
+    pl = Plate("WPSD", "splash")
+    pl.dbox(0, 0, F.DW, F.lw(3), P["line"])
+    pl.dbox(0, F.DH - F.lw(3), F.DW, F.lw(3), P["line"])
+    pl.dbox(*F.LANES["splash"], P["bar"])
+    F.logo(pl, 240, 37.5)
+    pl.chrome(240, 112, "WPSD", 76, italic=0.12, max_w=300)
+    pl.hline(120, 156, 240, P["line"])
+    pl.text(240, 174, "MMDVM Multi-Mode Digital Voice Modem", 17, P["white"], "m", max_w=440)
+    pl.text(240, 195, "WPSD Digital Voice Dashboard", 12, P["label"], "m", bold=False, track=0.6,
+            max_w=300)
+    pl.text(240, 228, "Starting…", 18, P["cyan"], "m")
+    pl.box(140, 244, 200, 8, P["panel"], P["line"], 1, 4)
+    pl.box(141.5, 245.5, 74, 5, P["blue"], r=2.5)
+    for i, key in enumerate(MODE_ORDER):
+        draw(pl, x + i * step, 268, w, 18, key, 8.5)
+    pl.text(240, 305, "Ham Radio Connects the World", 11, P["logo"], "m", italic=0.15, max_w=196)
+    F.globe(pl, 352, 305, 8 / 12)
+    pl.comps["p0"] = PIC(0, 0, 480, 320, replaces="picture-0001")
+    return pl
+
+
+# --------------------------------------------------------------- fb1 pages ----
 def tile(pl, x, y, w, h, key, px=None):
-    lab, fill, bd, tc = MODES[key]
-    pl.rect(x, y, w, h, fill=fill, outline=bd, width=1, r=6)
+    label, (fill, edge, ink) = LABEL[key], TILE[key]
+    pl.box(x, y, w, h, fill, edge, 1, 6)
     if key == "P25":
-        pl.d.ellipse((s(x + w * 0.16), s(y + 4), s(x + w * 0.84), s(y + h - 4)),
-                     outline=rgb("#4890F8"), width=s(1.5))
+        pl.oval(x + w * 0.16, y + 4, w * 0.68, h - 8, "#4890F8", 1.5)
     if key == "DStar":
-        pl.poly([(x + w * .1, y + h * .76), (x + w * .9, y + h * .26),
-                 (x + w * .89, y + h * .33), (x + w * .11, y + h * .8)], "#5070A0")
-    if px is None:
-        px = 15 if len(lab) < 5 else 13 if len(lab) < 6 else 12
-    pl.text(x + w / 2, y + h / 2 + 0.5, lab, px, tc, bold=True, anchor="mm", italic=0.18)
+        pl.poly([(x + w * 0.1, y + h * 0.76), (x + w * 0.9, y + h * 0.26),
+                 (x + w * 0.89, y + h * 0.33), (x + w * 0.11, y + h * 0.8)], "#5070A0")
+    pl.text(x + w / 2, y + h / 2 + 0.5, label, px or (15 if len(label) < 5 else 12), ink, "m",
+            italic=0.18, max_w=w - 6)
 
 
-def mode_tiles7(pl):
-    """MMDVM strip: 7 tiles, 64 wide, 4 gap, x 4..476 (replaces pass-1 6-tile strip)."""
-    for i, k in enumerate(MODE_ORDER):
-        tile(pl, 4 + i * 68, 139, 64, 28, k)
+def centre(pl):
+    """Between the RX and TX panels on MMDVM: two arrows and the mast."""
+    pl.text(240, 50, "RX • TX", 9, P["label"], "m", track=1, max_w=84)
+    pen = Pen(pl, 240, 63)
+    for side, col in ((-1, P["rx"]), (1, P["tx"])):         # green into RX, red out of TX
+        pen.poly([(side * x, y) for x, y in ((42, 0), (31, -7), (31, -3), (1, -3), (1, 3),
+                                             (31, 3), (31, 7))], col)
+    pen = Pen(pl, 240, 102)
+    for side in (-1, 1):
+        pen.line([(0, -18), (side * 12, 18)], P["white"], 2)
+        pen.line([(side * 7.8, 5), (side * -4.2, -5.4)], P["white"], 1)
+    for t in (0.35, 0.65, 0.92):
+        pen.line([(-12 * t, -18 + 36 * t), (12 * t, -18 + 36 * t)], P["white"], 1.4)
+    for r, width in ((8, 2), (14, 2), (20, 1.6)):
+        pen.arc(0, -18, r, 140, 220, P["logo"], width)
+        pen.arc(0, -18, r, -40, 40, P["logo"], width)
+    pen.dot(0, -18, 3.2, P["logo"])
+    pl.text(240, 129, "MODEM", 12, P["rx"], "m", track=1, max_w=84)
 
-
-def status_dots(pl, y=22):
-    """wifi + WPSD indicators for the right end of a mode-page bar (x 345..478)."""
-    F.wifi(pl, 356, y + 6, P["blue"])
-    pl.text(368, y, "WiFi", 10, P["white"], bold=True, anchor="lm")
-    pl.circle(398, y, 3, fill=P["green"])
-    pl.rect(410, y - 6, 1, 12, fill=P["line"])
-    F.berry(pl, 424, y)
-    pl.text(434, y, "WPSD", 10, P["white"], bold=True, anchor="lm")
-    pl.circle(471, y, 3, fill=P["green"])
-
-
-def title_bar(pl, title, sub, accent):
-    pl.rect(0, 0, W, 44, fill=P["bar"])
-    pl.rect(0, 43, W, 1.5, fill=P["line"])
-    F.logo(pl)
-    pl.rect(142, 5, 1, 34, fill=P["line"])
-    pl.rect(340, 5, 1, 34, fill=P["line"])
-    chrome(pl, 241, 18, title, 27)
-    pl.text(241, 37, sub, 8.5, accent, bold=True, anchor="mm", track=1.4)
-    status_dots(pl)
-
-
-def tagline(pl, top):
-    pl.text(448, top + 11, "Ham Radio", 12, P["white"], bold=True, anchor="rm", italic=0.15)
-    pl.text(448, top + 25, "Connects the World", 12, P["logo"], bold=True, anchor="rm", italic=0.15)
-    F.globe(pl, 465, top + 18, 12)
-
-
-def footer_base(pl, top):
-    pl.rect(0, top - 1, W, 1.5, fill=P["line"])
-    pl.rect(0, top + 0.5, W, H - top, fill=P["panel"])
-    tagline(pl, top)
-
-
-BADGE = (24, FOOT_MODE + 5, 96, 25)    # p0 footer badge rect on mode pages
-
-
-def mode_footer(pl, key):
-    footer_base(pl, FOOT_MODE)
-    tile(pl, *BADGE, key)
-    pl.rect(128, FOOT_MODE + 6, 1, 23, fill=P["rule"])
-    pl.text(137, FOOT_MODE + 17.5, DESC[key], 11, P["label"], bold=True, anchor="lm")
-
-
-def flag_well(pl, x, y):
-    pl.rect(x - 1, y - 1, 74, 52, outline=P["line"], width=1)
-    pl.rect(x, y, 72, 50, fill=P["black"])
-
-
-def frame(pl, box, col, fill, title, sub, dim, bars=True, rule_y=24):
-    x, y, w, h = box
-    pl.rect(x, y, w, h, fill=fill, outline=col, width=2, r=8)
-    if title:
-        pl.text(x + 9, y + 13, title, 21, col, bold=True, anchor="lm")
-    if sub:
-        pl.text(x + 40, y + 14, sub, 9, P["label"], bold=True, anchor="lm", track=1.2)
-    if bars:
-        F.bars(pl, x + w - 36, y + 6, col, dim)
-    pl.rect(x + 7, y + rule_y, w - 14, 1, fill=dim)
-
-
-# ================================================================== pages ==
-# Each builder returns (plate_image, components, extra_json, sample, worst)
 
 def page_mmdvm():
-    F.mode_tiles = mode_tiles7          # pass-1 render_plate() picks this up
-    plate = F.render_plate().save(os.path.join(OUT, "plate-MMDVM.png"))
-    comps = {}
-    for n, c in F.LAYOUT.items():
-        c = dict(c)
-        c.setdefault("type", "button" if n.startswith("b") else "text")
-        comps[n] = c
-    comps["p0"] = PIC(0, 0, 480, 320, pic_png="out/plate-MMDVM.png", replaces="picture-0000",
-                      note="p0 already IS the full-page plate - no extra bg needed")
-    extra = {"bg": False, "plate": "out/plate-MMDVM.png", "remove": ["t0"],
-             "replace_pictures": {"picture-0000": "out/plate-MMDVM.png",
-                                  "picture-0002": "out/btn-b0.png",
-                                  "picture-0003": "out/btn-b1.png",
-                                  "picture-0004": "out/btn-b2.png"}}
-    return plate, comps, extra, dict(F.SAMPLE), dict(F.WORST)
+    pl, live = home_page()
+    c = pl.comps
+    home_bar(pl, live, "white", "HOTSPOT", 11)
 
+    # RX: status and frequency.  TX: owner with DMR ID and frequency
+    F.frame(pl, 2, 47, 192, 89, "rx", 21, "RX", "RECEIVE", 100)
+    live("t1", 8, 70, 180, 30, "Jost", 28, "white", "rx_fill", grp="head", tails=True)
+    if F.SHOW_OWNER_ID:
+        F.frame(pl, 286, 47, 192, 89, "tx", 21, "TX", "DMR ID", 40)
+        live("t5", 368, 49, 72, 18, "Jost", 16, "white", "tx_fill")
+        live("t0", 290, 70, 185, 30, "Jost", 28, "yellow", "tx_fill", grp="head", tails=True)
+    else:
+        F.frame(pl, 286, 47, 192, 89, "tx", 21, "TX", "TRANSMIT", 100)
+        pl.text(292, 85, "HOTSPOT", 19, P["yellow"])
+        c["t0"] = HIDDEN(80, 311, "panel", 9)
+    for name, x, fill in (("t30", 8, "rx_fill"), ("t32", 290, "tx_fill")):
+        live(name, x, 101, 154, 31, "RM", 32, "white", fill, grp="freq")
+        pl.text(x + 178, 123, "MHz", 10, P["label"], "r", max_w=22)
+    centre(pl)
+    for i, key in enumerate(MODE_ORDER):
+        tile(pl, 4 + i * 68, 139, 64, 28, key)
 
-# ---- single-caller voice pages (DStar, YSF, P25, NXDN, M17) ----------------
-CF = (2, 47, 476, 90)          # caller frame  y 47..136
-LP = (2, 141, 280, 140)        # left panel    y 141..280
-RP = (286, 141, 192, 140)      # signal panel
-VOICE = {
-    #        caller sub, left title, row1 (cap, txt, field), row2 (cap|None, txt, field|None), rssi, ber
-    "DStar": ("MY CALL", "Route", ("t300", "UR", "t1"), ("t301", "VIA", "t2"),
-              ("t302", "t3"), ("t303", "t4")),
-    "YSF":   ("SOURCE", "Route", ("t201", "DG-ID", "t1"), (None, "ORIGIN", "t2"),
-              ("t202", "t3"), ("t203", "t4")),
-    "P25":   ("SOURCE", "Destination", ("t201", "DEST", "t1"), (None, "MODE", None),
-              ("t202", "t2"), ("t203", "t3")),
-    "NXDN":  ("SOURCE", "Destination", ("t201", "DEST", "t1"), (None, "MODE", None),
-              ("t202", "t2"), ("t203", "t3")),
-    "M17":   ("SOURCE", "Destination", ("t201", "DEST", "t1"), (None, "MODE", None),
-              ("t202", "t2"), ("t203", "t3")),
-}
-VOICE_SAMPLE = {
-    "DStar": {"t0": "N N0CALL/ID51", "t1": "CQCQCQ", "t2": "via REF030 C", "t3": "-78dBm",
-              "t4": "0.4%", "t200": "USA"},
-    "YSF": {"t0": "N N0CALL", "t1": "DG-ID 0", "t2": "at AMERICALINK", "t3": "-78dBm",
-            "t4": "0.4%", "t200": "USA"},
-    "P25": {"t0": "N N0CALL", "t1": "TG 10200", "t2": "-78dBm", "t3": "0.4%", "t200": "USA"},
-    "NXDN": {"t0": "N N0CALL", "t1": "TG 65000", "t2": "-78dBm", "t3": "0.4%", "t200": "USA"},
-    "M17": {"t0": "N N0CALL", "t1": "M17-USA A", "t2": "-78dBm", "t3": "0.4%", "t200": "USA"},
-}
-VOICE_WORST = {
-    "DStar": {"t0": "N VA3ABCDE/ID51", "t1": "VA3ABCDE", "t2": "via XLX307 D", "t3": "-101dBm",
-              "t4": "12.5%", "t200": "Unknown-Fusion Gateway"},
-    "YSF": {"t0": "N VA3ABCDEFG", "t1": "DG-ID 127", "t2": "at VA3ABCDEFG", "t3": "-101dBm",
-            "t4": "12.5%", "t200": "United States of America"},
-    "P25": {"t0": "N VA3ABCDEFG", "t1": "TG 1234567", "t2": "-101dBm", "t3": "12.5%"},
-    "NXDN": {"t0": "N VA3ABCDEFG", "t1": "TG 65519", "t2": "-101dBm", "t3": "12.5%"},
-    "M17": {"t0": "N VA3ABCDEF", "t1": "M17-USA A", "t2": "-101dBm", "t3": "12.5%"},
-}
-MODE_FULL = {"P25": "APCO Project 25", "NXDN": "NXDN  6.25 kHz", "M17": "M17  4FSK"}
-TITLE = {"DMR": "DMR", "DStar": "D-STAR", "YSF": "YSF", "P25": "P25", "NXDN": "NXDN",
-         "POCSAG": "POCSAG", "M17": "M17"}
+    # STATUS: three rows of two values
+    F.panel(pl, 2, 171, 476, 109, "STATUS")
+    pen = Pen(pl, 462, 181)
+    pen.dot(0, -0.5, 3.2, P["amber"])
+    pen.poly([(-3, 1), (3, 1), (0, 8)], P["amber"])
+    pen.dot(0, -0.5, 1.1, P["panel_hd"])
+    # The temperature has a font of its own, one with a degree sign: see fb_plate.FONT_FILES.
+    pl.vline(296, 195, 82, P["rule"])
+    for y, left, name1, right, name2, size, ink in (
+            (193, "LOCATION", "t31", "CPU TEMP", "t20", 28, "green"),
+            (223, "IP", "t3", "CPU CLOCK", "t21", 24, "white"),
+            (253, "LOAD AVG", "t22", "DISK FREE", "t23", 24, "white")):
+        if y > 193:
+            pl.hline(10, y - 3, 460, P["rule"])
+        pl.text(10, y + 12.5, left, 15, P["label"], bold=False, max_w=77)
+        live(name1, 90, y, 204, 25, "Jost", 24, "white", "panel", grp="left", tails=True)
+        pl.text(301, y + 12.5, right, 15, P["label"], bold=False, max_w=82)
+        live(name2, 386, y, 86, 25, "Jost", size, ink, "panel", grp=f"right{size}")
+
+    F.footer(pl, 282)
+    home_buttons(pl)
+    F.tagline(pl, 282)
+    c["p0"] = PIC(0, 0, 480, 320, replaces="picture-0000")
+    return pl
 
 
 def page_voice(key):
-    sub, ltitle, row1, row2, rssi, ber = VOICE[key]
-    pl = Plate()
-    title_bar(pl, TITLE[key], "MODE ACTIVE", P["green"])
-    frame(pl, CF, P["rx"], P["rx_fill"], "RX", sub, P["rx_dim"])
-    flag_well(pl, 10, 79)
-    F.panel(pl, LP, ltitle)
-    F.panel(pl, RP, "Signal")
-    # small antenna glyph in the Signal title strip
+    source, rows, rssi, ber = VOICE[key]
+    pl = Plate(key)
+    voice_texts(pl, key)
+    c = pl.comps
+    title_bar(pl, LABEL[key], "MODE ACTIVE", P["green"])
+    F.frame(pl, 2, 47, 476, 90, "rx", 24, "RX", source, 104)
+    c["t200"] = C(150, 49, 280, 22, "Jost", 24, "cyan", "rx_fill", txt_maxl=30, tails=True)
+    F.flag(pl, "p1", 10, 79, "t200")
+    c["t0"] = C(90, 79, 382, 50, "RM", 48, "yellow", "rx_fill", txt_maxl=35)
+
+    F.panel(pl, 2, 141, 280, 140, "Route" if rows[1][2] else "Destination")
+    F.panel(pl, 286, 141, 192, 140, "Signal")
+    pen = Pen(pl, 466, 151)
     for r in (4, 7):
-        pl.arc(466, 151, r, -50, 50, P["cyan"], 1.2)
-        pl.arc(466, 151, r, 130, 230, P["cyan"], 1.2)
-    pl.circle(466, 151, 1.6, fill=P["cyan"])
-    for yy in (221,):
-        pl.rect(10, yy, 264, 1, fill=P["rule"])
-        pl.rect(294, yy, 176, 1, fill=P["rule"])
-    if row2[0] is None:   # caption is plate art
-        pl.text(11, 233, row2[1], 15, P["label"], anchor="lm")
-    if row2[2] is None:   # no host field: static mode description (not a fake value)
-        pl.text(11, 260, MODE_FULL[key], 17, P["grey"], bold=True, anchor="lm")
-    mode_footer(pl, key)
-    plate = pl.save(os.path.join(OUT, f"plate-{key}.png"))
-
-    comps = {
-        "t0":   C(90, 82, 382, 44, "font-07", "white", "rx_fill"),
-        "t200": C(150, 49, 280, 20, "font-00", "cyan", "rx_fill"),
-        "p1":   PIC(10, 79, 72, 50, flag=True,
-                    note="flag box (FLAGCODE timer); blank = picture-0019"),
-        "tolets0": C(0, 310, 10, 10, "font-00", "panel", "panel", note="substr scratch - hidden"),
-        LOGO_COMP[key]: PIC(*BADGE, pic_png=f"out/pic-{key}-{LOGO_COMP[key]}.png",
-                            replaces=ORIG_LOGO[key],
-                            note="mode logo -> footer badge (crop of plate)"),
-    }
-    cap, txt, fld = row1
-    comps[cap] = C(10, 162, 140, 20, "font-00", "label", "panel", txt=txt, txt_maxl=6)
-    comps[fld] = C(10, 182, 266, 36, "font-06", "white", "panel", txt_maxl=20)
-    cap2, txt2, fld2 = row2
-    if cap2:
-        comps[cap2] = C(10, 223, 140, 20, "font-00", "label", "panel", txt=txt2, txt_maxl=6)
-    if fld2:
-        # YSF "at <10-char call>" is 13 chars: RM32 overflows 266px, RM24 fits
-        f2 = "font-05" if key == "YSF" else "font-06"
-        comps[fld2] = C(10, 243, 266, 36, f2, "white", "panel", txt_maxl=20)
-    comps[rssi[0]] = C(294, 162, 176, 20, "font-00", "label", "panel", txt="RSSI", txt_maxl=5)
-    comps[rssi[1]] = C(294, 182, 176, 36, "font-06", "white", "panel", txt_maxl=10)
-    comps[ber[0]] = C(294, 223, 176, 20, "font-00", "label", "panel", txt="BER", txt_maxl=4)
-    comps[ber[1]] = C(294, 243, 176, 36, "font-06", "green", "panel", txt_maxl=10)
-    # t0 text box: src35 txt_maxl 35 kept where present
-    comps["t0"]["txt_maxl"] = 35
-    comps["t200"]["txt_maxl"] = 30
-
-    sample = dict(VOICE_SAMPLE[key])
-    for n, c in comps.items():
-        if "txt" in c:
-            sample[n] = c["txt"]
-    extra = {"bg": True, "plate": f"out/plate-{key}.png", "keep": ["FLAGCODE"],
-             "replace_pictures": {ORIG_LOGO[key]: f"out/pic-{key}-{LOGO_COMP[key]}.png",
-                                  "picture-0019": "out/pic-flag-blank.png"}}
-    return plate, comps, extra, sample, VOICE_WORST[key]
-
-
-# ---- DMR: two timeslot cards ----------------------------------------------
-DMR_SLOTS = [
-    # Y, colour, fill, dim, caption, src, alias, country, flag, tgcap, tg, tgname, rcap, rssi, bcap, ber
-    (47, "rx", "rx_fill", "rx_dim", ("t300", "TS1"), "t0", "t9", "t200", "p1",
-     ("t301", "TG"), "t1", "t10", ("t302", "RSSI"), "t4", ("t303", "BER"), "t6"),
-    (166, "ts2", "panel", "ts2_dim", ("t304", "TS2"), "t2", "t8", "t202", "p2",
-     ("t305", "TG"), "t3", "t11", ("t306", "RSSI"), "t5", ("t307", "BER"), "t7"),
-]
+        pen.arc(0, 0, r, -50, 50, P["cyan"], 1.2)
+        pen.arc(0, 0, r, 130, 230, P["cyan"], 1.2)
+    pen.dot(0, 0, 1.6, P["cyan"])
+    pl.hline(10, 219, 264, P["rule"])
+    pl.hline(294, 219, 176, P["rule"])
+    for y, (cap, word, field) in zip((161, 221), rows):
+        c[cap or "caption"] = C(10, y, 140, 20, "Jost", 20, "label", "panel", txt=word, txt_maxl=6,
+                                grp="cap", art=not cap)
+        if field:
+            c[field] = C(10, y + 20, 266, 37, "RM", 36, "white", "panel", txt_maxl=20, grp="route")
+        else:               # a fact about the mode, not a reading
+            pl.text(11, y + 39, MODE_FULL[key], 17, P["grey"], max_w=258)
+    for y, (cap, field), word, ink in ((161, rssi, "RSSI", "white"), (221, ber, "BER", "green")):
+        c[cap] = C(294, y, 176, 20, "Jost", 20, "label", "panel", txt=word, txt_maxl=5, grp="cap")
+        c[field] = C(294, y + 20, 176, 37, "RM", 36, ink, "panel", txt_maxl=10, grp="signal")
+    mode_footer(pl, key, tile)
+    c["tolets0"] = HIDDEN(0, 310, "panel")
+    return pl
 
 
 def page_dmr():
-    pl = Plate()
+    pl = Plate("DMR")
+    pl.sample, pl.worst, pl.long = DMR_SAMPLE, DMR_WORST, DMR_LONG
+    c = pl.comps
     title_bar(pl, "DMR", "MODE ACTIVE", P["green"])
-    comps = {}
-    for (Y, col, fill, dim, cap, src, alias, ctry, flag, tgcap, tg, tgname,
-         rcap, rssi, bcap, ber) in DMR_SLOTS:
-        slot = cap[1][-1]
-        frame(pl, (2, Y, 476, 116), P[col], P[fill], None, None, P[dim], rule_y=28)
-        pl.text(64, Y + 15, "TIMESLOT " + slot, 9, P["label"], bold=True, anchor="lm", track=1.2)
-        flag_well(pl, 10, Y + 33)
-        pl.rect(399, Y + 33, 1, 76, fill=P[dim])
-        comps[cap[0]] = C(12, Y + 3, 50, 24, "font-01", col, fill, txt=cap[1], txt_maxl=4)
-        comps[ctry] = C(150, Y + 5, 280, 20, "font-00", "cyan", fill, txt_maxl=30)
-        comps[flag] = PIC(10, Y + 33, 72, 50, flag=True, note=f"TS{slot} flag box (TS{slot}_FLAGCODE timer)")
-        comps[src] = C(88, Y + 31, 310, 36, "font-06", "white", fill, txt_maxl=35)
-        comps[alias] = C(88, Y + 67, 310, 19, "font-04", "amber", fill, txt_maxl=40, new=True,
-                         note=f"TS{slot} type + talker alias (layout>2); NOT in src35 - add it")
-        comps[rcap[0]] = C(402, Y + 31, 70, 18, "font-00", "label", fill, txt=rcap[1], txt_maxl=5)
-        comps[rssi] = C(402, Y + 49, 70, 20, "font-04", "white", fill, txt_maxl=8)
-        comps[bcap[0]] = C(402, Y + 70, 70, 18, "font-00", "label", fill, txt=bcap[1], txt_maxl=4)
-        comps[ber] = C(402, Y + 88, 70, 20, "font-04", "green", fill, txt_maxl=6)
-        comps[tgcap[0]] = C(10, Y + 88, 28, 24, "font-00", "label", fill, txt=tgcap[1], txt_maxl=7)
-        comps[tg] = C(40, Y + 87, 150, 26, "font-05", "white", fill, txt_maxl=16)
-        comps[tgname] = C(196, Y + 90, 198, 20, "font-00", "cyan", fill, txt_maxl=30, new=True,
-                          note=f"TS{slot} talkgroup name (NextionDriver); NOT in src35 - add it")
-    comps["tolets0"] = C(0, 310, 10, 10, "font-00", "panel", "panel", note="TS1 substr scratch - hidden")
-    comps["tolets2"] = C(10, 310, 10, 10, "font-00", "panel", "panel", note="TS2 substr scratch - hidden")
-    comps["p0"] = PIC(*BADGE, pic_png="out/pic-DMR-p0.png", replaces="picture-0007",
-                      note="mode logo -> footer badge (crop of plate)")
-    mode_footer(pl, "DMR")
-    plate = pl.save(os.path.join(OUT, "plate-DMR.png"))
-    sample = {"t0": "1 N N0CALL", "t9": "N N0CALL John", "t200": "USA", "t1": "TG 3100",
-              "t10": "USA Nationwide", "t4": "-78dBm", "t6": "0.4%",
-              "t2": "2 R VA3XYZ", "t8": "R VA3XYZ Marie", "t202": "Canada", "t3": "TG 302",
-              "t11": "Canada Wide", "t5": "-101dBm", "t7": "1.2%"}
-    for n, c in comps.items():
-        if "txt" in c:
-            sample[n] = c["txt"]
-    worst = {"t0": "1 N VA3ABCDEFGHJ", "t2": "2 N VA3ABCDEFGHJ", "t1": "TG 3112345",
-             "t3": "TG 3112345", "t9": "N VA3ABCD Jonathan Smithson", "t8": "N VA3ABCD Jonathan Smithson",
-             "t10": "North America Regional", "t11": "North America Regional",
-             "t200": "Unknown-Fusion Gateway", "t202": "Unknown-Fusion Gateway",
-             "t4": "-101dBm", "t5": "-101dBm", "t6": "12.5%", "t7": "12.5%"}
-    extra = {"bg": True, "plate": "out/plate-DMR.png", "keep": ["TS1_FLAGCODE", "TS2_FLAGCODE"],
-             "replace_pictures": {"picture-0007": "out/pic-DMR-p0.png",
-                                  "picture-0019": "out/pic-flag-blank.png"}}
-    return plate, comps, extra, sample, worst
+    for n, (y, s) in enumerate(zip((47, 166), SLOTS), 1):
+        look, fill, (dest, rssi, ber) = s["look"], s["fill"], s["caps"]
+        F.frame(pl, 2, y, 476, 116, look, 28)
+        c[s["ts"]] = C(12, y + 3, 50, 24, "Jost", 24, look, fill, txt=f"TS{n}", txt_maxl=4)
+        pl.text(64, y + 15, f"TIMESLOT {n}", 9, P["label"], track=1.2, max_w=82)
+        c[s["country"]] = C(150, y + 4, 280, 22, "Jost", 24, "cyan", fill, txt_maxl=30,
+                            grp="country", tails=True)
+        F.flag(pl, s["flag"], 10, y + 33, s["country"])
+        c[s["call"]] = C(88, y + 30, 301, 34, "RM", 32, "yellow", fill, txt_maxl=35, grp="call")
+        c[s["alias"]] = C(88, y + 65, 301, 24, "Jost", 24, "white", fill, txt_maxl=40, grp="alias",
+                          tails=True)
+        # the host writes "TG<n>" for a talkgroup and only the number for a private call
+        c[dest] = C(10, y + 90, 46, 22, "Jost", 20, "label", fill, txt="DEST", txt_maxl=7, grp="cap")
+        c[s["dest"]] = C(58, y + 89, 112, 24, "RM", 24, "white", fill, txt_maxl=16, grp="dest")
+        c[s["name"]] = C(174, y + 89, 215, 24, "Jost", 24, "cyan", fill, txt_maxl=30, grp="name",
+                         tails=True)
+        pl.vline(391, y + 33, 76, P[look + "_dim"])
+        for top, cap, word, field, ink in ((y + 31, rssi, "RSSI", s["rssi"], "white"),
+                                           (y + 73, ber, "BER", s["ber"], "green")):
+            c[cap] = C(395, top, 77, 17, "Jost", 20, "label", fill, txt=word, txt_maxl=5, grp="cap")
+            c[field] = C(395, top + 17, 77, 23, "RM", 24, ink, fill, txt_maxl=8, grp="signal")
+    mode_footer(pl, "DMR", tile)
+    c["tolets0"], c["tolets2"] = HIDDEN(0, 310, "panel"), HIDDEN(10, 310, "panel")
+    return pl
 
 
-# ---- POCSAG ----------------------------------------------------------------
 def page_pocsag():
-    pl = Plate()
+    pl = Plate("POCSAG")
+    pl.sample, pl.worst = POCSAG_SAMPLE, POCSAG_WORST
+    c = pl.comps
     title_bar(pl, "POCSAG", "PAGER  ·  DAPNET", P["amber"])
-    pl.rect(2, 47, 476, 52, fill=P["rx_fill"], outline=P["rx"], width=2, r=8)
-    mp = (2, 103, 476, 178)              # y 103..280
-    F.panel(pl, mp, "")
-    # pager glyph in the strip
-    pl.rect(446, 107, 22, 11, outline=P["cyan"], width=1, r=2)
-    pl.rect(449, 109, 10, 4, fill=P["cyan"])
-    pl.circle(463, 112.5, 1.4, fill=P["cyan"])
-    mode_footer(pl, "POCSAG")
-    plate = pl.save(os.path.join(OUT, "plate-POCSAG.png"))
-    comps = {
-        # host sends "RIC: <n>" in t0, so a static "RIC" caption would double it
-        "t200": C(12, 58, 40, 30, "font-01", "rx", "rx_fill", txt="", txt_maxl=4),
-        "t0":   C(56, 55, 416, 36, "font-06", "white", "rx_fill", txt_maxl=24),
-        "t201": C(14, 104, 120, 18, "font-00", "cyan", "panel_hd", txt="MESSAGE", txt_maxl=7),
-        "t1":   C(10, 125, 460, 152, "font-01", "white", "panel", txt_maxl=200, isbr=1,
-                  note="message up to 200 chars; word-wrap on; 6 lines of Jost 24"),
-        "p0":   PIC(*BADGE, pic_png="out/pic-POCSAG-p0.png", replaces="picture-0011",
-                    note="mode logo -> footer badge (crop of plate)"),
-    }
-    sample = {"t200": "", "t201": "MESSAGE", "t0": "RIC: 0224",
-              "t1": "DAPNET: Net tonight 19:00 local on TG 3100, all welcome. "
-                    "Check in via RF or hotspot."}
-    worst = {"t0": "RIC: 2504009"}
-    extra = {"bg": True, "plate": "out/plate-POCSAG.png",
-             "replace_pictures": {"picture-0011": "out/pic-POCSAG-p0.png"}}
-    return plate, comps, extra, sample, worst
+    pl.box(2, 47, 476, 52, P["rx_fill"], P["rx"], 2, 8)
+    pl.text(11, 73, "RX", 21, P["rx"])
+    pl.text(42, 74, "PAGER", 9, P["label"], track=1.2, max_w=48)
+    F.bars(pl, 442, 66, P["rx"], P["rx_dim"])
+    c["t0"] = C(96, 53, 340, 40, "RM", 40, "yellow", "rx_fill", txt_maxl=24)
+    message(pl, 103, 178, P["cyan"])
+    mode_footer(pl, "POCSAG", tile)
+    # t0 says "RIC: <n>" itself and the panel has its title, so the captions stay empty
+    c["t200"], c["t201"] = HIDDEN(0, 310, "panel"), HIDDEN(10, 310, "panel")
+    return pl
 
 
-# ---- Info ------------------------------------------------------------------
 def page_info():
-    pl = Plate()
+    pl = Plate("Info")
     title_bar(pl, "INFO", "ABOUT THIS HOTSPOT", P["cyan"])
-    F.panel(pl, (2, 47, 476, 108), "WPSD Digital Voice Hotspot")
-    lines = [
-        ("MMDVM Multi-Mode Digital Voice Modem  ·  WPSD dashboard", P["white"]),
-        ("Web dashboard: browse to the IP shown on the Home page.", P["label"]),
-        ("Mode pages open automatically when a call is received", P["label"]),
-        ("and return to Home when the modem goes idle.", P["label"]),
-    ]
-    for i, (t, c) in enumerate(lines):
-        pl.text(12, 80 + i * 19, t, 13.5, c, anchor="lm")
-    for i, k in enumerate(MODE_ORDER):
-        tile(pl, 4 + i * 68, 159, 64, 26, k)
-    F.panel(pl, (2, 190, 236, 89), "Home page buttons")
-    for i, (col, lab, txt) in enumerate((("#F84040", "Power Off", "safe shutdown"),
-                                         ("#F8A020", "Restart", "reboot the hotspot"),
-                                         ("#40A0F8", "Info", "this page"))):
-        yy = 222 + i * 19
-        pl.circle(17, yy, 5, outline=col, width=1.6)
-        pl.text(28, yy, lab, 13.5, P["white"], anchor="lm")
-        pl.text(98, yy, txt, 13.5, P["label"], anchor="lm")
-    F.panel(pl, (242, 190, 236, 89), "Credits")
-    for i, t in enumerate(("MMDVMHost by G4KLX", "WPSD by W0CHP", "Flags: PD0DIB FLAG_CODE",
-                           "fb1 skin  ·  Jost / Roboto Mono")):
-        pl.text(252, 220 + i * 16, t, 12.5, P["label"], anchor="lm")
-    footer_base(pl, F.FOOT_Y)
-    pl.rect(114, F.FOOT_Y + 6, 1, 26, fill=P["rule"])
-    plate = pl.save(os.path.join(OUT, "plate-Info.png"))
-    comps = {
-        "b0":   dict(type="button", x=6, y=284, w=35, h=35, pic_png="out/btn-home.png",
-                     replaces="picture-0005", note="on b0.up: page MMDVM"),
-        "t200": C(44, 291, 60, 20, "font-00", "label", "panel", txt="Home"),
-    }
-    sample = {"t200": "Home"}
-    extra = {"bg": True, "plate": "out/plate-Info.png",
-             "replace_pictures": {"picture-0005": "out/btn-home.png"}}
-    return plate, comps, extra, sample, {}
+    about(pl, tile, "fb1")
+    return pl
 
 
-def home_icon():
-    n = 35 * F.S
-    im = Image.new("RGB", (n, n), rgb(P["panel"]))
-    d = ImageDraw.Draw(im)
-    col = rgb("#40B8F8")
-    d.ellipse((s(1.5), s(1.5), s(33.5), s(33.5)), fill=rgb("#081838"), outline=col, width=s(2))
-    c = s(17.5)
-    d.polygon([(c, s(8)), (s(26.5), s(16.5)), (s(8.5), s(16.5))], fill=col)
-    d.rectangle((s(11), s(16), s(24), s(26)), fill=col)
-    d.rectangle((s(15.5), s(19.5), s(19.5), s(26)), fill=rgb("#081838"))
-    return im.resize((35, 35), Image.BOX)
-
-
-# ---- WPSD boot splash ------------------------------------------------------
-def page_wpsd():
-    pl = Plate()
-    pl.rect(0, 0, W, 3, fill=P["line"])
-    tmp = Plate()
-    F.logo(tmp)
-    lg = tmp.im.crop((0, 0, s(142), s(44)))
-    pl.im.paste(lg, (s(240 - 71), s(16)))
-    chrome(pl, 240, 112, "WPSD", 76, italic=0.12)
-    pl.rect(120, 156, 240, 1, fill=P["line"])
-    pl.text(240, 174, "MMDVM Multi-Mode Digital Voice Modem", 17, P["white"], bold=True, anchor="mm")
-    pl.text(240, 195, "Pi-Star Digital Voice Dashboard", 12, P["label"], anchor="mm", track=0.6)
-    pl.text(240, 228, "Starting…", 18, P["cyan"], bold=True, anchor="mm")
-    pl.rect(140, 244, 200, 8, fill=P["panel"], outline=P["line"], width=1, r=4)
-    pl.rect(141.5, 245.5, 74, 5, fill="#2080F8", r=2.5)
-    for i, k in enumerate(MODE_ORDER):
-        tile(pl, 66 + i * 50, 268, 46, 18, k, px=8.5)
-    pl.text(240, 305, "Ham Radio Connects the World", 11, P["logo"], bold=True, anchor="mm",
-            italic=0.15)
-    F.globe(pl, 352, 305, 8)
-    pl.rect(0, H - 3, W, 3, fill=P["line"])
-    plate = pl.save(os.path.join(OUT, "plate-WPSD.png"))
-    comps = {"p0": PIC(0, 0, 480, 320, pic_png="out/plate-WPSD.png", replaces="picture-0001",
-                       note="full-page splash; WPSD.nx ramps dim 0->100")}
-    extra = {"bg": False, "plate": "out/plate-WPSD.png",
-             "replace_pictures": {"picture-0001": "out/plate-WPSD.png"}}
-    return plate, comps, extra, {}, {}
-
-
-# ================================================================ preview ===
-def sample_flag(w=72, h=50):
-    try:
-        return Image.open(os.path.join(SRC_PICS, "picture-0246.png")).convert("RGB").resize((w, h))
-    except Exception:
-        im = Image.new("RGB", (w, h), (178, 34, 52))
-        d = ImageDraw.Draw(im)
-        for i in range(0, h, 8):
-            d.rectangle((0, i + 4, w, i + 7), fill=(240, 240, 240))
-        d.rectangle((0, 0, 30, 26), fill=(60, 59, 110))
-        return im
-
-
-def preview(page, plate, comps, sample):
-    im = plate.copy()
-    for name, c in comps.items():
-        t = c.get("type")
-        if t == "button":
-            p = os.path.join(HERE, c["pic_png"])
-            if os.path.exists(p):
-                im.paste(Image.open(p).convert("RGB"), (c["x"], c["y"]))
-            continue
-        if t == "picture":
-            if c.get("flag"):
-                im.paste(sample_flag(), (c["x"], c["y"]))
-            continue
-        txt = sample.get(name, "")
-        tilebox = Image.new("RGB", (c["w"], c["h"]), rgb(c["bco"]))
-        td = ImageDraw.Draw(tilebox)
-        f = F.pfont(c["font"])
-        if c.get("isbr"):
-            words, lines, cur = txt.split(), [], ""
-            for wd in words:
-                nxt = (cur + " " + wd).strip()
-                if f.getlength(nxt) <= c["w"] - 2:
-                    cur = nxt
-                else:
-                    lines.append(cur)
-                    cur = wd
-            lines.append(cur)
-            lh = F.FONTMAP[c["font"]][1]
-            for i, ln in enumerate(lines):
-                td.text((1, i * lh), ln, font=f, fill=rgb(c["pco"]))
-        else:
-            tw = f.getlength(txt)
-            tx = (c["w"] - tw) / 2 if c.get("xcen") == 1 else 1
-            td.text((tx, c["h"] / 2), txt, font=f, fill=rgb(c["pco"]), anchor="lm")
-        im.paste(tilebox, (c["x"], c["y"]))
-    return im
-
-
-# ================================================================== checks ==
-def check(page, plate, comps, sample, worst):
-    probs = []
-    px = plate.load()
-    for name, c in comps.items():
-        x, y, w, h = c["x"], c["y"], c["w"], c["h"]
-        if x < 0 or y < 0 or x + w > W or y + h > H:
-            probs.append(f"{page}.{name}: off-canvas")
-            continue
-        for k in ("pco", "bco"):
-            if k in c and not F.is565(c[k]):
-                probs.append(f"{page}.{name}: {k} {c[k]} not RGB565")
-        want = None
-        if c.get("type") == "text":
-            want = rgb(c["bco"])
-        elif c.get("flag"):
-            want = rgb(P["black"])
-        if want:
-            bad = next(((xx, yy) for yy in range(y, y + h) for xx in range(x, x + w)
-                        if px[xx, yy] != want), None)
-            if bad:
-                probs.append(f"{page}.{name}: plate {px[bad]} != {want} at {bad}")
-    names = [n for n in comps if not (page in ("MMDVM", "WPSD") and n == "p0")]
-    for i, a in enumerate(names):
-        A = comps[a]
-        for b in names[i + 1:]:
-            B = comps[b]
-            if (A["x"] < B["x"] + B["w"] and B["x"] < A["x"] + A["w"]
-                    and A["y"] < B["y"] + B["h"] and B["y"] < A["y"] + A["h"]):
-                probs.append(f"{page}: overlap {a} / {b}")
-    for name, txt in list(sample.items()) + list(worst.items()):
-        c = comps.get(name)
-        if not c or c.get("type") != "text" or c.get("isbr"):
-            continue
-        if F.pfont(c["font"]).getlength(txt) > c["w"] - 2:
-            probs.append(f"{page}.{name}: '{txt}' wider than {c['w']}px")
-    return probs
+BUILDERS = {"MMDVM": page_mmdvm, "DMR": page_dmr, "POCSAG": page_pocsag, "Info": page_info,
+            "WPSD": partial(splash, tile, 67, 46, 50), **{k: partial(page_voice, k) for k in VOICE}}
 
 
 def main():
-    os.makedirs(OUT, exist_ok=True)
-    for b in ("b0", "b1", "b2"):
-        F.button_icon(b).save(os.path.join(OUT, f"btn-{b}.png"))
-    home_icon().save(os.path.join(OUT, "btn-home.png"))
-    Image.new("RGB", (72, 50), rgb(P["black"])).save(os.path.join(OUT, "pic-flag-blank.png"))
-
-    builders = {"MMDVM": page_mmdvm, "DMR": page_dmr, "POCSAG": page_pocsag,
-                "Info": page_info, "WPSD": page_wpsd}
-    for k in VOICE:
-        builders[k] = (lambda k=k: page_voice(k))
-
-    inv = json.load(open(os.path.join(HERE, "inventory_all.json")))
-    pages_json, problems, previews = {}, [], []
-    for page in PAGES:
-        plate, comps, extra, sample, worst = builders[page]()
-        for c in comps.values():   # logo pictures become crops of the plate
-            if not (c.get("type") == "picture" and c.get("pic_png", "").startswith("out/pic-")):
-                continue
-            plate.crop((c["x"], c["y"], c["x"] + c["w"], c["y"] + c["h"])).save(
-                os.path.join(HERE, c["pic_png"]))
-        problems += check(page, plate, comps, sample, worst)
-        # every inventory component must be laid out (timers have no geometry)
-        inv_names = {r["name"] for r in inv[page]}
-        removed = set(pages_json.get(page, {}).get("remove", [])) if False else set(extra.get("remove", []))
-        missing = sorted(inv_names - set(comps) - removed)
-        if missing:
-            problems.append(f"{page}: inventory components not laid out: {missing}")
-        pv = preview(page, plate, comps, sample)
-        pv.save(os.path.join(OUT, f"preview-{page}.png"))
-        previews.append((page, pv))
-        pages_json[page] = dict(extra, components=comps)
-
-    # contact sheet 2 columns
-    cols, gap = 2, 6
-    rows = (len(previews) + 1) // 2
-    sheet = Image.new("RGB", (cols * W + (cols + 1) * gap, rows * (H + 18) + gap), (40, 40, 40))
-    d = ImageDraw.Draw(sheet)
-    for i, (page, pv) in enumerate(previews):
-        x = gap + (i % cols) * (W + gap)
-        y = gap + (i // cols) * (H + 18)
-        d.text((x, y), page, fill=(255, 255, 255))
-        sheet.paste(pv, (x, y + 14))
-    sheet.save(os.path.join(OUT, "preview-all.png"))
-
-    doc = {
-        "size": [W, H],
-        "palette": P,
-        "notes": [
-            "bg=true: build inserts the page plate as a full-page picture, FIRST (bottom) component.",
-            "MMDVM and WPSD: bg=false - their p0 already is the full page; replace the picture instead.",
-            "replace_pictures: overwrite those picture files in place (same index) - DMR.nx uses raw "
-            "picture index 287, so never insert pictures in the middle of the list; append new ones.",
-            "new=true components do not exist in src35: add them as text, sta=1, txt=''.",
-            "Captions with 'txt' get that text (src35 labels on DStar/M17 contradicted the field map).",
-            "Timers (FLAGCODE, TS1_FLAGCODE, TS2_FLAGCODE) and tolets* must stay.",
-        ],
-        "pages": pages_json,
-    }
-    with open(os.path.join(HERE, "fb_all_layout.json"), "w") as fh:
-        json.dump(doc, fh, indent=2, ensure_ascii=False)
-    print("wrote out/plate-*.png, out/preview-*.png, fb_all_layout.json")
-    for p in problems:
-        print("WARN", p)
-    print("checks:", "OK" if not problems else f"{len(problems)} warning(s)")
+    return F.run(BUILDERS, LAYOUT)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(1 if main() else 0)

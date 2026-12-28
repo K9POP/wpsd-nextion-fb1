@@ -1,0 +1,217 @@
+[page]
+name = "DStar"
+type = "page"
+x = 0
+y = 0
+w = 320
+h = 240
+bco = "#000818"
+
+[[component]]
+name = "bg"
+type = "picture"
+x = 0
+y = 0
+w = 320
+h = 240
+pic = "picture-0289"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 16
+y = 218
+w = 64
+h = 18
+pic = "picture-0006"
+
+[[component]]
+name = "t0"
+type = "text"
+x = 60
+y = 59
+w = 255
+h = 38
+font = "font-06"
+bco = "#001808"
+pco = "#F8F800"
+txt = ""
+txt_maxl = 35
+xcen = 0
+
+[[component]]
+name = "t300"
+type = "text"
+x = 7
+y = 121
+w = 93
+h = 15
+font = "font-00"
+bco = "#000C28"
+pco = "#88A8D0"
+txt = "UR"
+txt_maxl = 6
+xcen = 0
+
+[[component]]
+name = "t301"
+type = "text"
+x = 7
+y = 166
+w = 93
+h = 15
+font = "font-00"
+bco = "#000C28"
+pco = "#88A8D0"
+txt = "VIA"
+txt_maxl = 6
+xcen = 0
+
+[[component]]
+name = "t1"
+type = "text"
+x = 7
+y = 136
+w = 177
+h = 28
+font = "font-05"
+bco = "#000C28"
+pco = "#F8FCF8"
+xcen = 0
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "t2"
+type = "text"
+x = 7
+y = 181
+w = 177
+h = 28
+font = "font-05"
+bco = "#000C28"
+pco = "#F8FCF8"
+xcen = 0
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "t302"
+type = "text"
+x = 196
+y = 121
+w = 117
+h = 15
+font = "font-00"
+bco = "#000C28"
+pco = "#88A8D0"
+txt = "RSSI"
+txt_maxl = 5
+xcen = 0
+
+[[component]]
+name = "t303"
+type = "text"
+x = 196
+y = 166
+w = 117
+h = 15
+font = "font-00"
+bco = "#000C28"
+pco = "#88A8D0"
+txt = "BER"
+txt_maxl = 5
+xcen = 0
+
+[[component]]
+name = "t3"
+type = "text"
+x = 196
+y = 136
+w = 117
+h = 28
+font = "font-05"
+bco = "#000C28"
+pco = "#F8FCF8"
+xcen = 0
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "t4"
+type = "text"
+x = 196
+y = 181
+w = 117
+h = 28
+font = "font-05"
+bco = "#000C28"
+pco = "#40F840"
+xcen = 0
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "p1"
+type = "picture"
+x = 7
+y = 61
+w = 48
+h = 33
+pic = "picture-0019"
+
+[[component]]
+name = "t200"
+type = "text"
+x = 100
+y = 37
+w = 187
+h = 16
+font = "font-00"
+bco = "#001808"
+pco = "#40B8F8"
+txt = ""
+txt_maxl = 30
+xcen = 0
+
+[[component]]
+name = "tolets0"
+type = "text"
+x = 0
+y = 233
+w = 7
+h = 7
+bco = "#000C28"
+txt = ""
+font = "font-00"
+pco = "#000C28"
+xcen = 0
+
+[[component]]
+name = "FLAGCODE"
+type = "timer"
+
+[[component]]
+name = "last0"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "rssi3"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 10
+
+[[component]]
+name = "digits"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 2
+
+[[component]]
+name = "fxtimer"
+type = "timer"
