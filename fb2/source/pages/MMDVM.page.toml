@@ -52,13 +52,13 @@ type = "text"
 x = 324
 y = 6
 w = 148
-h = 20
-font = "font-00"
+h = 16
+font = "font-04"
 bco = "#000818"
 pco = "#F8FCF8"
 txt = ""
 txt_maxl = 24
-xcen = 1
+xcen = 2
 vscope = 1
 
 [[component]]
@@ -355,6 +355,81 @@ xcen = 1
 vscope = 1
 
 [[component]]
+name = "utc_mm"
+type = "text"
+txt = ""
+txt_maxl = 2
+x = 353
+y = 22
+w = 14
+h = 16
+font = "font-04"
+bco = "#000818"
+pco = "#F8FCF8"
+xcen = 0
+vscope = 1
+
+[[component]]
+name = "utc_dd"
+type = "text"
+txt = ""
+txt_maxl = 2
+x = 374
+y = 22
+w = 14
+h = 16
+font = "font-04"
+bco = "#000818"
+pco = "#F8FCF8"
+xcen = 0
+vscope = 1
+
+[[component]]
+name = "utc_yy"
+type = "text"
+txt = ""
+txt_maxl = 2
+x = 395
+y = 22
+w = 14
+h = 16
+font = "font-04"
+bco = "#000818"
+pco = "#F8FCF8"
+xcen = 0
+vscope = 1
+
+[[component]]
+name = "utc_hh"
+type = "text"
+txt = ""
+txt_maxl = 2
+x = 416
+y = 22
+w = 14
+h = 16
+font = "font-04"
+bco = "#000818"
+pco = "#F8FCF8"
+xcen = 0
+vscope = 1
+
+[[component]]
+name = "utc_ms"
+type = "text"
+txt = ""
+txt_maxl = 5
+x = 437
+y = 22
+w = 35
+h = 16
+font = "font-04"
+bco = "#000818"
+pco = "#F8FCF8"
+xcen = 0
+vscope = 1
+
+[[component]]
 name = "t21"
 type = "text"
 txt = ""
@@ -417,3 +492,60 @@ vscope = 1
 [[component]]
 name = "fxtimer"
 type = "timer"
+
+[[component]]
+name = "lastclk"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 24
+
+[[component]]
+name = "lasthr"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 12
+
+[[component]]
+name = "scr"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 12
+
+[[component]]
+name = "um"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "ud"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "uy"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "uh"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "ul"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "un"
+type = "variable"
+sta = 0
+val = 0

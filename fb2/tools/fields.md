@@ -7,7 +7,7 @@ x,y wxh in pixels; the last column is the longest text that was tested.
 |---|---|---|---|---|---|
 | MMDVM | t0 | owner call/ID | 338,286 138x18 | Jost 16 | `VA3ABCD/302123401` = 123 px |
 | MMDVM | t1 | status | 76,257 248x22 | Jost 24 | `MMDVM STOPPED` = 145 px |
-| MMDVM | t2 | date and time | 324,6 148x20 | Jost 16 | `12/17/2026 01:45:22 PM` = 143 px |
+| MMDVM | t2 | date and time | 324,6 148x16 | Roboto Mono 16 | `12/17/26 13:45:22` = 119 px; `12/28/2026 04:59:59 PM`: cut after 21 of 22 |
 | MMDVM | t3 | IP address | 86,167 146x20 | Jost 16 | `wlan0:192.168.100.200` = 127 px |
 | MMDVM | t4 | owner call | 144,3 170x28 | Jost 32 | `VA3ABCDEFG` = 149 px |
 | MMDVM | t5 | owner DMR ID | 376,257 96x22 | Jost 24 | `302123401` = 91 px |
@@ -18,6 +18,11 @@ x,y wxh in pixels; the last column is the longest text that was tested.
 | MMDVM | t30 | RX frequency | 10,72 220x45 | Roboto Mono 40 | `439.987500` = 180 px; `1296.000000`: fits |
 | MMDVM | t31 | location | 86,146 146x20 | Jost 16 | `Grand Rapids, Michigan` = 127 px; `Rancho Santa Margarita, California`: cut after 25 of 34 |
 | MMDVM | t32 | TX frequency | 250,72 220x45 | Roboto Mono 40 | `439.987500` = 180 px; `1296.000000`: fits |
+| MMDVM | utc_mm | UTC month | 353,22 14x16 | Roboto Mono 16 | `12` = 14 px |
+| MMDVM | utc_dd | UTC day | 374,22 14x16 | Roboto Mono 16 | `17` = 14 px |
+| MMDVM | utc_yy | UTC year | 395,22 14x16 | Roboto Mono 16 | `26` = 14 px |
+| MMDVM | utc_hh | UTC hour | 416,22 14x16 | Roboto Mono 16 | `20` = 14 px |
+| MMDVM | utc_ms | UTC minutes and seconds | 437,22 35x16 | Roboto Mono 16 | `45:22` = 35 px |
 | DMR | t0 | TS1 caller | 88,115 254x38 | Roboto Mono 32 | `1 N VA3ABCDEFGHJ` = 240 px |
 | DMR | t1 | TS1 destination | 129,50 146x32 | Roboto Mono 32 | `TG3112345` = 135 px |
 | DMR | t2 | TS2 caller | 88,213 254x38 | Roboto Mono 32 | `2 N VA3ABCDEFGHJ` = 240 px |

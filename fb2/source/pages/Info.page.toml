@@ -40,7 +40,3 @@ bco = "#000C28"
 pco = "#88A8D0"
 txt = "Home"
 xcen = 0
-
-[[component]]
-name = "fxtimer"
-type = "timer"
