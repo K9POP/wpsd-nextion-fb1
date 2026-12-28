@@ -17,14 +17,19 @@ from functools import partial
 
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "fb1", "tools"))
 
+import fb2_clock                                                # noqa: E402
+import fb2_fx                                                   # noqa: E402
 import fb_plate as F                                            # noqa: E402
 import fb_plate_all as A                                        # noqa: E402
+from fb2_fx import Lane                                         # noqa: E402
 from fb_plate import C, HIDDEN, P, PIC, Pen, Plate, mix         # noqa: E402
 
 LAYOUT = "fb2_layout.json"
 INK = "#04070E"                 # the colour of a mode is mixed into this
 ACC = {"DMR": "#38B4F8", "DStar": "#B878F8", "YSF": "#F8A838", "P25": "#F85050",
        "NXDN": "#38D8C8", "POCSAG": "#F8D838", "M17": "#DCE4EE"}
+# Border of the tile a light runs on.  Its head is nearly white, so silver has to be darker.
+EDGE = {**ACC, "M17": "#7888A0"}
 SUB = {"DMR": "TIER II", "DStar": "ICOM DV", "YSF": "C4FM", "P25": "PHASE 1", "NXDN": "6.25 kHz",
        "POCSAG": "DAPNET", "M17": "OPEN"}       # facts about the mode, not readings
 
@@ -82,14 +87,17 @@ def tower(pen, col):
 
 
 # ------------------------------------------------------------------ pieces ----
-def tile(pl, x, y, w, h, key, px=None, on=True, sub=False):
+def tile(pl, x, y, w, h, key, px=None, on=True, sub=False, light=False):
     """Mode tile, tinted with the colour of the mode, or grey.  sub: a second, small line, if
-    this screen has room for it."""
+    this screen has room for it.  light: the mode in use, a light circles on the border."""
     label, col, mid = A.LABEL[key], ACC[key], x + w / 2
     if on:
         ink, faint = col, mix(col, "#8890A0", 0.45)
         pl.box(x, y, w, h, mix(col, INK, 0.84), col, 1.4, 6)
         pl.hline(x + 5, y + 2.6, w - 10, mix(col, INK, 0.5))
+        if light:
+            pl.box(x, y, w, h, None, EDGE[key], 2, 6)
+            pl.lanes.append(Lane(key + " tile", x, y, w, h, EDGE[key], 2, 6))
     else:
         ink, faint = "#4A5468", "#2E3646"
         pl.box(x, y, w, h, P["dim_fill"], P["dim_bd"], 1, 6)
@@ -98,6 +106,17 @@ def tile(pl, x, y, w, h, key, px=None, on=True, sub=False):
     if not px:
         px = (13 if len(label) < 5 else 10.5) - (0 if w >= 56 else 0.7)
     pl.text(mid, y + (h * 0.4 if sub else h / 2 + 0.5), label, px, ink, "m", max_w=w - 6)
+
+
+def home_bar(pl, live):
+    """Top box of MMDVM: the owner's call in the middle, local time and UTC on the right.  The
+    second row took the place of the WiFi and WPSD marks, which were only drawn."""
+    F.bar(pl)
+    pl.vline(316, 6, 32, P["line"])
+    live("t4", 144, 3, 170, 28, "Jost", 32, "yellow", "bar", 1)
+    pl.text(229, 36 if F.K > 1 else 35.5, "DIGITAL HOTSPOT", 8.5, P["cyan"], "m", track=1.6,
+            max_w=164)
+    fb2_clock.add_clock(pl, live)
 
 
 def lamp(pl, x, y, col, on=True):
@@ -123,13 +142,18 @@ def band(pl, key, divider):
 # ------------------------------------------------------------------- pages ----
 def page_mmdvm():
     pl, live = A.home_page()
-    c = pl.comps
+    c, pl.lanes = pl.comps, []
+    # LC_TIME=C: the host's clock has 17 characters.  Longer ones are cut, and get no UTC.
+    pl.sample = dict(pl.sample)
+    pl.worst = {**pl.worst, "t2": "12/28/26 16:59:59"}
+    pl.long = {**pl.long, "t2": "12/28/2026 04:59:59 PM"}
 
-    A.home_bar(pl, live, "yellow", "DIGITAL HOTSPOT", 8.5)
+    home_bar(pl, live)
 
     for name, x, look, title, sub in (("t30", 2, "rx", "RX", "RECEIVE  ·  MHz"),
                                       ("t32", 242, "tx", "TX", "TRANSMIT  ·  MHz")):
         F.frame(pl, x, 48, 236, 72, look, 22, title, sub, 150)
+        pl.lanes.append(Lane(title, x, 48, 236, 72, P[look], 2, 8))
         live(name, x + 8, 72, 220, 45, "RM", 44, "white", look + "_fill", grp="freq")
 
     # Three groups of fonts: a long IP address needs small type on the 320x240 screens, the
@@ -189,6 +213,7 @@ def page_mmdvm():
 def page_voice(key):
     source, (row1, row2), rssi, ber = A.VOICE[key]
     pl = Plate(key)
+    pl.lanes = []
     A.voice_texts(pl, key)
     c = pl.comps
     mode_bar(pl, "MODE ACTIVE", P["green"])
@@ -199,6 +224,7 @@ def page_voice(key):
 
     # the caller
     pl.box(2, 88, 476, 76, P["rx_fill"], P["rx"], 2, 8)
+    pl.lanes.append(Lane("caller", 2, 88, 476, 76, P["rx"], 2, 8, gate="t0"))
     mic(Pen(pl, 17, 98), P["green"])
     pl.text(27, 98, source, 9, P["green"], track=1.2, max_w=57)
     F.flag(pl, "p1", 10, 108, "t200")
@@ -223,7 +249,8 @@ def page_voice(key):
         pl.text(265, 207, A.MODE_FULL[key], 17, P["grey"], max_w=200)
 
     for i, mode in enumerate(A.MODE_ORDER):
-        tile(pl, 5 + i * 68, 232, 62, 30, mode, on=mode == key, sub=True)
+        tile(pl, 5 + i * 68, 232, 62, 30, mode, on=mode == key, sub=True,
+             light=mode == key)
         lamp(pl, 36 + i * 68, 269, P["green"], mode == key)
     A.mode_footer(pl, key, tile, "SIGNAL")
     c["tolets0"] = HIDDEN(0, 310, "panel")
@@ -232,6 +259,7 @@ def page_voice(key):
 
 def page_dmr():
     pl = Plate("DMR")
+    pl.lanes = []
     pl.sample, pl.worst, pl.long = A.DMR_SAMPLE, A.DMR_WORST, A.DMR_LONG
     c = pl.comps
     mode_bar(pl, "MODE ACTIVE", P["green"])
@@ -244,7 +272,9 @@ def page_dmr():
         c[s["dest"]] = C(x + 33, 50, 146, 32, "RM", 32, "white", "panel", txt_maxl=16, grp="dest")
         # the card: talkgroup name and country above the rule, the caller below it
         # smaller radius on the small screens: the corner would reach the box of BER
-        pl.box(2, y, 476, 95, P[fill], P[look], 2, 7 if F.K < 0.8 else 8)
+        r = 7 if F.K < 0.8 else 8
+        pl.box(2, y, 476, 95, P[fill], P[look], 2, r)
+        pl.lanes.append(Lane(f"slot {n}", 2, y, 476, 95, P[look], 2, r, gate=s["call"]))
         Pen(pl, 13, y + 13).dot(0, 0, 3, P[look])
         pl.text(20, y + 13, f"SLOT {n}", 9, P[look], track=1.2, max_w=54)
         c[dest] = C(78, y + 3, 24, 20, "Jost", 20, "label", fill, txt="TG", txt_maxl=7, grp="cap")
@@ -263,20 +293,23 @@ def page_dmr():
             c[cap] = C(x1, top + 2, x2 - x1, 20, "Jost", 20, "label", fill, txt=word, txt_maxl=5,
                        grp="cap")
             c[field] = C(x2, top, 474 - x2, 24, "RM", 24, "green", fill, 2, txt_maxl=8, grp="signal")
-    A.mode_footer(pl, "DMR", tile)
+    A.mode_footer(pl, "DMR", partial(tile, light=True))     # the only tile of this page
     c["tolets0"], c["tolets2"] = HIDDEN(0, 310, "panel"), HIDDEN(10, 310, "panel")
     return pl
 
 
 def page_pocsag():
     pl = Plate("POCSAG")
+    pl.lanes = []
     pl.sample, pl.worst = A.POCSAG_SAMPLE, A.POCSAG_WORST
     c = pl.comps
     mode_bar(pl, "PAGER  ·  DAPNET", P["amber"])
     band(pl, "POCSAG", 128)
     c["t0"] = C(136, 50, 334, 32, "RM", 32, "yellow", "panel", txt_maxl=24)
     A.message(pl, 90, 190, ACC["POCSAG"])
-    A.mode_footer(pl, "POCSAG", tile)
+    pl.box(2, 90, 476, 190, None, P["line"], 2, 7)          # as wide as the other light borders
+    pl.lanes.append(Lane("message", 2, 90, 476, 190, P["line"], 2, 7, gate="t1"))
+    A.mode_footer(pl, "POCSAG", partial(tile, light=True))
     # t0 says "RIC: <n>" itself and the panel has its title, so the captions stay empty
     c["t200"], c["t201"] = HIDDEN(0, 310, "panel"), HIDDEN(10, 310, "panel")
     return pl
@@ -293,8 +326,18 @@ BUILDERS = {"MMDVM": page_mmdvm, "DMR": page_dmr, "POCSAG": page_pocsag, "Info":
             "WPSD": partial(A.splash, tile, 54, 48, 54), **{k: partial(page_voice, k) for k in A.VOICE}}
 
 
+# The GIFs: page, and what its fields show instead of the samples.  Between two calls the host
+# writes "Listening" into the caller field.
+QUIET = {"t0": "Listening", "t1": "", "t2": "", "t3": "", "t200": ""}
+SCENES = {
+    "home-anim.gif": ("MMDVM", {}), "m17-idle.gif": ("M17", QUIET), "m17-call.gif": ("M17", {}),
+    "dmr-call.gif": ("DMR", {"t2": "2 Listening",
+                             **dict.fromkeys(("t3", "t5", "t7", "t8", "t11", "t202"), "")}),
+    "pocsag-msg.gif": ("POCSAG", {})}
+
+
 def main():
-    return F.run(BUILDERS, LAYOUT)
+    return fb2_fx.run(BUILDERS, LAYOUT, SCENES)
 
 
 if __name__ == "__main__":
