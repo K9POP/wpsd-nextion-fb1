@@ -19,15 +19,20 @@ sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "
 
 import fb2_clock                                                # noqa: E402
 import fb2_fx                                                   # noqa: E402
+import fb2_scroll                                               # noqa: E402
 import fb_plate as F                                            # noqa: E402
 import fb_plate_all as A                                        # noqa: E402
 from fb2_fx import Lane                                         # noqa: E402
-from fb_plate import C, HIDDEN, P, PIC, Pen, Plate, mix         # noqa: E402
+from fb_plate import C, HIDDEN, P, PIC, Pen, Plate, mix, rgb    # noqa: E402
+from PIL import Image, ImageDraw                                # noqa: E402
 
 LAYOUT = "fb2_layout.json"
 INK = "#04070E"                 # the colour of a mode is mixed into this
 ACC = {"DMR": "#38B4F8", "DStar": "#B878F8", "YSF": "#F8A838", "P25": "#F85050",
        "NXDN": "#38D8C8", "POCSAG": "#F8D838", "M17": "#DCE4EE"}
+# Colours of fb2 in the palette of the kit: the clock and the call on the home page, and the brightest
+# tint of its RX and TX boxes.
+P.update(ysf=ACC["YSF"], nxdn=ACC["NXDN"], rx_glow="#107030", tx_glow="#981818")
 # Border of the tile a light runs on.  Its head is nearly white, so silver has to be darker.
 EDGE = {**ACC, "M17": "#7888A0"}
 SUB = {"DMR": "TIER II", "DStar": "ICOM DV", "YSF": "C4FM", "P25": "PHASE 1", "NXDN": "6.25 kHz",
@@ -113,10 +118,38 @@ def home_bar(pl, live):
     second row took the place of the WiFi and WPSD marks, which were only drawn."""
     F.bar(pl)
     pl.vline(316, 6, 32, P["line"])
-    live("t4", 144, 3, 170, 28, "Jost", 32, "yellow", "bar", 1)
+    live("t4", 144, 3, 170, 28, "Jost", 32, "ysf", "bar", 1)
     pl.text(229, 36 if F.K > 1 else 35.5, "DIGITAL HOTSPOT", 8.5, P["cyan"], "m", track=1.6,
             max_w=164)
     fb2_clock.add_clock(pl, live)
+
+
+def lit_frame(pl, x, y, w, h, look, rule, title, sub, sub_w, field):
+    """F.frame() with a tint that is brightest at the top and fades into the fill of the box.  It
+    ends at `field`, the box of the text on it, which needs the plain fill under it."""
+    fill, glow, edge = P[look + "_fill"], P[look + "_glow"], F.lw(2)
+    left, top, wide, high = F.rect(x, y, w, h)
+    pl.box(x, y, w, h, fill, P[look], 2, 8)
+    left, top, wide, high = left + edge, top + edge, wide - 2 * edge, high - 2 * edge
+    x0, y0, x1, y1 = F.rect(*field)
+    x0, y0, x1, y1 = x0 - left, y0 - top, x0 + x1 - left, y0 + y1 - top
+    tint = Image.new("RGB", (wide, high))
+    px = tint.load()
+    for j in range(high):
+        for i in range(wide):
+            around = max(1 - i / x0, 1 - (wide - 1 - i) / (wide - x1), 1 - (high - 1 - j) / (high - y1))
+            at = max(1 - j / y0, 0.55 * around, 0)
+            r, g, b = rgb(mix(fill, glow, at))
+            px[i, j] = r & ~7, g & ~3, b & ~7           # the panel's own colours
+    mask = Image.new("L", (wide * F.S, high * F.S), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, wide * F.S - 1, high * F.S - 1), fill=255,
+                                           radius=int(8 * F.K * F.S + 0.5) - edge * F.S)
+    pl.im.paste(tint.resize(mask.size, Image.NEAREST), (left * F.S, top * F.S), mask)
+    mid = y + rule / 2 + 1
+    pl.text(x + 9, mid, title, 21, P[look])
+    pl.text(x + 40, mid + 1, sub, 9, P["label"], track=1.2, max_w=sub_w)
+    F.bars(pl, x + w - 36, mid - 7, P[look], P[look + "_dim"])
+    pl.hline(x + 7, y + rule, w - 14, P[look + "_dim"])
 
 
 def lamp(pl, x, y, col, on=True):
@@ -140,7 +173,9 @@ def band(pl, key, divider):
 
 
 # ------------------------------------------------------------------- pages ----
-def page_mmdvm():
+def page_mmdvm(demo=None):
+    """demo: a mode whose tile gets the light it has on its own page.  Only for the GIF: the host
+    does not tell this page which mode is on."""
     pl, live = A.home_page()
     c, pl.lanes = pl.comps, []
     # LC_TIME=C: the host's clock has 17 characters.  Longer ones are cut, and get no UTC.
@@ -150,11 +185,15 @@ def page_mmdvm():
 
     home_bar(pl, live)
 
-    for name, x, look, title, sub in (("t30", 2, "rx", "RX", "RECEIVE  ·  MHz"),
-                                      ("t32", 242, "tx", "TX", "TRANSMIT  ·  MHz")):
-        F.frame(pl, x, 48, 236, 72, look, 22, title, sub, 150)
-        pl.lanes.append(Lane(title, x, 48, 236, 72, P[look], 2, 8))
-        live(name, x + 8, 72, 220, 45, "RM", 44, "white", look + "_fill", grp="freq")
+    # The two lights start side by side in the middle of the screen and part from there.
+    for name, x, look, title, sub, start in (
+            ("t30", 2, "rx", "RX", "RECEIVE  ·  MHz", "right"),
+            ("t32", 242, "tx", "TX", "TRANSMIT  ·  MHz", "left")):
+        field = x + 8, 74, 220, 41
+        lit_frame(pl, x, 48, 236, 72, look, 22, title, sub, 150, field)
+        pl.lanes.append(Lane(title, x, 48, 236, 72, P[look], 2, 8, lap=fb2_fx.LAP // 2, start=start,
+                             ccw=start == "left"))
+        live(name, *field, "RM", 44, "white", look + "_fill", grp="freq")
 
     # Three groups of fonts: a long IP address needs small type on the 320x240 screens, the
     # readings below it do not, and the temperature needs a font with a degree sign, see
@@ -179,7 +218,7 @@ def page_mmdvm():
     F.panel(pl, 242, 124, 236, 129, "DIGITAL MODES")
     cells = [(250 + col * 57, y) for y in (150, 200) for col in range(4)]
     for key, (x, y) in zip(A.MODE_ORDER, cells):
-        tile(pl, x, y, 49, 36, key, sub=True)
+        tile(pl, x, y, 49, 36, key, sub=True, light=key == demo)
         lamp(pl, x + 24.5, y + 42, ACC[key])
     x, y = cells[-1]
     pl.box(x, y, 49, 36, P["dim_fill"], P["dim_bd"], 1, 6)
@@ -207,6 +246,7 @@ def page_mmdvm():
         c["t0"] = HIDDEN(80, 311, "panel", 9)
         F.tagline(pl, 282)
     c["p0"] = PIC(0, 0, 480, 320, replaces="picture-0000")
+    fb2_scroll.widen(pl)
     return pl
 
 
@@ -295,6 +335,7 @@ def page_dmr():
             c[field] = C(x2, top, 474 - x2, 24, "RM", 24, "green", fill, 2, txt_maxl=8, grp="signal")
     A.mode_footer(pl, "DMR", partial(tile, light=True))     # the only tile of this page
     c["tolets0"], c["tolets2"] = HIDDEN(0, 310, "panel"), HIDDEN(10, 310, "panel")
+    fb2_scroll.widen(pl)
     return pl
 
 
@@ -326,18 +367,25 @@ BUILDERS = {"MMDVM": page_mmdvm, "DMR": page_dmr, "POCSAG": page_pocsag, "Info":
             "WPSD": partial(A.splash, tile, 54, 48, 54), **{k: partial(page_voice, k) for k in A.VOICE}}
 
 
-# The GIFs: page, and what its fields show instead of the samples.  Between two calls the host
-# writes "Listening" into the caller field.
+# The GIFs: pages one after the other, what their fields show instead of the samples, and ticks.
+# Between two calls the host writes "Listening" into the caller field.
 QUIET = {"t0": "Listening", "t1": "", "t2": "", "t3": "", "t200": ""}
+LAP = fb2_fx.LAP
+# 34 characters: one round of the running text takes as long as a lap, so the GIF closes
+PLACE = "Hometown, Some County, USA, DM78ot"
 SCENES = {
-    "home-anim.gif": ("MMDVM", {}), "m17-idle.gif": ("M17", QUIET), "m17-call.gif": ("M17", {}),
-    "dmr-call.gif": ("DMR", {"t2": "2 Listening",
-                             **dict.fromkeys(("t3", "t5", "t7", "t8", "t11", "t202"), "")}),
-    "pocsag-msg.gif": ("POCSAG", {})}
+    "home-anim.gif": [("home demo", {}, LAP)],
+    "m17-idle.gif": [("M17", QUIET, LAP)], "m17-call.gif": [("M17", {}, LAP)],
+    "dmr-call.gif": [("DMR", {"t2": "2 Listening",
+                              **dict.fromkeys(("t3", "t5", "t7", "t8", "t11", "t202"), "")}, LAP)],
+    "pocsag-msg.gif": [("POCSAG", {}, LAP)],
+    "scroll-demo.gif": [("MMDVM", {"t31": PLACE}, LAP), ("MMDVM", {"t31": "DM78ot"}, 20),
+                        ("M17", {"t0": "N N0CALL Alexander Portable"}, 76)]}
+STAGES = {"home demo": partial(page_mmdvm, "M17")}
 
 
 def main():
-    return fb2_fx.run(BUILDERS, LAYOUT, SCENES)
+    return fb2_fx.run(BUILDERS, LAYOUT, SCENES, STAGES)
 
 
 if __name__ == "__main__":

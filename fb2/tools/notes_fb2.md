@@ -3,7 +3,7 @@
 fb2 follows the reference picture `ref-fb2.jpg`. It shows the same fields as fb1 and is built on
 the same kit. The fields of the host, the build commands, the RSSI bar and the traps are described in
 `fb1/tools/fb_notes.md`; they hold for fb2 as well. Its chapter on the lights of the top box does not:
-fb2 has lights of its own, see the entry of 2026-12-28 below. This file is about what is different.
+fb2 has lights of its own, see the entries of 2026-12-28 below. This file is about what is different.
 
 **Tested on glass:** only the 3.5" panel (NX4832K035), and only the version before the rework of
 December 2026. The rework was written without running it; see `FB-REWORK-REPORT.md`. The size folders
@@ -16,8 +16,9 @@ are drafts until somebody has built them.
 | `fb2_plate.py` | the pages of fb2, on the kit in `fb1/tools` |
 | `fb2_fx.py` | the lights on the borders, their atlas and checks, the previews and GIFs, `run()` |
 | `fb2_clock.py` | the UTC row: `UTC_OFFSET_HOURS`, the panel code and its mirror `utc_from_local()` |
-| `apply_fb2.py` | the kit's patcher with the lights and the clock of fb2; found before the one in fb1 |
-| `test_utc.py`, `test_lights.py` | tests; with the Python of nxwright they run the panel code on its simulator |
+| `fb2_scroll.py` | texts too long for their box: which fields, the panel code and its mirror `Marquee` |
+| `apply_fb2.py` | the kit's patcher with the lights, the clock and the running texts of fb2; found before the one in fb1 |
+| `test_utc.py`, `test_lights.py`, `test_scroll.py` | tests; with the Python of nxwright they run the panel code on its simulator |
 | `size_cfg.py`, `build.py` | as in fb1 |
 | `apply_fb2theme.py` | only the patch step of the 3.5" build |
 | `ref-fb2.jpg` | the reference picture |
@@ -33,7 +34,7 @@ Build with `D=fb2` in the commands of `fb1/tools/fb_notes.md`. Files of earlier 
   The same tiles stand on MMDVM, the voice pages, Info, the boot page and in the footer.
 - **MODE band** under the top box of the mode pages: name of the mode in its colour, then the
   destination.
-- Callsigns are yellow, names and countries white, RSSI and BER green.
+- Callsigns are yellow, the owner's call in the top box of MMDVM has the orange of YSF, names and countries white, RSSI and BER green.
 
 ## Pages
 
@@ -88,7 +89,7 @@ light, a lighter head with a fading tail, runs clockwise on the border of:
   into the caller field; it never empties it. On POCSAG it writes "Waiting" into `t0` and empties `t1`.
   `IDLE` in `fb2_fx.py` lists these texts; they close the gate just as an empty field does.
 - **When a gate closes**, the next tick (200 ms) paints the plain border once: `plain` in the layout.
-- **Speed.** Every lap takes 88 ticks of 200 ms, 17.6 s, as round the top box. So a light on a small
+- **Speed.** (RX and TX are faster since the second revision, see below.) Every lap takes 88 ticks of 200 ms, 17.6 s, as round the top box. So a light on a small
   box moves fewer pixels a second: about 7 px a step on the RX box, 2 px on a tile.
 - **Colour.** From the border's colour, 62 % of the way to white at the head (`HEAD_LIGHT`). M17 is
   nearly white itself: the border of its lit tile is a darker silver (`EDGE`), or nothing would be seen.
@@ -117,7 +118,7 @@ clock no longer uses it. The WiFi and WPSD marks made room for the row on MMDVM;
 
 `cov` is marked as deprecated there, so `covx` it is.
 
-**Event code**, bytes of source text. The rest of the voice pages is the flag table.
+**Event code**, bytes of source text, at that time. The rest of the voice pages is the flag table.
 
 | Page | `fxtimer` | whole page | before |
 |---|---|---|---|
@@ -138,3 +139,69 @@ a border, and compares the simulated screen with the previews.
 
 **Size folders.** They share this code, but have not been built again: their files still show the old
 lights. The generator passes its checks for all six; the next build there brings the change.
+
+## 2026-12-28, second revision: RX and TX, colours, running texts
+
+Not on glass yet. Checked on nxwright's simulator.
+
+**Lights.** On MMDVM the lights of RX and TX take 44 ticks for a lap, 8.8 s; all others keep 88. Both
+start side by side in the middle of the screen, RX in the middle of its right edge, TX in the middle of
+its left edge. RX runs clockwise, TX counter-clockwise, so they mirror each other. `Lane()` takes `lap`,
+`start` and `ccw` for that. `fxs0` still counts 88 ticks on all pages; a shorter lap must divide 88 and
+takes the remainder, `fxt0=fxs0%44`.
+
+**The M17 tile in `home-anim.gif` is a demonstration** (`STAGES` in `fb2_plate.py`), also in its copy
+`preview-anim.gif`. The host does not tell the home page which mode is on, so on the panel its tiles
+stand still. The tile of a mode page has the light, as in `m17-idle.gif`.
+
+**Colours.** Clock `t2`: that of NXDN, #38D8C8. UTC row with its caption, and the call `t4`: that of YSF,
+#F8A838. The RX and TX boxes have a tint, `rx_glow` and `tx_glow`, brightest at the top and faint along
+the other sides (`lit_frame()`). It ends at the box of the frequency, which needs the plain fill under
+it; that box is 4 px less high for it, the digits did not move.
+
+**Running texts.** A text that is wider than its box runs through it: it stands for 2.4 s, then moves a
+character every 0.4 s, and comes round again after four blanks. `fields.md` lists the fields that can
+run. The likely cause of the LOCATION that ended in "DM7": the host sends town and grid square as one
+text, "<town> DM78ot", and that was wider than the 146 px of the field.
+
+- **The field of the host is not touched.** The moving text is in a second component with the same box
+  (`mq31` over `t31`), below it in the list. So gates, flags, RSSI bars, the UTC row and the global fields
+  of MMDVM go on working with the whole text. It relies on the panel drawing a component alone, over what
+  is there, when its text changes; that is how nxwright describes the Enhanced screens.
+- **What fits stands still.** Roboto Mono: characters are counted. Jost: up to the number of W that fit it
+  is certain; of a longer text the panel adds up the widths of the letters, once, when it is new. It finds
+  a letter with `spstr` in a list sorted by width. A letter that is not in the list counts as the widest.
+- **Room.** LOCATION takes 64 characters now (35 before), the talkgroup names on DMR 48 (30). Longer ones
+  are cut by the panel before anything can run.
+- **Without it** (`FIXED`): readings with a unit, the names of the flag table (all of them are measured in
+  `test_scroll.py`), the clock, which the host writes anew every second and which always has 17
+  characters, and the message of POCSAG. That one is wrapped: 200 characters take 4 to 5 of its 6 lines.
+  Only a message of 200 very wide letters would lose its end. Info and WPSD have no live fields.
+
+**Instructions used**, besides those above, from the same list:
+
+| Form | Used as |
+|---|---|
+| `spstr <src>,<dest>,<key>,<index>`: the part before the first `key` | `spstr "W%M...",mqw.txt,mqs.txt,0` |
+| `for(init;condition;step)` | `for(mqn.val=0;mqn.val<mqe31.val;mqn.val++)` |
+| `+=` on texts, append | `mqw.txt+=t31.txt` |
+| `strlen`, `substr` with numbers from variables | `substr t31.txt,mqw.txt,mqn.val,mql.val` |
+
+The list shows `spstr` with its key in quotes only; nxwright builds and runs it with a variable. Should the
+panel not find the letter, it counts as the widest: a text may then run although it fits, but none is cut.
+
+**Event code**, bytes of source text:
+
+| Page | `fxtimer` | whole page | before |
+|---|---|---|---|
+| MMDVM | 24,578 | 24,845 | 20,498 |
+| DMR | 46,299 | 180,921 | 169,987 |
+| DStar | 26,607 | 94,101 | 91,737 |
+| YSF | 26,853 | 94,343 | 91,979 |
+| P25 | 26,087 | 93,565 | 91,980 |
+| NXDN | 26,106 | 93,586 | 92,001 |
+| POCSAG | 23,112 | 23,165 | 22,294 |
+| M17 | 26,184 | 93,662 | 91,997 |
+| Info, WPSD | none | 23, 88 | 23, 88 |
+
+**Memory** of the pages: 928 (WPSD) to 2,700 bytes (DMR) of the panel's 8,192; MMDVM 2,072.

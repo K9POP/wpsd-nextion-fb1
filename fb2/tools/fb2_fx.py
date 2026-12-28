@@ -1,9 +1,10 @@
 """The lights of fb2: one light that circles on the border of a box.  Also run(), the build.
 
 A box with a light is a "lane".  Lane() describes one; pages collect them in pl.lanes.  The light
-runs clockwise: a head lighter than the border, and a tail that fades back to the border's own
-colour.  Every lane takes LAP ticks of fxtimer for a lap, whatever its size: the time the lights
-of the top box needed.  The top box itself has no light any more.
+runs round it: a head lighter than the border, and a tail that fades back to the border's own
+colour.  A lane takes LAP ticks of fxtimer for a lap, whatever its size: the time the lights of the
+top box needed.  It can have a lap of its own, which must divide LAP, a place to start other than
+the top left corner, and run counter-clockwise.  The top box itself has no light any more.
 
 A lane without `gate` runs all the time.  One with a gate runs while that text field shows
 something; when the field goes quiet the panel paints the plain border once.
@@ -20,8 +21,10 @@ from functools import lru_cache
 from PIL import Image, ImageDraw
 
 import fb2_clock
+import fb2_scroll
 import fb_plate as F
 import size_cfg
+import panel_font
 from fb_plate import DH, DW, K, OUT, P, PREVIEWS, S, mix, rgb
 
 LAP = len(F.lane(*F.LANES["bar"]))      # 88 ticks, 17.6 s: a lap round the top box, as it was
@@ -79,10 +82,13 @@ class Atlas:
 
 # ------------------------------------------------------------------- lanes ----
 class Lane:
-    """The border of a box as the way of a light.  The box in design units, as it was drawn."""
+    """The border of a box as the way of a light.  The box in design units, as it was drawn.
+    start: "right" or "left", the light starts in the middle of that edge."""
 
-    def __init__(self, name, x, y, w, h, color, width, r, gate=None):
-        self.name, self.color, self.gate = name, color, gate
+    def __init__(self, name, x, y, w, h, color, width, r, gate=None, lap=LAP, start=None, ccw=False):
+        assert LAP % lap == 0, f"{name}: a lap of {lap} ticks does not divide {LAP}"
+        self.name, self.color, self.gate, self.lap = name, color, gate, lap
+        self.turn = -1 if ccw else 1
         self.box = F.rect(x, y, w, h)
         self.t, self.sub = F.lw(width), min(int(r * K * S + 0.5), min(self.box[2:]) * S // 2 - 1)
         self.r = max(self.t, -(-self.sub // S))         # side of a corner, in whole pixels
@@ -90,8 +96,18 @@ class Lane:
         self.bend = round(math.pi / 2 * (self.r - self.t / 2))      # way through a corner
         self.way = 2 * (w - 2 * self.r) + 2 * (h - 2 * self.r) + 4 * self.bend
         self.length = min(LIGHT, self.way // SHARE)
-        self.heads = [round(n * self.way / LAP) for n in range(LAP)]
-        self.reach = self.length + -(-self.way // LAP)  # the light and what it has just left
+        first = next((at + side / 2 for at, side, heading, _ in self.straights()
+                      if heading == {"right": "down", "left": "up"}.get(start)), 0)
+        self.heads = [round(first + self.turn * n * self.way / lap) % self.way for n in range(lap)]
+        self.reach = self.length + -(-self.way // lap)  # the light and what it has just left
+
+    def behind(self, head, at):
+        """How far a place on the way is behind the head."""
+        return self.turn * (head - at) % self.way
+
+    def step(self, tick):
+        """What a tick paints.  The panel counts LAP ticks."""
+        return self.steps[tick % self.lap]
 
     def glow(self, behind):
         """Light at a distance behind the head: full on the first sixth, then fading to 0."""
@@ -163,25 +179,28 @@ class Lane:
         for head in self.heads:
             pieces = []
             for start, length, heading, (x, y, w, h) in self.straights():
-                # the pixels start + i + 0.5 of the way that are less than `reach` behind the head
-                lit = [i for i in range(length) if (head - start - i - 0.5) % self.way < self.reach]
+                # pixels of the side in reading direction, less than `reach` behind the head
+                back = heading in ("left", "up")
+                far = [self.behind(head, start + (length - i if back else i + 1) - 0.5)
+                       for i in range(length)]
+                lit = [i for i in range(length) if far[i] < self.reach]
                 if not lit:
                     continue
                 first, n = lit[0], len(lit)
                 assert lit[-1] - first == n - 1, f"{self.name}: the light meets its own tail"
-                skip = int(self.reach - (head - start - first - 0.5) % self.way)
+                if self.turn < 0:
+                    heading = {"right": "left", "left": "right", "up": "down", "down": "up"}[heading]
                 strip = atlas.add(self.strip(heading))
-                if heading in ("left", "up"):
-                    first, skip = length - first - n, self.reach - skip - n
+                skip = int(far[first] if heading in ("left", "up") else self.reach - far[first])
                 pieces.append((x + first, y, n, h, strip, skip, 0) if heading in ("right", "left")
                               else (x, y + first, w, n, strip, 0, skip))
             for x, y, rest, dots in bends:
-                if not any((head - at) % self.way < self.reach for *_, at in dots):
+                if not any(self.behind(head, at) < self.reach for *_, at in dots):
                     continue
                 im = rest.copy()
                 px = im.load()
                 for i, j, cover, at in dots:
-                    glow = self.glow((head - at) % self.way) * cover
+                    glow = self.glow(self.behind(head, at)) * cover
                     if glow:
                         px[i, j] = tuple(min(255, round(p + (255 - b) * glow))
                                          for p, b in zip(px[i, j], base))
@@ -198,18 +217,32 @@ class Lane:
 
 
 class Player:
-    """Plays the lights of a page on a picture of it, as fxtimer does."""
+    """Plays the lights and the running texts of a page on a picture of it, as fxtimer does."""
 
     def __init__(self, pl, view, atlas):
         self.pl, self.now, self.atlas = pl, view.copy(), atlas
         self.lit = dict.fromkeys(pl.lanes, False)
+        self.count = 0
+        self.texts = {n: fb2_scroll.Marquee(at) for n, at in pl.scroll.items()}
+
+    def scroll(self, texts):
+        self.count += 1
+        if self.count < fb2_scroll.EVERY:
+            return
+        self.count = 0
+        for name, marquee in self.texts.items():
+            window = marquee.step(texts.get(name, ""))
+            if window is not None:
+                c = {**self.pl.comps[name], "xcen": 0}
+                panel_font.draw(self.now, F.pfont(c["font"]), c, window)
 
     def tick(self, n, texts):
         for lane in self.pl.lanes:
             on = lane.runs(texts)
             if on or self.lit[lane]:
-                F.fx_paint(self.now, lane.steps[n % LAP] if on else lane.plain, self.atlas)
+                F.fx_paint(self.now, lane.step(n) if on else lane.plain, self.atlas)
             self.lit[lane] = on
+        self.scroll(texts)
         return self.now.copy()
 
 
@@ -234,7 +267,7 @@ def check_lanes(pl, plate, atlas):
     for n in range(2 * LAP):
         want = plate.copy()
         for lane in pl.lanes:
-            F.fx_paint(want, lane.steps[n % LAP], atlas)
+            F.fx_paint(want, lane.step(n), atlas)
         if player.tick(n, on).tobytes() != want.tobytes():
             probs.append(f"{pl.name}: a light leaves a trace at tick {n}")
             break
@@ -247,7 +280,7 @@ def check_lanes(pl, plate, atlas):
         for lane in pl.lanes:
             if not lane.gate:
                 for step in (n, n + 1):
-                    F.fx_paint(want, lane.steps[step % LAP], atlas)
+                    F.fx_paint(want, lane.step(step), atlas)
         if off.tobytes() != want.tobytes():
             probs.append(f"{pl.name}: something of the light stays when the call ends at tick {n}")
             break
@@ -275,17 +308,20 @@ def rare_shades(pl, view):
     return lights + [c for _, c in seen if max(c) - min(c) > 150][:60]
 
 
-def motion(pl, view, texts, atlas, name):
-    """GIF of one lap at the real speed, looped, in previews/ and in GIFS.  All frames share one
-    palette, in which the lights and small bright details have a fixed share."""
-    player = Player(pl, view, atlas)
-    player.tick(LAP - 1, texts)                     # the first frame follows the last one
-    frames = [player.tick(n, texts) for n in range(LAP)]
-    colours = Image.new("RGB", (DW, 3 * DH), rgb(P["bg"]))
-    colours.paste(view, (0, 0))
+def motion(parts, name):
+    """GIF at the real speed, looped, in previews/ and in GIFS.  parts: page, picture of it, texts,
+    atlas and number of ticks, one after the other.  All frames share one palette, in which the
+    lights and small bright details have a fixed share."""
+    frames, colours = [], Image.new("RGB", (DW, 3 * DH * len(parts)), rgb(P["bg"]))
     spots = [(x, y) for y in range(0, DH, 4) for x in range(0, DW, 4)]
-    for n, shade in zip(range(len(spots) // 2), itertools.cycle(rare_shades(pl, view))):
-        colours.paste(shade, (spots[n][0], DH + spots[n][1], spots[n][0] + 4, DH + spots[n][1] + 4))
+    for i, (pl, view, texts, atlas, ticks) in enumerate(parts):
+        player = Player(pl, view, atlas)
+        player.tick(LAP - 1, texts)                 # the first frame follows the last one
+        frames += [player.tick(n, texts) for n in range(ticks)]
+        top = 3 * DH * i
+        colours.paste(view, (0, top))
+        for (x, y), shade in zip(spots[:len(spots) // 2], itertools.cycle(rare_shades(pl, view))):
+            colours.paste(shade, (x, top + DH + y, x + 4, top + DH + y + 4))
     colours = colours.quantize(255, kmeans=2)
     frames = [im.quantize(palette=colours, dither=0) for im in frames]
     path = os.path.join(PREVIEWS, name)
@@ -315,9 +351,40 @@ def clock_sheet(pl, plate, atlas):
 
 
 # --------------------------------------------------------------------- run ----
-def run(builders, layout_name, scenes):
-    """fb_plate.run() for pages with lanes.  scenes: GIF name -> page, texts other than the
-    samples.  Returns the problems."""
+def finish(pl):
+    """Fonts and places of the components of a new page.  Returns the page."""
+    pl.lanes = getattr(pl, "lanes", [])
+    F.fit(pl)
+    pl.bake()
+    if "utc_mm" in pl.comps:
+        fb2_clock.place_cells(pl)
+    pl.scroll = fb2_scroll.scrollers(pl)
+    return pl
+
+
+def staged(pl):
+    """A page only for the previews, with lights the panel does not have: page, plate, atlas."""
+    finish(pl)
+    plate, pack = pl.image(), Atlas()
+    for lane in pl.lanes:
+        lane.prepare(plate, pack)
+    atlas = pack.pack()
+    for lane in pl.lanes:
+        lane.finish(pack)
+    return pl, plate, atlas
+
+
+def scroll_rows(pl):
+    """Rows of fields.md: the fields that can run."""
+    for name, at in pl.scroll.items():
+        rule = "count" if pl.comps[name]["face"] == "RM" else "width"
+        yield (f"| {pl.name} | {name} | {F.HOST[pl.name][name]} | {at['limit']} | {rule} | "
+               f"{pl.comps[name]['txt_maxl']} |")
+
+
+def run(builders, layout_name, scenes, stages):
+    """fb_plate.run() for pages with lanes.  scenes: GIF name -> list of page, texts other than the
+    samples, ticks.  stages: name -> builder of a page only for the scenes.  Returns the problems."""
     for folder in (OUT, PREVIEWS):
         os.makedirs(folder, exist_ok=True)
     F.load_fonts()
@@ -328,12 +395,7 @@ def run(builders, layout_name, scenes):
 
     pack, built = Atlas(), {}
     for page in F.PAGES:
-        pl = builders[page]()
-        pl.lanes = getattr(pl, "lanes", [])
-        F.fit(pl)
-        pl.bake()
-        if "utc_mm" in pl.comps:
-            fb2_clock.place_cells(pl)
+        pl = finish(builders[page]())
         for name, c in pl.comps.items():
             if name not in base[page]:
                 c["new"] = True             # src35 lacks it, the patcher adds it
@@ -344,7 +406,7 @@ def run(builders, layout_name, scenes):
     atlas.save(os.path.join(OUT, "pic-anim.png"))
     Image.new("RGB", F.FLAG, rgb(P["black"])).save(os.path.join(OUT, "pic-flag-blank.png"))
 
-    pages, stills, rows, cuts = {}, [], [], []
+    pages, stills, rows, runs, cuts = {}, [], [], [], []
     for page, (pl, plate) in built.items():
         for lane in pl.lanes:
             lane.finish(pack)
@@ -367,14 +429,10 @@ def run(builders, layout_name, scenes):
         F.sheet([(f"{page}   tick {t} of {LAP}   {t * F.FX_MS / 1000:.1f} s",
                   Player(pl, view, atlas).tick(t, pl.sample)) for t in ticks],
                 os.path.join(PREVIEWS, f"preview-anim-{page}.png"), cols=3)
-        for name, (where, texts) in scenes.items():
-            if where == page:
-                motion(pl, view_with(pl, plate, atlas, texts), {**pl.sample, **texts}, atlas, name)
         if page == "MMDVM":
             clock_sheet(pl, plate, atlas)
-            shutil.copy(os.path.join(PREVIEWS, "home-anim.gif"),
-                        os.path.join(PREVIEWS, "preview-anim.gif"))     # its name in all themes
         rows += F.field_rows(pl)
+        runs += scroll_rows(pl)
         cuts += [f"- {page}: {txt}" for txt in pl.cut]
         pages[page] = {
             "bg": all((c["w"], c["h"]) != (DW, DH) for c in pl.comps.values()),
@@ -384,6 +442,16 @@ def run(builders, layout_name, scenes):
             "components": {n: {k: v for k, v in c.items() if k not in F.META}
                            for n, c in pl.comps.items()}}
     F.sheet(stills, os.path.join(PREVIEWS, "preview-all.png"))
+    shown = {page: (*of, atlas) for page, of in built.items()}
+    shown.update({name: staged(build()) for name, build in stages.items()})
+    for name, parts in scenes.items():
+        cast = []
+        for page, texts, ticks in parts:
+            pl, plate, pieces = shown[page]
+            cast.append((pl, view_with(pl, plate, pieces, texts), {**pl.sample, **texts}, pieces, ticks))
+        motion(cast, name)
+    shutil.copy(os.path.join(PREVIEWS, "home-anim.gif"),
+                os.path.join(PREVIEWS, "preview-anim.gif"))             # its name in all themes
 
     with open(os.path.join(F.TOOLS, "fields.md"), "w", encoding="utf-8") as fh:
         fh.write(f"# {size_cfg.RENDER}: live fields on the {DW}x{DH} screen\n\n"
@@ -391,6 +459,12 @@ def run(builders, layout_name, scenes):
                  "x,y wxh in pixels; the last column is the longest text that was tested.\n\n"
                  "| Page | Field | Shows | Box | Font | Longest text tested |\n"
                  "|---|---|---|---|---|---|\n" + "\n".join(rows)
+                 + "\n\n## Fields whose text runs when it is too long\n\n"
+                 "Up to `Surely fits` characters it stands still whatever it says.  Above that it runs in\n"
+                 "Roboto Mono (count); in Jost only if the width that the panel adds up is more than the\n"
+                 "box (width).  The room is what the field takes.  The other fields cannot get too long, see `FIXED` in fb2_scroll.py.\n\n"
+                 "| Page | Field | Shows | Surely fits | Rule | Room, characters |\n"
+                 "|---|---|---|---|---|---|\n" + "\n".join(runs)
                  + "\n\n## Lettering left out because it would be too small to read\n\n"
                  + ("\n".join(cuts) or "None.") + "\n")
     doc = {
@@ -402,16 +476,21 @@ def run(builders, layout_name, scenes):
             "and WPSD have p0 for that.  replace: overwrite these pictures in place.  New ones go",
             "to the end of the list, the flag code uses raw picture indexes.",
             "new=true components do not exist in src35.  hidden ones have pco == bco.",
-            "laps: per page its lanes.  steps: per tick of fxtimer the crops xpic paints,",
+            "laps: per page its lanes.  steps: per tick of fxtimer the crops xpic paints; `lap` ticks",
+            "are counted, a lane with fewer steps goes round more often.  Crops are",
             "x,y,w,h,source x,source y in `atlas`.  gate: the light runs while this field shows",
             "something other than `idle`; plain: the crops that put the border back afterwards.",
             "meters: per RSSI field and number of lit segments the crops of its bar.  meter: first",
-            "digits of the RSSI text -> lit segments."],
+            "digits of the RSSI text -> lit segments.",
+            "scroll: per page the fields whose text runs if it has more characters than `limit` and",
+            "is wider than `w` in `font`;",
+            "room: length of the text component that runs."],
         "blank_flag": "out/pic-flag-blank.png",
-        "anim": {"atlas": "out/pic-anim.png", "ms": F.FX_MS, "idle": IDLE, "meter": F.METER,
+        "anim": {"atlas": "out/pic-anim.png", "ms": F.FX_MS, "lap": LAP, "idle": IDLE, "meter": F.METER,
                  "laps": {page: [{"name": lane.name, "gate": lane.gate, "steps": lane.steps,
                                   "plain": lane.plain if lane.gate else []} for lane in pl.lanes]
-                          for page, (pl, _) in built.items()}},
+                          for page, (pl, _) in built.items()},
+                 "scroll": {page: pl.scroll for page, (pl, _) in built.items()}},
         "pages": pages,
     }
     with open(os.path.join(F.TOOLS, layout_name), "w", encoding="utf-8") as fh:

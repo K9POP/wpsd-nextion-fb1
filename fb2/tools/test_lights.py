@@ -81,7 +81,7 @@ class Lights(unittest.TestCase):
             for lane in lanes:
                 if lane["gate"]:
                     app.send(f'{lane["gate"]}.txt="{CALLS[lane["gate"]]}"')
-            tick = len(lanes[0]["steps"]) // 11             # the moment of preview-<page>.png
+            tick = LAYOUT["anim"]["lap"] // 11             # the moment of preview-<page>.png
             while app.value("fxs0") != tick:
                 app.wait(TICK / 4)
             with Image.open(os.path.join(HERE, "..", "previews", f"preview-{page}.png")) as im:
@@ -103,6 +103,35 @@ class Lights(unittest.TestCase):
             self.assertTrue(lit(one, plate, lane) and lit(two, plate, lane))
         for box in ((0, 0, 480, 44), (242, 124, 478, 253)):         # top box, tiles
             self.assertIsNone(ImageChops.difference(one.crop(box), two.crop(box)).getbbox())
+
+    def test_rx_and_tx_start_side_by_side_and_part(self):
+        """RX: from the middle of its right edge down.  TX: from the middle of its left edge down
+        too, which is counter-clockwise.  They mirror each other, and a lap is half as long."""
+        app, plate = self.open("MMDVM")
+
+        def at(tick):
+            app.wait(TICK / 4)
+            while app.value("fxs0") != tick:
+                app.wait(TICK / 4)
+            app.wait(TICK / 4)
+            return shot(app).crop((0, 46, 480, 121))
+
+        def ends(im, box):
+            """First and last lit row of an upright edge."""
+            off = ImageChops.difference(im.crop(box), plate.crop((0, 46, 480, 121)).crop(box))
+            return off.convert("L").getbbox()
+
+        at(43)                                      # 0 is also the value before the first tick
+        first = at(88 - 44)
+        self.assertEqual(at(0).tobytes(), first.tobytes())
+        for left in (236, 242):                     # edges in the middle, 2 px wide, rows 46..120
+            _, top, _, bottom = ends(first, (left, 10, left + 2, 66))
+            self.assertAlmostEqual(bottom + 10 + 46, 84, delta=1)       # the head: 48 + 72 / 2
+        third = at(2)
+        for left in (236, 242):
+            self.assertGreater(ends(third, (left, 10, left + 2, 66))[3], bottom)
+        later = at(11)                              # a quarter of a lap: both on the lower edge
+        self.assertTrue(ends(later, (60, 72, 230, 74)) and ends(later, (250, 72, 420, 74)))
 
     def test_pages_without_lights(self):
         for page in ("Info", "WPSD"):

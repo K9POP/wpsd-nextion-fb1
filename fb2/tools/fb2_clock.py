@@ -116,12 +116,12 @@ def cell_texts(clock):
 
 def add_clock(pl, live):
     """The well at the right of the top box with both rows.  place_cells() moves the cells to
-    their columns when the font is known."""
+    their columns when the font is known.  Their colours are those of two mode tiles."""
     pl.box(320, 4, 156, 36, P["well"], P["line"], 1, 3 if F.K < 0.7 else 5)
-    live("t2", 324, 6, 148, 16, "RM", 16, "white", "well", 2, grp="clock")
+    live("t2", 324, 6, 148, 16, "RM", 16, "nxdn", "well", 2, grp="clock")
     for cell, (_, n, _) in CELLS.items():
-        pl.comps[cell] = C(324, 22, 148, 16, "RM", 16, "white", "well", txt_maxl=n, grp="clock")
-    pl.text(326, 30.5, "UTC", 9, P["cyan"], track=0.6, max_w=22, opt=True)
+        pl.comps[cell] = C(324, 22, 148, 16, "RM", 16, "ysf", "well", txt_maxl=n, grp="clock")
+    pl.text(326, 30.5, "UTC", 9, P["ysf"], track=0.6, max_w=22, opt=True)
     pl.sample.update(cell_texts(pl.sample["t2"]))
 
 
