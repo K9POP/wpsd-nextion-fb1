@@ -1,6 +1,6 @@
 int sys0=0,sys1=0,sys2=0
 int fxs0=0,fxs1=0
-int fxs2=0,fxs3=0,fxs4=0
+int fxs2=0,fxs3=0,fxs4=0,mqc=0,fxt0=0
 baud=9600
 dim=100
 recmod=0

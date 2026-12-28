@@ -15,9 +15,9 @@ x,y wxh in pixels; the last column is the longest text that was tested.
 | MMDVM | t21 | CPU clock | 152,188 80x20 | Jost 16 | `2400 MHz` = 58 px |
 | MMDVM | t22 | load average | 86,209 146x20 | Jost 16 | `10.42 10.37 10.21` = 101 px |
 | MMDVM | t23 | disk free | 86,230 146x20 | Jost 16 | `117.6 GB` = 50 px |
-| MMDVM | t30 | RX frequency | 10,72 220x45 | Roboto Mono 40 | `439.987500` = 180 px; `1296.000000`: fits |
+| MMDVM | t30 | RX frequency | 10,74 220x41 | Roboto Mono 40 | `439.987500` = 180 px; `1296.000000`: fits |
 | MMDVM | t31 | location | 86,146 146x20 | Jost 16 | `Grand Rapids, Michigan` = 127 px; `Rancho Santa Margarita, California`: cut after 25 of 34 |
-| MMDVM | t32 | TX frequency | 250,72 220x45 | Roboto Mono 40 | `439.987500` = 180 px; `1296.000000`: fits |
+| MMDVM | t32 | TX frequency | 250,74 220x41 | Roboto Mono 40 | `439.987500` = 180 px; `1296.000000`: fits |
 | MMDVM | utc_mm | UTC month | 353,22 14x16 | Roboto Mono 16 | `12` = 14 px |
 | MMDVM | utc_dd | UTC day | 374,22 14x16 | Roboto Mono 16 | `17` = 14 px |
 | MMDVM | utc_yy | UTC year | 395,22 14x16 | Roboto Mono 16 | `26` = 14 px |
@@ -66,6 +66,44 @@ x,y wxh in pixels; the last column is the longest text that was tested.
 | M17 | t2 | RSSI | 8,190 136x34 | Roboto Mono 32 | `-101dBm` = 105 px |
 | M17 | t3 | BER | 154,190 100x34 | Roboto Mono 32 | `12.5%` = 75 px |
 | M17 | t200 | country | 90,139 380x22 | Jost 24 | `St VINCENT/GRENADINES` = 212 px |
+
+## Fields whose text runs when it is too long
+
+Up to `Surely fits` characters it stands still whatever it says.  Above that it runs in
+Roboto Mono (count); in Jost only if the width that the panel adds up is more than the
+box (width).  The room is what the field takes.  The other fields cannot get too long, see `FIXED` in fb2_scroll.py.
+
+| Page | Field | Shows | Surely fits | Rule | Room, characters |
+|---|---|---|---|---|---|
+| MMDVM | t0 | owner call/ID | 11 | width | 30 |
+| MMDVM | t1 | status | 14 | width | 35 |
+| MMDVM | t3 | IP address | 12 | width | 35 |
+| MMDVM | t4 | owner call | 7 | width | 12 |
+| MMDVM | t5 | owner DMR ID | 5 | width | 12 |
+| MMDVM | t30 | RX frequency | 12 | count | 15 |
+| MMDVM | t31 | location | 12 | width | 64 |
+| MMDVM | t32 | TX frequency | 12 | count | 15 |
+| DMR | t0 | TS1 caller | 16 | count | 35 |
+| DMR | t1 | TS1 destination | 9 | count | 16 |
+| DMR | t2 | TS2 caller | 16 | count | 35 |
+| DMR | t3 | TS2 destination | 9 | count | 16 |
+| DMR | t8 | TS2 talker alias | 17 | width | 40 |
+| DMR | t9 | TS1 talker alias | 17 | width | 40 |
+| DMR | t10 | TS1 talkgroup name | 14 | width | 48 |
+| DMR | t11 | TS2 talkgroup name | 14 | width | 48 |
+| DStar | t0 | caller MY1/MY2 | 21 | count | 35 |
+| DStar | t1 | UR call | 18 | count | 20 |
+| DStar | t2 | via reflector | 14 | count | 20 |
+| YSF | t0 | caller | 21 | count | 35 |
+| YSF | t1 | destination DG-ID | 18 | count | 20 |
+| YSF | t2 | origin | 14 | count | 20 |
+| P25 | t0 | caller | 21 | count | 35 |
+| P25 | t1 | destination | 18 | count | 20 |
+| NXDN | t0 | caller | 21 | count | 35 |
+| NXDN | t1 | destination | 18 | count | 20 |
+| POCSAG | t0 | RIC | 22 | count | 24 |
+| M17 | t0 | caller | 21 | count | 35 |
+| M17 | t1 | destination | 18 | count | 20 |
 
 ## Lettering left out because it would be too small to read
 
