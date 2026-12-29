@@ -255,3 +255,26 @@ To verify that all pages are unlocked:
 D=$(mktemp -d) && $NX dump ../hmi/lcars-ultra-3.5.hmi $D/dump
 grep -rl 'header_16 = 00000000004f2100' $D/dump/pages | wc -l     # 10
 ```
+
+## Round 3, 2026-12-28: the lcars3 arrangement
+
+Ported from `LCARS-Ultra-3.5` (its notes have the reasons, the rules applied and a comparison with
+lcars3). Same rules, same host fields and component names. This entry replaces the page table
+and the "2x2 pills" / "mode list" descriptions above, which are about round 2.
+
+- Every page has the full-width top bar. MMDVM: call and ID, status, RX and TX windows, a row of
+  the seven modes, QTH and IP tabs, readings on the right, four pills along the bottom. Mode
+  pages: RSSI and BER windows, rail tabs for the route; DMR has TS1 above TS2.
+- `size_cfg.py`, the fonts and the font ladders have not changed.
+- Text boxes on MMDVM (status, QTH, IP) and the DMR rows are cut to the pixels their fonts need
+  (`SMALLER`, `DMR_ROWS`). A field that is full in small starts one font lower, so that `SIZE`
+  still does something: on DMR the call, alias and TG are smaller than in round 2.
+- The readings on MMDVM are 14 px in small, 20 px in medium and large.
+- The readings use only fonts that have a degree sign (`fit_readings()`).
+- The caller field keeps room for the tail of the g in "Listening" in every text size.
+- The generator also checks that the sample texts fit in medium and large.
+
+`base-src` is not in the repo. To regenerate, link it first and remove the link afterwards:
+`ln -s ~/builds/themes/lcars-ultra-32/base-src ../base-src`. The render folder is
+`~/downloads/nextion/render/lcars-ultra-32`, and the outputs are `../hmi/lcars-ultra-3.2.hmi` and
+`../tft/lcars-ultra-3.2.tft`.

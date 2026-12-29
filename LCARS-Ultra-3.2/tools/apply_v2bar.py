@@ -2,7 +2,7 @@
 """Build the LCARS Ultra project (folder LCARS-Ultra, all 10 pages) from src35 + lcars_layout_v2.json + extra-fonts/.
 
 Run lcars_plate_v2_bar.py first.  Deletes and rewrites
-~/downloads/nextion/render/lcars4 (fresh copy of src35, which is only read) and
+~/downloads/nextion/render/<RENDER> (see size_cfg.py; fresh copy of src35, which is only read) and
 prints the per-page patch log.  Run `nxwright check` after it; see notes_lcars-ultra.md.
 
 New pictures go at the END of the list only (the base code uses raw picture
@@ -18,7 +18,7 @@ every 250 ms.  "R " / "N " in front of the call means a station transmits by RF 
 anything else ("Listening", empty) is idle.  See tx_code().
 
 Animation (all pages): `fxtimer` moves small lights over the plate with `xpic`, two crops
-of at most 1,920 px (2,912 on the boot splash) per step.  See fx_code().
+of at most 1,508 px per step.  See fx_code().
 
 Flags: the base project searches its flag table every 400 ms.  guard_flags() lets it do so
 only when the caller field has changed.

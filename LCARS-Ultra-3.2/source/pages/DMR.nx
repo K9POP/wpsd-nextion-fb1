@@ -1,7 +1,7 @@
 on DMR.load:
   fxtimer.tim=250
   fxc0=0
-  fxs0=2
+  fxs0=1
   fxc1=0
   fxs1=13
   tx1=0
@@ -14,60 +14,60 @@ on DMR.load:
   if(siz==0)
   {
     bg.pic=@pic(picture-0295)
-    t0.font=5
-    t9.font=4
-    t1.font=16
+    t0.font=16
+    t9.font=27
+    t1.font=4
     t10.font=0
-    t200.font=25
     t4.font=16
     t6.font=16
-    t2.font=5
-    t8.font=4
-    t3.font=16
+    t2.font=16
+    t8.font=27
+    t3.font=4
     t11.font=0
-    t202.font=25
     t5.font=16
     t7.font=16
+    t200.font=25
+    t202.font=25
     txmode.font=16
     txsrc.font=16
   }
   if(siz==1)
   {
     bg.pic=@pic(picture-0327)
-    t0.font=17
-    t9.font=16
-    t1.font=5
+    t0.font=5
+    t9.font=4
+    t1.font=16
     t10.font=8
-    t200.font=0
-    t4.font=16
-    t6.font=16
-    t2.font=17
-    t8.font=16
-    t3.font=5
+    t4.font=5
+    t6.font=5
+    t2.font=5
+    t8.font=4
+    t3.font=16
     t11.font=8
+    t5.font=5
+    t7.font=5
+    t200.font=0
     t202.font=0
-    t5.font=16
-    t7.font=16
     txmode.font=5
     txsrc.font=5
   }
   if(siz==2)
   {
     bg.pic=@pic(picture-0328)
-    t0.font=17
-    t9.font=16
-    t1.font=5
+    t0.font=5
+    t9.font=4
+    t1.font=16
     t10.font=8
-    t200.font=8
-    t4.font=16
-    t6.font=16
-    t2.font=17
-    t8.font=16
-    t3.font=5
+    t4.font=5
+    t6.font=5
+    t2.font=5
+    t8.font=4
+    t3.font=16
     t11.font=8
+    t5.font=5
+    t7.font=5
+    t200.font=8
     t202.font=8
-    t5.font=16
-    t7.font=16
     txmode.font=5
     txsrc.font=5
   }
@@ -5097,28 +5097,23 @@ on txtimer.timer:
 
 on fxtimer.timer:
   fxc0++
-  if(fxc0>=2)
+  if(fxc0>=4)
   {
     fxc0=0
     fxs0++
-    if(fxs0>2)
+    if(fxs0>1)
     {
       fxs0=0
     }
     if(fxs0==0)
     {
-      xpic 52,14,158,3,52,14,bg.pic
-      xpic 52,3,158,3,209,9,347
+      xpic 145,103,10,6,145,103,bg.pic
+      xpic 328,3,9,20,0,0,347
     }
     if(fxs0==1)
     {
-      xpic 52,3,158,3,52,3,bg.pic
-      xpic 52,8,158,3,0,26,347
-    }
-    if(fxs0==2)
-    {
-      xpic 52,8,158,3,52,8,bg.pic
-      xpic 52,14,158,3,158,26,347
+      xpic 328,3,9,20,328,3,bg.pic
+      xpic 145,103,10,6,243,20,347
     }
   }
   if(txo==0)
@@ -5135,72 +5130,72 @@ on fxtimer.timer:
       if(fxs1==0)
       {
         xpic 279,233,11,6,279,233,bg.pic
-        xpic 95,233,11,6,316,26,347
+        xpic 95,233,11,6,253,20,347
       }
       if(fxs1==1)
       {
         xpic 95,233,11,6,95,233,bg.pic
-        xpic 109,233,11,6,316,26,347
+        xpic 109,233,11,6,253,20,347
       }
       if(fxs1==2)
       {
         xpic 109,233,11,6,109,233,bg.pic
-        xpic 123,233,11,6,316,26,347
+        xpic 123,233,11,6,253,20,347
       }
       if(fxs1==3)
       {
         xpic 123,233,11,6,123,233,bg.pic
-        xpic 138,233,10,6,327,26,347
+        xpic 138,233,10,6,264,20,347
       }
       if(fxs1==4)
       {
         xpic 138,233,10,6,138,233,bg.pic
-        xpic 152,233,11,6,316,26,347
+        xpic 152,233,11,6,253,20,347
       }
       if(fxs1==5)
       {
         xpic 152,233,11,6,152,233,bg.pic
-        xpic 166,233,11,6,316,26,347
+        xpic 166,233,11,6,253,20,347
       }
       if(fxs1==6)
       {
         xpic 166,233,11,6,166,233,bg.pic
-        xpic 180,233,11,6,316,26,347
+        xpic 180,233,11,6,253,20,347
       }
       if(fxs1==7)
       {
         xpic 180,233,11,6,180,233,bg.pic
-        xpic 194,233,11,6,316,26,347
+        xpic 194,233,11,6,253,20,347
       }
       if(fxs1==8)
       {
         xpic 194,233,11,6,194,233,bg.pic
-        xpic 208,233,11,6,316,26,347
+        xpic 208,233,11,6,253,20,347
       }
       if(fxs1==9)
       {
         xpic 208,233,11,6,208,233,bg.pic
-        xpic 223,233,10,6,327,26,347
+        xpic 223,233,10,6,264,20,347
       }
       if(fxs1==10)
       {
         xpic 223,233,10,6,223,233,bg.pic
-        xpic 237,233,11,6,316,26,347
+        xpic 237,233,11,6,253,20,347
       }
       if(fxs1==11)
       {
         xpic 237,233,11,6,237,233,bg.pic
-        xpic 251,233,11,6,316,26,347
+        xpic 251,233,11,6,253,20,347
       }
       if(fxs1==12)
       {
         xpic 251,233,11,6,251,233,bg.pic
-        xpic 265,233,11,6,316,26,347
+        xpic 265,233,11,6,253,20,347
       }
       if(fxs1==13)
       {
         xpic 265,233,11,6,265,233,bg.pic
-        xpic 279,233,11,6,316,26,347
+        xpic 279,233,11,6,253,20,347
       }
     }
   }

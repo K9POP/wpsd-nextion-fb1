@@ -1,9 +1,9 @@
 on POCSAG.load:
   fxtimer.tim=250
   fxc0=0
-  fxs0=2
+  fxs0=1
   fxc1=0
-  fxs1=1
+  fxs1=2
   if(siz==0)
   {
     bg.pic=@pic(picture-0300)
@@ -25,45 +25,47 @@ on POCSAG.load:
 
 on fxtimer.timer:
   fxc0++
-  if(fxc0>=2)
+  if(fxc0>=4)
   {
     fxc0=0
     fxs0++
-    if(fxs0>2)
+    if(fxs0>1)
     {
       fxs0=0
     }
     if(fxs0==0)
     {
-      xpic 41,14,127,3,41,14,bg.pic
-      xpic 41,3,127,3,0,50,347
+      xpic 116,233,8,6,116,233,bg.pic
+      xpic 263,3,6,20,0,0,347
     }
     if(fxs0==1)
     {
-      xpic 41,3,127,3,41,3,bg.pic
-      xpic 41,8,127,3,127,50,347
-    }
-    if(fxs0==2)
-    {
-      xpic 41,8,127,3,41,8,bg.pic
-      xpic 41,14,127,3,0,53,347
+      xpic 263,3,6,20,263,3,bg.pic
+      xpic 116,233,8,6,195,20,347
     }
   }
   fxc1++
-  if(fxc1>=4)
+  if(fxc1>=2)
   {
     fxc1=0
     fxs1++
-    if(fxs1>1)
+    if(fxs1>2)
     {
       fxs1=0
     }
     if(fxs1==0)
     {
-      xpic 116,233,8,6,0,0,347
+      xpic 79,224,240,3,79,224,bg.pic
+      xpic 79,214,240,3,0,62,347
     }
     if(fxs1==1)
     {
-      xpic 116,233,8,6,116,233,bg.pic
+      xpic 79,214,240,3,79,214,bg.pic
+      xpic 79,219,240,3,0,65,347
+    }
+    if(fxs1==2)
+    {
+      xpic 79,219,240,3,79,219,bg.pic
+      xpic 79,224,240,3,0,68,347
     }
   }

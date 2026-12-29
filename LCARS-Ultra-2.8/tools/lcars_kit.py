@@ -60,7 +60,7 @@ def mix(a, b, t):
 
 
 # Names and values of the classic theme of thelcars.com (wiki: thelcars-design-system, section
-# 3), plus frost and galaxy-gray from its other themes and gold and canary from the Okuda
+# 3), plus frost, galaxy-gray and harvestgold from its other themes and gold and canary from the Okuda
 # palette, which the classic table lacks.  One job per colour:
 LCARS = {
     "black": "#000000",
@@ -73,6 +73,7 @@ LCARS = {
     "red": "#CF4F4F",           # POWER, and the tail of the lights on air
     "butterscotch": "#EA9C72",  # RESTART
     "canary": "#FFFF99",        # lit: a button held down, the head of a running light
+    "harvestgold": "#FFAA44",   # the lead of the top bar, on every page
     "brown": "#895129",         # resting rows of the data cascade
     "galaxy-gray": "#52526A",   # any other lamp that is off: dark grey, not a faded colour
 }
@@ -89,6 +90,10 @@ CX, CR = 62, 478               # working field, clear of the inner elbow radius
 R_EL, FR = 28, 12              # elbow outer radius, inner fillet radius
 GAP = 4
 STRIP = 8                      # height of the thin strips
+# Frame taken over from lcars3: full-width top bar, and rail tabs with their value beside them.
+TOP, TOP_H, LEAD = 4, 26, 206  # top bar y 4..30, its elbow's lead ends at x 206
+TOP_END = TOP + TOP_H
+TAB_R, VX = 112, 118           # a tab steps out of the rail to x 112; values start at 118
 
 
 def s(v):
@@ -345,12 +350,41 @@ def blinker(pl, x, y, w, h, col, track="blink"):
     pl.block(x, y, w, h, P["galaxy-gray" if pl.cell(track, x, y, w, h) else col])
 
 
+SLIT_AT, SLIT = 12, 2          # the slit that splits the left cap off a button
+
+
 def pill(pl, rect, col, word, cap, button=True):
-    """Pill with its word low and right, as on the show; canary while held down."""
+    """Pill with its word low and right, as on the show; canary while held down.  The slit in
+    its left end is the mark of a button: no part of the frame has it."""
     x, y, w, h = at = rect
     r = round_r(*at)
     pl.block(x, y, w, h, P["canary" if button and Plate.PRESSED else col], tl=r, tr=r, bl=r, br=r)
-    pl.label(rect, word, cap, right=11, off=round(h * 0.24))
+    pl.block(x + SLIT_AT, y, SLIT, h, BLACK)
+    pl.label((x + SLIT_AT, y, w - SLIT_AT, h), word, cap, right=13, off=round((h - cap) / 2 - 0.5))
+
+
+def tab(pl, y, h, col, txt, **how):
+    """Rail block that steps out into the field; it is the caption of the value beside it."""
+    pl.block(RAIL_X, y, TAB_R - RAIL_X, h, P[col])
+    pl.label((RAIL_X, y, TAB_R - RAIL_X, h), txt, **how)
+
+
+def window(pl, x, y, h, cap_w, win_w, col, txt, cap=12, foot=5, opens="top"):
+    """Reading cut into a bar: a caption block whose colour runs on as a thin foot along the
+    far side of a black window, joined by a small fillet.  Returns (box of the value, x of the
+    next block).  opens = the side where the field is."""
+    pl.block(x, y, cap_w, h, P[col])
+    pl.label((x, y, cap_w, h), txt, cap=cap, at="mid", right=6)
+    left = x + cap_w
+    if opens == "top":
+        pl.block(left, y + h - foot, win_w, foot, P[col])
+        pl.fillet(left, y + h - foot, 4, P[col], "bl")
+        top = y
+    else:
+        pl.block(left, y, win_w, foot, P[col])
+        pl.fillet(left, y + foot, 4, P[col], "tl")
+        top = y + foot
+    return (left + 4, top, win_w - 4, h - foot), left + win_w + GAP
 
 
 # Digits per column of the cascade in the reference

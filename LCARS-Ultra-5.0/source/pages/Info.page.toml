@@ -19,10 +19,10 @@ pic = "picture-0302"
 [[component]]
 name = "b0"
 type = "button"
-x = 610
-y = 45
-w = 187
-h = 75
+x = 597
+y = 432
+w = 200
+h = 45
 sta = 2
 pic = "picture-0005"
 txt = ""
@@ -31,13 +31,13 @@ pic2 = "picture-0308"
 [[component]]
 name = "t200"
 type = "text"
-x = 13
-y = 77
+x = 40
+y = 438
 w = 17
 h = 15
 font = "font-00"
-bco = "#8898F8"
-pco = "#8898F8"
+bco = "#F8CC60"
+pco = "#F8CC60"
 txt = ""
 xcen = 0
 
