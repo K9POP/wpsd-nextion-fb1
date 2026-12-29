@@ -8,3 +8,5 @@ MIN_CAP = 7                     # smallest capital height of baked lettering, de
 BIG_FONTS = False
 SMALL_FONTS = False
 RENDER = "lcars-ultra-43"       # ~/downloads/nextion/render/<RENDER>
+# Antonio ExtraBold in extra-fonts/ for design heights 24, 26, 28 (20 / 24 / 24 px)
+ANTONIO = ("font-24", "font-25", "font-25")

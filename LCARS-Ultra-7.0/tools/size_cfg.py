@@ -8,3 +8,5 @@ MIN_CAP = 0                     # smallest capital height of baked lettering, de
 BIG_FONTS = True                # ladder goes on with font-24..33 (64 px and up)
 SMALL_FONTS = False             # ladder starts with font-34..37 (12 and 14 px)
 RENDER = "lcars-ultra-70"       # ~/downloads/nextion/render/<RENDER>
+# Antonio ExtraBold in extra-fonts/ for design heights 24, 26, 28 (36 / 36 / 40 px)
+ANTONIO = ("font-34", "font-34", "font-35")

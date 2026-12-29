@@ -173,20 +173,20 @@
       "components": {
         "t2": {
           "type": "text",
-          "x": 141,
+          "x": 140,
           "y": 3,
-          "w": 115,
+          "w": 120,
           "h": 20,
-          "font": "font-35",
+          "font": "font-00",
           "pco": "#000000",
           "bco": "#F8CC60",
-          "xcen": 2,
+          "xcen": 1,
           "txt_maxl": 20,
           "note": "live date+time '%x %X'",
           "fonts": [
-            "font-35",
-            "font-00",
-            "font-08"
+            "font-38",
+            "font-38",
+            "font-38"
           ]
         },
         "t0": {
@@ -239,9 +239,9 @@
           "ycen": 2,
           "note": "RX frequency",
           "fonts": [
-            "font-16",
-            "font-05",
-            "font-05"
+            "font-38",
+            "font-38",
+            "font-38"
           ]
         },
         "t32": {
@@ -258,9 +258,9 @@
           "ycen": 2,
           "note": "TX frequency",
           "fonts": [
-            "font-16",
-            "font-05",
-            "font-05"
+            "font-38",
+            "font-38",
+            "font-38"
           ]
         },
         "t31": {
@@ -309,9 +309,9 @@
           "xcen": 0,
           "txt_maxl": 20,
           "fonts": [
-            "font-35",
-            "font-08",
-            "font-08"
+            "font-38",
+            "font-38",
+            "font-38"
           ]
         },
         "t21": {
@@ -328,9 +328,9 @@
           "new": true,
           "note": "CPU clock (NextionDriver); NOT in src35",
           "fonts": [
-            "font-35",
-            "font-08",
-            "font-08"
+            "font-38",
+            "font-38",
+            "font-38"
           ]
         },
         "t22": {
@@ -347,9 +347,9 @@
           "new": true,
           "note": "load average (NextionDriver); NOT in src35",
           "fonts": [
-            "font-35",
-            "font-08",
-            "font-08"
+            "font-38",
+            "font-38",
+            "font-38"
           ]
         },
         "t23": {
@@ -366,9 +366,9 @@
           "new": true,
           "note": "disk free (NextionDriver); NOT in src35",
           "fonts": [
-            "font-35",
-            "font-08",
-            "font-08"
+            "font-38",
+            "font-38",
+            "font-38"
           ]
         },
         "b0": {
@@ -414,7 +414,7 @@
               "out-lcars-v2/lcarsbtn-MMDVM-b1-large-pressed.png"
             ]
           ],
-          "note": "on b1: reboot frame",
+          "note": "on b1.up: page Comms",
           "replaces": "picture-0003"
         },
         "b2": {
@@ -3841,6 +3841,362 @@
           "pic_png": "out-lcars-v2/plate-WPSD.png",
           "replaces": "picture-0001",
           "note": "full-page splash; WPSD.nx dim ramp untouched"
+        }
+      }
+    },
+    "Comms": {
+      "bg": true,
+      "plates": [
+        "out-lcars-v2/plate-Comms.png",
+        "out-lcars-v2/plate-Comms-medium.png",
+        "out-lcars-v2/plate-Comms-large.png"
+      ],
+      "replace_pictures": {},
+      "anim": [
+        {
+          "name": "blink",
+          "every": 4,
+          "idle": false,
+          "steps": [
+            [
+              263,
+              3,
+              6,
+              20,
+              0,
+              0
+            ],
+            null
+          ]
+        }
+      ],
+      "components": {
+        "f1": {
+          "type": "picture",
+          "x": 4,
+          "y": 26,
+          "w": 48,
+          "h": 33,
+          "flag": "k1",
+          "pic": "picture-0019",
+          "new": true,
+          "note": "country flag (host feeder); blank = picture-0019"
+        },
+        "c1": {
+          "type": "text",
+          "x": 56,
+          "y": 24,
+          "w": 153,
+          "h": 17,
+          "font": "font-38",
+          "pco": "#F8CC60",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 14,
+          "new": true
+        },
+        "a1": {
+          "type": "text",
+          "x": 220,
+          "y": 24,
+          "w": 93,
+          "h": 17,
+          "font": "font-00",
+          "pco": "#E89438",
+          "bco": "#000000",
+          "xcen": 2,
+          "txt_maxl": 12,
+          "new": true
+        },
+        "m1": {
+          "type": "text",
+          "x": 56,
+          "y": 41,
+          "w": 257,
+          "h": 12,
+          "font": "font-00",
+          "pco": "#E89438",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 44,
+          "new": true
+        },
+        "k1": {
+          "type": "text",
+          "x": 56,
+          "y": 54,
+          "w": 89,
+          "h": 13,
+          "font": "font-00",
+          "pco": "#F8C098",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 16,
+          "new": true
+        },
+        "s1": {
+          "type": "text",
+          "x": 148,
+          "y": 54,
+          "w": 164,
+          "h": 13,
+          "font": "font-00",
+          "pco": "#F8C098",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 26,
+          "new": true
+        },
+        "f2": {
+          "type": "picture",
+          "x": 4,
+          "y": 71,
+          "w": 48,
+          "h": 33,
+          "flag": "k2",
+          "pic": "picture-0019",
+          "new": true,
+          "note": "country flag (host feeder); blank = picture-0019"
+        },
+        "c2": {
+          "type": "text",
+          "x": 56,
+          "y": 69,
+          "w": 153,
+          "h": 17,
+          "font": "font-38",
+          "pco": "#F8CC60",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 14,
+          "new": true
+        },
+        "a2": {
+          "type": "text",
+          "x": 220,
+          "y": 69,
+          "w": 93,
+          "h": 17,
+          "font": "font-00",
+          "pco": "#E89438",
+          "bco": "#000000",
+          "xcen": 2,
+          "txt_maxl": 12,
+          "new": true
+        },
+        "m2": {
+          "type": "text",
+          "x": 56,
+          "y": 86,
+          "w": 257,
+          "h": 12,
+          "font": "font-00",
+          "pco": "#E89438",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 44,
+          "new": true
+        },
+        "k2": {
+          "type": "text",
+          "x": 56,
+          "y": 99,
+          "w": 89,
+          "h": 13,
+          "font": "font-00",
+          "pco": "#F8C098",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 16,
+          "new": true
+        },
+        "s2": {
+          "type": "text",
+          "x": 148,
+          "y": 99,
+          "w": 164,
+          "h": 13,
+          "font": "font-00",
+          "pco": "#F8C098",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 26,
+          "new": true
+        },
+        "f3": {
+          "type": "picture",
+          "x": 4,
+          "y": 116,
+          "w": 48,
+          "h": 33,
+          "flag": "k3",
+          "pic": "picture-0019",
+          "new": true,
+          "note": "country flag (host feeder); blank = picture-0019"
+        },
+        "c3": {
+          "type": "text",
+          "x": 56,
+          "y": 114,
+          "w": 153,
+          "h": 17,
+          "font": "font-38",
+          "pco": "#F8CC60",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 14,
+          "new": true
+        },
+        "a3": {
+          "type": "text",
+          "x": 220,
+          "y": 114,
+          "w": 93,
+          "h": 17,
+          "font": "font-00",
+          "pco": "#E89438",
+          "bco": "#000000",
+          "xcen": 2,
+          "txt_maxl": 12,
+          "new": true
+        },
+        "m3": {
+          "type": "text",
+          "x": 56,
+          "y": 131,
+          "w": 257,
+          "h": 12,
+          "font": "font-00",
+          "pco": "#E89438",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 44,
+          "new": true
+        },
+        "k3": {
+          "type": "text",
+          "x": 56,
+          "y": 144,
+          "w": 89,
+          "h": 13,
+          "font": "font-00",
+          "pco": "#F8C098",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 16,
+          "new": true
+        },
+        "s3": {
+          "type": "text",
+          "x": 148,
+          "y": 144,
+          "w": 164,
+          "h": 13,
+          "font": "font-00",
+          "pco": "#F8C098",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 26,
+          "new": true
+        },
+        "f4": {
+          "type": "picture",
+          "x": 4,
+          "y": 161,
+          "w": 48,
+          "h": 33,
+          "flag": "k4",
+          "pic": "picture-0019",
+          "new": true,
+          "note": "country flag (host feeder); blank = picture-0019"
+        },
+        "c4": {
+          "type": "text",
+          "x": 56,
+          "y": 159,
+          "w": 153,
+          "h": 17,
+          "font": "font-38",
+          "pco": "#F8CC60",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 14,
+          "new": true
+        },
+        "a4": {
+          "type": "text",
+          "x": 220,
+          "y": 159,
+          "w": 93,
+          "h": 17,
+          "font": "font-00",
+          "pco": "#E89438",
+          "bco": "#000000",
+          "xcen": 2,
+          "txt_maxl": 12,
+          "new": true
+        },
+        "m4": {
+          "type": "text",
+          "x": 56,
+          "y": 176,
+          "w": 257,
+          "h": 12,
+          "font": "font-00",
+          "pco": "#E89438",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 44,
+          "new": true
+        },
+        "k4": {
+          "type": "text",
+          "x": 56,
+          "y": 189,
+          "w": 89,
+          "h": 13,
+          "font": "font-00",
+          "pco": "#F8C098",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 16,
+          "new": true
+        },
+        "s4": {
+          "type": "text",
+          "x": 148,
+          "y": 189,
+          "w": 164,
+          "h": 13,
+          "font": "font-00",
+          "pco": "#F8C098",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 26,
+          "new": true
+        },
+        "b0": {
+          "type": "button",
+          "x": 239,
+          "y": 216,
+          "w": 80,
+          "h": 23,
+          "faces": [
+            [
+              "out-lcars-v2/lcarsbtn-Comms-b0.png",
+              "out-lcars-v2/lcarsbtn-Comms-b0-pressed.png"
+            ],
+            [
+              "out-lcars-v2/lcarsbtn-Comms-b0-medium.png",
+              "out-lcars-v2/lcarsbtn-Comms-b0-medium-pressed.png"
+            ],
+            [
+              "out-lcars-v2/lcarsbtn-Comms-b0-large.png",
+              "out-lcars-v2/lcarsbtn-Comms-b0-large-pressed.png"
+            ]
+          ],
+          "note": "on b0.up: page MMDVM",
+          "new": true
         }
       }
     }

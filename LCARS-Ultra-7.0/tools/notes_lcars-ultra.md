@@ -283,3 +283,17 @@ use an older tft of this folder: it was made for the other panel.
 `ln -s ~/builds/themes/lcars-ultra-50/base-src ../base-src`. The render folder is
 `~/downloads/nextion/render/lcars-ultra-70`, and the outputs are `../hmi/lcars-ultra-7.0.hmi` and
 `../tft/lcars-ultra-7.0.tft`.
+
+## Comms page and MMDVM readability (2026-12-29)
+
+Port of the 3.5" build (design notes there).  Page 10 "Comms", appended after WPSD (WPSD stays
+page 9): four recent callers, row i = `f<i>` flag, `c<i>` call, `a<i>` age, `m<i>` mode and
+target, `k<i>` country, `s<i>` state; a host-side feeder (to be written) fills them.  `b0` HOME.
+MMDVM `b1` is COMMS (was RESTART).  Comms fonts are fixed: call in Antonio ExtraBold 36 px, age
+in JOST[20], the rest in JOST[16].
+
+MMDVM: the clock is centred; t2, t20-t23, t30 and t32 are in Antonio ExtraBold (font-34 = 36 px, font-35 = 40 px;
+names per design height in `size_cfg.py`, ANTONIO), the same in all three text sizes, so the
+generator's "no room to grow" warnings for those seven fields are expected.  The face has the
+degree sign, so `fit_readings()` is gone.  The fonts were minted at wght 800 with
+`nxwright font <copy of a source folder of this rotation> Antonio-XBold.ttf <px> --name font-NN`.

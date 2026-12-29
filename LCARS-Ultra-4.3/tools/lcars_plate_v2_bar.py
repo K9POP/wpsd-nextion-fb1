@@ -35,7 +35,7 @@ import tomllib
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 import panel_font
-from size_cfg import BIG_FONTS, FONT_ROUND, FONT_SCALE, SMALL_FONTS
+from size_cfg import ANTONIO, BIG_FONTS, FONT_ROUND, FONT_SCALE, SMALL_FONTS
 from lcars_kit import (BLACK, CR, CX, DH, DW, FLAG, GAP, H, HAVE_TITLE, K, LEAD, P, RAIL_R, RAIL_X,
                        RW, S, STRIP, SX, SY, TIER_STEPS, TITLE_TTF, TOP, TOP_END, TOP_H, VX, W, X,
                        Y, Plate, blinker, cascade, elbow_bl, elbow_tl, end_cap, is565, mix, pill,
@@ -65,7 +65,7 @@ ORIG_LOGO = {"DMR": "picture-0007", "DStar": "picture-0006", "YSF": "picture-000
              "P25": "picture-0009", "NXDN": "picture-0010", "POCSAG": "picture-0011",
              "M17": "picture-0012"}
 LOGO_COMP = {k: ("p2" if k == "M17" else "p0") for k in ORIG_LOGO}
-PAGES = ["MMDVM", "DMR", "DStar", "YSF", "P25", "NXDN", "POCSAG", "M17", "Info", "WPSD"]
+PAGES = ["MMDVM", "DMR", "DStar", "YSF", "P25", "NXDN", "POCSAG", "M17", "Info", "WPSD", "Comms"]
 # The design credit on Info: the only place where the designer's call may be written.  The
 # call of the hotspot's owner always comes from the host.
 DESIGNER = "K9POP"
@@ -96,6 +96,8 @@ def _by_design_height(fids):
 
 JOST = _by_design_height(LADDER["Jost"])
 RM = _by_design_height(LADDER["RM"])
+# Antonio ExtraBold (degree sign included) at the heights of JOST[24], [26] and [28]
+XB24, XB26, XB28 = ANTONIO
 # Room on the glass, not in the design, decides how much text a box takes: a few boxes are cut
 # differently on the screens smaller than the 3.5" one, and the bars of the 320 px wide ones.
 SMALLER, NARROW = K < 1, DW < 400
@@ -395,16 +397,6 @@ def fit_tiers(comps, sample, worst):
             comps[n]["fonts"] = [comps[n]["fonts"][i] for i in low]
 
 
-def fit_readings(comps, names, texts):
-    """Fonts of the readings on MMDVM: only those with a degree sign.  Every string must fit in
-    every tier; the small one is the design's 20 px, or the nearest there is."""
-    fids = [f for f in LADDER["Jost"] if 0xB0 in pfont(f).entries
-            and all(_fits(comps[n], f, t) for n in names for t in texts[n])]
-    first = max([i for i, f in enumerate(fids) if pfont(f).height < 22 * K], default=0)
-    for n in names:
-        comps[n]["fonts"] = [fids[min(first + up, len(fids) - 1)] for up in range(len(TIERS))]
-
-
 def at_tier(comps, tier):
     """The components as they are on the panel in `tier`."""
     out = {}
@@ -431,8 +423,13 @@ def strip(pl, y, light, first, long, end, opens=False):
 def top_bar(pl, title, arm_bottom, main, alt, desc=None):
     """The bar across the top of every page: elbow with the page name in its lead, a block in
     `main` (what the page is; the clock on MMDVM), an indicator, a block in `alt`, a round end.
-    Returns the rectangles of the `main` block and of the end."""
-    elbow_tl(pl, TOP, arm_bottom, TOP_H, LEAD, "harvestgold")
+    Returns the rectangles of the `main` block and of the end.  arm_bottom None: no rail arm,
+    the lead has a round left end."""
+    if arm_bottom is None:
+        r = round_r(RAIL_X, TOP, LEAD - RAIL_X, TOP_H)
+        pl.block(RAIL_X, TOP, LEAD - RAIL_X, TOP_H, P["harvestgold"], tl=r, bl=r)
+    else:
+        elbow_tl(pl, TOP, arm_bottom, TOP_H, LEAD, "harvestgold")
     pl.label((RAIL_R, TOP, LEAD - RAIL_R, TOP_H), title, cap=17, right=8, off=4.5)
     second, last = (c for c in FRAME if c not in (main, alt))
     seg = (LEAD + GAP, TOP, 180, TOP_H)
@@ -476,7 +473,8 @@ MMDVM_SAMPLE = {"t0": "N0CALL 1234567", "t1": "Listening...", "t2": "12/17/26 13
                 "t3": "192.168.100.146", "t20": "42.5 °C",
                 "t30": "445.0000", "t32": "440.0000", "t31": "Mesa, AZ", "t21": "1200 MHz",
                 "t22": "0.42 0.37 0.21", "t23": "32%"}
-MMDVM_WORST = {"t2": "12/17/2026 13:45:22", "t0": "VA3ABCD 3021234", "t1": "Listening ...",
+# t2: the host runs with LC_TIME=C, so %x is MM/DD/YY: a 4-digit year never reaches the panel.
+MMDVM_WORST = {"t2": "12/17/26 13:45:22", "t0": "VA3ABCD 3021234", "t1": "Listening ...",
                "t3": "192.168.100.200", "t20": "107.6 °F", "t30": "1296.0000", "t32": "1296.0000"}
 PILL_CAP = (13, 14, 15)         # height of the button captions per tier
 
@@ -485,7 +483,7 @@ def page_mmdvm():
     pl, comps, tier = Plate("MMDVM"), {}, Plate.TIER
     # upper panel: clock in the top bar, owner, status; its closing bar carries the frequencies
     (sx, sy, sw, sh), _ = top_bar(pl, "MMDVM", 72, "gold", "almond-creme")
-    comps["t2"] = C(sx + 2, sy, sw - 8, sh, JOST[20], "black", "gold", xcen=2, txt_maxl=20,
+    comps["t2"] = C(sx, sy, sw, sh, JOST[20], "black", "gold", xcen=1, txt_maxl=20,
                     note="live date+time '%x %X'")
     # The host also writes the call to t4 and the ID to t5 in screen layouts above 2.  Both are
     # in t0 already, so t4 / t5 are not added (src35 does not have them either).
@@ -522,11 +520,11 @@ def page_mmdvm():
         y = 173 + 26 * i
         pl.caps(340, y + 19, word, (11, 12, 13)[tier], P["african-violet"], ax="r", max_w=44)
         comps[fld] = C(346, y, W - 346, 26, JOST[20], "orange", txt_maxl=20, grp="right", **ex)
-    # bottom row: a short elbow, then the buttons.  SIZE is beside INFO because POWER and
-    # RESTART act as soon as they are touched
+    # bottom row: a short elbow, then the buttons.  SIZE is beside INFO because POWER
+    # acts as soon as it is touched
     elbow_bl(pl, 282, 288, 318, 60, "african-violet", fr=6)
     btns = [("b0", "red", "POWER", "picture-0002", "on b0: poweroff frame"),
-            ("b1", "butterscotch", "RESTART", "picture-0003", "on b1: reboot frame"),
+            ("b1", "butterscotch", "COMMS", "picture-0003", "on b1.up: page Comms"),
             ("b2", "gold", "INFO", "picture-0004", "on b2: page Info"),
             ("b3", "bluey", "SIZE", None, "on b3.up: next text size; NOT in src35 - add")]
     rp = {"picture-0000": plates("MMDVM")[0]}
@@ -542,9 +540,11 @@ def page_mmdvm():
     comps["p0"] = PIC(0, 0, W, H, pic_png=f"{OUT_REL}/plate-MMDVM.png", replaces="picture-0000",
                       note="p0 IS the full-page plate")
     fit_tiers(comps, MMDVM_SAMPLE, MMDVM_WORST)
-    readings = ("t20", "t21", "t22", "t23")
-    fit_readings(comps, readings, {f: [d[f] for d in (MMDVM_SAMPLE, MMDVM_WORST) if f in d]
-                                   for f in readings})
+    # Bolder condensed readouts in Antonio ExtraBold, one font for all three tiers (no growth):
+    # the clock (centred in the top bar), the readings and the RX / TX frequencies
+    for fld, fid in (("t2", XB26), ("t20", XB24), ("t21", XB24), ("t22", XB24), ("t23", XB24),
+                     ("t30", XB28), ("t32", XB28)):
+        comps[fld]["fonts"] = [fid] * len(TIERS)
     extra = {"bg": False, "plates": plates("MMDVM"), "replace_pictures": rp}
     return pl, comps, extra, dict(MMDVM_SAMPLE), dict(MMDVM_WORST)
 
@@ -764,7 +764,7 @@ def page_info():
     strip(pl, 152, "gold", "bluey", "almond-creme", "bluey", opens=True)
     pl.label((RAIL_X, 160, RW, 22), "KEYS")
     for i, (col, word, what) in enumerate((("red", "POWER", "shuts down, at once"),
-                                           ("butterscotch", "RESTART", "reboots, at once"),
+                                           ("butterscotch", "COMMS", "recent callers list"),
                                            ("bluey", "SIZE", "text size: 3 steps"))):
         y = 186 + i * 30
         tab(pl, y, 26, col, word, cap=12, right=7, off=7)
@@ -783,6 +783,51 @@ def page_info():
     extra = {"bg": True, "plates": plates("Info"),
              "replace_pictures": {"picture-0005": comps["b0"]["faces"][0][0]}}
     return pl, comps, extra, {}, {}
+
+
+# ---- Comms (recent callers; a host-side feeder writes all fields) -------------
+COMMS_ROWS, COMMS_TOP, COMMS_PITCH = 4, 32, 60
+# field letter -> x, y in the row, w, h, font, colour, txt_maxl, HOST_DATA name
+COMMS_FIELDS = {"c": (84, 0, 230, 22, XB24, "gold", 14, "call"),
+                "a": (330, 0, 140, 22, JOST[20], "orange", 12, "age"),
+                "m": (84, 22, 386, 17, JOST[16], "orange", 44, "mode"),
+                "k": (84, 40, 110, 17, JOST[16], "almond-creme", 16, "country"),
+                "s": (198, 40, 270, 17, JOST[16], "almond-creme", 26, "state")}
+if NARROW:      # 320 px wide: "UNITED STATES" needs more than 110; the state has room to give
+    COMMS_FIELDS["k"] = (84, 40, 134, 17, JOST[16], "almond-creme", 16, "country")
+    COMMS_FIELDS["s"] = (222, 40, 246, 17, JOST[16], "almond-creme", 26, "state")
+COMMS_SAMPLE = [{"c": "KR4FOF", "a": "3m ago", "m": "M17 M17-C", "k": "USA", "s": "COLORADO"},
+                {"c": "VA3XYZ", "a": "12m ago", "m": "D-STAR REF030C", "k": "CANADA", "s": "ONTARIO"},
+                {"c": "W7ABC", "a": "47m ago", "m": "DMR TG 3100 USA NATIONWIDE",
+                 "k": "UNITED STATES", "s": "ARIZONA"},
+                {"c": "N0CALL", "a": "2h ago", "m": "YSF US-KANSAS", "k": "USA", "s": "TEXAS"}]
+# longest expected strings, the same in every row
+COMMS_WORST = {"c": "VA3ABCDEFG", "a": "23h 59m ago", "m": "DMR TG 3100 USA NATIONWIDE",
+               "k": "UNITED STATES", "s": "NORTHWEST TERRITORIES"}
+
+
+def page_comms():
+    pl, comps, tier = Plate("Comms"), {}, Plate.TIER
+    sample, worst = {}, {}
+    # no rail arm on the top bar: the flags of the rows stand in its place
+    top_bar(pl, "COMMS", None, "african-violet", "almond-creme", "RECENT CALLERS")
+    for i in range(1, COMMS_ROWS + 1):
+        y0 = COMMS_TOP + (i - 1) * COMMS_PITCH
+        comps[f"f{i}"] = FLAGPIC(6, y0 + 2, flag=f"k{i}", pic="picture-0019", new=True,
+                                 note="country flag (host feeder); blank = picture-0019")
+        for key, (x, dy, w, h, fnt, col, maxl, _) in COMMS_FIELDS.items():
+            name = f"{key}{i}"
+            comps[name] = C(x, y0 + dy, w, h, fnt, col, xcen=2 if key == "a" else 0,
+                            txt_maxl=maxl, new=True)
+            sample[name], worst[name] = COMMS_SAMPLE[i - 1][key], COMMS_WORST[key]
+        pl.block(84, y0 + 58, CR - 84, 2, P["galaxy-gray"])
+    elbow_bl(pl, 276, 288, 318, 170, "gold", fr=8)
+    pl.block(174, 288, 176, 30, P["african-violet"])
+    rect = (358, 288, CR - 358, 30)
+    pill(pl, rect, "bluey", "HOME", PILL_CAP[tier])
+    comps["b0"] = BTN("Comms", "b0", rect, "on b0.up: page MMDVM", new=True)
+    extra = {"bg": True, "plates": plates("Comms"), "replace_pictures": {}}
+    return pl, comps, extra, sample, worst
 
 
 # ---- WPSD boot splash --------------------------------------------------------
@@ -814,7 +859,8 @@ def page_wpsd():
 
 
 BUILDERS = {"MMDVM": page_mmdvm, "DMR": page_dmr, "POCSAG": page_pocsag,
-            "Info": page_info, "WPSD": page_wpsd}
+            "Info": page_info, "WPSD": page_wpsd,
+            "Comms": page_comms}
 for _k in VOICE:
     BUILDERS[_k] = (lambda k=_k: page_voice(k))
 
@@ -958,8 +1004,11 @@ for _k, _p in ORIG_LOGO.items():
 
 
 def base_components(page):
-    """Names of the visible components the base project has on a page."""
-    with open(os.path.join(SRC, "pages", page + ".page.toml"), "rb") as fh:
+    """Names of the visible components the base project has on a page; none on a new page."""
+    path = os.path.join(SRC, "pages", page + ".page.toml")
+    if not os.path.exists(path):
+        return set()
+    with open(path, "rb") as fh:
         comps = tomllib.load(fh)["component"]
     return {c["name"] for c in comps if c["type"] in ("text", "picture", "button")}
 
@@ -1053,6 +1102,8 @@ HOST_DATA = {
             for f, what in zip(fields, ("call", "alias", "country", "TG", "TG name") + _SIGNAL)},
     "POCSAG": {"t0": ("RIC",), "t1": ("message",)},
     "Info": {}, "WPSD": {},
+    "Comms": {f"{key}{i}": (f"{v[-1]} {i}",) for i in range(1, COMMS_ROWS + 1)
+              for key, v in COMMS_FIELDS.items()},
 }
 for _k, (_rows, _rssi, _ber, _) in VOICE.items():
     HOST_DATA[_k] = {"t0": ("call",), "t200": ("country",), _rssi: ("RSSI",), _ber: ("BER",),

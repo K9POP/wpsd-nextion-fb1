@@ -11,19 +11,19 @@ on Info.load:
   {
     bg.pic=@pic(picture-0302)
     b0.pic=@pic(picture-0005)
-    b0.pic2=@pic(picture-0308)
+    b0.pic2=@pic(picture-0309)
   }
   if(siz==1)
   {
-    bg.pic=@pic(picture-0341)
-    b0.pic=@pic(picture-0343)
-    b0.pic2=@pic(picture-0344)
+    bg.pic=@pic(picture-0344)
+    b0.pic=@pic(picture-0346)
+    b0.pic2=@pic(picture-0347)
   }
   if(siz==2)
   {
-    bg.pic=@pic(picture-0342)
-    b0.pic=@pic(picture-0345)
-    b0.pic2=@pic(picture-0346)
+    bg.pic=@pic(picture-0345)
+    b0.pic=@pic(picture-0348)
+    b0.pic2=@pic(picture-0349)
   }
 
 on fxtimer.timer:
@@ -39,12 +39,12 @@ on fxtimer.timer:
     if(fxs0==0)
     {
       xpic 145,114,10,6,145,114,bg.pic
-      xpic 328,3,9,20,0,0,347
+      xpic 328,3,9,20,0,0,356
     }
     if(fxs0==1)
     {
       xpic 328,3,9,20,328,3,bg.pic
-      xpic 145,114,10,6,243,20,347
+      xpic 145,114,10,6,243,20,356
     }
   }
   fxc1++
@@ -59,16 +59,16 @@ on fxtimer.timer:
     if(fxs1==0)
     {
       xpic 200,38,198,3,200,38,bg.pic
-      xpic 200,28,198,3,0,83,347
+      xpic 200,28,198,3,0,83,356
     }
     if(fxs1==1)
     {
       xpic 200,28,198,3,200,28,bg.pic
-      xpic 200,33,198,3,198,83,347
+      xpic 200,33,198,3,198,83,356
     }
     if(fxs1==2)
     {
       xpic 200,33,198,3,200,33,bg.pic
-      xpic 200,38,198,3,0,86,347
+      xpic 200,38,198,3,0,86,356
     }
   }

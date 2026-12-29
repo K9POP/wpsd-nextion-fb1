@@ -15,6 +15,7 @@ pages = [
     "M17",
     "Info",
     "WPSD",
+    "Comms",
 ]
 pictures = [
     "picture-0000",
@@ -365,6 +366,15 @@ pictures = [
     "picture-0345",
     "picture-0346",
     "picture-0347",
+    "picture-0348",
+    "picture-0349",
+    "picture-0350",
+    "picture-0351",
+    "picture-0352",
+    "picture-0353",
+    "picture-0354",
+    "picture-0355",
+    "picture-0356",
 ]
 fonts = [
     "font-00",
@@ -395,4 +405,5 @@ fonts = [
     "font-35",
     "font-36",
     "font-37",
+    "font-38",
 ]

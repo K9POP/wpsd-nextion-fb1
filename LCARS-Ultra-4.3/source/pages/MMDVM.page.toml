@@ -48,16 +48,16 @@ vscope = 1
 [[component]]
 name = "t2"
 type = "text"
-x = 212
+x = 210
 y = 3
-w = 172
+w = 180
 h = 23
 font = "font-00"
 bco = "#F8CC60"
 pco = "#000000"
 txt = ""
 txt_maxl = 20
-xcen = 2
+xcen = 1
 vscope = 1
 
 [[component]]
@@ -144,7 +144,7 @@ w = 98
 h = 25
 sta = 2
 pic = "picture-0002"
-pic2 = "picture-0303"
+pic2 = "picture-0304"
 txt = ""
 
 [[component]]
@@ -170,7 +170,7 @@ w = 98
 h = 25
 sta = 2
 pic = "picture-0003"
-pic2 = "picture-0304"
+pic2 = "picture-0305"
 txt = ""
 
 [[component]]
@@ -210,7 +210,7 @@ w = 98
 h = 25
 sta = 2
 pic = "picture-0004"
-pic2 = "picture-0305"
+pic2 = "picture-0306"
 txt = ""
 
 [[component]]
@@ -393,8 +393,8 @@ y = 245
 w = 100
 h = 25
 sta = 2
-pic = "picture-0306"
-pic2 = "picture-0307"
+pic = "picture-0307"
+pic2 = "picture-0308"
 txt = ""
 
 [[component]]
