@@ -26,6 +26,20 @@ h = 38
 pic = "picture-0006"
 
 [[component]]
+name = "mq0"
+type = "text"
+x = 150
+y = 135
+w = 633
+h = 69
+font = "font-28"
+bco = "#001808"
+pco = "#F8F800"
+txt = ""
+txt_maxl = 22
+xcen = 0
+
+[[component]]
 name = "t0"
 type = "text"
 x = 150
@@ -74,6 +88,20 @@ x = 333
 y = 75
 w = 450
 h = 48
+font = "font-07"
+bco = "#000C28"
+pco = "#F8FCF8"
+xcen = 0
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "mq2"
+type = "text"
+x = 440
+y = 285
+w = 352
+h = 51
 font = "font-07"
 bco = "#000C28"
 pco = "#F8FCF8"
@@ -215,3 +243,80 @@ txt_maxl = 2
 [[component]]
 name = "fxtimer"
 type = "timer"
+
+[[component]]
+name = "mqt0"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "mqt2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "mqw"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 96
+
+[[component]]
+name = "mqs"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "mqg"
+type = "variable"
+sta = 1
+txt = "    "
+txt_maxl = 4
+
+[[component]]
+name = "mqn"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mql"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqx"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqp0"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqe0"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqp2"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqe2"
+type = "variable"
+sta = 0
+val = 0

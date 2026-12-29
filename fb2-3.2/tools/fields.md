@@ -7,17 +7,23 @@ x,y wxh in pixels; the last column is the longest text that was tested.
 |---|---|---|---|---|---|
 | MMDVM | t0 | owner call/ID | 282,215 115x13 | Jost 14 | `VA3ABCD/302123401` = 95 px |
 | MMDVM | t1 | status | 63,192 207x17 | Jost 16 | `MMDVM STOPPED` = 101 px |
-| MMDVM | t2 | date and time | 270,5 123x15 | Jost 14 | `12/17/2026 01:45:22 PM` = 111 px |
-| MMDVM | t3 | IP address | 72,125 121x15 | Jost 14 | `wlan0:192.168.100.200` = 102 px |
+| MMDVM | t2 | date and time | 291,5 102x12 | Roboto Mono 14 | `12/17/26 13:45:22` = 102 px; `12/28/2026 04:59:59 PM`: cut after 17 of 22 |
+| MMDVM | t3 | IP address | 72,129 121x15 | Jost 14 | `wlan0:192.168.100.200` = 102 px |
 | MMDVM | t4 | owner call | 120,2 142x21 | Jost 24 | `VA3ABCDEFG` = 113 px |
 | MMDVM | t5 | owner DMR ID | 313,192 80x17 | Jost 16 | `302123401` = 62 px |
-| MMDVM | t20 | CPU temperature | 72,141 53x15 | Jost 14 | `107.6 °F` = 35 px |
-| MMDVM | t21 | CPU clock | 127,141 66x15 | Jost 16 | `2400 MHz` = 58 px |
-| MMDVM | t22 | load average | 72,157 121x15 | Jost 16 | `10.42 10.37 10.21` = 101 px |
-| MMDVM | t23 | disk free | 72,173 121x15 | Jost 16 | `117.6 GB` = 50 px |
-| MMDVM | t30 | RX frequency | 8,54 184x34 | Roboto Mono 32 | `439.987500` = 150 px; `1296.000000`: fits |
-| MMDVM | t31 | location | 72,110 121x15 | Jost 14 | `Grand Rapids, Michigan` = 105 px; `Rancho Santa Margarita, California`: cut after 28 of 34 |
-| MMDVM | t32 | TX frequency | 208,54 184x34 | Roboto Mono 32 | `439.987500` = 150 px; `1296.000000`: fits |
+| MMDVM | t20 | CPU temperature | 72,144 53x15 | Jost 14 | `107.6 °F` = 35 px |
+| MMDVM | t21 | CPU clock | 127,144 66x15 | Jost 16 | `2400 MHz` = 58 px |
+| MMDVM | t22 | load average | 72,159 121x15 | Jost 16 | `10.42 10.37 10.21` = 101 px |
+| MMDVM | t23 | disk free | 72,174 121x15 | Jost 16 | `117.6 GB` = 50 px |
+| MMDVM | t30 | RX frequency | 8,59 184x30 | Roboto Mono 32 | `439.987500` = 150 px; `1296.000000`: fits |
+| MMDVM | t31 | location | 72,114 121x15 | Jost 14 | `Grand Rapids, Michigan` = 105 px; `Rancho Santa Margarita, California`: cut after 28 of 34 |
+| MMDVM | t32 | TX frequency | 208,59 184x30 | Roboto Mono 32 | `439.987500` = 150 px; `1296.000000`: fits |
+| MMDVM | utc_mm | UTC month | 291,17 12x12 | Roboto Mono 14 | `12` = 12 px |
+| MMDVM | utc_dd | UTC day | 309,17 12x12 | Roboto Mono 14 | `17` = 12 px |
+| MMDVM | utc_yy | UTC year | 327,17 12x12 | Roboto Mono 14 | `26` = 12 px |
+| MMDVM | utc_hh | UTC hour | 345,17 12x12 | Roboto Mono 14 | `20` = 12 px |
+| MMDVM | utc_ms | UTC minutes and seconds | 363,17 30x12 | Roboto Mono 14 | `45:22` = 30 px |
+| MMDVM | loc_tz | local time zone | 270,5 18x12 | Roboto Mono 14 | `MST` = 18 px |
 | DMR | t0 | TS1 caller | 73,86 212x29 | Roboto Mono 24 | `1 N VA3ABCDEFGHJ` = 176 px |
 | DMR | t1 | TS1 destination | 108,38 121x24 | Roboto Mono 24 | `TG3112345` = 99 px |
 | DMR | t2 | TS2 caller | 73,160 212x28 | Roboto Mono 24 | `2 N VA3ABCDEFGHJ` = 176 px |
@@ -61,6 +67,38 @@ x,y wxh in pixels; the last column is the longest text that was tested.
 | M17 | t2 | RSSI | 7,143 113x25 | Roboto Mono 24 | `-101dBm` = 77 px |
 | M17 | t3 | BER | 128,143 84x25 | Roboto Mono 24 | `12.5%` = 55 px |
 | M17 | t200 | country | 75,104 317x17 | Jost 16 | `St VINCENT/GRENADINES` = 148 px |
+
+## Fields whose text runs when it is too long
+
+Up to `Surely fits` characters it stands still whatever it says.  Above that it runs in
+Roboto Mono (count); in Jost only if the width that the panel adds up is more than the
+box (width).  The room is what the field takes.  The other fields cannot get too long, see `FIXED` in fb2_scroll.py.
+
+| Page | Field | Shows | Surely fits | Rule | Room, characters |
+|---|---|---|---|---|---|
+| MMDVM | t0 | owner call/ID | 11 | width | 30 |
+| MMDVM | t1 | status | 17 | width | 35 |
+| MMDVM | t3 | IP address | 12 | width | 35 |
+| MMDVM | t4 | owner call | 8 | width | 12 |
+| MMDVM | t5 | owner DMR ID | 6 | width | 12 |
+| MMDVM | t30 | RX frequency | 12 | count | 15 |
+| MMDVM | t31 | location | 12 | width | 64 |
+| MMDVM | t32 | TX frequency | 12 | count | 15 |
+| DMR | t0 | TS1 caller | 19 | count | 35 |
+| DMR | t1 | TS1 destination | 11 | count | 16 |
+| DMR | t2 | TS2 caller | 19 | count | 35 |
+| DMR | t3 | TS2 destination | 11 | count | 16 |
+| DMR | t8 | TS2 talker alias | 20 | width | 40 |
+| DMR | t9 | TS1 talker alias | 20 | width | 40 |
+| DMR | t10 | TS1 talkgroup name | 11 | width | 48 |
+| DMR | t11 | TS2 talkgroup name | 11 | width | 48 |
+| DStar | t0 | caller MY1/MY2 | 21 | count | 35 |
+| DStar | t2 | via reflector | 16 | count | 20 |
+| YSF | t0 | caller | 21 | count | 35 |
+| YSF | t2 | origin | 16 | count | 20 |
+| P25 | t0 | caller | 21 | count | 35 |
+| NXDN | t0 | caller | 21 | count | 35 |
+| M17 | t0 | caller | 21 | count | 35 |
 
 ## Lettering left out because it would be too small to read
 

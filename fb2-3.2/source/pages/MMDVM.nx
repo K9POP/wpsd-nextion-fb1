@@ -21,542 +21,1259 @@ on MMDVM.load:
   fxtimer.tim=200
 
 on fxtimer.timer:
+  if(t2.txt!=lastclk.txt)
+  {
+    lastclk.txt=t2.txt
+    strlen t2.txt,un.val
+    if(un.val!=17)
+    {
+      lasthr.txt=""
+      loc_tz.txt=""
+      utc_mm.txt=""
+      utc_dd.txt=""
+      utc_yy.txt=""
+      utc_hh.txt=""
+      utc_ms.txt=""
+    }
+    if(un.val==17)
+    {
+      substr t2.txt,utc_ms.txt,12,5
+      substr t2.txt,scr.txt,0,11
+      if(scr.txt!=lasthr.txt)
+      {
+        lasthr.txt=scr.txt
+        substr t2.txt,scr.txt,0,2
+        covx scr.txt,um.val,0,0
+        substr t2.txt,scr.txt,3,2
+        covx scr.txt,ud.val,0,0
+        substr t2.txt,scr.txt,6,2
+        covx scr.txt,uy.val,0,0
+        substr t2.txt,scr.txt,9,2
+        covx scr.txt,uh.val,0,0
+        zo.val=7
+        scr.txt="MST"
+        zs.val=0
+        ze.val=0
+        if(uy.val==26||uy.val==37||uy.val==43)
+        {
+          zs.val=30802
+          ze.val=110102
+        }
+        if(uy.val==25||uy.val==31||uy.val==36||uy.val==42)
+        {
+          zs.val=30902
+          ze.val=110202
+        }
+        if(uy.val==24||uy.val==30||uy.val==41)
+        {
+          zs.val=31002
+          ze.val=110302
+        }
+        if(uy.val==29||uy.val==35||uy.val==40)
+        {
+          zs.val=31102
+          ze.val=110402
+        }
+        if(uy.val==28||uy.val==34||uy.val==45)
+        {
+          zs.val=31202
+          ze.val=110502
+        }
+        if(uy.val==33||uy.val==39||uy.val==44)
+        {
+          zs.val=31302
+          ze.val=110602
+        }
+        if(uy.val==27||uy.val==32||uy.val==38)
+        {
+          zs.val=31402
+          ze.val=110702
+        }
+        un.val=um.val*100
+        un.val+=ud.val
+        un.val*=100
+        un.val+=uh.val
+        if(un.val>=zs.val&&un.val<ze.val)
+        {
+          zo.val=6
+          scr.txt="MDT"
+        }
+        loc_tz.txt=scr.txt
+        uh.val+=zo.val
+        if(uh.val>=24)
+        {
+          uh.val-=24
+          ud.val++
+          ul.val=31
+          if(um.val==4||um.val==6||um.val==9||um.val==11)
+          {
+            ul.val=30
+          }
+          if(um.val==2)
+          {
+            ul.val=28
+            un.val=uy.val%4
+            if(un.val==0)
+            {
+              ul.val=29
+            }
+          }
+          if(ud.val>ul.val)
+          {
+            ud.val=1
+            um.val++
+            if(um.val>12)
+            {
+              um.val=1
+              uy.val++
+              if(uy.val>99)
+              {
+                uy.val=0
+              }
+            }
+          }
+        }
+        covx um.val,utc_mm.txt,2,0
+        covx ud.val,utc_dd.txt,2,0
+        covx uy.val,utc_yy.txt,2,0
+        covx uh.val,utc_hh.txt,2,0
+      }
+    }
+  }
+  mqc++
+  if(mqc>=2)
+  {
+    mqc=0
+    if(t0.txt!=mqt0.txt)
+    {
+      mqt0.txt=t0.txt
+      strlen t0.txt,mqe0.val
+      mqp0.val=-1
+      mqx.val=0
+      if(mqe0.val>11)
+      {
+        for(mqn.val=0;mqn.val<mqe0.val;mqn.val++)
+        {
+          substr t0.txt,mqs.txt,mqn.val,1
+          spstr "WGMNOQm%&@CDHw#$*+02469<=>AUVbdgpq~/3578?BEFKPRSTXYZ^_acehnou1L`ksvxyz !'(),.:;[]fir{|}-IJjlt",mqw.txt,mqs.txt,0
+          strlen mqw.txt,mql.val
+          mqx.val+=2
+          if(mql.val<1)
+          {
+            mqx.val+=2
+          }
+          if(mql.val<7)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<14)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<35)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<61)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<70)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<87)
+          {
+            mqx.val+=1
+          }
+          if(mql.val>=93)
+          {
+            mqx.val+=8
+          }
+        }
+      }
+      if(mqx.val<=115)
+      {
+        mqe0.val=0
+      }
+      if(mqe0.val>0)
+      {
+        mqe0.val+=10
+      }
+    }
+    if(mqe0.val>0)
+    {
+      mqp0.val++
+      if(mqp0.val>=mqe0.val)
+      {
+        mqp0.val=0
+      }
+      if(mqp0.val==0||mqp0.val>6)
+      {
+        mqn.val=mqp0.val-6
+        if(mqn.val<0)
+        {
+          mqn.val=0
+        }
+        mql.val=mqe0.val-6-mqn.val
+        if(mql.val<=4)
+        {
+          substr mqg.txt,mqw.txt,0,mql.val
+        }
+        if(mql.val>4)
+        {
+          mql.val-=4
+          substr t0.txt,mqw.txt,mqn.val,mql.val
+          mqw.txt+="    "
+        }
+        mqw.txt+=t0.txt
+        mq0.txt=mqw.txt
+      }
+    }
+    if(t1.txt!=mqt1.txt)
+    {
+      mqt1.txt=t1.txt
+      strlen t1.txt,mqe1.val
+      mqp1.val=-1
+      mqx.val=0
+      if(mqe1.val>17)
+      {
+        for(mqn.val=0;mqn.val<mqe1.val;mqn.val++)
+        {
+          substr t1.txt,mqs.txt,mqn.val,1
+          spstr "W%M@GHNOQm&4ACDKUVw#$*+/02356789<=>?BEPRSXYZbdgopq~1FLT^_acehknuvxyz`rs !'(),.:;IJ[]ft{|}-ijl",mqw.txt,mqs.txt,0
+          strlen mqw.txt,mql.val
+          mqx.val+=3
+          if(mql.val<1)
+          {
+            mqx.val+=2
+          }
+          if(mql.val<3)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<10)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<19)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<51)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<68)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<71)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<89)
+          {
+            mqx.val+=1
+          }
+          if(mql.val>=93)
+          {
+            mqx.val+=9
+          }
+        }
+      }
+      if(mqx.val<=207)
+      {
+        mqe1.val=0
+      }
+      if(mqe1.val>0)
+      {
+        mqe1.val+=10
+      }
+    }
+    if(mqe1.val>0)
+    {
+      mqp1.val++
+      if(mqp1.val>=mqe1.val)
+      {
+        mqp1.val=0
+      }
+      if(mqp1.val==0||mqp1.val>6)
+      {
+        mqn.val=mqp1.val-6
+        if(mqn.val<0)
+        {
+          mqn.val=0
+        }
+        mql.val=mqe1.val-6-mqn.val
+        if(mql.val<=4)
+        {
+          substr mqg.txt,mqw.txt,0,mql.val
+        }
+        if(mql.val>4)
+        {
+          mql.val-=4
+          substr t1.txt,mqw.txt,mqn.val,mql.val
+          mqw.txt+="    "
+        }
+        mqw.txt+=t1.txt
+        mq1.txt=mqw.txt
+      }
+    }
+    if(t3.txt!=mqt3.txt)
+    {
+      mqt3.txt=t3.txt
+      strlen t3.txt,mqe3.val
+      mqp3.val=-1
+      mqx.val=0
+      if(mqe3.val>12)
+      {
+        for(mqn.val=0;mqn.val<mqe3.val;mqn.val++)
+        {
+          substr t3.txt,mqs.txt,mqn.val,1
+          spstr "WGMNOQm%&@CDHw#$*+02469<=>AUVbdgpq~/3578?BEFKPRSTXYZ^_acehnou1L`ksvxyz !'(),.:;[]fir{|}-IJjlt",mqw.txt,mqs.txt,0
+          strlen mqw.txt,mql.val
+          mqx.val+=2
+          if(mql.val<1)
+          {
+            mqx.val+=2
+          }
+          if(mql.val<7)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<14)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<35)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<61)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<70)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<87)
+          {
+            mqx.val+=1
+          }
+          if(mql.val>=93)
+          {
+            mqx.val+=8
+          }
+        }
+      }
+      if(mqx.val<=121)
+      {
+        mqe3.val=0
+      }
+      if(mqe3.val>0)
+      {
+        mqe3.val+=10
+      }
+    }
+    if(mqe3.val>0)
+    {
+      mqp3.val++
+      if(mqp3.val>=mqe3.val)
+      {
+        mqp3.val=0
+      }
+      if(mqp3.val==0||mqp3.val>6)
+      {
+        mqn.val=mqp3.val-6
+        if(mqn.val<0)
+        {
+          mqn.val=0
+        }
+        mql.val=mqe3.val-6-mqn.val
+        if(mql.val<=4)
+        {
+          substr mqg.txt,mqw.txt,0,mql.val
+        }
+        if(mql.val>4)
+        {
+          mql.val-=4
+          substr t3.txt,mqw.txt,mqn.val,mql.val
+          mqw.txt+="    "
+        }
+        mqw.txt+=t3.txt
+        mq3.txt=mqw.txt
+      }
+    }
+    if(t4.txt!=mqt4.txt)
+    {
+      mqt4.txt=t4.txt
+      strlen t4.txt,mqe4.val
+      mqp4.val=-1
+      mqx.val=0
+      if(mqe4.val>8)
+      {
+        for(mqn.val=0;mqn.val<mqe4.val;mqn.val++)
+        {
+          substr t4.txt,mqs.txt,mqn.val,1
+          spstr "W%MQ@GHNOm&ACDVw#+02469<>BKUXY$*/3578=?EPRSZbdgopq~FLT^_aehknuvz1csxy`r!(),.:;[]f{|} 'IJijlt-",mqw.txt,mqs.txt,0
+          strlen mqw.txt,mql.val
+          mqx.val+=4
+          if(mql.val<1)
+          {
+            mqx.val+=3
+          }
+          if(mql.val<4)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<10)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<16)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<30)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<51)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<64)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<69)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<71)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<84)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<92)
+          {
+            mqx.val+=1
+          }
+          if(mql.val>=93)
+          {
+            mqx.val+=13
+          }
+        }
+      }
+      if(mqx.val<=142)
+      {
+        mqe4.val=0
+      }
+      if(mqe4.val>0)
+      {
+        mqe4.val+=10
+      }
+    }
+    if(mqe4.val>0)
+    {
+      mqp4.val++
+      if(mqp4.val>=mqe4.val)
+      {
+        mqp4.val=0
+      }
+      if(mqp4.val==0||mqp4.val>6)
+      {
+        mqn.val=mqp4.val-6
+        if(mqn.val<0)
+        {
+          mqn.val=0
+        }
+        mql.val=mqe4.val-6-mqn.val
+        if(mql.val<=4)
+        {
+          substr mqg.txt,mqw.txt,0,mql.val
+        }
+        if(mql.val>4)
+        {
+          mql.val-=4
+          substr t4.txt,mqw.txt,mqn.val,mql.val
+          mqw.txt+="    "
+        }
+        mqw.txt+=t4.txt
+        mq4.txt=mqw.txt
+      }
+    }
+    if(t5.txt!=mqt5.txt)
+    {
+      mqt5.txt=t5.txt
+      strlen t5.txt,mqe5.val
+      mqp5.val=-1
+      mqx.val=0
+      if(mqe5.val>6)
+      {
+        for(mqn.val=0;mqn.val<mqe5.val;mqn.val++)
+        {
+          substr t5.txt,mqs.txt,mqn.val,1
+          spstr "W%M@GHNOQm&4ACDKUVw#$*+/02356789<=>?BEPRSXYZbdgopq~1FLT^_acehknuvxyz`rs !'(),.:;IJ[]ft{|}-ijl",mqw.txt,mqs.txt,0
+          strlen mqw.txt,mql.val
+          mqx.val+=3
+          if(mql.val<1)
+          {
+            mqx.val+=2
+          }
+          if(mql.val<3)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<10)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<19)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<51)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<68)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<71)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<89)
+          {
+            mqx.val+=1
+          }
+          if(mql.val>=93)
+          {
+            mqx.val+=9
+          }
+        }
+      }
+      if(mqx.val<=80)
+      {
+        mqe5.val=0
+      }
+      if(mqe5.val>0)
+      {
+        mqe5.val+=10
+      }
+    }
+    if(mqe5.val>0)
+    {
+      mqp5.val++
+      if(mqp5.val>=mqe5.val)
+      {
+        mqp5.val=0
+      }
+      if(mqp5.val==0||mqp5.val>6)
+      {
+        mqn.val=mqp5.val-6
+        if(mqn.val<0)
+        {
+          mqn.val=0
+        }
+        mql.val=mqe5.val-6-mqn.val
+        if(mql.val<=4)
+        {
+          substr mqg.txt,mqw.txt,0,mql.val
+        }
+        if(mql.val>4)
+        {
+          mql.val-=4
+          substr t5.txt,mqw.txt,mqn.val,mql.val
+          mqw.txt+="    "
+        }
+        mqw.txt+=t5.txt
+        mq5.txt=mqw.txt
+      }
+    }
+    if(t30.txt!=mqt30.txt)
+    {
+      mqt30.txt=t30.txt
+      strlen t30.txt,mqe30.val
+      mqp30.val=-1
+      if(mqe30.val<=12)
+      {
+        mqe30.val=0
+      }
+      if(mqe30.val>0)
+      {
+        mqe30.val+=10
+      }
+    }
+    if(mqe30.val>0)
+    {
+      mqp30.val++
+      if(mqp30.val>=mqe30.val)
+      {
+        mqp30.val=0
+      }
+      if(mqp30.val==0||mqp30.val>6)
+      {
+        mqn.val=mqp30.val-6
+        if(mqn.val<0)
+        {
+          mqn.val=0
+        }
+        mql.val=mqe30.val-6-mqn.val
+        if(mql.val<=4)
+        {
+          substr mqg.txt,mqw.txt,0,mql.val
+        }
+        if(mql.val>4)
+        {
+          mql.val-=4
+          substr t30.txt,mqw.txt,mqn.val,mql.val
+          mqw.txt+="    "
+        }
+        mqw.txt+=t30.txt
+        mq30.txt=mqw.txt
+      }
+    }
+    if(t31.txt!=mqt31.txt)
+    {
+      mqt31.txt=t31.txt
+      strlen t31.txt,mqe31.val
+      mqp31.val=-1
+      mqx.val=0
+      if(mqe31.val>12)
+      {
+        for(mqn.val=0;mqn.val<mqe31.val;mqn.val++)
+        {
+          substr t31.txt,mqs.txt,mqn.val,1
+          spstr "WGMNOQm%&@CDHw#$*+02469<=>AUVbdgpq~/3578?BEFKPRSTXYZ^_acehnou1L`ksvxyz !'(),.:;[]fir{|}-IJjlt",mqw.txt,mqs.txt,0
+          strlen mqw.txt,mql.val
+          mqx.val+=2
+          if(mql.val<1)
+          {
+            mqx.val+=2
+          }
+          if(mql.val<7)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<14)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<35)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<61)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<70)
+          {
+            mqx.val+=1
+          }
+          if(mql.val<87)
+          {
+            mqx.val+=1
+          }
+          if(mql.val>=93)
+          {
+            mqx.val+=8
+          }
+        }
+      }
+      if(mqx.val<=121)
+      {
+        mqe31.val=0
+      }
+      if(mqe31.val>0)
+      {
+        mqe31.val+=10
+      }
+    }
+    if(mqe31.val>0)
+    {
+      mqp31.val++
+      if(mqp31.val>=mqe31.val)
+      {
+        mqp31.val=0
+      }
+      if(mqp31.val==0||mqp31.val>6)
+      {
+        mqn.val=mqp31.val-6
+        if(mqn.val<0)
+        {
+          mqn.val=0
+        }
+        mql.val=mqe31.val-6-mqn.val
+        if(mql.val<=4)
+        {
+          substr mqg.txt,mqw.txt,0,mql.val
+        }
+        if(mql.val>4)
+        {
+          mql.val-=4
+          substr t31.txt,mqw.txt,mqn.val,mql.val
+          mqw.txt+="    "
+        }
+        mqw.txt+=t31.txt
+        mq31.txt=mqw.txt
+      }
+    }
+    if(t32.txt!=mqt32.txt)
+    {
+      mqt32.txt=t32.txt
+      strlen t32.txt,mqe32.val
+      mqp32.val=-1
+      if(mqe32.val<=12)
+      {
+        mqe32.val=0
+      }
+      if(mqe32.val>0)
+      {
+        mqe32.val+=10
+      }
+    }
+    if(mqe32.val>0)
+    {
+      mqp32.val++
+      if(mqp32.val>=mqe32.val)
+      {
+        mqp32.val=0
+      }
+      if(mqp32.val==0||mqp32.val>6)
+      {
+        mqn.val=mqp32.val-6
+        if(mqn.val<0)
+        {
+          mqn.val=0
+        }
+        mql.val=mqe32.val-6-mqn.val
+        if(mql.val<=4)
+        {
+          substr mqg.txt,mqw.txt,0,mql.val
+        }
+        if(mql.val>4)
+        {
+          mql.val-=4
+          substr t32.txt,mqw.txt,mqn.val,mql.val
+          mqw.txt+="    "
+        }
+        mqw.txt+=t32.txt
+        mq32.txt=mqw.txt
+      }
+    }
+  }
   fxs0++
   if(fxs0>=88)
   {
     fxs0=0
   }
-  if(fxs0>=0)
+  fxt0=fxs0%44
+  if(fxt0>=0)
   {
-    if(fxs0<10)
+    if(fxt0<10)
     {
-      if(fxs0==0)
+      if(fxt0==0)
       {
-        xpic 0,0,60,2,0,0,296
-        xpic 340,30,60,2,0,6,296
+        xpic 162,36,30,2,294,4,296
+        xpic 196,42,2,24,8,175,296
+        xpic 192,36,6,6,279,41,296
       }
-      if(fxs0==1)
+      if(fxt0==1)
       {
-        xpic 10,0,60,2,0,0,296
-        xpic 330,30,60,2,0,6,296
+        xpic 173,36,19,2,294,4,296
+        xpic 196,42,2,35,8,164,296
+        xpic 192,36,6,6,285,41,296
       }
-      if(fxs0==2)
+      if(fxt0==2)
       {
-        xpic 20,0,60,2,0,0,296
-        xpic 320,30,60,2,0,6,296
+        xpic 185,36,7,2,294,4,296
+        xpic 196,42,2,47,8,152,296
+        xpic 192,36,6,6,291,41,296
       }
-      if(fxs0==3)
+      if(fxt0==3)
       {
-        xpic 30,0,60,2,0,0,296
-        xpic 310,30,60,2,0,6,296
+        xpic 196,42,2,48,8,141,296
+        xpic 190,94,2,2,0,6,296
+        xpic 192,36,6,6,255,41,296
+        xpic 192,90,6,6,297,41,296
       }
-      if(fxs0==4)
+      if(fxt0==4)
       {
-        xpic 40,0,60,2,0,0,296
-        xpic 300,30,60,2,0,6,296
+        xpic 196,49,2,41,8,137,296
+        xpic 179,94,13,2,0,6,296
+        xpic 192,90,6,6,303,41,296
       }
-      if(fxs0==5)
+      if(fxt0==5)
       {
-        xpic 50,0,60,2,0,0,296
-        xpic 290,30,60,2,0,6,296
+        xpic 196,60,2,30,8,137,296
+        xpic 168,94,24,2,0,6,296
+        xpic 192,90,6,6,309,41,296
       }
-      if(fxs0==6)
+      if(fxt0==6)
       {
-        xpic 60,0,60,2,0,0,296
-        xpic 280,30,60,2,0,6,296
+        xpic 196,72,2,18,8,137,296
+        xpic 156,94,36,2,0,6,296
+        xpic 192,90,6,6,315,41,296
       }
-      if(fxs0==7)
+      if(fxt0==7)
       {
-        xpic 70,0,60,2,0,0,296
-        xpic 270,30,60,2,0,6,296
+        xpic 196,83,2,7,8,137,296
+        xpic 145,94,47,2,0,6,296
+        xpic 192,90,6,6,321,41,296
       }
-      if(fxs0==8)
+      if(fxt0==8)
       {
-        xpic 80,0,60,2,0,0,296
-        xpic 260,30,60,2,0,6,296
+        xpic 134,94,58,2,0,6,296
+        xpic 192,90,6,6,261,41,296
       }
-      if(fxs0==9)
+      if(fxt0==9)
       {
-        xpic 90,0,60,2,0,0,296
-        xpic 250,30,60,2,0,6,296
+        xpic 123,94,62,2,0,6,296
       }
     }
   }
-  if(fxs0>=10)
+  if(fxt0>=10)
   {
-    if(fxs0<20)
+    if(fxt0<20)
     {
-      if(fxs0==10)
+      if(fxt0==10)
       {
-        xpic 100,0,60,2,0,0,296
-        xpic 240,30,60,2,0,6,296
+        xpic 111,94,62,2,0,6,296
       }
-      if(fxs0==11)
+      if(fxt0==11)
       {
-        xpic 110,0,60,2,0,0,296
-        xpic 230,30,60,2,0,6,296
+        xpic 100,94,62,2,0,6,296
       }
-      if(fxs0==12)
+      if(fxt0==12)
       {
-        xpic 120,0,60,2,0,0,296
-        xpic 220,30,60,2,0,6,296
+        xpic 89,94,62,2,0,6,296
       }
-      if(fxs0==13)
+      if(fxt0==13)
       {
-        xpic 130,0,60,2,0,0,296
-        xpic 210,30,60,2,0,6,296
+        xpic 77,94,62,2,0,6,296
       }
-      if(fxs0==14)
+      if(fxt0==14)
       {
-        xpic 140,0,60,2,0,0,296
-        xpic 200,30,60,2,0,6,296
+        xpic 66,94,62,2,0,6,296
       }
-      if(fxs0==15)
+      if(fxt0==15)
       {
-        xpic 150,0,60,2,0,0,296
-        xpic 190,30,60,2,0,6,296
+        xpic 55,94,62,2,0,6,296
       }
-      if(fxs0==16)
+      if(fxt0==16)
       {
-        xpic 160,0,60,2,0,0,296
-        xpic 180,30,60,2,0,6,296
+        xpic 44,94,62,2,0,6,296
       }
-      if(fxs0==17)
+      if(fxt0==17)
       {
-        xpic 170,0,60,2,0,0,296
-        xpic 170,30,60,2,0,6,296
+        xpic 32,94,62,2,0,6,296
       }
-      if(fxs0==18)
+      if(fxt0==18)
       {
-        xpic 180,0,60,2,0,0,296
-        xpic 160,30,60,2,0,6,296
+        xpic 21,94,62,2,0,6,296
       }
-      if(fxs0==19)
+      if(fxt0==19)
       {
-        xpic 190,0,60,2,0,0,296
-        xpic 150,30,60,2,0,6,296
+        xpic 10,94,62,2,0,6,296
       }
     }
   }
-  if(fxs0>=20)
+  if(fxt0>=20)
   {
-    if(fxs0<30)
+    if(fxt0<30)
     {
-      if(fxs0==20)
+      if(fxt0==20)
       {
-        xpic 200,0,60,2,0,0,296
-        xpic 140,30,60,2,0,6,296
+        xpic 8,94,53,2,9,6,296
+        xpic 2,89,2,1,10,137,296
+        xpic 2,90,6,6,327,41,296
       }
-      if(fxs0==21)
+      if(fxt0==21)
       {
-        xpic 210,0,60,2,0,0,296
-        xpic 130,30,60,2,0,6,296
+        xpic 8,94,41,2,21,6,296
+        xpic 2,77,2,13,10,137,296
+        xpic 2,90,6,6,333,41,296
       }
-      if(fxs0==22)
+      if(fxt0==22)
       {
-        xpic 220,0,60,2,0,0,296
-        xpic 120,30,60,2,0,6,296
+        xpic 8,94,30,2,32,6,296
+        xpic 2,66,2,24,10,137,296
+        xpic 2,90,6,6,339,41,296
       }
-      if(fxs0==23)
+      if(fxt0==23)
       {
-        xpic 230,0,60,2,0,0,296
-        xpic 110,30,60,2,0,6,296
+        xpic 8,94,19,2,43,6,296
+        xpic 2,55,2,35,10,137,296
+        xpic 2,90,6,6,345,41,296
       }
-      if(fxs0==24)
+      if(fxt0==24)
       {
-        xpic 240,0,60,2,0,0,296
-        xpic 100,30,60,2,0,6,296
+        xpic 8,94,7,2,55,6,296
+        xpic 2,43,2,47,10,137,296
+        xpic 2,90,6,6,351,41,296
       }
-      if(fxs0==25)
+      if(fxt0==25)
       {
-        xpic 250,0,60,2,0,0,296
-        xpic 90,30,60,2,0,6,296
+        xpic 8,36,2,2,354,4,296
+        xpic 2,42,2,48,10,147,296
+        xpic 2,90,6,6,267,41,296
+        xpic 2,36,6,6,357,41,296
       }
-      if(fxs0==26)
+      if(fxt0==26)
       {
-        xpic 260,0,60,2,0,0,296
-        xpic 80,30,60,2,0,6,296
+        xpic 8,36,13,2,343,4,296
+        xpic 2,42,2,41,10,158,296
+        xpic 2,36,6,6,363,41,296
       }
-      if(fxs0==27)
+      if(fxt0==27)
       {
-        xpic 270,0,60,2,0,0,296
-        xpic 70,30,60,2,0,6,296
+        xpic 8,36,24,2,332,4,296
+        xpic 2,42,2,30,10,169,296
+        xpic 2,36,6,6,369,41,296
       }
-      if(fxs0==28)
+      if(fxt0==28)
       {
-        xpic 280,0,60,2,0,0,296
-        xpic 60,30,60,2,0,6,296
+        xpic 8,36,36,2,320,4,296
+        xpic 2,42,2,18,10,181,296
+        xpic 2,36,6,6,375,41,296
       }
-      if(fxs0==29)
+      if(fxt0==29)
       {
-        xpic 290,0,60,2,0,0,296
-        xpic 50,30,60,2,0,6,296
+        xpic 8,36,47,2,309,4,296
+        xpic 2,42,2,7,10,192,296
+        xpic 2,36,6,6,381,41,296
       }
     }
   }
-  if(fxs0>=30)
+  if(fxt0>=30)
   {
-    if(fxs0<40)
+    if(fxt0<40)
     {
-      if(fxs0==30)
+      if(fxt0==30)
       {
-        xpic 300,0,60,2,0,0,296
-        xpic 40,30,60,2,0,6,296
+        xpic 8,36,58,2,298,4,296
+        xpic 2,36,6,6,273,41,296
       }
-      if(fxs0==31)
+      if(fxt0==31)
       {
-        xpic 310,0,60,2,0,0,296
-        xpic 30,30,60,2,0,6,296
+        xpic 15,36,62,2,294,4,296
       }
-      if(fxs0==32)
+      if(fxt0==32)
       {
-        xpic 320,0,60,2,0,0,296
-        xpic 20,30,60,2,0,6,296
+        xpic 27,36,62,2,294,4,296
       }
-      if(fxs0==33)
+      if(fxt0==33)
       {
-        xpic 330,0,60,2,0,0,296
-        xpic 10,30,60,2,0,6,296
+        xpic 38,36,62,2,294,4,296
       }
-      if(fxs0==34)
+      if(fxt0==34)
       {
-        xpic 340,0,60,2,0,0,296
-        xpic 0,30,60,2,0,6,296
+        xpic 49,36,62,2,294,4,296
       }
-      if(fxs0==35)
+      if(fxt0==35)
       {
-        xpic 350,0,50,2,0,0,296
-        xpic 398,2,2,7,0,43,296
-        xpic 0,30,50,2,10,6,296
-        xpic 0,23,2,7,6,8,296
+        xpic 61,36,62,2,294,4,296
       }
-      if(fxs0==36)
+      if(fxt0==36)
       {
-        xpic 360,0,40,2,0,0,296
-        xpic 398,2,2,14,0,36,296
-        xpic 0,30,40,2,20,6,296
-        xpic 0,16,2,14,6,8,296
+        xpic 72,36,62,2,294,4,296
       }
-      if(fxs0==37)
+      if(fxt0==37)
       {
-        xpic 370,0,30,2,0,0,296
-        xpic 398,2,2,21,0,29,296
-        xpic 0,30,30,2,30,6,296
-        xpic 0,9,2,21,6,8,296
+        xpic 83,36,62,2,294,4,296
       }
-      if(fxs0==38)
+      if(fxt0==38)
       {
-        xpic 380,0,20,2,0,0,296
-        xpic 398,2,2,28,0,22,296
-        xpic 0,30,20,2,40,6,296
-        xpic 0,2,2,28,6,8,296
+        xpic 94,36,62,2,294,4,296
       }
-      if(fxs0==39)
+      if(fxt0==39)
       {
-        xpic 390,0,10,2,0,0,296
-        xpic 398,2,2,28,0,15,296
-        xpic 390,30,10,2,0,2,296
-        xpic 0,30,10,2,50,6,296
-        xpic 0,2,2,28,6,15,296
-        xpic 0,0,10,2,50,4,296
+        xpic 106,36,62,2,294,4,296
       }
     }
   }
-  if(fxs0>=40)
+  if(fxt0>=40)
   {
-    if(fxs0<50)
+    if(fxt0<50)
     {
-      if(fxs0==40)
+      if(fxt0==40)
       {
-        xpic 398,2,2,28,0,8,296
-        xpic 380,30,20,2,0,2,296
-        xpic 0,2,2,28,6,22,296
-        xpic 0,0,20,2,40,4,296
+        xpic 117,36,62,2,294,4,296
       }
-      if(fxs0==41)
+      if(fxt0==41)
       {
-        xpic 398,9,2,21,0,8,296
-        xpic 370,30,30,2,0,2,296
-        xpic 0,2,2,21,6,29,296
-        xpic 0,0,30,2,30,4,296
+        xpic 128,36,62,2,294,4,296
       }
-      if(fxs0==42)
+      if(fxt0==42)
       {
-        xpic 398,16,2,14,0,8,296
-        xpic 360,30,40,2,0,2,296
-        xpic 0,2,2,14,6,36,296
-        xpic 0,0,40,2,20,4,296
+        xpic 139,36,53,2,294,4,296
+        xpic 196,42,2,1,8,198,296
+        xpic 192,36,6,6,387,41,296
       }
-      if(fxs0==43)
+      if(fxt0==43)
       {
-        xpic 398,23,2,7,0,8,296
-        xpic 350,30,50,2,0,2,296
-        xpic 0,2,2,7,6,43,296
-        xpic 0,0,50,2,10,4,296
-      }
-      if(fxs0==44)
-      {
-        xpic 340,30,60,2,0,2,296
-        xpic 0,0,60,2,0,4,296
-      }
-      if(fxs0==45)
-      {
-        xpic 330,30,60,2,0,2,296
-        xpic 10,0,60,2,0,4,296
-      }
-      if(fxs0==46)
-      {
-        xpic 320,30,60,2,0,2,296
-        xpic 20,0,60,2,0,4,296
-      }
-      if(fxs0==47)
-      {
-        xpic 310,30,60,2,0,2,296
-        xpic 30,0,60,2,0,4,296
-      }
-      if(fxs0==48)
-      {
-        xpic 300,30,60,2,0,2,296
-        xpic 40,0,60,2,0,4,296
-      }
-      if(fxs0==49)
-      {
-        xpic 290,30,60,2,0,2,296
-        xpic 50,0,60,2,0,4,296
+        xpic 151,36,41,2,294,4,296
+        xpic 196,42,2,13,8,186,296
+        xpic 192,36,6,6,393,41,296
       }
     }
   }
-  if(fxs0>=50)
+  if(fxt0>=0)
   {
-    if(fxs0<60)
+    if(fxt0<10)
     {
-      if(fxs0==50)
+      if(fxt0==0)
       {
-        xpic 280,30,60,2,0,2,296
-        xpic 60,0,60,2,0,4,296
+        xpic 208,36,30,2,94,6,296
+        xpic 202,42,2,24,12,175,296
+        xpic 202,36,6,6,24,72,296
       }
-      if(fxs0==51)
+      if(fxt0==1)
       {
-        xpic 270,30,60,2,0,2,296
-        xpic 70,0,60,2,0,4,296
+        xpic 208,36,19,2,105,6,296
+        xpic 202,42,2,35,12,164,296
+        xpic 202,36,6,6,30,72,296
       }
-      if(fxs0==52)
+      if(fxt0==2)
       {
-        xpic 260,30,60,2,0,2,296
-        xpic 80,0,60,2,0,4,296
+        xpic 208,36,7,2,117,6,296
+        xpic 202,42,2,47,12,152,296
+        xpic 202,36,6,6,36,72,296
       }
-      if(fxs0==53)
+      if(fxt0==3)
       {
-        xpic 250,30,60,2,0,2,296
-        xpic 90,0,60,2,0,4,296
+        xpic 208,94,2,2,184,6,296
+        xpic 202,42,2,48,12,141,296
+        xpic 202,90,6,6,42,72,296
+        xpic 202,36,6,6,18,72,296
       }
-      if(fxs0==54)
+      if(fxt0==4)
       {
-        xpic 240,30,60,2,0,2,296
-        xpic 100,0,60,2,0,4,296
+        xpic 208,94,13,2,173,6,296
+        xpic 202,49,2,41,12,137,296
+        xpic 202,90,6,6,48,72,296
       }
-      if(fxs0==55)
+      if(fxt0==5)
       {
-        xpic 230,30,60,2,0,2,296
-        xpic 110,0,60,2,0,4,296
+        xpic 208,94,24,2,162,6,296
+        xpic 202,60,2,30,12,137,296
+        xpic 202,90,6,6,54,72,296
       }
-      if(fxs0==56)
+      if(fxt0==6)
       {
-        xpic 220,30,60,2,0,2,296
-        xpic 120,0,60,2,0,4,296
+        xpic 208,94,36,2,150,6,296
+        xpic 202,72,2,18,12,137,296
+        xpic 202,90,6,6,60,72,296
       }
-      if(fxs0==57)
+      if(fxt0==7)
       {
-        xpic 210,30,60,2,0,2,296
-        xpic 130,0,60,2,0,4,296
+        xpic 208,94,47,2,139,6,296
+        xpic 202,83,2,7,12,137,296
+        xpic 202,90,6,6,66,72,296
       }
-      if(fxs0==58)
+      if(fxt0==8)
       {
-        xpic 200,30,60,2,0,2,296
-        xpic 140,0,60,2,0,4,296
+        xpic 208,94,58,2,128,6,296
+        xpic 202,90,6,6,12,72,296
       }
-      if(fxs0==59)
+      if(fxt0==9)
       {
-        xpic 190,30,60,2,0,2,296
-        xpic 150,0,60,2,0,4,296
+        xpic 215,94,62,2,124,6,296
       }
     }
   }
-  if(fxs0>=60)
+  if(fxt0>=10)
   {
-    if(fxs0<70)
+    if(fxt0<20)
     {
-      if(fxs0==60)
+      if(fxt0==10)
       {
-        xpic 180,30,60,2,0,2,296
-        xpic 160,0,60,2,0,4,296
+        xpic 227,94,62,2,124,6,296
       }
-      if(fxs0==61)
+      if(fxt0==11)
       {
-        xpic 170,30,60,2,0,2,296
-        xpic 170,0,60,2,0,4,296
+        xpic 238,94,62,2,124,6,296
       }
-      if(fxs0==62)
+      if(fxt0==12)
       {
-        xpic 160,30,60,2,0,2,296
-        xpic 180,0,60,2,0,4,296
+        xpic 249,94,62,2,124,6,296
       }
-      if(fxs0==63)
+      if(fxt0==13)
       {
-        xpic 150,30,60,2,0,2,296
-        xpic 190,0,60,2,0,4,296
+        xpic 261,94,62,2,124,6,296
       }
-      if(fxs0==64)
+      if(fxt0==14)
       {
-        xpic 140,30,60,2,0,2,296
-        xpic 200,0,60,2,0,4,296
+        xpic 272,94,62,2,124,6,296
       }
-      if(fxs0==65)
+      if(fxt0==15)
       {
-        xpic 130,30,60,2,0,2,296
-        xpic 210,0,60,2,0,4,296
+        xpic 283,94,62,2,124,6,296
       }
-      if(fxs0==66)
+      if(fxt0==16)
       {
-        xpic 120,30,60,2,0,2,296
-        xpic 220,0,60,2,0,4,296
+        xpic 294,94,62,2,124,6,296
       }
-      if(fxs0==67)
+      if(fxt0==17)
       {
-        xpic 110,30,60,2,0,2,296
-        xpic 230,0,60,2,0,4,296
+        xpic 306,94,62,2,124,6,296
       }
-      if(fxs0==68)
+      if(fxt0==18)
       {
-        xpic 100,30,60,2,0,2,296
-        xpic 240,0,60,2,0,4,296
+        xpic 317,94,62,2,124,6,296
       }
-      if(fxs0==69)
+      if(fxt0==19)
       {
-        xpic 90,30,60,2,0,2,296
-        xpic 250,0,60,2,0,4,296
+        xpic 328,94,62,2,124,6,296
       }
     }
   }
-  if(fxs0>=70)
+  if(fxt0>=20)
   {
-    if(fxs0<80)
+    if(fxt0<30)
     {
-      if(fxs0==70)
+      if(fxt0==20)
       {
-        xpic 80,30,60,2,0,2,296
-        xpic 260,0,60,2,0,4,296
+        xpic 396,89,2,1,14,137,296
+        xpic 339,94,53,2,124,6,296
+        xpic 392,90,6,6,72,72,296
       }
-      if(fxs0==71)
+      if(fxt0==21)
       {
-        xpic 70,30,60,2,0,2,296
-        xpic 270,0,60,2,0,4,296
+        xpic 396,77,2,13,14,137,296
+        xpic 351,94,41,2,124,6,296
+        xpic 392,90,6,6,78,72,296
       }
-      if(fxs0==72)
+      if(fxt0==22)
       {
-        xpic 60,30,60,2,0,2,296
-        xpic 280,0,60,2,0,4,296
+        xpic 396,66,2,24,14,137,296
+        xpic 362,94,30,2,124,6,296
+        xpic 392,90,6,6,84,72,296
       }
-      if(fxs0==73)
+      if(fxt0==23)
       {
-        xpic 50,30,60,2,0,2,296
-        xpic 290,0,60,2,0,4,296
+        xpic 396,55,2,35,14,137,296
+        xpic 373,94,19,2,124,6,296
+        xpic 392,90,6,6,90,72,296
       }
-      if(fxs0==74)
+      if(fxt0==24)
       {
-        xpic 40,30,60,2,0,2,296
-        xpic 300,0,60,2,0,4,296
+        xpic 396,43,2,47,14,137,296
+        xpic 385,94,7,2,124,6,296
+        xpic 392,90,6,6,96,72,296
       }
-      if(fxs0==75)
+      if(fxt0==25)
       {
-        xpic 30,30,60,2,0,2,296
-        xpic 310,0,60,2,0,4,296
+        xpic 390,36,2,2,62,6,296
+        xpic 396,42,2,48,14,147,296
+        xpic 392,36,6,6,102,72,296
+        xpic 392,90,6,6,6,72,296
       }
-      if(fxs0==76)
+      if(fxt0==26)
       {
-        xpic 20,30,60,2,0,2,296
-        xpic 320,0,60,2,0,4,296
+        xpic 379,36,13,2,62,6,296
+        xpic 396,42,2,41,14,158,296
+        xpic 392,36,6,6,108,72,296
       }
-      if(fxs0==77)
+      if(fxt0==27)
       {
-        xpic 10,30,60,2,0,2,296
-        xpic 330,0,60,2,0,4,296
+        xpic 368,36,24,2,62,6,296
+        xpic 396,42,2,30,14,169,296
+        xpic 392,36,6,6,114,72,296
       }
-      if(fxs0==78)
+      if(fxt0==28)
       {
-        xpic 0,30,60,2,0,2,296
-        xpic 340,0,60,2,0,4,296
+        xpic 356,36,36,2,62,6,296
+        xpic 396,42,2,18,14,181,296
+        xpic 392,36,6,6,120,72,296
       }
-      if(fxs0==79)
+      if(fxt0==29)
       {
-        xpic 0,30,50,2,10,2,296
-        xpic 0,23,2,7,2,8,296
-        xpic 350,0,50,2,0,4,296
-        xpic 398,2,2,7,4,43,296
+        xpic 345,36,47,2,62,6,296
+        xpic 396,42,2,7,14,192,296
+        xpic 392,36,6,6,126,72,296
       }
     }
   }
-  if(fxs0>=80)
+  if(fxt0>=30)
   {
-    if(fxs0<90)
+    if(fxt0<40)
     {
-      if(fxs0==80)
+      if(fxt0==30)
       {
-        xpic 0,30,40,2,20,2,296
-        xpic 0,16,2,14,2,8,296
-        xpic 360,0,40,2,0,4,296
-        xpic 398,2,2,14,4,36,296
+        xpic 334,36,58,2,62,6,296
+        xpic 392,36,6,6,0,72,296
       }
-      if(fxs0==81)
+      if(fxt0==31)
       {
-        xpic 0,30,30,2,30,2,296
-        xpic 0,9,2,21,2,8,296
-        xpic 370,0,30,2,0,4,296
-        xpic 398,2,2,21,4,29,296
+        xpic 323,36,62,2,62,6,296
       }
-      if(fxs0==82)
+      if(fxt0==32)
       {
-        xpic 0,30,20,2,40,2,296
-        xpic 0,2,2,28,2,8,296
-        xpic 380,0,20,2,0,4,296
-        xpic 398,2,2,28,4,22,296
+        xpic 311,36,62,2,62,6,296
       }
-      if(fxs0==83)
+      if(fxt0==33)
       {
-        xpic 0,30,10,2,50,2,296
-        xpic 0,2,2,28,2,15,296
-        xpic 0,0,10,2,50,0,296
-        xpic 390,0,10,2,0,4,296
-        xpic 398,2,2,28,4,15,296
-        xpic 390,30,10,2,0,6,296
+        xpic 300,36,62,2,62,6,296
       }
-      if(fxs0==84)
+      if(fxt0==34)
       {
-        xpic 0,2,2,28,2,22,296
-        xpic 0,0,20,2,40,0,296
-        xpic 398,2,2,28,4,8,296
-        xpic 380,30,20,2,0,6,296
+        xpic 289,36,62,2,62,6,296
       }
-      if(fxs0==85)
+      if(fxt0==35)
       {
-        xpic 0,2,2,21,2,29,296
-        xpic 0,0,30,2,30,0,296
-        xpic 398,9,2,21,4,8,296
-        xpic 370,30,30,2,0,6,296
+        xpic 277,36,62,2,62,6,296
       }
-      if(fxs0==86)
+      if(fxt0==36)
       {
-        xpic 0,2,2,14,2,36,296
-        xpic 0,0,40,2,20,0,296
-        xpic 398,16,2,14,4,8,296
-        xpic 360,30,40,2,0,6,296
+        xpic 266,36,62,2,62,6,296
       }
-      if(fxs0==87)
+      if(fxt0==37)
       {
-        xpic 0,2,2,7,2,43,296
-        xpic 0,0,50,2,10,0,296
-        xpic 398,23,2,7,4,8,296
-        xpic 350,30,50,2,0,6,296
+        xpic 255,36,62,2,62,6,296
+      }
+      if(fxt0==38)
+      {
+        xpic 244,36,62,2,62,6,296
+      }
+      if(fxt0==39)
+      {
+        xpic 232,36,62,2,62,6,296
+      }
+    }
+  }
+  if(fxt0>=40)
+  {
+    if(fxt0<50)
+    {
+      if(fxt0==40)
+      {
+        xpic 221,36,62,2,62,6,296
+      }
+      if(fxt0==41)
+      {
+        xpic 210,36,62,2,62,6,296
+      }
+      if(fxt0==42)
+      {
+        xpic 208,36,53,2,71,6,296
+        xpic 202,42,2,1,12,198,296
+        xpic 202,36,6,6,132,72,296
+      }
+      if(fxt0==43)
+      {
+        xpic 208,36,41,2,83,6,296
+        xpic 202,42,2,13,12,186,296
+        xpic 202,36,6,6,138,72,296
       }
     }
   }

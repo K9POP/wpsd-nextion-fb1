@@ -17,6 +17,20 @@ h = 240
 pic = "picture-0000"
 
 [[component]]
+name = "mq0"
+type = "text"
+x = 225
+y = 215
+w = 92
+h = 13
+font = "font-34"
+bco = "#000C28"
+pco = "#F8FCF8"
+txt = ""
+txt_maxl = 31
+xcen = 0
+
+[[component]]
 name = "t0"
 type = "text"
 x = 225
@@ -32,40 +46,68 @@ xcen = 0
 vscope = 1
 
 [[component]]
-name = "t31"
+name = "mq31"
 type = "text"
 x = 57
-y = 110
+y = 114
 w = 98
 h = 15
 font = "font-34"
 bco = "#000C28"
 pco = "#F8FCF8"
 txt = ""
-txt_maxl = 35
+txt_maxl = 33
+xcen = 0
+
+[[component]]
+name = "t31"
+type = "text"
+x = 57
+y = 114
+w = 98
+h = 15
+font = "font-34"
+bco = "#000C28"
+pco = "#F8FCF8"
+txt = ""
+txt_maxl = 64
 xcen = 0
 vscope = 1
 
 [[component]]
 name = "t2"
 type = "text"
-x = 216
+x = 230
 y = 5
-w = 99
-h = 15
-font = "font-34"
+w = 85
+h = 12
+font = "font-36"
 bco = "#000818"
-pco = "#F8FCF8"
+pco = "#40F840"
 txt = ""
 txt_maxl = 24
-xcen = 1
+xcen = 2
 vscope = 1
+
+[[component]]
+name = "mq3"
+type = "text"
+x = 57
+y = 129
+w = 98
+h = 15
+font = "font-34"
+bco = "#000C28"
+pco = "#F8FCF8"
+txt = ""
+txt_maxl = 33
+xcen = 0
 
 [[component]]
 name = "t3"
 type = "text"
 x = 57
-y = 125
+y = 129
 w = 98
 h = 15
 font = "font-34"
@@ -91,15 +133,29 @@ txt_maxl = 3
 xcen = 0
 
 [[component]]
+name = "mq32"
+type = "text"
+x = 167
+y = 59
+w = 146
+h = 30
+font = "font-05"
+bco = "#200000"
+pco = "#F83030"
+xcen = 0
+txt = ""
+txt_maxl = 14
+
+[[component]]
 name = "t32"
 type = "text"
 x = 167
-y = 54
+y = 59
 w = 146
-h = 34
+h = 30
 font = "font-05"
 bco = "#200000"
-pco = "#F8FCF8"
+pco = "#F83030"
 xcen = 0
 txt = ""
 txt_maxl = 15
@@ -120,15 +176,29 @@ txt_maxl = 3
 xcen = 0
 
 [[component]]
+name = "mq30"
+type = "text"
+x = 7
+y = 59
+w = 146
+h = 30
+font = "font-05"
+bco = "#001808"
+pco = "#20E040"
+xcen = 0
+txt = ""
+txt_maxl = 14
+
+[[component]]
 name = "t30"
 type = "text"
 x = 7
-y = 54
+y = 59
 w = 146
-h = 34
+h = 30
 font = "font-05"
 bco = "#001808"
-pco = "#F8FCF8"
+pco = "#20E040"
 xcen = 0
 txt = ""
 txt_maxl = 15
@@ -230,7 +300,7 @@ xcen = 0
 name = "t20"
 type = "text"
 x = 57
-y = 141
+y = 144
 w = 43
 h = 15
 font = "font-35"
@@ -240,6 +310,20 @@ xcen = 0
 txt = ""
 txt_maxl = 20
 vscope = 1
+
+[[component]]
+name = "mq1"
+type = "text"
+x = 51
+y = 192
+w = 165
+h = 17
+font = "font-00"
+bco = "#000C28"
+pco = "#F8FCF8"
+txt = ""
+txt_maxl = 33
+xcen = 0
 
 [[component]]
 name = "t1"
@@ -340,6 +424,20 @@ txt = ""
 txt_maxl = 30
 
 [[component]]
+name = "mq4"
+type = "text"
+txt = ""
+txt_maxl = 17
+x = 96
+y = 2
+w = 113
+h = 21
+font = "font-01"
+bco = "#001030"
+pco = "#F83030"
+xcen = 0
+
+[[component]]
 name = "t4"
 type = "text"
 txt = ""
@@ -350,8 +448,98 @@ w = 113
 h = 21
 font = "font-01"
 bco = "#001030"
-pco = "#F8F800"
+pco = "#F83030"
 xcen = 1
+vscope = 1
+
+[[component]]
+name = "loc_tz"
+type = "text"
+txt = ""
+txt_maxl = 3
+x = 213
+y = 5
+w = 15
+h = 12
+font = "font-36"
+bco = "#000818"
+pco = "#40F840"
+xcen = 0
+vscope = 1
+
+[[component]]
+name = "utc_mm"
+type = "text"
+txt = ""
+txt_maxl = 2
+x = 230
+y = 17
+w = 10
+h = 12
+font = "font-36"
+bco = "#000818"
+pco = "#F8F800"
+xcen = 0
+vscope = 1
+
+[[component]]
+name = "utc_dd"
+type = "text"
+txt = ""
+txt_maxl = 2
+x = 245
+y = 17
+w = 10
+h = 12
+font = "font-36"
+bco = "#000818"
+pco = "#F8F800"
+xcen = 0
+vscope = 1
+
+[[component]]
+name = "utc_yy"
+type = "text"
+txt = ""
+txt_maxl = 2
+x = 260
+y = 17
+w = 10
+h = 12
+font = "font-36"
+bco = "#000818"
+pco = "#F8F800"
+xcen = 0
+vscope = 1
+
+[[component]]
+name = "utc_hh"
+type = "text"
+txt = ""
+txt_maxl = 2
+x = 275
+y = 17
+w = 10
+h = 12
+font = "font-36"
+bco = "#000818"
+pco = "#F8F800"
+xcen = 0
+vscope = 1
+
+[[component]]
+name = "utc_ms"
+type = "text"
+txt = ""
+txt_maxl = 5
+x = 290
+y = 17
+w = 25
+h = 12
+font = "font-36"
+bco = "#000818"
+pco = "#F8F800"
+xcen = 0
 vscope = 1
 
 [[component]]
@@ -360,7 +548,7 @@ type = "text"
 txt = ""
 txt_maxl = 12
 x = 101
-y = 141
+y = 144
 w = 54
 h = 15
 font = "font-35"
@@ -375,7 +563,7 @@ type = "text"
 txt = ""
 txt_maxl = 20
 x = 57
-y = 157
+y = 159
 w = 98
 h = 15
 font = "font-35"
@@ -390,7 +578,7 @@ type = "text"
 txt = ""
 txt_maxl = 12
 x = 57
-y = 173
+y = 174
 w = 98
 h = 15
 font = "font-35"
@@ -398,6 +586,20 @@ bco = "#000C28"
 pco = "#F8FCF8"
 xcen = 0
 vscope = 1
+
+[[component]]
+name = "mq5"
+type = "text"
+txt = ""
+txt_maxl = 13
+x = 251
+y = 192
+w = 64
+h = 17
+font = "font-00"
+bco = "#000C28"
+pco = "#F8FCF8"
+xcen = 0
 
 [[component]]
 name = "t5"
@@ -417,3 +619,269 @@ vscope = 1
 [[component]]
 name = "fxtimer"
 type = "timer"
+
+[[component]]
+name = "mqt0"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "mqt31"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 64
+
+[[component]]
+name = "mqt3"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "mqt32"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 15
+
+[[component]]
+name = "mqt30"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 15
+
+[[component]]
+name = "mqt1"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "mqt4"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 12
+
+[[component]]
+name = "mqt5"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 12
+
+[[component]]
+name = "mqw"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 132
+
+[[component]]
+name = "mqs"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "mqg"
+type = "variable"
+sta = 1
+txt = "    "
+txt_maxl = 4
+
+[[component]]
+name = "mqn"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mql"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqx"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqp0"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqe0"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqp31"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqe31"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqp3"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqe3"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqp32"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqe32"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqp30"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqe30"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqp1"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqe1"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqp4"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqe4"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqp5"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "mqe5"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "lastclk"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 24
+
+[[component]]
+name = "lasthr"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 12
+
+[[component]]
+name = "scr"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 12
+
+[[component]]
+name = "um"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "ud"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "uy"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "uh"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "ul"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "un"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "zs"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "ze"
+type = "variable"
+sta = 0
+val = 0
+
+[[component]]
+name = "zo"
+type = "variable"
+sta = 0
+val = 0

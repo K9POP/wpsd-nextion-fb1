@@ -15,7 +15,3 @@ y = 0
 w = 400
 h = 240
 pic = "picture-0001"
-
-[[component]]
-name = "fxtimer"
-type = "timer"
