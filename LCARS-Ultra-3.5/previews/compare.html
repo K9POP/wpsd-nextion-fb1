@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LCARS Ultra 2.0 - MMDVM idle page readability A/B</title>
+<style>
+  body { background:#000; color:#ffc87a; font-family:"Helvetica Neue",Arial,sans-serif; margin:24px; }
+  h1 { color:#ff9900; font-size:22px; letter-spacing:2px; text-transform:uppercase; }
+  .pill { display:inline-block; background:#ff9900; color:#000; border-radius:16px;
+          padding:2px 14px; font-size:12px; font-weight:bold; margin-right:8px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:18px; }
+  .cell h2 { color:#ffffff; font-size:15px; font-weight:normal; letter-spacing:1px; }
+  img { width:100%; max-width:720px; image-rendering:pixelated; border:2px solid #ff9900;
+        border-radius:10px; }
+  .note { color:#8aa; font-size:13px; margin-top:14px; max-width:1000px; }
+</style>
+</head>
+<body>
+<h1><span class="pill">A/B</span>MMDVM idle page &mdash; clock + value readability</h1>
+<div class="row">
+  <div class="cell">
+    <h2>BEFORE &mdash; LCARS Ultra 2.0 (clock 20 px, values 20 px at small tier)</h2>
+    <img src="before-anim-MMDVM.gif" alt="before">
+  </div>
+  <div class="cell">
+    <h2>AFTER &mdash; clock + TEMP/CPU/LOAD/DISK values at 24 px (28 px on larger tiers)</h2>
+    <img src="anim-MMDVM.gif" alt="after">
+  </div>
+</div>
+<p class="note">After column updates automatically once the fix regenerates anim-MMDVM.gif.
+Fix scope: page 0 only &mdash; t2 clock and t20&ndash;t23 values raised to the new 24 px Jost
+(font-24, first 24 px face with a degree sign); labels, colors, other pages untouched.
+Full gallery: <a href="/" style="color:#ff9900">index</a></p>
+</body>
+</html>

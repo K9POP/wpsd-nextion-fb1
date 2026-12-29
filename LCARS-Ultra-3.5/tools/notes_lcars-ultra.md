@@ -302,3 +302,8 @@ grep -rl 'header_16 = 00000000004f2100' $D/dump/pages | wc -l     # 10
   `comps[fld]["fonts"]` AFTER fit_tiers — apply_v2bar emits ids from that list, not from fit_tiers.
 - The host clock is `strftime "%x %X"` under `LC_TIME=C`, so the year is always 2-digit. WORST
   samples must use `"MM/DD/YY hh:mm:ss"` or fit_tiers caps the field one size too small.
+- `font-25` = Antonio ExtraBold 30 px (Google Fonts variable font, instanced at wght=800 with
+  fontTools `instantiateVariableFont`, then `nxwright font`): the MMDVM clock + t20..t23 now use
+  it on all three tiers ("no room to grow" soft warnings are expected — the 26 px box is full).
+  Ink rows 6..25 fill the 26 px box exactly; Antonio Bold 32 runs to row 27 and clips. Jost Bold
+  24 was the earlier step (kept as font-24).

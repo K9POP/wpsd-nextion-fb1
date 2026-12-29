@@ -180,9 +180,9 @@
           "txt_maxl": 20,
           "note": "live date+time '%x %X'",
           "fonts": [
-            "font-24",
-            "font-09",
-            "font-09"
+            "font-25",
+            "font-25",
+            "font-25"
           ]
         },
         "t0": {
@@ -305,9 +305,9 @@
           "xcen": 0,
           "txt_maxl": 20,
           "fonts": [
-            "font-24",
-            "font-09",
-            "font-09"
+            "font-25",
+            "font-25",
+            "font-25"
           ]
         },
         "t21": {
@@ -324,9 +324,9 @@
           "new": true,
           "note": "CPU clock (NextionDriver); NOT in src35",
           "fonts": [
-            "font-24",
-            "font-09",
-            "font-09"
+            "font-25",
+            "font-25",
+            "font-25"
           ]
         },
         "t22": {
@@ -343,9 +343,9 @@
           "new": true,
           "note": "load average (NextionDriver); NOT in src35",
           "fonts": [
-            "font-24",
-            "font-09",
-            "font-09"
+            "font-25",
+            "font-25",
+            "font-25"
           ]
         },
         "t23": {
@@ -362,9 +362,9 @@
           "new": true,
           "note": "disk free (NextionDriver); NOT in src35",
           "fonts": [
-            "font-24",
-            "font-09",
-            "font-09"
+            "font-25",
+            "font-25",
+            "font-25"
           ]
         },
         "b0": {

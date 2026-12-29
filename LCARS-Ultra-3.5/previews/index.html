@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>LCARS Ultra 2.0 — 3.5" previews</title>
+<style>
+  body { background:#000; color:#ffc87a; font-family:'Antonio','Oswald','Segoe UI',sans-serif; margin:0; padding:24px 32px; }
+  .bar { display:flex; align-items:center; gap:14px; margin-bottom:6px; }
+  .pill { background:#ff9900; color:#000; border-radius:22px; padding:6px 22px; font-size:22px; font-weight:700; letter-spacing:1px; }
+  .pill2 { background:#cc929d; color:#000; border-radius:22px; padding:6px 18px; font-size:15px; }
+  .rule { height:8px; background:#ff7b00; border-radius:4px; margin:10px 0 4px; }
+  .meta { color:#88aadd; font-size:13px; margin-bottom:22px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(620px,1fr)); gap:26px; }
+  .card { background:#0a0a12; border:1px solid #26263a; border-radius:10px; padding:14px; }
+  .card h3 { margin:0 0 10px; font-size:19px; color:#ff9900; letter-spacing:1px; font-weight:600; }
+  .card img { width:100%; image-rendering:auto; border:1px solid #333; border-radius:4px; background:#000; }
+  .note { margin-top:26px; color:#667; font-size:12px; }
+</style></head><body>
+<div class="bar"><span class="pill">LCARS ULTRA 2.0</span><span class="pill2">3.5&quot; NX4832K035 &middot; 480&times;320</span></div>
+<div class="rule"></div>
+<div class="meta">Rebuilt in the lcars3 arrangement &mdash; local commit a4d2b34 (previews 2026-12-28 20:54 MST). NOT yet pushed to GitHub, NOT flashed. GIFs show the animated states.</div>
+<div class="grid">
+  <div class="card"><h3>MMDVM &mdash; idle status</h3><img src="anim-MMDVM.gif" loading="lazy"></div>
+  <div class="card"><h3>DMR</h3><img src="anim-DMR.gif" loading="lazy"></div>
+  <div class="card"><h3>D-Star</h3><img src="anim-DStar.gif" loading="lazy"></div>
+  <div class="card"><h3>YSF (C4FM)</h3><img src="anim-YSF.gif" loading="lazy"></div>
+  <div class="card"><h3>P25</h3><img src="anim-P25.gif" loading="lazy"></div>
+  <div class="card"><h3>NXDN</h3><img src="anim-NXDN.gif" loading="lazy"></div>
+  <div class="card"><h3>M17</h3><img src="anim-M17.gif" loading="lazy"></div>
+  <div class="card"><h3>POCSAG</h3><img src="anim-POCSAG.gif" loading="lazy"></div>
+  <div class="card"><h3>Info</h3><img src="anim-Info.gif" loading="lazy"></div>
+  <div class="card"><h3>WPSD</h3><img src="anim-WPSD.gif" loading="lazy"></div>
+</div>
+<div class="note">Say "push" to publish to GitHub, or "flash it" to load the 3.5 tft (12,372,764 B) onto the panel via the FT232R.</div>
+</body></html>

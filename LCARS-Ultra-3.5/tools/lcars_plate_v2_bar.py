@@ -468,11 +468,13 @@ def page_mmdvm():
     comps["p0"] = PIC(0, 0, W, H, pic_png=f"{OUT_REL}/plate-MMDVM.png", replaces="picture-0000",
                       note="p0 IS the full-page plate")
     fit_tiers(comps, MMDVM_SAMPLE, MMDVM_WORST)
-    # Bigger clock and stat values.  24 px is font-24, not JOST[24] (font-01): font-01 lacks the
-    # degree sign, and font-24 has the same nxwright Jost metrics as font-08 / 09.
-    comps["t2"]["fonts"] = ["font-24", JOST[28], JOST[28]]
+    # Bolder clock and stat values: font-25 is Antonio ExtraBold 30 px (nxwright, from Google
+    # Fonts' Antonio variable font at wght=800) - the condensed geometric face of the LCARS
+    # revival - whose ink rows 6..25 fill the 26 px box exactly and carry the degree sign.
+    # 32 px was measured too: its ink runs to row 27 and clips.  All three tiers stay on it.
+    comps["t2"]["fonts"] = ["font-25", "font-25", "font-25"]
     for fld in ("t20", "t21", "t22", "t23"):
-        comps[fld]["fonts"] = ["font-24", JOST[28], JOST[28]]
+        comps[fld]["fonts"] = ["font-25", "font-25", "font-25"]
     extra = {"bg": False, "plates": plates("MMDVM"), "replace_pictures": rp}
     return pl, comps, extra, dict(MMDVM_SAMPLE), dict(MMDVM_WORST)
 
