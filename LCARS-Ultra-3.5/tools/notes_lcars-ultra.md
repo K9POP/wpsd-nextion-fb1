@@ -252,7 +252,7 @@ used if it is missing), `extra-fonts/`, the gif in `assets/incoming/`, src35 (re
 Python 3.11+ with Pillow.
 
 ```bash
-cd LCARS-Ultra/tools                             # from the repo root
+cd LCARS-Ultra-3.5/tools                             # from the repo root
 NX=~/builds/nxvenv/bin/nxwright
 RENDER=~/downloads/nextion/render/lcars4
 
@@ -264,9 +264,9 @@ rsync -a --delete $RENDER/ ../source/
 cp out-lcars-v2/{plate,preview,blank,lit}-*.png out-lcars-v2/tx-frames.png ../previews/
 cp out-lcars-v2/anim-*.gif ../previews/
 
-# published as LCARS-Ultra/hmi/lcars-ultra.hmi and LCARS-Ultra/tft/lcars-ultra.tft
-$NX build ../source ../hmi/lcars-ultra.hmi --overwrite --no-lock --no-backup
-$NX compile ../source ../tft/lcars-ultra.tft --overwrite
+# published as LCARS-Ultra-3.5/hmi/lcars-ultra-3.5.hmi and LCARS-Ultra-3.5/tft/lcars-ultra-3.5.tft
+$NX build ../source ../hmi/lcars-ultra-3.5.hmi --overwrite --no-lock --no-backup
+$NX compile ../source ../tft/lcars-ultra-3.5.tft --overwrite
 find .. -name '*.bak' -delete
 ```
 
@@ -278,6 +278,6 @@ animation cell lit at once.
 To verify that all pages are unlocked:
 
 ```bash
-D=$(mktemp -d) && $NX dump ../hmi/lcars-ultra.hmi $D/dump
+D=$(mktemp -d) && $NX dump ../hmi/lcars-ultra-3.5.hmi $D/dump
 grep -rl 'header_16 = 00000000004f2100' $D/dump/pages | wc -l     # 10
 ```

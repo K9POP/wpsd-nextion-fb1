@@ -2,7 +2,7 @@
 """Build the LCARS Ultra project (folder LCARS-Ultra, all 10 pages) from src35 + lcars_layout_v2.json + extra-fonts/.
 
 Run lcars_plate_v2_bar.py first.  Deletes and rewrites
-~/downloads/nextion/render/lcars4 (fresh copy of src35, which is only read) and
+~/downloads/nextion/render/lcars-ultra-35 (fresh copy of src35, which is only read) and
 prints the per-page patch log.  Run `nxwright check` after it; see notes_lcars-ultra.md.
 
 New pictures go at the END of the list only (the base code uses raw picture
@@ -34,7 +34,7 @@ from PIL import Image
 SRC = os.path.expanduser("~/downloads/nextion/m17-official/src35")
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXTRA_FONTS = os.path.join(HERE, "extra-fonts")
-OUTDIR = os.path.expanduser("~/downloads/nextion/render/lcars4")
+OUTDIR = os.path.expanduser("~/downloads/nextion/render/lcars-ultra-35")
 # pages whose full-page picture already exists (overwrite in place)
 FULL_PIC = {"MMDVM": "picture-0000", "WPSD": "picture-0001"}
 TEXT_KEYS = ("font", "pco", "bco", "xcen", "ycen", "txt_maxl", "txt", "isbr")
