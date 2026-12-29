@@ -2,7 +2,7 @@
 
 fb1 is the dark-blue dashboard of the reference picture `ref-fb.jpg`. This file describes the
 fields of the host, the pages of fb1, the lights of the top box and the build. fb2 uses the same
-code and has its own page notes in `fb2/tools/notes_fb2.md`. Each size folder has a short note
+code and has its own page notes in `fb2-3.5/tools/notes_fb2.md`. Each size folder has a short note
 with its numbers and tight spots.
 
 **Tested on glass:** only the 3.5" panel (NX4832K035), and only the version before the rework of

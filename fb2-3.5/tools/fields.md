@@ -1,4 +1,4 @@
-# fb2: live fields on the 480x320 screen
+# fb2-3.5: live fields on the 480x320 screen
 
 Written by the generator, measured with the panel's own fonts.  Boxes are
 x,y wxh in pixels; the last column is the longest text that was tested.

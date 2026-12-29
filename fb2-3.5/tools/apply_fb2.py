@@ -1,6 +1,6 @@
 """Patcher of fb2: the one of the kit, fb1/tools/apply_fb2.py, with the lights and the clock of fb2.
 
-build.py finds this module before the kit's, because fb2/tools comes first on its path; the size
+build.py finds this module before the kit's, because fb2-3.5/tools comes first on its path; the size
 folders have the same build.py.  The kit does the pictures, fonts, components, flags and RSSI
 bars.  What is different here:
   - fxtimer moves the lanes of a page (fb2_fx.py), each behind its gate;

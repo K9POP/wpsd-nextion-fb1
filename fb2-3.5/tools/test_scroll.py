@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Tests of the running texts.
 
-    python3 fb2/tools/test_scroll.py                       the steps in Python
-    ~/builds/nxvenv/bin/python fb2/tools/test_scroll.py    also the panel's code, on nxwright's simulator
+    python3 fb2-3.5/tools/test_scroll.py                       the steps in Python
+    ~/builds/nxvenv/bin/python fb2-3.5/tools/test_scroll.py    also the panel's code, on nxwright's simulator
 
-They read fb2_layout.json and fb2/source, so build and copy first."""
+They read fb2_layout.json and fb2-3.5/source, so build and copy first."""
 import io
 import json
 import os

@@ -3,12 +3,12 @@
 ~/downloads/nextion/render/<folder>.
 
 This file is the same in all fb2 folders.  size_cfg.py next to it describes the screen, the code
-is in fb2/tools and fb1/tools.  Exit code 1 if the generator printed a WARN."""
+is in fb2-3.5/tools and fb1/tools.  Exit code 1 if the generator printed a WARN."""
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-for theme in ("fb2", "fb1"):                                        # after HERE: size_cfg.py is ours
+for theme in ("fb2-3.5", "fb1"):                                        # after HERE: size_cfg.py is ours
     sys.path.append(os.path.join(HERE, "..", "..", theme, "tools"))
 
 import apply_fb2        # noqa: E402

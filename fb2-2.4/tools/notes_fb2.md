@@ -2,13 +2,13 @@
 
 > **UNTESTED — this is the 2.4" build.** We only own a 3.5" panel (NX4832K035) to test with, so
 > we cannot confirm what fb2 looks like on this screen size: it has never been seen on a real
-> display. Only the 3.5" folder (`fb2/`) has been on real glass, and that was the version before
+> display. Only the 3.5" folder (`fb2-3.5/`) has been on real glass, and that was the version before
 > the rework of December 2026.
 
 **State, 2026-12-28:** `build.py` ends with `checks: OK`, `nxwright check` on the render folder
 gives 0 errors and 0 warnings. The hmi and tft builds were not part of this pass.
 
-The design is described in `fb2/tools/notes_fb2.md`, the host's fields and the build commands in
+The design is described in `fb2-3.5/tools/notes_fb2.md`, the host's fields and the build commands in
 `fb1/tools/fb_notes.md`. The code is in those two folders: this one has only `size_cfg.py` (the
 screen) and `build.py`. `fields.md` lists every live field with its box and font.
 

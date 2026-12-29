@@ -24,7 +24,7 @@ are drafts until somebody has built them.
 | `ref-fb2.jpg` | the reference picture |
 | `fb2_layout.json`, `fields.md`, `out/`, `../previews/` | written by the build |
 
-Build with `D=fb2` in the commands of `fb1/tools/fb_notes.md`. Files of earlier passes (`out-fb2/`,
+Build with `D=fb2-3.5` in the commands of `fb1/tools/fb_notes.md`. Files of earlier passes (`out-fb2/`,
 `v1/`), if they are still there, are not used.
 
 ## Look
@@ -134,7 +134,7 @@ clock no longer uses it. The WiFi and WPSD marks made room for the row on MMDVM;
 | Info | none | 23 | 10,584 |
 | WPSD | none | 88 | 6,620 |
 
-**Tests.** `python3 fb2/tools/test_utc.py` checks the calculation. With `~/builds/nxvenv/bin/python` it
+**Tests.** `python3 fb2-3.5/tools/test_utc.py` checks the calculation. With `~/builds/nxvenv/bin/python` it
 also runs the panel's code, and `test_lights.py` plays calls that come and go, looks for anything left on
 a border, and compares the simulated screen with the previews.
 

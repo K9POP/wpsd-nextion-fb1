@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Tests of the UTC row and of the time zone beside the local time.
 
-    python3 fb2/tools/test_utc.py                       the calculation in Python
-    ~/builds/nxvenv/bin/python fb2/tools/test_utc.py    also the panel's code, on nxwright's simulator
+    python3 fb2-3.5/tools/test_utc.py                       the calculation in Python
+    ~/builds/nxvenv/bin/python fb2-3.5/tools/test_utc.py    also the panel's code, on nxwright's simulator
 
-The second one runs what is in fb2/source, so build and copy first."""
+The second one runs what is in fb2-3.5/source, so build and copy first."""
 import os
 import shutil
 import sys

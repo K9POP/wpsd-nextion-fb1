@@ -66,7 +66,7 @@ theme. The files in them are named like the folder, for example `fb1-2.4/tft/fb1
 | 2.4" | NX3224K024 | 320×240 | `fb1-2.4/` | `fb2-2.4/` | **no — untested** |
 | 2.8" | NX3224K028 | 320×240 | `fb1-2.8/` | `fb2-2.8/` | **no — untested** |
 | 3.2" | NX4024K032 | 400×240 | `fb1-3.2/` | `fb2-3.2/` | **no — untested** |
-| 3.5" | NX4832K035 | 480×320 | `fb1/` | `fb2/` | only the version before the December 2026 rework; the rework itself **not yet** |
+| 3.5" | NX4832K035 | 480×320 | `fb1/` | `fb2-3.5/` | fb2-3.5: **yes** — reworked fb2 flashed 2026-12-28 on a NX4832K035_011R; fb1: only the version before the December 2026 rework |
 | 4.3" | NX4827K043 | 480×272 | `fb1-4.3/` | `fb2-4.3/` | **no — untested** |
 | 5.0" | NX8048K050 | 800×480 | `fb1-5.0/` | `fb2-5.0/` | **no — untested** |
 | 7.0" | NX8048K070 | 800×480 | `fb1-7.0/` | `fb2-7.0/` | **no — untested** |
@@ -79,7 +79,7 @@ theme. The files in them are named like the folder, for example `fb1-2.4/tft/fb1
 > field of the host is. Each folder's `tools/notes_fb1.md` or `notes_fb2.md` has the details.
 
 **State of the December 2026 rework:** built for the 3.5" themes and for all six other sizes.
-`fb1/` and `fb2/` hold the reworked `source/`, `hmi/` (10 pages, unlocked) and `tft/` plus fresh
+`fb1/` and `fb2-3.5/` hold the reworked `source/`, `hmi/` (10 pages, unlocked) and `tft/` plus fresh
 `previews/` (per page, contact sheet, animation strips and `preview-anim.gif`); each size folder
 holds `tools/`, `source/`, `hmi/`, `tft/` and `previews/`. Every build passes `python3
 <folder>/tools/build.py` (`checks: OK`) and `nxwright check` (0 errors, 0 warnings). The design
@@ -120,7 +120,7 @@ models:**
 | **fb1** | `fb1/` (3.5") + `-2.4/ -2.8/ -3.2/ -4.3/ -5.0/ -7.0/` | Dark-blue "modern" dashboard: RX/TX panels, 7-mode tile strip, STATUS panel (location, IP, CPU temperature and clock, load average, free disk space), POWER/RESTART/INFO buttons. Shows every field the host sends; the voice pages also show RSSI as a segmented bar. A small blue and a small red light run round the top box. Info credit: "fb1 design by K9POP". | `fb1/previews/preview-all.png` |
 | **LCARS 1** | `lcars1/` | First LCARS pass: 44 px rail + elbow header, 7-mode tiles, per-mode pages. | `lcars1/previews/preview-all.png` |
 | **LCARS 2** | `lcars2/` | LCARS v2 (rewritten after a blind-evaluation rubric review): two facing panels, rounded rail terminals, RSSI/BER readouts cut into the bars, official LCARS palette (neon-carrot / golden-tanoi / lilac / anakiwa …). Ships `blank-all.png` — the textless plates used for the structural check. | `lcars2/previews/preview-all.png` |
-| **fb2** | `fb2/` (3.5") + `-2.4/ -2.8/ -3.2/ -4.3/ -5.0/ -7.0/` | "Digital Hotspot" variant of fb1: large RX/TX frequencies, aligned 7-mode tile grid, SYSTEM STATUS with icons, status strip below the panels, MODE band and yellow callsigns on the mode pages. The same fields, RSSI bar and lights as fb1. Info credit: "fb2 design by K9POP". | `fb2/previews/preview-all.png` |
+| **fb2** | `fb2-3.5/` (3.5") + `-2.4/ -2.8/ -3.2/ -4.3/ -5.0/ -7.0/` | "Digital Hotspot" variant of fb1: large RX/TX frequencies, aligned 7-mode tile grid, SYSTEM STATUS with icons, status strip below the panels, MODE band and yellow callsigns on the mode pages. The same fields, RSSI bar and lights as fb1. Info credit: "fb2 design by K9POP". | `fb2-3.5/previews/preview-all.png` |
 | **LCARS 3** | `lcars3/` | LCARS 2 body + LCARS 1 top bar: full-width header on every page (orange elbow → black mode title → gold live-clock segment → peach bar → tan capsule); v1 colours in the v2 palette. Bottom row is touch-responsive LCARS capsule buttons (pale-canary press face via `pic2`): `POWER` / `RESTART` / `INFO` / `SIZE`. `SIZE` cycles three text sizes — small (default) / medium / large — stored in the panel (EEPROM). Previews for all three tiers (`preview-all.png`, `-medium.png`, `-large.png`) plus `preview-MMDVM-pressed.png`. | `lcars3/previews/preview-all.png` |
 | **LCARS Ultra** | `LCARS-Ultra/` | A complete rework in the "LCARS Ultra" / FWD NAVIGATIONAL SCAN style: black plate, gold condensed titles, amber Roboto Mono data, the classic palette (lavender / violet / salmon / orange / gold / blue / peach), left rail of mode tabs, elbow bars with RSSI / BER / RX / TX set into them, 2×2 pills top-right (`SIZE` `INFO` / `POWER` `RESTART`, canary press face). Animated: data cascade, mode pointer, blinking indicators, idle channel scanner, boot bar. On the six voice pages the bottom **INCOMING TRANSMISSION** panel (LCARS-framed, purple COMM idle → light blue on air) plays the gif art while a station transmits and shows the mode (DMR TS1/TS2, D-STAR, …) and RF / NETWORK (host `R`/`N` prefix). `SIZE` cycles three text tiers — small (default) / medium / large (EEPROM 1012). Info credit: "LCARS Ultra design by K9POP". **Only the 3.5" build has been tested on real glass — the 2.4"–7.0" size folders are untested (see the LCARS Ultra size table above).** | `LCARS-Ultra/previews/preview-all.png` |
 | **Nextion-Matrix** | `Nextion-Matrix/` | Matrix digital rain: black + terminal green, Share Tech Mono, border-only boxes with the rain (480×1600 cycling picture, `tmRain` timer) falling through them, callsigns seeded into the rain pool, real-colour country flags. Single green palette; palette table left ready for a future colour switch. | `Nextion-Matrix/previews/preview-all.png` |
@@ -179,7 +179,7 @@ nxwright upload --find --port /dev/ttyUSB0 fb1/tft/fb1.tft   # handshake, prints
 nxwright upload --yes  --port /dev/ttyUSB0 fb1/tft/fb1.tft   # ~20 min at 115200
 ```
 
-Theme TFTs: `fb1/tft/fb1.tft`, `fb2/tft/fb2.tft` and per size `fb1-{2.4,2.8,3.2,4.3,5.0,7.0}/tft/fb1-<size>.tft`, `fb2-{2.4,2.8,3.2,4.3,5.0,7.0}/tft/fb2-<size>.tft`, `lcars1/tft/lcars1-v1.tft`, `lcars2/tft/lcars1-v2.tft`, `lcars3/tft/lcars1-v3.tft`, `LCARS-Ultra/tft/lcars-ultra.tft`, the per-size LCARS Ultra family `LCARS-Ultra-{2.4,2.8,3.2,4.3,5.0,7.0}/tft/lcars-ultra-<size>.tft`, `Nextion-Matrix/tft/matrix.tft`, `Nextion-Matrix-Colors/tft/matrix-colors.tft`, and per size `Nextion-Matrix-Colors-{2.4,2.8,3.2,4.3,5.0,7.0}/tft/matrix-colors-<size>.tft`.
+Theme TFTs: `fb1/tft/fb1.tft`, `fb2-3.5/tft/fb2-3.5.tft` and per size `fb1-{2.4,2.8,3.2,4.3,5.0,7.0}/tft/fb1-<size>.tft`, `fb2-{2.4,2.8,3.2,4.3,5.0,7.0}/tft/fb2-<size>.tft`, `lcars1/tft/lcars1-v1.tft`, `lcars2/tft/lcars1-v2.tft`, `lcars3/tft/lcars1-v3.tft`, `LCARS-Ultra/tft/lcars-ultra.tft`, the per-size LCARS Ultra family `LCARS-Ultra-{2.4,2.8,3.2,4.3,5.0,7.0}/tft/lcars-ultra-<size>.tft`, `Nextion-Matrix/tft/matrix.tft`, `Nextion-Matrix-Colors/tft/matrix-colors.tft`, and per size `Nextion-Matrix-Colors-{2.4,2.8,3.2,4.3,5.0,7.0}/tft/matrix-colors-<size>.tft`.
 
 **B. SD card** — copy the `.tft` to a FAT32 microSD as `nx4832k035.tft`
 (exactly one .tft on the card), insert, power-cycle. (The serial route is the
@@ -224,7 +224,7 @@ nxwright compile <theme>/source out.tft --overwrite
 Paths at the top of the apply scripts point at the author's local WPSD src35
 copy (`~/downloads/nextion/m17-official/src35`) — point them at your own.
 Per-theme notes (field map, traps, live vs decoration): `fb1/tools/fb_notes.md`,
-`fb2/tools/notes_fb2.md` and per size `fb1-<size>/tools/notes_fb1.md`, `fb2-<size>/tools/notes_fb2.md`, `lcars1/tools/notes.md`, `lcars2/tools/notes_v2.md`,
+`fb2-3.5/tools/notes_fb2.md` and per size `fb1-<size>/tools/notes_fb1.md`, `fb2-<size>/tools/notes_fb2.md`, `lcars1/tools/notes.md`, `lcars2/tools/notes_v2.md`,
 `lcars3/tools/notes_v3.md`, `LCARS-Ultra/tools/notes_lcars-ultra.md`, `Nextion-Matrix/tools/notes_matrix.md`, `Nextion-Matrix-Colors/tools/notes_matrix-colors.md`, and per size `Nextion-Matrix-Colors-<size>/tools/notes_*.md`.
 `fb1/tools/inventory_all.json` = every component of the base WPSD src35 skin.
 

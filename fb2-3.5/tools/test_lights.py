@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """The lights as the panel's own code paints them, on nxwright's simulator.
 
-    ~/builds/nxvenv/bin/python fb2/tools/test_lights.py
+    ~/builds/nxvenv/bin/python fb2-3.5/tools/test_lights.py
 
-It runs the app in fb2/source, so build and copy first.  The host's side is played with the texts
+It runs the app in fb2-3.5/source, so build and copy first.  The host's side is played with the texts
 it sends (Display-Driver, Nextion.cpp)."""
 import io
 import json
