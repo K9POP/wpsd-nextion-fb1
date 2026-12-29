@@ -38,7 +38,7 @@ on NXDN.load:
   if(siz==2)
   {
     bg.pic=@pic(picture-0336)
-    t0.font=20
+    t0.font=19
     t200.font=1
     t2.font=17
     t3.font=17

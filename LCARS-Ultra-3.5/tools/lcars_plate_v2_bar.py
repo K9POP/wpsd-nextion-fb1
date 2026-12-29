@@ -507,14 +507,14 @@ VOICE_WORST = {
 
 
 def signal_bar(pl, comps, arm_top, y, h, lead, col, cols, rssi, ber, rw=(48, 110), bw=(40, 78),
-               foot=5):
+               foot=5, up=3):
     """The bar that closes a caller panel, one shape with its elbow: RSSI and BER in windows,
     a block and a round end.  cols: colours of RSSI, of BER and of the end."""
     elbow_bl(pl, arm_top, y, y + h, lead, col)
     box, x = window(pl, lead + GAP, y, h, *rw, cols[0], "RSSI", foot=foot)
-    comps[rssi] = C(*lift(box), RM[24], "orange", txt_maxl=10, ycen=2, grp="sig")
+    comps[rssi] = C(*lift(box, up), RM[24], "orange", txt_maxl=10, ycen=2, grp="sig")
     box, x = window(pl, x, y, h, *bw, cols[1], "BER", foot=foot)
-    comps[ber] = C(*lift(box), RM[24], "orange", txt_maxl=10, ycen=2, grp="sig")
+    comps[ber] = C(*lift(box, up), RM[24], "orange", txt_maxl=10, ycen=2, grp="sig")
     if x < 440:
         pl.block(x, y, 438 - x, h, P[col])
         x = 442
@@ -532,7 +532,8 @@ def page_voice(key):
     # caller.  The panel closes with a bar that has the signal readings cut into it
     comps["p1"] = PIC(CX, 38, 72, 50, flag="t200",
                       note="flag (FLAGCODE timer); blank = picture-0019 (black)")
-    comps["t0"] = C(142, 31, CR - 142, 41, RM[40], "gold", txt_maxl=35)
+    comps["t0"] = C(142, 31, CR - 142, 41, RM[40], "gold", txt_maxl=35,
+                    tails=True)                 # the host writes "Listening" here
     comps["t200"] = C(142, 72, CR - 142, 21, JOST[20], "almond-creme", txt_maxl=30, tails=True)
     signal_bar(pl, comps, 66, 96, 30, 122, main, (fourth, third, third), rssi, ber)
     # route: the tabs of the rail are the captions of the values beside them
@@ -565,15 +566,17 @@ def page_voice(key):
 
 # ---- DMR: TS1 is the upper panel, TS2 the lower one ---------------------------
 def dmr_slot(pl, comps, y, flag, call, alias, country, tg, name):
-    """One time slot, 76 px from `y`: flag, and beside it call | alias | TG, TG name.  The
-    country stands in the lead of the closing bar at y + 76."""
-    comps[flag] = PIC(CX, y + 4, 72, 50, flag=country, note="flag (FLAGCODE timer of the slot)")
-    comps[call] = C(142, y, CR - 142, 28, RM[32], "gold", txt_maxl=35, grp="call")
-    comps[alias] = C(142, y + 28, CR - 142, 22, RM[20], "almond-creme", txt_maxl=40, new=True,
+    """One time slot, 77 px from `y`: flag, and beside it call | alias | TG, TG name.  The
+    country stands in the lead of the closing bar at y + 77, whose windows reach 2 px up.
+    The rows have just the height their fonts need, tails included."""
+    comps[flag] = PIC(CX, y + 5, 72, 50, flag=country, note="flag (FLAGCODE timer of the slot)")
+    comps[call] = C(142, y, CR - 142, 31, RM[28], "gold", txt_maxl=35, grp="call",
+                    tails=True)                 # "1 Listening" when idle
+    comps[alias] = C(142, y + 31, CR - 142, 22, RM[20], "almond-creme", txt_maxl=40, new=True,
                      grp="alias", tails=True,
                      note="type + talker alias (layout>2); NOT in src35 - add")
-    comps[tg] = C(142, y + 50, 134, 23, RM[24], "orange", txt_maxl=16, grp="tg")
-    comps[name] = C(280, y + 50, CR - 280, 23, JOST[20], "african-violet", txt_maxl=30, new=True,
+    comps[tg] = C(142, y + 53, 134, 22, RM[24], "orange", txt_maxl=16, grp="tg")
+    comps[name] = C(280, y + 53, CR - 280, 22, JOST[20], "african-violet", txt_maxl=30, new=True,
                     grp="name", tails=True,
                     note="talkgroup name (NextionDriver); NOT in src35 - add")
 
@@ -582,15 +585,15 @@ def page_dmr():
     pl, comps = Plate("DMR"), {}
     main, alt = MODE_COL["DMR"], MODE_ALT["DMR"]
     cap = header(pl, "DMR", 60)
-    dmr_slot(pl, comps, 31, "p1", "t0", "t9", "t200", "t1", "t10")
+    dmr_slot(pl, comps, 30, "p1", "t0", "t9", "t200", "t1", "t10")
     signal_bar(pl, comps, 64, 107, 26, 186, main, ("almond-creme", "gold", main), "t4", "t6",
-               (42, 104), (36, 72), foot=4)
+               (42, 104), (36, 72), foot=4, up=2)
     pl.label((RAIL_X, 64, RW, 28), "TS1", cap=14, at="top")
     elbow_tl(pl, 137, 158, STRIP, 170, alt)
     strip(pl, 137, "gold", main, alt, "almond-creme", opens=True)
-    dmr_slot(pl, comps, 146, "p2", "t2", "t8", "t202", "t3", "t11")
+    dmr_slot(pl, comps, 145, "p2", "t2", "t8", "t202", "t3", "t11")
     signal_bar(pl, comps, 162, 222, 26, 186, "gold", (main, "gold", "almond-creme"), "t5", "t7",
-               (42, 104), (36, 72), foot=4)
+               (42, 104), (36, 72), foot=4, up=2)
     pl.label((RAIL_X, 162, RW, 28), "TS2", cap=14, at="top")
     for fld, y, col in (("t200", 107, main), ("t202", 222, "gold")):
         comps[fld] = C(50, y + 1, 132, 24, JOST[16], "black", col, xcen=2, txt_maxl=30,
@@ -912,6 +915,8 @@ def check(page, plate, comps, sample, worst, extra, tier):
     for name, c in comps.items():
         probs += check_component(page, name, c, plate, tier)
     if tier:
+        probs += [f"{page}.{n}: '{t}' does not fit in {TIERS[tier]}" for n, t in sample.items()
+                  if not _fits(comps[n], comps[n]["font"], t)]
         return probs + [f"{page}.{n}: text stays {pfont(c['font']).height} px, no room to grow"
                         for n, c in comps.items() if "fonts" in c and c["font"] == c["fonts"][0]]
     names = [n for n in comps if not (page in FULL_PAGE and n == "p0")]

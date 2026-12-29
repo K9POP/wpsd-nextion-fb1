@@ -19,7 +19,7 @@ fonts 1.5). Differences:
 - `extra-fonts/` also needs font-24..27 = Jost 64, 68, 72, 76 and font-28..33 = Roboto Mono
   64, 68, 72, 76, 80, 84. The patcher drops the base's ShareTechMono fonts.
 - Text sizes: medium and large are up to +8 and +12 px over small.
-- Base is `../base-src`, the patcher writes `~/downloads/nextion/render/lcars-ultra-50`
+- Base is `../base-src`, the patcher writes `~/downloads/nextion/render/lcars-ultra-28`
   (use that as `RENDER` below; run the scripts from this `tools/` folder).
 
 LCARS Ultra design by K9POP. For the 3.5" K-series panel (NX4832K035, 480x320), all ten
@@ -277,7 +277,14 @@ and the "2x2 pills" / "mode list" descriptions above, which are about round 2.
 - The caller field keeps room for the tail of the g in "Listening" in every text size.
 - The generator also checks that the sample texts fit in medium and large.
 
+## Panel model, 2026-12-28
+
+Until now `app.toml`, the hmi and the tft of this folder named the 2.4" panel (NX3224K024), because the
+base project is shared with that size. They now name **NX3224K028**: `MODEL` and `ROTATION` in
+`size_cfg.py`, which the patcher writes into `app.toml`. Layout and pictures did not change. Do not
+use an older tft of this folder: it was made for the other panel.
+
 `base-src` is not in the repo. To regenerate, link it first and remove the link afterwards:
 `ln -s ~/builds/themes/lcars-ultra-24/base-src ../base-src`. The render folder is
-`~/downloads/nextion/render/lcars-ultra-24`, and the outputs are `../hmi/lcars-ultra-2.8.hmi` and
+`~/downloads/nextion/render/lcars-ultra-28`, and the outputs are `../hmi/lcars-ultra-2.8.hmi` and
 `../tft/lcars-ultra-2.8.tft`.

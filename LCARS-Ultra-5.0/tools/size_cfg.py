@@ -1,4 +1,5 @@
-"""This folder's screen: NX8048K050 (5.0" and 7.0"), 800x480.  The only per-size file."""
+"""This folder's screen: NX8048K050 (5.0"), 800x480.  The only per-size file."""
+MODEL, ROTATION = "NX8048K050", 0  # screen and rotation in app.toml
 DW, DH = 800, 480               # device canvas
 FLAG = (108, 75)                # flag pictures (72x50 in the base)
 TIER_STEPS = (0, 2, 3)          # font ladder steps (4 px) of small / medium / large

@@ -3,7 +3,10 @@
 LCARS Ultra design by K9POP. For the 3.5" K-series panel (NX4832K035, 480x320), all ten
 pages. It succeeds lcars3 and keeps its component names. This is round 3: the design rules of
 round 2 in the arrangement of lcars3. Fields and host contract never changed. The other sizes
-(`LCARS-Ultra-2.4` to `-7.0`) still have the round 2 layout.
+(`LCARS-Ultra-2.4` to `-7.0`) have the same layout.
+
+This revision (December 2026: LCARS 3 arrangement + LCARS Ultra animations) is named **LCARS Ultra
+2.0**. Only the display name changed; folders and files keep their names.
 
 ## Round 3, 2026-12-28: the lcars3 arrangement
 
@@ -45,6 +48,11 @@ Different from lcars3, on purpose:
 - DMR has no data cascade; with the top bar there is no room for it.
 - The frame covers 23 to 34 % of a page (round 2: 16 to 21 %, lcars3 MMDVM: 35 %). The skill's
   soft limit is 25 to 30 %; MMDVM (33 %) and Info (34 %) are over it.
+
+The tail of the g in "Listening" is no longer cut: the caller fields keep room for it in every text
+size (`tails`). On the voice pages large is therefore 44 px, like medium (was 48). On DMR the rows
+of a slot are cut anew, and the call is 28 px in small and 32 px in medium and large (was 32 and
+36, which were cut off). The generator now also checks the sample texts in medium and large.
 
 Also fixed: the degree sign now shows in all three sizes on MMDVM, and the generator no longer
 ends with two warnings about the size of the clock.
@@ -254,7 +262,7 @@ Python 3.11+ with Pillow.
 ```bash
 cd LCARS-Ultra-3.5/tools                             # from the repo root
 NX=~/builds/nxvenv/bin/nxwright
-RENDER=~/downloads/nextion/render/lcars4
+RENDER=~/downloads/nextion/render/lcars-ultra-35
 
 python3 lcars_plate_v2_bar.py               # must end with "checks: OK"
 python3 apply_v2bar.py                      # src35 copy + layout + fonts -> $RENDER (recreated)

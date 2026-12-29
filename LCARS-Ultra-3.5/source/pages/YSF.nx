@@ -40,7 +40,7 @@ on YSF.load:
   if(siz==2)
   {
     bg.pic=@pic(picture-0332)
-    t0.font=20
+    t0.font=19
     t200.font=1
     t3.font=17
     t4.font=17

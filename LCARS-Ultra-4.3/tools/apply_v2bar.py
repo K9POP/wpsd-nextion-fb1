@@ -31,7 +31,7 @@ import tomllib
 
 from PIL import Image
 
-from size_cfg import RENDER
+from size_cfg import MODEL, RENDER, ROTATION
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(os.path.dirname(HERE), "base-src")
@@ -103,6 +103,13 @@ def set_list(app_txt, key, names):
     lst = f"{key} = [\n" + "".join(f'    "{n}",\n' for n in names) + "]"
     new, n = re.subn(r"^%s = \[.*?\]" % key, lst, app_txt, count=1, flags=re.S | re.M)
     assert n == 1, f"app.toml has no {key} list"
+    return new
+
+
+def set_value(app_txt, key, value):
+    """Replace a single value of app.toml."""
+    new, n = re.subn(r"^%s = .*$" % key, f"{key} = {fmt_val(value)}", app_txt, count=1, flags=re.M)
+    assert n == 1, f"app.toml has no {key}"
     return new
 
 
@@ -364,7 +371,10 @@ def main():
         shutil.copy(os.path.join(EXTRA_FONTS, fn), os.path.join(OUTDIR, "fonts", fn))
     fonts = base + [fn[:-3] for fn in extra]
     font_id = {name: i for i, name in enumerate(fonts)}
+    # the base may be made for another panel of the same canvas (2.4" for 2.8", 5.0" for 7.0")
+    app_txt = set_value(set_value(app_txt, "screen", MODEL), "rotation", ROTATION)
     write(app_path, set_list(set_list(app_txt, "pictures", have), "fonts", fonts))
+    print(f"screen {MODEL}, rotation {ROTATION}")
     print(f"added {len(extra)} fonts: {extra[0]} .. {extra[-1]}")
 
     # 4. page tomls

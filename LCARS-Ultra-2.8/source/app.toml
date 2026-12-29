@@ -1,7 +1,7 @@
 format = 1
 name = "wpsd35"
 language = "nextion_do_not_change_manually"  # use `nxwright language <source-folder> nxlang` to change
-screen = "NX3224K024"
+screen = "NX3224K028"
 rotation = 90
 encoding = "iso-8859-1"
 pages = [
