@@ -30,7 +30,7 @@ SHARED_NUMBERS = ("mqn", "mql", "mqx")          # first character shown; charact
 # Fields whose texts cannot get too long, so they keep their code: readings with a unit, the names
 # of the flag table (test_scroll.py measures all of them), the wrapped message of POCSAG and the
 # clock.  The host writes the clock anew every second; it has 17 characters in the C locale.
-FIXED = {"MMDVM": {"t2", "t20", "t21", "t22", "t23"},
+FIXED = {"MMDVM": {"t2", "loc_tz", "t20", "t21", "t22", "t23"},
          "DMR": {"t4", "t5", "t6", "t7", "t200", "t202"},
          "DStar": {"t3", "t4", "t200"}, "YSF": {"t3", "t4", "t200"},
          **{page: {"t2", "t3", "t200"} for page in ("P25", "NXDN", "M17")}, "POCSAG": {"t1"}}

@@ -330,20 +330,28 @@ def motion(parts, name):
     shutil.copy(path, GIFS)
 
 
+CLOCKS = (  # local times of utc-check.png: winter, summer, and both changes of 2026 in the US
+    "12/28/26 16:59:59", "12/28/26 17:00:00", "12/28/26 23:59:59",
+    "07/04/26 12:00:00", "07/04/26 17:59:59", "07/04/26 18:00:00",
+    "03/08/26 01:59:59", "03/08/26 03:00:00", "12/31/26 23:30:00",
+    "11/01/26 01:59:59", "11/01/26 02:00:00", "11/01/26 17:00:00")
+
+
 def clock_sheet(pl, plate, atlas):
-    """The clock at three local times, enlarged."""
-    parts, zoom = [], 3
-    x, y, w, h = F.rect(316, 0, 164, 44)
-    for clock in ("12/28/26 16:59:59", "12/28/26 17:00:00", "12/28/26 23:59:59"):
-        im = view_with(pl, plate, atlas, {"t2": clock, **fb2_clock.cell_texts(clock)})
-        parts.append((clock, im.crop((x, y, x + w, y + h)).resize((w * zoom, h * zoom),
-                                                                 Image.NEAREST)))
-    sheet = Image.new("RGB", (3 * w * zoom + 40, h * zoom + 40), (40, 40, 40))
+    """The clock at some local times, enlarged."""
+    zoom, cols = 3, 3
+    x, y, w, h = F.rect(314, 0, 166, 44)
+    wide, high = w * zoom + 10, h * zoom + 32
+    sheet = Image.new("RGB", (cols * wide + 10, -(-len(CLOCKS) // cols) * high + 8), (40, 40, 40))
     d = ImageDraw.Draw(sheet)
-    for i, (clock, im) in enumerate(parts):
-        at = 10 + i * (w * zoom + 10)
-        d.text((at, 10), f"local {clock}   UTC {fb2_clock.utc_from_local(clock)}", fill="white")
-        sheet.paste(im, (at, 28))
+    for i, clock in enumerate(CLOCKS):
+        texts = fb2_clock.cell_texts(clock)
+        im = view_with(pl, plate, atlas, {"t2": clock, **texts}).crop((x, y, x + w, y + h))
+        left, top = 10 + i % cols * wide, 8 + i // cols * high
+        offset = fb2_clock.season(*fb2_clock.numbers_of(clock))[1]
+        d.text((left, top), f"local {clock} {texts[fb2_clock.ZONE_CELL]} {-offset:+d}   "
+                            f"UTC {fb2_clock.utc_from_local(clock)}", fill="white")
+        sheet.paste(im.resize((w * zoom, h * zoom), Image.NEAREST), (left, top + 16))
     path = os.path.join(PREVIEWS, "utc-check.png")
     sheet.save(path)
     os.makedirs(GIFS, exist_ok=True)
@@ -389,6 +397,7 @@ def run(builders, layout_name, scenes, stages):
         os.makedirs(folder, exist_ok=True)
     F.load_fonts()
     F.HOST["MMDVM"].update({cell: shows for cell, (_, _, shows) in fb2_clock.CELLS.items()})
+    F.HOST["MMDVM"][fb2_clock.ZONE_CELL] = "local time zone"
     problems = [f"palette: {n} {c} is not exact RGB565" for n, c in P.items() if not F.is565(c)]
     with open(os.path.join(F.REPO, "fb1", "tools", "inventory_all.json"), encoding="utf-8") as fh:
         base = {page: {c["name"] for c in comps} for page, comps in json.load(fh).items()}

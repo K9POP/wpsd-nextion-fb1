@@ -15,7 +15,7 @@ are drafts until somebody has built them.
 |---|---|
 | `fb2_plate.py` | the pages of fb2, on the kit in `fb1/tools` |
 | `fb2_fx.py` | the lights on the borders, their atlas and checks, the previews and GIFs, `run()` |
-| `fb2_clock.py` | the UTC row: `UTC_OFFSET_HOURS`, the panel code and its mirror `utc_from_local()` |
+| `fb2_clock.py` | time zone and UTC row: `TIME_ZONE`, the panel code and its mirror `utc_from_local()` |
 | `fb2_scroll.py` | texts too long for their box: which fields, the panel code and its mirror `Marquee` |
 | `apply_fb2.py` | the kit's patcher with the lights, the clock and the running texts of fb2; found before the one in fb1 |
 | `test_utc.py`, `test_lights.py`, `test_scroll.py` | tests; with the Python of nxwright they run the panel code on its simulator |
@@ -98,7 +98,8 @@ light, a lighter head with a fading tail, runs clockwise on the border of:
 
 **UTC row.** The host sends only local time. `fxtimer` compares `t2` with its last text and works out
 UTC when it has changed, so the row is at most 200 ms behind. Date and hour are written only when they
-change. `UTC_OFFSET_HOURS = 7` (MST) and `DATE_ORDER = "MDY"` in `fb2_clock.py` are for other places. A
+change. `DATE_ORDER = "MDY"` in `fb2_clock.py` is for other places; the time zone is `TIME_ZONE` since the
+third revision, see below. A
 text that is not 17 characters long leaves the row empty. Both rows are in Roboto Mono, 7 px for every
 character at 16 px, with "/" and ":" in the font; the digits of Jost differ in width (6 to 8 px), so the
 clock no longer uses it. The WiFi and WPSD marks made room for the row on MMDVM; they were only drawn.
@@ -154,8 +155,7 @@ takes the remainder, `fxt0=fxs0%44`.
 `preview-anim.gif`. The host does not tell the home page which mode is on, so on the panel its tiles
 stand still. The tile of a mode page has the light, as in `m17-idle.gif`.
 
-**Colours.** Clock `t2`: that of NXDN, #38D8C8. UTC row with its caption, and the call `t4`: that of YSF,
-#F8A838. The RX and TX boxes have a tint, `rx_glow` and `tx_glow`, brightest at the top and faint along
+**Colours.** The call `t4`: that of YSF, #F8A838. (Clock and UTC row have others since the third revision.) The RX and TX boxes have a tint, `rx_glow` and `tx_glow`, brightest at the top and faint along
 the other sides (`lit_frame()`). It ends at the box of the frequency, which needs the plain fill under
 it; that box is 4 px less high for it, the digits did not move.
 
@@ -205,3 +205,56 @@ panel not find the letter, it counts as the widest: a text may then run although
 | Info, WPSD | none | 23, 88 | 23, 88 |
 
 **Memory** of the pages: 928 (WPSD) to 2,700 bytes (DMR) of the panel's 8,192; MMDVM 2,072.
+
+## 2026-12-28, third revision: time zone, thicker tiles, larger RX and TX
+
+Not on glass yet. Checked on nxwright's simulator.
+
+**Tiles.** The border is 3 px (`BORDER`) on the home page and on every tile with a light: the tile of
+the mode in the strip of a voice page, and the badge in the footer of DMR and POCSAG. It was 1.4 there, 2
+under a light. That is one pixel more than RX and TX have, because a tile is so much smaller. The light
+is as wide as the border. Tiles without a light on other pages keep 1.4.
+
+**RX and TX** are 80 px high (`RX_H`), 8 more than before. The panels below begin at 130 and are 123 high; the
+rows of SYSTEM STATUS are 20 px apart, not 21, in the same fonts. The status strip did not move.
+
+**Colours.** Local time with its zone: `green`, #40F840. UTC row with its caption: `yellow`, #F8F800.
+
+**Time zone.** `TIME_ZONE = "America/Denver"` in `fb2_clock.py`. The host does not send the zone to the
+display, so **this has to be the same as `time_zone` in the settings of the WPSD dashboard, and a change
+there needs a new build**. A name that is not in the table `ZONES` stops the build with a message.
+
+- The new component `loc_tz`, left of `t2`, shows MST or MDT; the caption UTC is below it in the same font.
+- The panel finds the season in the text of `t2`: it makes one number of month, day and hour, MMDDHH, and
+  compares it with the first and last moment of daylight saving time of the year. Then UTC is local time
+  plus 7 hours, or 6 in summer. The moments come from a table for 2024 to 2045 (`YEARS`), written by the
+  generator; there are only seven different pairs. Outside these years it shows standard time.
+- A zone without daylight saving time (`America/Phoenix`, `Pacific/Honolulu`, `UTC`) gets code without
+  the table, and always the same abbreviation.
+- **To add a zone** add a line to `ZONES`: abbreviation in winter and in summer, UTC minus standard time in
+  whole hours, and the rule, `"US"`, `"UK"` or `None`. Other dates need a line in `RULES`. Zones off by
+  half an hour, and summers that go over New Year (south of the equator), are not possible yet.
+- **One hour a year is ambiguous.** On the night daylight saving time ends, 01:00 to 01:59 comes twice, and
+  the text of the host is the same both times. The panel takes it for summer time, so in the second pass it
+  shows MDT, and UTC one hour behind. From 02:00 it is right again.
+- `t2` is now exactly 17 characters wide, to make room for the zone.
+
+**Instructions used**, besides those above: `*=` "Numeric Multiplication to Self", `un.val*=100`. Sums are
+worked out strictly from left to right, so every step has a line of its own.
+
+**Event code**, bytes of source text:
+
+| Page | `fxtimer` | whole page | before |
+|---|---|---|---|
+| MMDVM | 25,578 | 25,845 | 24,845 |
+| DMR | 46,412 | 181,034 | 180,921 |
+| DStar | 26,702 | 94,196 | 94,101 |
+| YSF | 26,934 | 94,424 | 94,343 |
+| P25 | 26,202 | 93,680 | 93,565 |
+| NXDN | 26,205 | 93,685 | 93,586 |
+| POCSAG | 23,397 | 23,450 | 23,165 |
+| M17 | 26,210 | 93,688 | 93,662 |
+| Info, WPSD | none | 23, 88 | 23, 88 |
+
+**Tests.** `test_utc.py` compares every hour of 2024 to 2045 in every zone of the table with Python's time zone
+database, and runs the panel's code around all changes, and for Phoenix, London, New York and UTC.

@@ -30,13 +30,15 @@ LAYOUT = "fb2_layout.json"
 INK = "#04070E"                 # the colour of a mode is mixed into this
 ACC = {"DMR": "#38B4F8", "DStar": "#B878F8", "YSF": "#F8A838", "P25": "#F85050",
        "NXDN": "#38D8C8", "POCSAG": "#F8D838", "M17": "#DCE4EE"}
-# Colours of fb2 in the palette of the kit: the clock and the call on the home page, and the brightest
-# tint of its RX and TX boxes.
-P.update(ysf=ACC["YSF"], nxdn=ACC["NXDN"], rx_glow="#107030", tx_glow="#981818")
+# Colours of fb2 in the palette of the kit: the call on the home page, and the brightest tint of its
+# RX and TX boxes.
+P.update(ysf=ACC["YSF"], rx_glow="#107030", tx_glow="#981818")
 # Border of the tile a light runs on.  Its head is nearly white, so silver has to be darker.
 EDGE = {**ACC, "M17": "#7888A0"}
 SUB = {"DMR": "TIER II", "DStar": "ICOM DV", "YSF": "C4FM", "P25": "PHASE 1", "NXDN": "6.25 kHz",
        "POCSAG": "DAPNET", "M17": "OPEN"}       # facts about the mode, not readings
+BORDER = 3                      # of the tiles on the home page and of every tile with a light
+RX_H = 80                       # height of the RX and TX boxes
 
 
 # ------------------------------------------------------------------- icons ----
@@ -92,32 +94,34 @@ def tower(pen, col):
 
 
 # ------------------------------------------------------------------ pieces ----
-def tile(pl, x, y, w, h, key, px=None, on=True, sub=False, light=False):
+def tile(pl, x, y, w, h, key, px=None, on=True, sub=False, light=False, edge=1.4):
     """Mode tile, tinted with the colour of the mode, or grey.  sub: a second, small line, if
-    this screen has room for it.  light: the mode in use, a light circles on the border."""
+    this screen has room for it.  light: the mode in use, a light circles on the border.  edge:
+    width of the border; with a light it is BORDER."""
     label, col, mid = A.LABEL[key], ACC[key], x + w / 2
+    edge = BORDER if light else edge
+    room = w - 2 * edge - 3.2
     if on:
         ink, faint = col, mix(col, "#8890A0", 0.45)
-        pl.box(x, y, w, h, mix(col, INK, 0.84), col, 1.4, 6)
-        pl.hline(x + 5, y + 2.6, w - 10, mix(col, INK, 0.5))
+        pl.box(x, y, w, h, mix(col, INK, 0.84), EDGE[key] if light else col, edge, 6)
+        pl.hline(x + 5, y + edge + 1.2, w - 10, mix(col, INK, 0.5))
         if light:
-            pl.box(x, y, w, h, None, EDGE[key], 2, 6)
-            pl.lanes.append(Lane(key + " tile", x, y, w, h, EDGE[key], 2, 6))
+            pl.lanes.append(Lane(key + " tile", x, y, w, h, EDGE[key], edge, 6))
     else:
         ink, faint = "#4A5468", "#2E3646"
         pl.box(x, y, w, h, P["dim_fill"], P["dim_bd"], 1, 6)
     if sub:
-        sub = pl.text(mid, y + h * 0.77, SUB[key], 6.5, faint, "m", track=0.6, max_w=w - 6, opt=True)
+        sub = pl.text(mid, y + h * 0.77, SUB[key], 6.5, faint, "m", track=0.6, max_w=room, opt=True)
     if not px:
         px = (13 if len(label) < 5 else 10.5) - (0 if w >= 56 else 0.7)
-    pl.text(mid, y + (h * 0.4 if sub else h / 2 + 0.5), label, px, ink, "m", max_w=w - 6)
+    pl.text(mid, y + (h * 0.4 if sub else h / 2 + 0.5), label, px, ink, "m", max_w=room)
 
 
 def home_bar(pl, live):
     """Top box of MMDVM: the owner's call in the middle, local time and UTC on the right.  The
     second row took the place of the WiFi and WPSD marks, which were only drawn."""
     F.bar(pl)
-    pl.vline(316, 6, 32, P["line"])
+    pl.vline(315, 6, 32, P["line"])
     live("t4", 144, 3, 170, 28, "Jost", 32, "ysf", "bar", 1)
     pl.text(229, 36 if F.K > 1 else 35.5, "DIGITAL HOTSPOT", 8.5, P["cyan"], "m", track=1.6,
             max_w=164)
@@ -189,16 +193,16 @@ def page_mmdvm(demo=None):
     for name, x, look, title, sub, start in (
             ("t30", 2, "rx", "RX", "RECEIVE  ·  MHz", "right"),
             ("t32", 242, "tx", "TX", "TRANSMIT  ·  MHz", "left")):
-        field = x + 8, 74, 220, 41
-        lit_frame(pl, x, 48, 236, 72, look, 22, title, sub, 150, field)
-        pl.lanes.append(Lane(title, x, 48, 236, 72, P[look], 2, 8, lap=fb2_fx.LAP // 2, start=start,
+        field = x + 8, 78, 220, 41
+        lit_frame(pl, x, 48, 236, RX_H, look, 22, title, sub, 150, field)
+        pl.lanes.append(Lane(title, x, 48, 236, RX_H, P[look], 2, 8, lap=fb2_fx.LAP // 2, start=start,
                              ccw=start == "left"))
         live(name, *field, "RM", 44, "white", look + "_fill", grp="freq")
 
     # Three groups of fonts: a long IP address needs small type on the 320x240 screens, the
     # readings below it do not, and the temperature needs a font with a degree sign, see
     # fb_plate.FONT_FILES.
-    F.panel(pl, 2, 124, 236, 129, "SYSTEM STATUS")
+    F.panel(pl, 2, 130, 236, 123, "SYSTEM STATUS")
     for i, (icon, ink, word, fields) in enumerate((
             (pin, "amber", "LOCATION", (("t31", 86, 146, "white", "place"),)),
             (net, "cyan", "IP", (("t3", 86, 146, "white", "place"),)),
@@ -206,7 +210,7 @@ def page_mmdvm(demo=None):
                                     ("t21", 152, 80, "white", "load"))),
             (gauge, "blue", "LOAD AVG", (("t22", 86, 146, "white", "load"),)),
             (disk, "label", "DISK FREE", (("t23", 86, 146, "white", "load"),)))):
-        y = 146 + i * 21
+        y = 152 + i * 20
         icon(Pen(pl, 14, y + 10, 0.75), P[ink])
         pl.text(26, y + 10.5, word, 10.5, P["label"], max_w=54)
         for name, x, w, col, grp in fields:
@@ -215,10 +219,10 @@ def page_mmdvm(demo=None):
 
     # The dots have the colour of their mode: green would say that the mode is switched on, and
     # the host does not tell.
-    F.panel(pl, 242, 124, 236, 129, "DIGITAL MODES")
-    cells = [(250 + col * 57, y) for y in (150, 200) for col in range(4)]
+    F.panel(pl, 242, 130, 236, 123, "DIGITAL MODES")
+    cells = [(250 + col * 57, y) for y in (153, 201) for col in range(4)]
     for key, (x, y) in zip(A.MODE_ORDER, cells):
-        tile(pl, x, y, 49, 36, key, sub=True, light=key == demo)
+        tile(pl, x, y, 49, 36, key, sub=True, light=key == demo, edge=BORDER)
         lamp(pl, x + 24.5, y + 42, ACC[key])
     x, y = cells[-1]
     pl.box(x, y, 49, 36, P["dim_fill"], P["dim_bd"], 1, 6)
