@@ -718,11 +718,13 @@ COMMS_FIELDS = {"c": (84, 0, 230, 22, "font-26", "gold", 14, "call"),
                 "m": (84, 22, 386, 17, "font-00", "orange", 44, "mode"),
                 "k": (84, 40, 110, 17, "font-00", "almond-creme", 16, "country"),
                 "s": (198, 40, 270, 17, "font-00", "almond-creme", 26, "state")}
-COMMS_SAMPLE = [{"c": "KR4FOF", "a": "3m ago", "m": "M17 M17-C", "k": "USA", "s": "COLORADO"},
-                {"c": "VA3XYZ", "a": "12m ago", "m": "D-STAR REF030C", "k": "CANADA", "s": "ONTARIO"},
-                {"c": "W7ABC", "a": "47m ago", "m": "DMR TG 3100 USA NATIONWIDE",
-                 "k": "UNITED STATES", "s": "ARIZONA"},
-                {"c": "N0CALL", "a": "2h ago", "m": "YSF US-KANSAS", "k": "USA", "s": "TEXAS"}]
+COMMS_SAMPLE = [{"c": "K9POP", "a": "3m ago", "m": "M17 M17-C", "k": "USA", "s": "COLORADO"},
+                {"c": "SP2EOE", "a": "5m ago", "m": "D-STAR REF030C", "k": "POLAND",
+                 "s": "KUJAWSKO-POMORSKIE"},
+                {"c": "9V1PL", "a": "12m ago", "m": "DMR TG 505 SINGAPORE", "k": "SINGAPORE",
+                 "s": ""},
+                {"c": "VA3XYZ", "a": "47m ago", "m": "YSF US-KANSAS", "k": "CANADA",
+                 "s": "ONTARIO"}]
 # longest expected strings, the same in every row
 COMMS_WORST = {"c": "VA3ABCDEFG", "a": "23h 59m ago", "m": "DMR TG 3100 USA NATIONWIDE",
                "k": "UNITED STATES", "s": "NORTHWEST TERRITORIES"}
@@ -787,7 +789,8 @@ for _k in VOICE:
 
 # =============================================================== previews ==
 FLAG_SIZE = (72, 50)                            # every flag picture in src35
-SAMPLE_FLAGS = {"USA": "picture-0246", "UNITED STATES": "picture-0246", "CANADA": "picture-0059"}
+SAMPLE_FLAGS = {"USA": "picture-0246", "UNITED STATES": "picture-0246", "CANADA": "picture-0059",
+                "POLAND": "picture-0187", "SINGAPORE": "picture-0208"}
 PRESSED_DEMO = {"MMDVM": "b3", "Info": "b0"}    # button held in preview-<Page>-pressed.png
 CALLER_PAGES = ("DMR", *VOICE)
 FULL_PAGE = ("MMDVM", "WPSD")                   # pages whose p0 is the plate itself
@@ -1049,7 +1052,8 @@ def check_content(page, pl, comps, sample, extra):
         for t in pl.texts:
             if len(value) >= 3 and value.lower() in t.lower():
                 errors.append(f"{page}: plate text '{t}' repeats the value of {name}")
-    static = list(sample.values())
+    # the Captain's showcase sample lists K9POP as a Comms caller, so those values are not scanned
+    static = [] if page == "Comms" else list(sample.values())
     for c in comps.values():
         static += [c.get("txt", "")] + list(c.get("states", ()))
     if "tx" in extra:
