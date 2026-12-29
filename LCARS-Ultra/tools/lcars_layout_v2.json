@@ -16,6 +16,7 @@
     "red": "#C84C48",
     "butterscotch": "#E89C70",
     "canary": "#F8FC98",
+    "harvestgold": "#F8A840",
     "brown": "#885028",
     "galaxy-gray": "#505068"
   },
@@ -49,9 +50,9 @@
       ],
       "replace_pictures": {
         "picture-0000": "out-lcars-v2/plate-MMDVM.png",
-        "picture-0004": "out-lcars-v2/lcarsbtn-MMDVM-b2.png",
         "picture-0002": "out-lcars-v2/lcarsbtn-MMDVM-b0.png",
-        "picture-0003": "out-lcars-v2/lcarsbtn-MMDVM-b1.png"
+        "picture-0003": "out-lcars-v2/lcarsbtn-MMDVM-b1.png",
+        "picture-0004": "out-lcars-v2/lcarsbtn-MMDVM-b2.png"
       },
       "anim": [
         {
@@ -60,10 +61,10 @@
           "idle": false,
           "steps": [
             [
-              174,
-              90,
-              12,
-              8,
+              394,
+              4,
+              10,
+              26,
               0,
               0
             ],
@@ -76,36 +77,28 @@
           "idle": false,
           "steps": [
             [
-              62,
-              54,
-              240,
+              300,
+              80,
+              178,
               4,
-              12,
+              10,
               0
             ],
             [
-              62,
-              61,
-              240,
+              300,
+              87,
+              178,
               4,
-              0,
-              8
+              188,
+              0
             ],
             [
-              62,
-              68,
-              240,
-              4,
-              240,
-              8
-            ],
-            [
-              62,
-              75,
-              240,
+              300,
+              94,
+              178,
               4,
               0,
-              12
+              26
             ]
           ]
         },
@@ -115,60 +108,60 @@
           "idle": false,
           "steps": [
             [
-              51,
-              148,
-              4,
-              14,
+              60,
+              165,
+              56,
+              3,
+              178,
+              26
+            ],
+            [
+              120,
+              165,
+              56,
+              3,
+              178,
+              26
+            ],
+            [
+              180,
+              165,
+              56,
+              3,
+              178,
+              26
+            ],
+            [
               240,
-              12
+              165,
+              56,
+              3,
+              178,
+              26
             ],
             [
-              51,
-              166,
-              4,
-              22,
-              244,
-              12
+              300,
+              165,
+              56,
+              3,
+              178,
+              26
             ],
             [
-              51,
-              192,
-              4,
-              22,
-              244,
-              12
+              360,
+              165,
+              56,
+              3,
+              178,
+              26
             ],
             [
-              51,
-              218,
-              4,
-              22,
-              244,
-              12
-            ],
-            [
-              51,
-              244,
-              4,
-              22,
-              244,
-              12
-            ],
-            [
-              51,
-              270,
-              4,
-              22,
-              244,
-              12
-            ],
-            [
-              51,
-              296,
-              4,
-              22,
-              244,
-              12
+              420,
+              165,
+              58,
+              3,
+              234,
+              26
             ]
           ]
         }
@@ -176,74 +169,210 @@
       "components": {
         "t2": {
           "type": "text",
+          "x": 212,
+          "y": 4,
+          "w": 172,
+          "h": 26,
+          "font": "font-08",
+          "pco": "#000000",
+          "bco": "#F8CC60",
+          "xcen": 2,
+          "txt_maxl": 20,
+          "note": "live date+time '%x %X'",
+          "fonts": [
+            "font-08",
+            "font-01",
+            "font-09"
+          ]
+        },
+        "t0": {
+          "type": "text",
           "x": 62,
-          "y": 6,
-          "w": 246,
-          "h": 42,
-          "font": "font-10",
+          "y": 31,
+          "w": 416,
+          "h": 45,
+          "font": "font-03",
+          "pco": "#F8CC60",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 30,
+          "note": "owner call + ID",
+          "fonts": [
+            "font-03",
+            "font-11",
+            "font-12"
+          ]
+        },
+        "t1": {
+          "type": "text",
+          "x": 62,
+          "y": 76,
+          "w": 226,
+          "h": 27,
+          "font": "font-01",
+          "pco": "#F8C098",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 35,
+          "note": "status",
+          "fonts": [
+            "font-01",
+            "font-09",
+            "font-09"
+          ]
+        },
+        "t30": {
+          "type": "text",
+          "x": 108,
+          "y": 103,
+          "w": 138,
+          "h": 28,
+          "font": "font-17",
+          "pco": "#E89438",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 15,
+          "ycen": 2,
+          "note": "RX frequency",
+          "fonts": [
+            "font-17",
+            "font-06",
+            "font-06"
+          ]
+        },
+        "t32": {
+          "type": "text",
+          "x": 294,
+          "y": 103,
+          "w": 138,
+          "h": 28,
+          "font": "font-17",
+          "pco": "#E89438",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 15,
+          "ycen": 2,
+          "note": "TX frequency",
+          "fonts": [
+            "font-17",
+            "font-06",
+            "font-06"
+          ]
+        },
+        "t31": {
+          "type": "text",
+          "x": 118,
+          "y": 173,
+          "w": 180,
+          "h": 26,
+          "font": "font-01",
+          "pco": "#E89438",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 35,
+          "fonts": [
+            "font-01",
+            "font-09",
+            "font-09"
+          ]
+        },
+        "t3": {
+          "type": "text",
+          "x": 118,
+          "y": 225,
+          "w": 180,
+          "h": 26,
+          "font": "font-01",
+          "pco": "#E89438",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 35,
+          "fonts": [
+            "font-01",
+            "font-09",
+            "font-09"
+          ]
+        },
+        "t20": {
+          "type": "text",
+          "x": 346,
+          "y": 173,
+          "w": 134,
+          "h": 26,
+          "font": "font-08",
           "pco": "#E89438",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 20,
-          "note": "live date+time '%x %X'",
           "fonts": [
-            "font-10",
-            "font-10",
-            "font-10"
+            "font-08",
+            "font-09",
+            "font-09"
           ]
         },
-        "b3": {
-          "type": "button",
-          "x": 312,
-          "y": 28,
-          "w": 81,
-          "h": 25,
-          "faces": [
-            [
-              "out-lcars-v2/lcarsbtn-MMDVM-b3.png",
-              "out-lcars-v2/lcarsbtn-MMDVM-b3-pressed.png"
-            ],
-            [
-              "out-lcars-v2/lcarsbtn-MMDVM-b3-medium.png",
-              "out-lcars-v2/lcarsbtn-MMDVM-b3-medium-pressed.png"
-            ],
-            [
-              "out-lcars-v2/lcarsbtn-MMDVM-b3-large.png",
-              "out-lcars-v2/lcarsbtn-MMDVM-b3-large-pressed.png"
-            ]
-          ],
-          "note": "on b3.up: next text size; NOT in src35 - add",
-          "new": true
+        "t21": {
+          "type": "text",
+          "x": 346,
+          "y": 199,
+          "w": 134,
+          "h": 26,
+          "font": "font-08",
+          "pco": "#E89438",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 20,
+          "new": true,
+          "note": "CPU clock (NextionDriver); NOT in src35",
+          "fonts": [
+            "font-08",
+            "font-09",
+            "font-09"
+          ]
         },
-        "b2": {
-          "type": "button",
-          "x": 397,
-          "y": 28,
-          "w": 81,
-          "h": 25,
-          "faces": [
-            [
-              "out-lcars-v2/lcarsbtn-MMDVM-b2.png",
-              "out-lcars-v2/lcarsbtn-MMDVM-b2-pressed.png"
-            ],
-            [
-              "out-lcars-v2/lcarsbtn-MMDVM-b2-medium.png",
-              "out-lcars-v2/lcarsbtn-MMDVM-b2-medium-pressed.png"
-            ],
-            [
-              "out-lcars-v2/lcarsbtn-MMDVM-b2-large.png",
-              "out-lcars-v2/lcarsbtn-MMDVM-b2-large-pressed.png"
-            ]
-          ],
-          "note": "on b2: page Info",
-          "replaces": "picture-0004"
+        "t22": {
+          "type": "text",
+          "x": 346,
+          "y": 225,
+          "w": 134,
+          "h": 26,
+          "font": "font-08",
+          "pco": "#E89438",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 20,
+          "new": true,
+          "note": "load average (NextionDriver); NOT in src35",
+          "fonts": [
+            "font-08",
+            "font-09",
+            "font-09"
+          ]
+        },
+        "t23": {
+          "type": "text",
+          "x": 346,
+          "y": 251,
+          "w": 134,
+          "h": 26,
+          "font": "font-08",
+          "pco": "#E89438",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 20,
+          "new": true,
+          "note": "disk free (NextionDriver); NOT in src35",
+          "fonts": [
+            "font-08",
+            "font-09",
+            "font-09"
+          ]
         },
         "b0": {
           "type": "button",
-          "x": 312,
-          "y": 57,
-          "w": 81,
-          "h": 25,
+          "x": 66,
+          "y": 288,
+          "w": 98,
+          "h": 30,
           "faces": [
             [
               "out-lcars-v2/lcarsbtn-MMDVM-b0.png",
@@ -263,10 +392,10 @@
         },
         "b1": {
           "type": "button",
-          "x": 397,
-          "y": 57,
-          "w": 81,
-          "h": 25,
+          "x": 170,
+          "y": 288,
+          "w": 98,
+          "h": 30,
           "faces": [
             [
               "out-lcars-v2/lcarsbtn-MMDVM-b1.png",
@@ -284,257 +413,123 @@
           "note": "on b1: reboot frame",
           "replaces": "picture-0003"
         },
+        "b2": {
+          "type": "button",
+          "x": 274,
+          "y": 288,
+          "w": 98,
+          "h": 30,
+          "faces": [
+            [
+              "out-lcars-v2/lcarsbtn-MMDVM-b2.png",
+              "out-lcars-v2/lcarsbtn-MMDVM-b2-pressed.png"
+            ],
+            [
+              "out-lcars-v2/lcarsbtn-MMDVM-b2-medium.png",
+              "out-lcars-v2/lcarsbtn-MMDVM-b2-medium-pressed.png"
+            ],
+            [
+              "out-lcars-v2/lcarsbtn-MMDVM-b2-large.png",
+              "out-lcars-v2/lcarsbtn-MMDVM-b2-large-pressed.png"
+            ]
+          ],
+          "note": "on b2: page Info",
+          "replaces": "picture-0004"
+        },
+        "b3": {
+          "type": "button",
+          "x": 378,
+          "y": 288,
+          "w": 100,
+          "h": 30,
+          "faces": [
+            [
+              "out-lcars-v2/lcarsbtn-MMDVM-b3.png",
+              "out-lcars-v2/lcarsbtn-MMDVM-b3-pressed.png"
+            ],
+            [
+              "out-lcars-v2/lcarsbtn-MMDVM-b3-medium.png",
+              "out-lcars-v2/lcarsbtn-MMDVM-b3-medium-pressed.png"
+            ],
+            [
+              "out-lcars-v2/lcarsbtn-MMDVM-b3-large.png",
+              "out-lcars-v2/lcarsbtn-MMDVM-b3-large-pressed.png"
+            ]
+          ],
+          "note": "on b3.up: next text size; NOT in src35 - add",
+          "new": true
+        },
         "t200": {
           "type": "text",
           "x": 8,
-          "y": 51,
+          "y": 80,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#8898F8",
-          "bco": "#8898F8",
+          "pco": "#F8C098",
+          "bco": "#F8C098",
           "xcen": 0,
           "txt": ""
         },
         "t201": {
           "type": "text",
           "x": 21,
-          "y": 51,
+          "y": 80,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#8898F8",
-          "bco": "#8898F8",
+          "pco": "#F8C098",
+          "bco": "#F8C098",
           "xcen": 0,
           "txt": ""
         },
         "t202": {
           "type": "text",
           "x": 34,
-          "y": 51,
+          "y": 80,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#8898F8",
-          "bco": "#8898F8",
+          "pco": "#F8C098",
+          "bco": "#F8C098",
           "xcen": 0,
           "txt": ""
         },
         "t203": {
           "type": "text",
           "x": 8,
-          "y": 64,
+          "y": 93,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#8898F8",
-          "bco": "#8898F8",
+          "pco": "#F8C098",
+          "bco": "#F8C098",
           "xcen": 0,
           "txt": ""
         },
         "t204": {
           "type": "text",
           "x": 21,
-          "y": 64,
+          "y": 93,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#8898F8",
-          "bco": "#8898F8",
+          "pco": "#F8C098",
+          "bco": "#F8C098",
           "xcen": 0,
           "txt": ""
         },
         "t205": {
           "type": "text",
           "x": 34,
-          "y": 64,
+          "y": 93,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#8898F8",
-          "bco": "#8898F8",
+          "pco": "#F8C098",
+          "bco": "#F8C098",
           "xcen": 0,
           "txt": ""
-        },
-        "t30": {
-          "type": "text",
-          "x": 100,
-          "y": 102,
-          "w": 144,
-          "h": 32,
-          "font": "font-17",
-          "pco": "#E89438",
-          "bco": "#000000",
-          "xcen": 0,
-          "txt_maxl": 15,
-          "note": "RX frequency",
-          "fonts": [
-            "font-17",
-            "font-06",
-            "font-18"
-          ]
-        },
-        "t32": {
-          "type": "text",
-          "x": 294,
-          "y": 102,
-          "w": 144,
-          "h": 32,
-          "font": "font-17",
-          "pco": "#E89438",
-          "bco": "#000000",
-          "xcen": 0,
-          "txt_maxl": 15,
-          "note": "TX frequency",
-          "fonts": [
-            "font-17",
-            "font-06",
-            "font-18"
-          ]
-        },
-        "t0": {
-          "type": "text",
-          "x": 62,
-          "y": 139,
-          "w": 416,
-          "h": 51,
-          "font": "font-11",
-          "pco": "#F8CC60",
-          "bco": "#000000",
-          "xcen": 0,
-          "txt_maxl": 30,
-          "note": "owner call + ID",
-          "fonts": [
-            "font-11",
-            "font-12",
-            "font-13"
-          ]
-        },
-        "t1": {
-          "type": "text",
-          "x": 62,
-          "y": 190,
-          "w": 416,
-          "h": 32,
-          "font": "font-09",
-          "pco": "#B8A4E0",
-          "bco": "#000000",
-          "xcen": 0,
-          "txt_maxl": 35,
-          "note": "status",
-          "fonts": [
-            "font-09",
-            "font-02",
-            "font-10"
-          ]
-        },
-        "t31": {
-          "type": "text",
-          "x": 112,
-          "y": 228,
-          "w": 180,
-          "h": 30,
-          "font": "font-01",
-          "pco": "#E89438",
-          "bco": "#000000",
-          "xcen": 0,
-          "txt_maxl": 35,
-          "fonts": [
-            "font-01",
-            "font-09",
-            "font-02"
-          ]
-        },
-        "t3": {
-          "type": "text",
-          "x": 112,
-          "y": 258,
-          "w": 180,
-          "h": 30,
-          "font": "font-01",
-          "pco": "#E89438",
-          "bco": "#000000",
-          "xcen": 0,
-          "txt_maxl": 35,
-          "fonts": [
-            "font-01",
-            "font-09",
-            "font-02"
-          ]
-        },
-        "t22": {
-          "type": "text",
-          "x": 112,
-          "y": 288,
-          "w": 180,
-          "h": 30,
-          "font": "font-01",
-          "pco": "#E89438",
-          "bco": "#000000",
-          "xcen": 0,
-          "new": true,
-          "txt_maxl": 20,
-          "note": "load average (NextionDriver); NOT in src35",
-          "fonts": [
-            "font-01",
-            "font-09",
-            "font-02"
-          ]
-        },
-        "t20": {
-          "type": "text",
-          "x": 350,
-          "y": 228,
-          "w": 128,
-          "h": 30,
-          "font": "font-01",
-          "pco": "#E89438",
-          "bco": "#000000",
-          "xcen": 0,
-          "txt_maxl": 20,
-          "fonts": [
-            "font-01",
-            "font-09",
-            "font-02"
-          ]
-        },
-        "t21": {
-          "type": "text",
-          "x": 350,
-          "y": 258,
-          "w": 128,
-          "h": 30,
-          "font": "font-01",
-          "pco": "#E89438",
-          "bco": "#000000",
-          "xcen": 0,
-          "new": true,
-          "txt_maxl": 20,
-          "note": "CPU clock (NextionDriver); NOT in src35",
-          "fonts": [
-            "font-01",
-            "font-09",
-            "font-02"
-          ]
-        },
-        "t23": {
-          "type": "text",
-          "x": 350,
-          "y": 288,
-          "w": 128,
-          "h": 30,
-          "font": "font-01",
-          "pco": "#E89438",
-          "bco": "#000000",
-          "xcen": 0,
-          "new": true,
-          "txt_maxl": 20,
-          "note": "disk free (NextionDriver); NOT in src35",
-          "fonts": [
-            "font-01",
-            "font-09",
-            "font-02"
-          ]
         },
         "p0": {
           "type": "picture",
@@ -604,33 +599,25 @@
       },
       "anim": [
         {
-          "name": "cascade",
-          "every": 2,
+          "name": "blink",
+          "every": 4,
           "idle": false,
           "steps": [
             [
-              62,
+              394,
               4,
-              190,
-              4,
-              248,
-              12
-            ],
-            [
-              62,
-              11,
-              190,
-              4,
+              10,
+              26,
               0,
-              34
+              0
             ],
             [
-              62,
-              18,
-              190,
-              4,
-              190,
-              34
+              174,
+              137,
+              12,
+              8,
+              292,
+              26
             ]
           ]
         },
@@ -644,112 +631,112 @@
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               131,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               148,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               165,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               182,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               199,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               216,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               233,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               250,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               267,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               284,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               301,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               318,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               335,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ]
           ]
         }
@@ -758,7 +745,7 @@
         "p1": {
           "type": "picture",
           "x": 62,
-          "y": 28,
+          "y": 35,
           "w": 72,
           "h": 50,
           "flag": "t200",
@@ -767,9 +754,9 @@
         "t0": {
           "type": "text",
           "x": 142,
-          "y": 24,
+          "y": 31,
           "w": 336,
-          "h": 34,
+          "h": 28,
           "font": "font-06",
           "pco": "#F8CC60",
           "bco": "#000000",
@@ -778,15 +765,15 @@
           "fonts": [
             "font-06",
             "font-18",
-            "font-07"
+            "font-18"
           ]
         },
         "t9": {
           "type": "text",
           "x": 142,
-          "y": 58,
+          "y": 59,
           "w": 336,
-          "h": 24,
+          "h": 22,
           "font": "font-16",
           "pco": "#F8C098",
           "bco": "#000000",
@@ -802,10 +789,10 @@
         },
         "t1": {
           "type": "text",
-          "x": 62,
-          "y": 82,
-          "w": 140,
-          "h": 27,
+          "x": 142,
+          "y": 81,
+          "w": 134,
+          "h": 23,
           "font": "font-05",
           "pco": "#E89438",
           "bco": "#000000",
@@ -814,15 +801,15 @@
           "fonts": [
             "font-05",
             "font-17",
-            "font-06"
+            "font-17"
           ]
         },
         "t10": {
           "type": "text",
-          "x": 206,
-          "y": 82,
-          "w": 272,
-          "h": 27,
+          "x": 280,
+          "y": 81,
+          "w": 198,
+          "h": 23,
           "font": "font-08",
           "pco": "#B8A4E0",
           "bco": "#000000",
@@ -833,37 +820,21 @@
           "fonts": [
             "font-08",
             "font-01",
-            "font-09"
-          ]
-        },
-        "t200": {
-          "type": "text",
-          "x": 50,
-          "y": 111,
-          "w": 148,
-          "h": 23,
-          "font": "font-00",
-          "pco": "#000000",
-          "bco": "#B8A4E0",
-          "xcen": 2,
-          "txt_maxl": 30,
-          "fonts": [
-            "font-00",
-            "font-08",
             "font-01"
           ]
         },
         "t4": {
           "type": "text",
-          "x": 253,
-          "y": 110,
-          "w": 95,
+          "x": 236,
+          "y": 104,
+          "w": 100,
           "h": 25,
           "font": "font-05",
           "pco": "#E89438",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 10,
+          "ycen": 2,
           "fonts": [
             "font-05",
             "font-17",
@@ -872,8 +843,8 @@
         },
         "t6": {
           "type": "text",
-          "x": 392,
-          "y": 110,
+          "x": 380,
+          "y": 104,
           "w": 68,
           "h": 25,
           "font": "font-05",
@@ -881,6 +852,7 @@
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 10,
+          "ycen": 2,
           "fonts": [
             "font-05",
             "font-17",
@@ -890,7 +862,7 @@
         "p2": {
           "type": "picture",
           "x": 62,
-          "y": 169,
+          "y": 150,
           "w": 72,
           "h": 50,
           "flag": "t202",
@@ -899,9 +871,9 @@
         "t2": {
           "type": "text",
           "x": 142,
-          "y": 165,
+          "y": 146,
           "w": 336,
-          "h": 34,
+          "h": 28,
           "font": "font-06",
           "pco": "#F8CC60",
           "bco": "#000000",
@@ -910,15 +882,15 @@
           "fonts": [
             "font-06",
             "font-18",
-            "font-07"
+            "font-18"
           ]
         },
         "t8": {
           "type": "text",
           "x": 142,
-          "y": 199,
+          "y": 174,
           "w": 336,
-          "h": 24,
+          "h": 22,
           "font": "font-16",
           "pco": "#F8C098",
           "bco": "#000000",
@@ -934,10 +906,10 @@
         },
         "t3": {
           "type": "text",
-          "x": 62,
-          "y": 223,
-          "w": 140,
-          "h": 27,
+          "x": 142,
+          "y": 196,
+          "w": 134,
+          "h": 23,
           "font": "font-05",
           "pco": "#E89438",
           "bco": "#000000",
@@ -946,15 +918,15 @@
           "fonts": [
             "font-05",
             "font-17",
-            "font-06"
+            "font-17"
           ]
         },
         "t11": {
           "type": "text",
-          "x": 206,
-          "y": 223,
-          "w": 272,
-          "h": 27,
+          "x": 280,
+          "y": 196,
+          "w": 198,
+          "h": 23,
           "font": "font-08",
           "pco": "#B8A4E0",
           "bco": "#000000",
@@ -965,15 +937,68 @@
           "fonts": [
             "font-08",
             "font-01",
-            "font-09"
+            "font-01"
+          ]
+        },
+        "t5": {
+          "type": "text",
+          "x": 236,
+          "y": 219,
+          "w": 100,
+          "h": 25,
+          "font": "font-05",
+          "pco": "#E89438",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 10,
+          "ycen": 2,
+          "fonts": [
+            "font-05",
+            "font-17",
+            "font-17"
+          ]
+        },
+        "t7": {
+          "type": "text",
+          "x": 380,
+          "y": 219,
+          "w": 68,
+          "h": 25,
+          "font": "font-05",
+          "pco": "#E89438",
+          "bco": "#000000",
+          "xcen": 0,
+          "txt_maxl": 10,
+          "ycen": 2,
+          "fonts": [
+            "font-05",
+            "font-17",
+            "font-17"
+          ]
+        },
+        "t200": {
+          "type": "text",
+          "x": 50,
+          "y": 108,
+          "w": 132,
+          "h": 24,
+          "font": "font-00",
+          "pco": "#000000",
+          "bco": "#8898F8",
+          "xcen": 2,
+          "txt_maxl": 30,
+          "fonts": [
+            "font-00",
+            "font-08",
+            "font-01"
           ]
         },
         "t202": {
           "type": "text",
           "x": 50,
-          "y": 140,
-          "w": 148,
-          "h": 23,
+          "y": 223,
+          "w": 132,
+          "h": 24,
           "font": "font-00",
           "pco": "#000000",
           "bco": "#F8CC60",
@@ -983,40 +1008,6 @@
             "font-00",
             "font-08",
             "font-01"
-          ]
-        },
-        "t5": {
-          "type": "text",
-          "x": 253,
-          "y": 139,
-          "w": 95,
-          "h": 25,
-          "font": "font-05",
-          "pco": "#E89438",
-          "bco": "#000000",
-          "xcen": 0,
-          "txt_maxl": 10,
-          "fonts": [
-            "font-05",
-            "font-17",
-            "font-17"
-          ]
-        },
-        "t7": {
-          "type": "text",
-          "x": 392,
-          "y": 139,
-          "w": 68,
-          "h": 25,
-          "font": "font-05",
-          "pco": "#E89438",
-          "bco": "#000000",
-          "xcen": 0,
-          "txt_maxl": 10,
-          "fonts": [
-            "font-05",
-            "font-17",
-            "font-17"
           ]
         },
         "txpic": {
@@ -1072,127 +1063,127 @@
         "t300": {
           "type": "text",
           "x": 8,
-          "y": 60,
+          "y": 87,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#B8A4E0",
-          "bco": "#B8A4E0",
+          "pco": "#8898F8",
+          "bco": "#8898F8",
           "xcen": 0,
           "txt": ""
         },
         "t301": {
           "type": "text",
           "x": 21,
-          "y": 60,
+          "y": 87,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#B8A4E0",
-          "bco": "#B8A4E0",
+          "pco": "#8898F8",
+          "bco": "#8898F8",
           "xcen": 0,
           "txt": ""
         },
         "t302": {
           "type": "text",
           "x": 34,
-          "y": 60,
+          "y": 87,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#B8A4E0",
-          "bco": "#B8A4E0",
+          "pco": "#8898F8",
+          "bco": "#8898F8",
           "xcen": 0,
           "txt": ""
         },
         "t303": {
           "type": "text",
           "x": 8,
-          "y": 73,
+          "y": 100,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#B8A4E0",
-          "bco": "#B8A4E0",
+          "pco": "#8898F8",
+          "bco": "#8898F8",
           "xcen": 0,
           "txt": ""
         },
         "t304": {
           "type": "text",
           "x": 21,
-          "y": 73,
+          "y": 100,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#B8A4E0",
-          "bco": "#B8A4E0",
+          "pco": "#8898F8",
+          "bco": "#8898F8",
           "xcen": 0,
           "txt": ""
         },
         "t305": {
           "type": "text",
           "x": 34,
-          "y": 73,
+          "y": 100,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#B8A4E0",
-          "bco": "#B8A4E0",
+          "pco": "#8898F8",
+          "bco": "#8898F8",
           "xcen": 0,
           "txt": ""
         },
         "t306": {
           "type": "text",
           "x": 8,
-          "y": 86,
+          "y": 190,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#B8A4E0",
-          "bco": "#B8A4E0",
+          "pco": "#F8CC60",
+          "bco": "#F8CC60",
           "xcen": 0,
-          "txt": ""
+          "note": "caption / FLAGCODE scratch"
         },
         "t307": {
           "type": "text",
           "x": 21,
-          "y": 86,
+          "y": 190,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#B8A4E0",
-          "bco": "#B8A4E0",
+          "pco": "#F8CC60",
+          "bco": "#F8CC60",
           "xcen": 0,
-          "txt": ""
+          "note": "caption / FLAGCODE scratch"
         },
         "tolets0": {
           "type": "text",
-          "x": 8,
-          "y": 202,
+          "x": 34,
+          "y": 190,
           "w": 10,
           "h": 10,
           "font": "font-00",
           "pco": "#F8CC60",
           "bco": "#F8CC60",
           "xcen": 0,
-          "note": "FLAGCODE substr scratch"
+          "note": "caption / FLAGCODE scratch"
         },
         "tolets2": {
           "type": "text",
-          "x": 21,
-          "y": 202,
+          "x": 8,
+          "y": 203,
           "w": 10,
           "h": 10,
           "font": "font-00",
           "pco": "#F8CC60",
           "bco": "#F8CC60",
           "xcen": 0,
-          "note": "FLAGCODE substr scratch"
+          "note": "caption / FLAGCODE scratch"
         },
         "txkey": {
           "type": "text",
           "x": 34,
-          "y": 202,
+          "y": 203,
           "w": 10,
           "h": 10,
           "font": "font-00",
@@ -1206,13 +1197,13 @@
         },
         "p0": {
           "type": "picture",
-          "x": 2,
-          "y": 2,
-          "w": 46,
-          "h": 20,
+          "x": 450,
+          "y": 4,
+          "w": 28,
+          "h": 26,
           "pic_png": "out-lcars-v2/lcarspic-DMR-p0.png",
           "replaces": "picture-0007",
-          "note": "mode logo -> name block at the top of the rail (crop of plate)"
+          "note": "mode logo -> round end of the top bar (crop of plate)"
         }
       }
     },
@@ -1266,50 +1257,49 @@
       },
       "anim": [
         {
-          "name": "cascade",
-          "every": 2,
-          "idle": false,
-          "steps": [
-            [
-              62,
-              4,
-              190,
-              4,
-              0,
-              41
-            ],
-            [
-              62,
-              11,
-              190,
-              4,
-              190,
-              41
-            ],
-            [
-              62,
-              18,
-              190,
-              4,
-              0,
-              45
-            ]
-          ]
-        },
-        {
           "name": "blink",
           "every": 4,
           "idle": false,
           "steps": [
             [
-              174,
-              134,
-              12,
-              8,
+              394,
+              4,
+              10,
+              26,
               0,
               0
             ],
-            null
+            [
+              174,
+              130,
+              12,
+              8,
+              292,
+              26
+            ]
+          ]
+        },
+        {
+          "name": "cascade",
+          "every": 2,
+          "idle": false,
+          "steps": [
+            [
+              118,
+              234,
+              360,
+              4,
+              0,
+              34
+            ],
+            [
+              118,
+              241,
+              360,
+              4,
+              0,
+              38
+            ]
           ]
         },
         {
@@ -1322,112 +1312,112 @@
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               131,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               148,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               165,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               182,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               199,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               216,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               233,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               250,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               267,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               284,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               301,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               318,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               335,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ]
           ]
         }
@@ -1436,7 +1426,7 @@
         "p1": {
           "type": "picture",
           "x": 62,
-          "y": 34,
+          "y": 38,
           "w": 72,
           "h": 50,
           "flag": "t200",
@@ -1445,9 +1435,9 @@
         "t0": {
           "type": "text",
           "x": 142,
-          "y": 28,
+          "y": 31,
           "w": 336,
-          "h": 46,
+          "h": 41,
           "font": "font-07",
           "pco": "#F8CC60",
           "bco": "#000000",
@@ -1462,86 +1452,88 @@
         "t200": {
           "type": "text",
           "x": 142,
-          "y": 74,
+          "y": 72,
           "w": 336,
-          "h": 26,
+          "h": 21,
           "font": "font-08",
-          "pco": "#B8A4E0",
+          "pco": "#F8C098",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 30,
           "fonts": [
             "font-08",
             "font-01",
-            "font-09"
+            "font-01"
           ]
         },
         "t3": {
           "type": "text",
-          "x": 126,
-          "y": 102,
-          "w": 108,
+          "x": 178,
+          "y": 93,
+          "w": 106,
           "h": 28,
           "font": "font-05",
           "pco": "#E89438",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 10,
+          "ycen": 2,
           "fonts": [
             "font-05",
             "font-17",
-            "font-06"
+            "font-17"
           ]
         },
         "t4": {
           "type": "text",
-          "x": 284,
-          "y": 102,
-          "w": 82,
+          "x": 332,
+          "y": 93,
+          "w": 74,
           "h": 28,
           "font": "font-05",
           "pco": "#E89438",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 10,
+          "ycen": 2,
           "fonts": [
             "font-05",
             "font-17",
-            "font-06"
+            "font-17"
           ]
         },
         "t1": {
           "type": "text",
-          "x": 62,
-          "y": 146,
-          "w": 416,
-          "h": 50,
-          "font": "font-07",
+          "x": 118,
+          "y": 152,
+          "w": 360,
+          "h": 38,
+          "font": "font-18",
           "pco": "#E89438",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 20,
           "fonts": [
+            "font-18",
             "font-07",
-            "font-19",
-            "font-20"
+            "font-19"
           ]
         },
         "t2": {
           "type": "text",
-          "x": 62,
-          "y": 198,
-          "w": 416,
-          "h": 50,
-          "font": "font-07",
+          "x": 118,
+          "y": 190,
+          "w": 360,
+          "h": 38,
+          "font": "font-18",
           "pco": "#E89438",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 20,
           "fonts": [
+            "font-18",
             "font-07",
-            "font-19",
-            "font-20"
+            "font-19"
           ]
         },
         "txpic": {
@@ -1597,72 +1589,72 @@
         "t300": {
           "type": "text",
           "x": 8,
-          "y": 71,
+          "y": 70,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#F8CC60",
-          "bco": "#F8CC60",
+          "pco": "#B8A4E0",
+          "bco": "#B8A4E0",
           "xcen": 0,
           "txt": ""
         },
         "t301": {
           "type": "text",
           "x": 21,
-          "y": 71,
+          "y": 70,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#F8CC60",
-          "bco": "#F8CC60",
+          "pco": "#B8A4E0",
+          "bco": "#B8A4E0",
           "xcen": 0,
           "txt": ""
         },
         "t302": {
           "type": "text",
           "x": 34,
-          "y": 71,
+          "y": 70,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#F8CC60",
-          "bco": "#F8CC60",
+          "pco": "#B8A4E0",
+          "bco": "#B8A4E0",
           "xcen": 0,
           "txt": ""
         },
         "t303": {
           "type": "text",
           "x": 8,
-          "y": 84,
+          "y": 83,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#F8CC60",
-          "bco": "#F8CC60",
+          "pco": "#B8A4E0",
+          "bco": "#B8A4E0",
           "xcen": 0,
           "txt": ""
         },
         "tolets0": {
           "type": "text",
           "x": 21,
-          "y": 84,
+          "y": 83,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#F8CC60",
-          "bco": "#F8CC60",
+          "pco": "#B8A4E0",
+          "bco": "#B8A4E0",
           "xcen": 0,
           "note": "FLAGCODE substr scratch"
         },
         "txkey": {
           "type": "text",
           "x": 34,
-          "y": 84,
+          "y": 83,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#F8CC60",
-          "bco": "#F8CC60",
+          "pco": "#B8A4E0",
+          "bco": "#B8A4E0",
           "xcen": 0,
           "new": true,
           "txt": "",
@@ -1671,13 +1663,13 @@
         },
         "p0": {
           "type": "picture",
-          "x": 2,
-          "y": 2,
-          "w": 46,
-          "h": 20,
+          "x": 450,
+          "y": 4,
+          "w": 28,
+          "h": 26,
           "pic_png": "out-lcars-v2/lcarspic-DStar-p0.png",
           "replaces": "picture-0006",
-          "note": "mode logo -> name block at the top of the rail (crop of plate)"
+          "note": "mode logo -> round end of the top bar (crop of plate)"
         }
       }
     },
@@ -1731,50 +1723,49 @@
       },
       "anim": [
         {
-          "name": "cascade",
-          "every": 2,
-          "idle": false,
-          "steps": [
-            [
-              62,
-              4,
-              190,
-              4,
-              190,
-              45
-            ],
-            [
-              62,
-              11,
-              190,
-              4,
-              0,
-              49
-            ],
-            [
-              62,
-              18,
-              190,
-              4,
-              190,
-              49
-            ]
-          ]
-        },
-        {
           "name": "blink",
           "every": 4,
           "idle": false,
           "steps": [
             [
-              174,
-              134,
-              12,
-              8,
+              394,
+              4,
+              10,
+              26,
               0,
               0
             ],
-            null
+            [
+              174,
+              130,
+              12,
+              8,
+              292,
+              26
+            ]
+          ]
+        },
+        {
+          "name": "cascade",
+          "every": 2,
+          "idle": false,
+          "steps": [
+            [
+              118,
+              234,
+              360,
+              4,
+              0,
+              42
+            ],
+            [
+              118,
+              241,
+              360,
+              4,
+              0,
+              46
+            ]
           ]
         },
         {
@@ -1787,112 +1778,112 @@
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               131,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               148,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               165,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               182,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               199,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               216,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               233,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               250,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               267,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               284,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               301,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               318,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               335,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ]
           ]
         }
@@ -1901,7 +1892,7 @@
         "p1": {
           "type": "picture",
           "x": 62,
-          "y": 34,
+          "y": 38,
           "w": 72,
           "h": 50,
           "flag": "t200",
@@ -1910,9 +1901,9 @@
         "t0": {
           "type": "text",
           "x": 142,
-          "y": 28,
+          "y": 31,
           "w": 336,
-          "h": 46,
+          "h": 41,
           "font": "font-07",
           "pco": "#F8CC60",
           "bco": "#000000",
@@ -1927,86 +1918,88 @@
         "t200": {
           "type": "text",
           "x": 142,
-          "y": 74,
+          "y": 72,
           "w": 336,
-          "h": 26,
+          "h": 21,
           "font": "font-08",
-          "pco": "#B8A4E0",
+          "pco": "#F8C098",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 30,
           "fonts": [
             "font-08",
             "font-01",
-            "font-09"
+            "font-01"
           ]
         },
         "t3": {
           "type": "text",
-          "x": 126,
-          "y": 102,
-          "w": 108,
+          "x": 178,
+          "y": 93,
+          "w": 106,
           "h": 28,
           "font": "font-05",
           "pco": "#E89438",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 10,
+          "ycen": 2,
           "fonts": [
             "font-05",
             "font-17",
-            "font-06"
+            "font-17"
           ]
         },
         "t4": {
           "type": "text",
-          "x": 284,
-          "y": 102,
-          "w": 82,
+          "x": 332,
+          "y": 93,
+          "w": 74,
           "h": 28,
           "font": "font-05",
           "pco": "#E89438",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 10,
+          "ycen": 2,
           "fonts": [
             "font-05",
             "font-17",
-            "font-06"
+            "font-17"
           ]
         },
         "t1": {
           "type": "text",
-          "x": 62,
-          "y": 146,
-          "w": 416,
-          "h": 50,
-          "font": "font-07",
+          "x": 118,
+          "y": 152,
+          "w": 360,
+          "h": 38,
+          "font": "font-18",
           "pco": "#E89438",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 20,
           "fonts": [
+            "font-18",
             "font-07",
-            "font-19",
-            "font-20"
+            "font-19"
           ]
         },
         "t2": {
           "type": "text",
-          "x": 62,
-          "y": 198,
-          "w": 416,
-          "h": 50,
-          "font": "font-07",
+          "x": 118,
+          "y": 190,
+          "w": 360,
+          "h": 38,
+          "font": "font-18",
           "pco": "#E89438",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 20,
           "fonts": [
+            "font-18",
             "font-07",
-            "font-19",
-            "font-20"
+            "font-19"
           ]
         },
         "txpic": {
@@ -2062,60 +2055,60 @@
         "t201": {
           "type": "text",
           "x": 8,
-          "y": 71,
+          "y": 70,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#8898F8",
-          "bco": "#8898F8",
+          "pco": "#F8CC60",
+          "bco": "#F8CC60",
           "xcen": 0,
           "txt": ""
         },
         "t202": {
           "type": "text",
           "x": 21,
-          "y": 71,
+          "y": 70,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#8898F8",
-          "bco": "#8898F8",
+          "pco": "#F8CC60",
+          "bco": "#F8CC60",
           "xcen": 0,
           "txt": ""
         },
         "t203": {
           "type": "text",
           "x": 34,
-          "y": 71,
+          "y": 70,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#8898F8",
-          "bco": "#8898F8",
+          "pco": "#F8CC60",
+          "bco": "#F8CC60",
           "xcen": 0,
           "txt": ""
         },
         "tolets0": {
           "type": "text",
           "x": 21,
-          "y": 84,
+          "y": 83,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#8898F8",
-          "bco": "#8898F8",
+          "pco": "#F8CC60",
+          "bco": "#F8CC60",
           "xcen": 0,
           "note": "FLAGCODE substr scratch"
         },
         "txkey": {
           "type": "text",
           "x": 34,
-          "y": 84,
+          "y": 83,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#8898F8",
-          "bco": "#8898F8",
+          "pco": "#F8CC60",
+          "bco": "#F8CC60",
           "xcen": 0,
           "new": true,
           "txt": "",
@@ -2124,13 +2117,13 @@
         },
         "p0": {
           "type": "picture",
-          "x": 2,
-          "y": 2,
-          "w": 46,
-          "h": 20,
+          "x": 450,
+          "y": 4,
+          "w": 28,
+          "h": 26,
           "pic_png": "out-lcars-v2/lcarspic-YSF-p0.png",
           "replaces": "picture-0008",
-          "note": "mode logo -> name block at the top of the rail (crop of plate)"
+          "note": "mode logo -> round end of the top bar (crop of plate)"
         }
       }
     },
@@ -2184,50 +2177,65 @@
       },
       "anim": [
         {
-          "name": "cascade",
-          "every": 2,
-          "idle": false,
-          "steps": [
-            [
-              62,
-              4,
-              190,
-              4,
-              0,
-              53
-            ],
-            [
-              62,
-              11,
-              190,
-              4,
-              190,
-              53
-            ],
-            [
-              62,
-              18,
-              190,
-              4,
-              0,
-              57
-            ]
-          ]
-        },
-        {
           "name": "blink",
           "every": 4,
           "idle": false,
           "steps": [
             [
-              174,
-              134,
-              12,
-              8,
+              394,
+              4,
+              10,
+              26,
               0,
               0
             ],
-            null
+            [
+              174,
+              130,
+              12,
+              8,
+              292,
+              26
+            ]
+          ]
+        },
+        {
+          "name": "cascade",
+          "every": 2,
+          "idle": false,
+          "steps": [
+            [
+              118,
+              220,
+              360,
+              4,
+              0,
+              50
+            ],
+            [
+              118,
+              227,
+              360,
+              4,
+              0,
+              54
+            ],
+            [
+              118,
+              234,
+              360,
+              4,
+              0,
+              58
+            ],
+            [
+              118,
+              241,
+              360,
+              4,
+              0,
+              62
+            ]
           ]
         },
         {
@@ -2240,112 +2248,112 @@
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               131,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               148,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               165,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               182,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               199,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               216,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               233,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               250,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               267,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               284,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               301,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               318,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               335,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ]
           ]
         }
@@ -2354,7 +2362,7 @@
         "p1": {
           "type": "picture",
           "x": 62,
-          "y": 34,
+          "y": 38,
           "w": 72,
           "h": 50,
           "flag": "t200",
@@ -2363,9 +2371,9 @@
         "t0": {
           "type": "text",
           "x": 142,
-          "y": 28,
+          "y": 31,
           "w": 336,
-          "h": 46,
+          "h": 41,
           "font": "font-07",
           "pco": "#F8CC60",
           "bco": "#000000",
@@ -2380,60 +2388,62 @@
         "t200": {
           "type": "text",
           "x": 142,
-          "y": 74,
+          "y": 72,
           "w": 336,
-          "h": 26,
+          "h": 21,
           "font": "font-08",
-          "pco": "#B8A4E0",
+          "pco": "#F8C098",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 30,
           "fonts": [
             "font-08",
             "font-01",
-            "font-09"
+            "font-01"
           ]
         },
         "t2": {
           "type": "text",
-          "x": 126,
-          "y": 102,
-          "w": 108,
+          "x": 178,
+          "y": 93,
+          "w": 106,
           "h": 28,
           "font": "font-05",
           "pco": "#E89438",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 10,
+          "ycen": 2,
           "fonts": [
             "font-05",
             "font-17",
-            "font-06"
+            "font-17"
           ]
         },
         "t3": {
           "type": "text",
-          "x": 284,
-          "y": 102,
-          "w": 82,
+          "x": 332,
+          "y": 93,
+          "w": 74,
           "h": 28,
           "font": "font-05",
           "pco": "#E89438",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 10,
+          "ycen": 2,
           "fonts": [
             "font-05",
             "font-17",
-            "font-06"
+            "font-17"
           ]
         },
         "t1": {
           "type": "text",
-          "x": 62,
-          "y": 160,
-          "w": 416,
-          "h": 64,
+          "x": 118,
+          "y": 152,
+          "w": 360,
+          "h": 60,
           "font": "font-20",
           "pco": "#E89438",
           "bco": "#000000",
@@ -2498,7 +2508,7 @@
         "t201": {
           "type": "text",
           "x": 8,
-          "y": 71,
+          "y": 70,
           "w": 10,
           "h": 10,
           "font": "font-00",
@@ -2510,7 +2520,7 @@
         "t202": {
           "type": "text",
           "x": 21,
-          "y": 71,
+          "y": 70,
           "w": 10,
           "h": 10,
           "font": "font-00",
@@ -2522,7 +2532,7 @@
         "t203": {
           "type": "text",
           "x": 34,
-          "y": 71,
+          "y": 70,
           "w": 10,
           "h": 10,
           "font": "font-00",
@@ -2534,7 +2544,7 @@
         "tolets0": {
           "type": "text",
           "x": 21,
-          "y": 84,
+          "y": 83,
           "w": 10,
           "h": 10,
           "font": "font-00",
@@ -2546,7 +2556,7 @@
         "txkey": {
           "type": "text",
           "x": 34,
-          "y": 84,
+          "y": 83,
           "w": 10,
           "h": 10,
           "font": "font-00",
@@ -2560,13 +2570,13 @@
         },
         "p0": {
           "type": "picture",
-          "x": 2,
-          "y": 2,
-          "w": 46,
-          "h": 20,
+          "x": 450,
+          "y": 4,
+          "w": 28,
+          "h": 26,
           "pic_png": "out-lcars-v2/lcarspic-P25-p0.png",
           "replaces": "picture-0009",
-          "note": "mode logo -> name block at the top of the rail (crop of plate)"
+          "note": "mode logo -> round end of the top bar (crop of plate)"
         }
       }
     },
@@ -2620,50 +2630,65 @@
       },
       "anim": [
         {
-          "name": "cascade",
-          "every": 2,
-          "idle": false,
-          "steps": [
-            [
-              62,
-              4,
-              190,
-              4,
-              190,
-              57
-            ],
-            [
-              62,
-              11,
-              190,
-              4,
-              0,
-              61
-            ],
-            [
-              62,
-              18,
-              190,
-              4,
-              190,
-              61
-            ]
-          ]
-        },
-        {
           "name": "blink",
           "every": 4,
           "idle": false,
           "steps": [
             [
-              174,
-              134,
-              12,
-              8,
+              394,
+              4,
+              10,
+              26,
               0,
               0
             ],
-            null
+            [
+              174,
+              130,
+              12,
+              8,
+              292,
+              26
+            ]
+          ]
+        },
+        {
+          "name": "cascade",
+          "every": 2,
+          "idle": false,
+          "steps": [
+            [
+              118,
+              220,
+              360,
+              4,
+              0,
+              66
+            ],
+            [
+              118,
+              227,
+              360,
+              4,
+              0,
+              70
+            ],
+            [
+              118,
+              234,
+              360,
+              4,
+              0,
+              74
+            ],
+            [
+              118,
+              241,
+              360,
+              4,
+              0,
+              78
+            ]
           ]
         },
         {
@@ -2676,112 +2701,112 @@
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               131,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               148,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               165,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               182,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               199,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               216,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               233,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               250,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               267,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               284,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               301,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               318,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               335,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ]
           ]
         }
@@ -2790,7 +2815,7 @@
         "p1": {
           "type": "picture",
           "x": 62,
-          "y": 34,
+          "y": 38,
           "w": 72,
           "h": 50,
           "flag": "t200",
@@ -2799,9 +2824,9 @@
         "t0": {
           "type": "text",
           "x": 142,
-          "y": 28,
+          "y": 31,
           "w": 336,
-          "h": 46,
+          "h": 41,
           "font": "font-07",
           "pco": "#F8CC60",
           "bco": "#000000",
@@ -2816,60 +2841,62 @@
         "t200": {
           "type": "text",
           "x": 142,
-          "y": 74,
+          "y": 72,
           "w": 336,
-          "h": 26,
+          "h": 21,
           "font": "font-08",
-          "pco": "#B8A4E0",
+          "pco": "#F8C098",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 30,
           "fonts": [
             "font-08",
             "font-01",
-            "font-09"
+            "font-01"
           ]
         },
         "t2": {
           "type": "text",
-          "x": 126,
-          "y": 102,
-          "w": 108,
+          "x": 178,
+          "y": 93,
+          "w": 106,
           "h": 28,
           "font": "font-05",
           "pco": "#E89438",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 10,
+          "ycen": 2,
           "fonts": [
             "font-05",
             "font-17",
-            "font-06"
+            "font-17"
           ]
         },
         "t3": {
           "type": "text",
-          "x": 284,
-          "y": 102,
-          "w": 82,
+          "x": 332,
+          "y": 93,
+          "w": 74,
           "h": 28,
           "font": "font-05",
           "pco": "#E89438",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 10,
+          "ycen": 2,
           "fonts": [
             "font-05",
             "font-17",
-            "font-06"
+            "font-17"
           ]
         },
         "t1": {
           "type": "text",
-          "x": 62,
-          "y": 160,
-          "w": 416,
-          "h": 64,
+          "x": 118,
+          "y": 152,
+          "w": 360,
+          "h": 60,
           "font": "font-20",
           "pco": "#E89438",
           "bco": "#000000",
@@ -2934,60 +2961,60 @@
         "t201": {
           "type": "text",
           "x": 8,
-          "y": 71,
+          "y": 70,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#B8A4E0",
-          "bco": "#B8A4E0",
+          "pco": "#8898F8",
+          "bco": "#8898F8",
           "xcen": 0,
           "txt": ""
         },
         "t202": {
           "type": "text",
           "x": 21,
-          "y": 71,
+          "y": 70,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#B8A4E0",
-          "bco": "#B8A4E0",
+          "pco": "#8898F8",
+          "bco": "#8898F8",
           "xcen": 0,
           "txt": ""
         },
         "t203": {
           "type": "text",
           "x": 34,
-          "y": 71,
+          "y": 70,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#B8A4E0",
-          "bco": "#B8A4E0",
+          "pco": "#8898F8",
+          "bco": "#8898F8",
           "xcen": 0,
           "txt": ""
         },
         "tolets0": {
           "type": "text",
           "x": 21,
-          "y": 84,
+          "y": 83,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#B8A4E0",
-          "bco": "#B8A4E0",
+          "pco": "#8898F8",
+          "bco": "#8898F8",
           "xcen": 0,
           "note": "FLAGCODE substr scratch"
         },
         "txkey": {
           "type": "text",
           "x": 34,
-          "y": 84,
+          "y": 83,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#B8A4E0",
-          "bco": "#B8A4E0",
+          "pco": "#8898F8",
+          "bco": "#8898F8",
           "xcen": 0,
           "new": true,
           "txt": "",
@@ -2996,13 +3023,13 @@
         },
         "p0": {
           "type": "picture",
-          "x": 2,
-          "y": 2,
-          "w": 46,
-          "h": 20,
+          "x": 450,
+          "y": 4,
+          "w": 28,
+          "h": 26,
           "pic_png": "out-lcars-v2/lcarspic-NXDN-p0.png",
           "replaces": "picture-0010",
-          "note": "mode logo -> name block at the top of the rail (crop of plate)"
+          "note": "mode logo -> round end of the top bar (crop of plate)"
         }
       }
     },
@@ -3018,78 +3045,85 @@
       },
       "anim": [
         {
-          "name": "cascade",
-          "every": 2,
-          "idle": false,
-          "steps": [
-            [
-              62,
-              4,
-              190,
-              4,
-              0,
-              65
-            ],
-            [
-              62,
-              11,
-              190,
-              4,
-              190,
-              65
-            ],
-            [
-              62,
-              18,
-              190,
-              4,
-              0,
-              69
-            ]
-          ]
-        },
-        {
           "name": "blink",
           "every": 4,
           "idle": false,
           "steps": [
             [
+              394,
+              4,
+              10,
+              26,
+              0,
+              0
+            ],
+            [
               174,
               310,
               12,
               8,
+              292,
+              26
+            ]
+          ]
+        },
+        {
+          "name": "cascade",
+          "every": 2,
+          "idle": false,
+          "steps": [
+            [
+              118,
+              285,
+              360,
+              4,
               0,
-              0
+              82
             ],
-            null
+            [
+              118,
+              292,
+              360,
+              4,
+              0,
+              86
+            ],
+            [
+              118,
+              299,
+              360,
+              4,
+              0,
+              90
+            ]
           ]
         }
       ],
       "components": {
         "t0": {
           "type": "text",
-          "x": 154,
-          "y": 26,
-          "w": 200,
-          "h": 32,
-          "font": "font-17",
+          "x": 198,
+          "y": 39,
+          "w": 232,
+          "h": 25,
+          "font": "font-05",
           "pco": "#F8CC60",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 24,
           "fonts": [
+            "font-05",
             "font-17",
-            "font-06",
-            "font-18"
+            "font-17"
           ]
         },
         "t1": {
           "type": "text",
-          "x": 62,
-          "y": 66,
-          "w": 416,
-          "h": 224,
-          "font": "font-09",
+          "x": 118,
+          "y": 72,
+          "w": 360,
+          "h": 208,
+          "font": "font-01",
           "pco": "#E89438",
           "bco": "#000000",
           "xcen": 0,
@@ -3098,44 +3132,44 @@
           "ycen": 0,
           "note": "message up to 200 chars; the panel wraps it per character",
           "fonts": [
+            "font-01",
             "font-09",
-            "font-02",
-            "font-10"
+            "font-02"
           ]
         },
         "t200": {
           "type": "text",
           "x": 8,
-          "y": 64,
+          "y": 134,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#F8CC60",
-          "bco": "#F8CC60",
+          "pco": "#8898F8",
+          "bco": "#8898F8",
           "xcen": 0,
           "txt": ""
         },
         "t201": {
           "type": "text",
           "x": 21,
-          "y": 64,
+          "y": 134,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#F8CC60",
-          "bco": "#F8CC60",
+          "pco": "#8898F8",
+          "bco": "#8898F8",
           "xcen": 0,
           "txt": ""
         },
         "p0": {
           "type": "picture",
-          "x": 2,
-          "y": 2,
-          "w": 46,
-          "h": 20,
+          "x": 450,
+          "y": 4,
+          "w": 28,
+          "h": 26,
           "pic_png": "out-lcars-v2/lcarspic-POCSAG-p0.png",
           "replaces": "picture-0011",
-          "note": "mode logo -> name block at the top of the rail (crop of plate)"
+          "note": "mode logo -> round end of the top bar (crop of plate)"
         }
       }
     },
@@ -3189,50 +3223,65 @@
       },
       "anim": [
         {
-          "name": "cascade",
-          "every": 2,
-          "idle": false,
-          "steps": [
-            [
-              62,
-              4,
-              190,
-              4,
-              190,
-              69
-            ],
-            [
-              62,
-              11,
-              190,
-              4,
-              0,
-              73
-            ],
-            [
-              62,
-              18,
-              190,
-              4,
-              190,
-              73
-            ]
-          ]
-        },
-        {
           "name": "blink",
           "every": 4,
           "idle": false,
           "steps": [
             [
-              174,
-              134,
-              12,
-              8,
+              394,
+              4,
+              10,
+              26,
               0,
               0
             ],
-            null
+            [
+              174,
+              130,
+              12,
+              8,
+              292,
+              26
+            ]
+          ]
+        },
+        {
+          "name": "cascade",
+          "every": 2,
+          "idle": false,
+          "steps": [
+            [
+              118,
+              220,
+              360,
+              4,
+              0,
+              94
+            ],
+            [
+              118,
+              227,
+              360,
+              4,
+              0,
+              98
+            ],
+            [
+              118,
+              234,
+              360,
+              4,
+              0,
+              102
+            ],
+            [
+              118,
+              241,
+              360,
+              4,
+              0,
+              106
+            ]
           ]
         },
         {
@@ -3245,112 +3294,112 @@
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               131,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               148,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               165,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               182,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               199,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               216,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               233,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               250,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               267,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               284,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               301,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               318,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ],
             [
               335,
               311,
               13,
               7,
-              380,
-              34
+              304,
+              26
             ]
           ]
         }
@@ -3359,7 +3408,7 @@
         "p1": {
           "type": "picture",
           "x": 62,
-          "y": 34,
+          "y": 38,
           "w": 72,
           "h": 50,
           "flag": "t200",
@@ -3368,9 +3417,9 @@
         "t0": {
           "type": "text",
           "x": 142,
-          "y": 28,
+          "y": 31,
           "w": 336,
-          "h": 46,
+          "h": 41,
           "font": "font-07",
           "pco": "#F8CC60",
           "bco": "#000000",
@@ -3385,60 +3434,62 @@
         "t200": {
           "type": "text",
           "x": 142,
-          "y": 74,
+          "y": 72,
           "w": 336,
-          "h": 26,
+          "h": 21,
           "font": "font-08",
-          "pco": "#B8A4E0",
+          "pco": "#F8C098",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 30,
           "fonts": [
             "font-08",
             "font-01",
-            "font-09"
+            "font-01"
           ]
         },
         "t2": {
           "type": "text",
-          "x": 126,
-          "y": 102,
-          "w": 108,
+          "x": 178,
+          "y": 93,
+          "w": 106,
           "h": 28,
           "font": "font-05",
           "pco": "#E89438",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 10,
+          "ycen": 2,
           "fonts": [
             "font-05",
             "font-17",
-            "font-06"
+            "font-17"
           ]
         },
         "t3": {
           "type": "text",
-          "x": 284,
-          "y": 102,
-          "w": 82,
+          "x": 332,
+          "y": 93,
+          "w": 74,
           "h": 28,
           "font": "font-05",
           "pco": "#E89438",
           "bco": "#000000",
           "xcen": 0,
           "txt_maxl": 10,
+          "ycen": 2,
           "fonts": [
             "font-05",
             "font-17",
-            "font-06"
+            "font-17"
           ]
         },
         "t1": {
           "type": "text",
-          "x": 62,
-          "y": 160,
-          "w": 416,
-          "h": 64,
+          "x": 118,
+          "y": 152,
+          "w": 360,
+          "h": 60,
           "font": "font-20",
           "pco": "#E89438",
           "bco": "#000000",
@@ -3503,60 +3554,60 @@
         "t201": {
           "type": "text",
           "x": 8,
-          "y": 71,
+          "y": 70,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#8898F8",
-          "bco": "#8898F8",
+          "pco": "#B8A4E0",
+          "bco": "#B8A4E0",
           "xcen": 0,
           "txt": ""
         },
         "t202": {
           "type": "text",
           "x": 21,
-          "y": 71,
+          "y": 70,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#8898F8",
-          "bco": "#8898F8",
+          "pco": "#B8A4E0",
+          "bco": "#B8A4E0",
           "xcen": 0,
           "txt": ""
         },
         "t203": {
           "type": "text",
           "x": 34,
-          "y": 71,
+          "y": 70,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#8898F8",
-          "bco": "#8898F8",
+          "pco": "#B8A4E0",
+          "bco": "#B8A4E0",
           "xcen": 0,
           "txt": ""
         },
         "tolets0": {
           "type": "text",
           "x": 21,
-          "y": 84,
+          "y": 83,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#8898F8",
-          "bco": "#8898F8",
+          "pco": "#B8A4E0",
+          "bco": "#B8A4E0",
           "xcen": 0,
           "note": "FLAGCODE substr scratch"
         },
         "txkey": {
           "type": "text",
           "x": 34,
-          "y": 84,
+          "y": 83,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#8898F8",
-          "bco": "#8898F8",
+          "pco": "#B8A4E0",
+          "bco": "#B8A4E0",
           "xcen": 0,
           "new": true,
           "txt": "",
@@ -3565,13 +3616,13 @@
         },
         "p2": {
           "type": "picture",
-          "x": 2,
-          "y": 2,
-          "w": 46,
-          "h": 20,
+          "x": 450,
+          "y": 4,
+          "w": 28,
+          "h": 26,
           "pic_png": "out-lcars-v2/lcarspic-M17-p2.png",
           "replaces": "picture-0012",
-          "note": "mode logo -> name block at the top of the rail (crop of plate)"
+          "note": "mode logo -> round end of the top bar (crop of plate)"
         }
       }
     },
@@ -3592,20 +3643,20 @@
           "idle": false,
           "steps": [
             [
-              174,
-              90,
-              12,
-              8,
+              394,
+              4,
+              10,
+              26,
               0,
               0
             ],
             [
               174,
-              102,
+              152,
               12,
               8,
-              0,
-              0
+              292,
+              26
             ]
           ]
         },
@@ -3615,36 +3666,28 @@
           "idle": false,
           "steps": [
             [
-              62,
-              57,
               240,
+              37,
+              238,
               4,
               0,
-              77
+              110
             ],
             [
-              62,
-              64,
               240,
+              44,
+              238,
               4,
-              240,
-              77
+              238,
+              110
             ],
             [
-              62,
-              71,
               240,
+              51,
+              238,
               4,
               0,
-              81
-            ],
-            [
-              62,
-              78,
-              240,
-              4,
-              240,
-              81
+              114
             ]
           ]
         }
@@ -3652,10 +3695,10 @@
       "components": {
         "b0": {
           "type": "button",
-          "x": 366,
-          "y": 30,
-          "w": 112,
-          "h": 50,
+          "x": 358,
+          "y": 288,
+          "w": 120,
+          "h": 30,
           "faces": [
             [
               "out-lcars-v2/lcarsbtn-Info-b0.png",
@@ -3675,13 +3718,13 @@
         },
         "t200": {
           "type": "text",
-          "x": 8,
-          "y": 51,
+          "x": 24,
+          "y": 292,
           "w": 10,
           "h": 10,
           "font": "font-00",
-          "pco": "#8898F8",
-          "bco": "#8898F8",
+          "pco": "#F8CC60",
+          "bco": "#F8CC60",
           "xcen": 0,
           "txt": "",
           "note": "'Home' caption, now on the button"
@@ -3703,20 +3746,20 @@
           "idle": false,
           "steps": [
             [
-              174,
-              122,
-              12,
-              8,
+              394,
+              4,
+              10,
+              26,
               0,
               0
             ],
             [
               174,
-              134,
+              156,
               12,
               8,
-              0,
-              0
+              292,
+              26
             ]
           ]
         },
@@ -3726,60 +3769,60 @@
           "idle": false,
           "steps": [
             [
-              62,
+              60,
+              292,
+              56,
+              26,
+              238,
+              114
+            ],
+            [
+              120,
+              292,
+              56,
+              26,
+              294,
+              114
+            ],
+            [
+              180,
+              292,
+              56,
+              26,
+              350,
+              114
+            ],
+            [
+              240,
+              292,
+              56,
+              26,
+              406,
+              114
+            ],
+            [
+              300,
               292,
               56,
               26,
               0,
-              85
+              140
             ],
             [
-              122,
+              360,
               292,
               56,
               26,
               56,
-              85
+              140
             ],
             [
-              182,
+              420,
               292,
-              56,
+              58,
               26,
               112,
-              85
-            ],
-            [
-              242,
-              292,
-              56,
-              26,
-              168,
-              85
-            ],
-            [
-              302,
-              292,
-              56,
-              26,
-              224,
-              85
-            ],
-            [
-              362,
-              292,
-              56,
-              26,
-              280,
-              85
-            ],
-            [
-              422,
-              292,
-              56,
-              26,
-              336,
-              85
+              140
             ]
           ]
         }

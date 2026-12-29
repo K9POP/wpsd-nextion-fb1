@@ -21,8 +21,9 @@ Writes, under this folder:
   lcars_layout_v2.json                     layout read by apply_v2bar.py
 out-lcars-v2/ is scratch output (git-ignored).
 
-Page scheme: caller on top, the signal readings cut into the bar of an elbow, and the bottom
-66 px belong to the transmission panel.  Its left part is ONE picture component (idle
+Page scheme (the arrangement of lcars3): full-width top bar with the page name, caller or owner
+in gold, the readings cut into the closing bar, rail tabs with their values beside them.  On
+caller pages the bottom 66 px belong to the transmission panel.  Its left part is ONE picture component (idle
 furniture or an animation frame), its right part is baked furniture around two text fields
 (mode, source).  All text in blocks is art; components show live values only.
 """
@@ -34,9 +35,9 @@ import tomllib
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 import panel_font
-from lcars_kit import (BLACK, CR, CX, GAP, H, HAVE_TITLE, P, RAIL_R, RAIL_X, RW, S, STRIP, TITLE_TTF,
-                       W, Plate, blinker, cascade, elbow_bl, elbow_tl, end_cap, is565, mix, pill,
-                       rail, rgb, s, segs)
+from lcars_kit import (BLACK, CR, CX, GAP, H, HAVE_TITLE, LEAD, P, RAIL_R, RAIL_X, RW, S, STRIP,
+                       TITLE_TTF, TOP, TOP_END, TOP_H, VX, W, Plate, blinker, cascade, elbow_bl,
+                       elbow_tl, end_cap, is565, mix, pill, rail, rgb, s, segs, tab, window)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_REL = "out-lcars-v2"
@@ -48,10 +49,11 @@ GIF = os.path.join(HERE, "assets", "incoming", "incoming-transmission-star-trek.
 MODE_ORDER = ["DMR", "DStar", "YSF", "P25", "NXDN", "POCSAG", "M17"]
 # Four frame colours.  A mode has the same colour in the list on MMDVM and as the frame of its
 # own page; the second colour is the frame's other half there.
-MODE_COL = {"DMR": "african-violet", "DStar": "gold", "YSF": "bluey", "P25": "almond-creme",
-            "NXDN": "african-violet", "POCSAG": "gold", "M17": "bluey"}
-MODE_ALT = {"DMR": "gold", "DStar": "african-violet", "YSF": "almond-creme",
-            "P25": "african-violet", "NXDN": "almond-creme", "POCSAG": "bluey", "M17": "gold"}
+MODE_COL = {"DMR": "bluey", "DStar": "african-violet", "YSF": "gold", "P25": "almond-creme",
+            "NXDN": "bluey", "POCSAG": "almond-creme", "M17": "african-violet"}
+MODE_ALT = {"DMR": "african-violet", "DStar": "gold", "YSF": "bluey", "P25": "bluey",
+            "NXDN": "gold", "POCSAG": "african-violet", "M17": "almond-creme"}
+FRAME = ("bluey", "african-violet", "almond-creme", "gold")
 TITLE = {"DMR": "DMR", "DStar": "D-STAR", "YSF": "YSF", "P25": "P25", "NXDN": "NXDN",
          "POCSAG": "POCSAG", "M17": "M17"}
 DESC = {"DMR": "DIGITAL MOBILE RADIO", "DStar": "DIGITAL VOICE", "YSF": "SYSTEM FUSION",
@@ -149,7 +151,7 @@ def plates(page):
 # with a single cell blinks.
 FX_PERIOD = 250                         # ms per tick
 EVERY = {"cascade": 2,                  # ticks per step: rows of the data cascade
-         "modes": 4,                    # pointer along the mode list
+         "modes": 4,                    # pointer along the mode row
          "blink": 4,                    # indicator block of a strip
          "scan": 1,                     # listening for a station, only while idle
          "boot": 1}                     # start-up bar of the splash
@@ -354,16 +356,46 @@ def strip(pl, y, light, first, long, end, opens=False):
          [(54, first, STRIP // 2 if opens else STRIP), (None, long), (20, end)])
 
 
-def header(pl, key):
-    """Top line of a mode page: name block, title on the right, and between them, where the
-    frame leaves the top edge open, the data cascade.  Returns the name block, which replaces
-    the old mode logo picture."""
-    cap = (RAIL_X, 2, RW, 20)
-    rail(pl, 2, 22, MODE_ALT[key], "LCARS", at="mid")
-    cascade(pl, CX, 4, 190, 3, seed=key)
-    pl.caps(CR, 20, f"{TITLE[key]} · {DESC[key]}", 18, P["gold"], ax="r", max_w=214,
-            within=(260, 0, CR - 260, 24))
-    return cap
+def top_bar(pl, title, arm_bottom, main, alt, desc=None):
+    """The bar across the top of every page: elbow with the page name in its lead, a block in
+    `main` (what the page is; the clock on MMDVM), an indicator, a block in `alt`, a round end.
+    Returns the rectangles of the `main` block and of the end."""
+    elbow_tl(pl, TOP, arm_bottom, TOP_H, LEAD, "harvestgold")
+    pl.label((RAIL_R, TOP, LEAD - RAIL_R, TOP_H), title, cap=17, right=8, off=4.5)
+    second, last = (c for c in FRAME if c not in (main, alt))
+    seg = (LEAD + GAP, TOP, 180, TOP_H)
+    pl.block(*seg, P[main])
+    if desc:
+        pl.label(seg, desc, cap=11, right=8, off=5)
+    blinker(pl, 394, TOP, 10, TOP_H, second)
+    pl.block(408, TOP, 38, TOP_H, P[alt])
+    end = (450, TOP, CR - 450, TOP_H)
+    end_cap(pl, *end, last)
+    return seg, end
+
+
+def header(pl, key, arm_bottom):
+    """Top bar of a mode page.  Returns its round end, which replaces the old mode logo."""
+    return top_bar(pl, TITLE[key], arm_bottom, MODE_COL[key], MODE_ALT[key], DESC[key])[1]
+
+
+def mode_row(pl, x0, y, h, track=None):
+    """The seven modes as the segments of an elbow's bar.  With `track` they light up."""
+    w = (CR - x0 - GAP * 6) // 7
+    for i, key in enumerate(MODE_ORDER):
+        x = x0 + i * (w + GAP)
+        last = i == len(MODE_ORDER) - 1
+        bw, r = (CR - x, h / 2) if last else (w, 0)
+        lit = track and pl.cell(track, x, y, bw, h)
+        pl.block(x, y, bw, h, P["canary" if lit else MODE_COL[key]], tr=r, br=r)
+        pl.label((x, y, bw, h), TITLE[key], cap=10.5, right=11 if last else 6, off=(h - 10.5) / 2)
+
+
+def lift(box, up=3):
+    """A window is open to the field above it: its value may start `up` px higher, so that
+    the bigger text sizes do not stand on the foot of the window."""
+    x, y, w, h = box
+    return x, y - up, w, h + up
 
 
 # ---- MMDVM (page 0, idle) --------------------------------------------------
@@ -373,69 +405,70 @@ MMDVM_SAMPLE = {"t0": "N0CALL 1234567", "t1": "Listening...", "t2": "12/17/26 13
                 "t22": "0.42 0.37 0.21", "t23": "32%"}
 MMDVM_WORST = {"t2": "12/17/2026 13:45:22", "t0": "VA3ABCD 3021234", "t1": "Listening ...",
                "t3": "192.168.100.200", "t20": "107.6 °F", "t30": "1296.0000", "t32": "1296.0000"}
-PILL_CAP = (10, 11, 12)         # height of the button captions per tier
+PILL_CAP = (13, 14, 15)         # height of the button captions per tier
 
 
 def page_mmdvm():
     pl, comps, tier = Plate("MMDVM"), {}, Plate.TIER
-    # upper panel: clock, cascade, title, 2x2 pills
-    rail(pl, 2, 26, "almond-creme", "LCARS")
-    elbow_bl(pl, 30, 90, 98, 170, "bluey")
-    pl.label((RAIL_X, 30, RW, 60), "SYSTEM", at="top")
-    strip(pl, 90, "gold", "african-violet", "almond-creme", "african-violet")
-    pl.caps(CR, 22, "MMDVM HOTSPOT", 20, P["gold"], ax="r", max_w=164, within=(312, 0, 166, 24))
-    comps["t2"] = C(CX, 6, 246, 42, JOST[36], "orange", txt_maxl=20, note="live date+time '%x %X'")
-    cascade(pl, CX, 54, 240, 4, seed="MMDVM")
-    # SIZE is beside INFO because POWER and RESTART act as soon as they are touched
-    btns = [("b3", 312, 28, "bluey", "SIZE", None, "on b3.up: next text size; NOT in src35 - add"),
-            ("b2", 397, 28, "gold", "INFO", "picture-0004", "on b2: page Info"),
-            ("b0", 312, 57, "red", "POWER", "picture-0002", "on b0: poweroff frame"),
-            ("b1", 397, 57, "butterscotch", "RESTART", "picture-0003", "on b1: reboot frame")]
+    # upper panel: clock in the top bar, owner, status; its closing bar carries the frequencies
+    (sx, sy, sw, sh), _ = top_bar(pl, "MMDVM", 72, "gold", "almond-creme")
+    comps["t2"] = C(sx + 2, sy, sw - 8, sh, JOST[20], "black", "gold", xcen=2, txt_maxl=20,
+                    note="live date+time '%x %X'")
+    # The host also writes the call to t4 and the ID to t5 in screen layouts above 2.  Both are
+    # in t0 already, so t4 / t5 are not added (src35 does not have them either).
+    comps["t0"] = C(CX, 31, CR - CX, 45, JOST[40], "gold", txt_maxl=30, note="owner call + ID")
+    comps["t1"] = C(CX, 76, 226, 27, JOST[24], "almond-creme", txt_maxl=35, tails=True, note="status")
+    cascade(pl, 300, 80, 178, 3, seed="MMDVM")
+    elbow_bl(pl, 76, 106, 136, 60, "almond-creme")
+    box, x = window(pl, 64, 106, 30, 40, 142, "bluey", "RX", cap=15)
+    comps["t30"] = C(*lift(box), RM[28], "orange", txt_maxl=15, ycen=2, grp="freq", note="RX frequency")
+    box, x = window(pl, x, 106, 30, 40, 142, "african-violet", "TX", cap=15)
+    comps["t32"] = C(*lift(box), RM[28], "orange", txt_maxl=15, ycen=2, grp="freq", note="TX frequency")
+    end_cap(pl, x, 106, CR - x, 30, "gold")
+    # lower panel: the seven modes are its opening bar, with a pointer under them
+    elbow_tl(pl, 142, 170, 20, 56, "african-violet", fr=8)
+    mode_row(pl, 60, 142, 20)
+    for i in range(len(MODE_ORDER)):
+        at = (60 + i * 60, 165, 58 if i == 6 else 56, 3)
+        if pl.cell("modes", *at):                   # black at rest
+            pl.block(*at, P["gold"])
+    # rail: tabs with their values, resting blocks between them; the readings on the right
+    for y, col, word, fld, ex in ((174, "almond-creme", "QTH", "t31", dict(tails=True)),
+                                  (226, "gold", "IP", "t3", {})):
+        tab(pl, y, 22, col, word, cap=(12, 13, 14)[tier], right=7, off=5)
+        comps[fld] = C(VX, y - 1, 180, 26, JOST[24], "orange", txt_maxl=35, grp="left", **ex)
+    rail(pl, 200, 222, "bluey")
+    rail(pl, 252, 278, "almond-creme")
+    for i, (word, fld, ex) in enumerate((
+            ("TEMP", "t20", {}),
+            ("CPU", "t21", dict(new=True, note="CPU clock (NextionDriver); NOT in src35")),
+            ("LOAD", "t22", dict(new=True, note="load average (NextionDriver); NOT in src35")),
+            ("DISK", "t23", dict(new=True, note="disk free (NextionDriver); NOT in src35")))):
+        y = 173 + 26 * i
+        pl.caps(340, y + 19, word, (11, 12, 13)[tier], P["african-violet"], ax="r", max_w=44)
+        comps[fld] = C(346, y, W - 346, 26, JOST[20], "orange", txt_maxl=20, grp="right", **ex)
+    # bottom row: a short elbow, then the buttons.  SIZE is beside INFO because POWER and
+    # RESTART act as soon as they are touched
+    elbow_bl(pl, 282, 288, 318, 60, "african-violet", fr=6)
+    btns = [("b0", "red", "POWER", "picture-0002", "on b0: poweroff frame"),
+            ("b1", "butterscotch", "RESTART", "picture-0003", "on b1: reboot frame"),
+            ("b2", "gold", "INFO", "picture-0004", "on b2: page Info"),
+            ("b3", "bluey", "SIZE", None, "on b3.up: next text size; NOT in src35 - add")]
     rp = {"picture-0000": plates("MMDVM")[0]}
-    for b, x, y, col, word, pid, note in btns:
-        rect = (x, y, 81, 25)
+    for i, (b, col, word, pid, note) in enumerate(btns):
+        x = 66 + i * 104
+        rect = (x, 288, 98 if i < 3 else CR - x, 30)
         pill(pl, rect, col, word, PILL_CAP[tier])
         comps[b] = BTN("MMDVM", b, rect, note, **(dict(replaces=pid) if pid else dict(new=True)))
         if pid:
             rp[pid] = comps[b]["faces"][0][0]
     # t200-t202: captions, now art; t203-t205: superseded by the labelled buttons
-    park(comps, ("t200", "t201", "t202", "t203", "t204", "t205"), 8, 51, "bluey", txt="")
-    # lower panel: its bar carries the frequencies, its rail lists the seven modes
-    elbow_tl(pl, 102, 162, 32, 96, MODE_COL["DMR"])
-    pl.label((RAIL_R, 102, 96 - RAIL_R, 32), "RX", cap=14, at="mid", right=7)
-    comps["t30"] = C(100, 102, 144, 32, RM[28], "orange", txt_maxl=15, grp="freq", note="RX frequency")
-    pl.block(248, 102, 42, 32, P["gold"])
-    pl.label((248, 102, 42, 32), "TX", cap=14, at="mid", right=7)
-    comps["t32"] = C(294, 102, 144, 32, RM[28], "orange", txt_maxl=15, grp="freq", note="TX frequency")
-    end_cap(pl, 442, 102, 36, 32, "bluey")
-    pl.label((RAIL_X, 134, RW, 28), TITLE["DMR"])
-    for i, k in enumerate(MODE_ORDER):
-        top, h = (148, 14) if i == 0 else (140 + 26 * i, 22)
-        if i:
-            rail(pl, top, top + h, MODE_COL[k], TITLE[k], at="mid")
-        if pl.cell("modes", 51, top, 4, h):         # pointer beside the list, black at rest
-            pl.block(51, top, 4, h, P["gold"])
-    # The host also writes the call to t4 and the ID to t5 in screen layouts above 2.  Both are
-    # in t0 already, so t4 / t5 are not added (src35 does not have them either).
-    comps["t0"] = C(CX, 139, CR - CX, 51, JOST[44], "gold", txt_maxl=30, note="owner call + ID")
-    comps["t1"] = C(CX, 190, CR - CX, 32, JOST[28], "african-violet", txt_maxl=35, tails=True,
-                    note="status")
-    left = [("QTH", "t31", dict(txt_maxl=35, tails=True)),
-            ("IP", "t3", dict(txt_maxl=35)),
-            ("LOAD", "t22", dict(new=True, txt_maxl=20,
-                                 note="load average (NextionDriver); NOT in src35"))]
-    right = [("TEMP", "t20", dict(txt_maxl=20)),
-             ("CPU", "t21", dict(new=True, txt_maxl=20, note="CPU clock (NextionDriver); NOT in src35")),
-             ("DISK", "t23", dict(new=True, txt_maxl=20, note="disk free (NextionDriver); NOT in src35"))]
-    for x, at, w, col in ((CX, 112, 180, left), (300, 350, CR - 350, right)):
-        for i, (word, fld, ex) in enumerate(col):
-            y = 228 + 30 * i
-            pl.block(x, y + 12, 5, 5, P["almond-creme"], tl=2.5, tr=2.5, bl=2.5, br=2.5)
-            pl.caps(x + 10, y + 20, word, PILL_CAP[tier], P["african-violet"], max_w=at - x - 14)
-            comps[fld] = C(at, y, w, 30, JOST[24], "orange", grp="table", **ex)
+    park(comps, ("t200", "t201", "t202", "t203", "t204", "t205"), 8, 80, "almond-creme", txt="")
     comps["p0"] = PIC(0, 0, W, H, pic_png=f"{OUT_REL}/plate-MMDVM.png", replaces="picture-0000",
                       note="p0 IS the full-page plate")
     fit_tiers(comps, MMDVM_SAMPLE, MMDVM_WORST)
+    for fld in ("t20", "t21", "t22", "t23"):        # 24 and 32 px lack the degree sign
+        comps[fld]["fonts"] = [JOST[20], JOST[28], JOST[28]]
     extra = {"bg": False, "plates": plates("MMDVM"), "replace_pictures": rp}
     return pl, comps, extra, dict(MMDVM_SAMPLE), dict(MMDVM_WORST)
 
@@ -450,11 +483,6 @@ VOICE = {
     "NXDN": ((("DEST", "t1"),), "t2", "t3", ("t201", "t202", "t203")),
     "M17": ((("DEST", "t1"),), "t2", "t3", ("t201", "t202", "t203")),
 }
-VOICE_STRIP = {"DStar": ("bluey", "almond-creme", "bluey", "gold"),
-               "YSF": ("bluey", "gold", "african-violet", "bluey"),
-               "P25": ("bluey", "almond-creme", "bluey", "gold"),
-               "NXDN": ("bluey", "gold", "bluey", "gold"),
-               "M17": ("bluey", "almond-creme", "african-violet", "bluey")}
 VOICE_SAMPLE = {
     "DStar": {"t0": "N N0CALL  /ID51", "t1": "CQCQCQ", "t2": "via REF030 C", "t3": "-78dBm",
               "t4": "0.4%", "t200": "USA"},
@@ -478,47 +506,56 @@ VOICE_WORST = {
 }
 
 
+def signal_bar(pl, comps, arm_top, y, h, lead, col, cols, rssi, ber, rw=(48, 110), bw=(40, 78),
+               foot=5):
+    """The bar that closes a caller panel, one shape with its elbow: RSSI and BER in windows,
+    a block and a round end.  cols: colours of RSSI, of BER and of the end."""
+    elbow_bl(pl, arm_top, y, y + h, lead, col)
+    box, x = window(pl, lead + GAP, y, h, *rw, cols[0], "RSSI", foot=foot)
+    comps[rssi] = C(*lift(box), RM[24], "orange", txt_maxl=10, ycen=2, grp="sig")
+    box, x = window(pl, x, y, h, *bw, cols[1], "BER", foot=foot)
+    comps[ber] = C(*lift(box), RM[24], "orange", txt_maxl=10, ycen=2, grp="sig")
+    if x < 440:
+        pl.block(x, y, 438 - x, h, P[col])
+        x = 442
+    end_cap(pl, x, y, CR - x, h, cols[2])
+
+
 def page_voice(key):
     rows, rssi, ber, captions = VOICE[key]
     main, alt = MODE_COL[key], MODE_ALT[key]
     pl, comps = Plate(key), {}
-    cap = header(pl, key)
-    # caller.  The panel closes with a bar that has the signal readings cut into it
-    elbow_bl(pl, 26, 102, 130, 122, main)
-    pl.label((RAIL_X, 26, RW, 40), "SOURCE", off=4)
-    comps["p1"] = PIC(CX, 34, 72, 50, flag="t200",
-                      note="flag (FLAGCODE timer); blank = picture-0019 (black)")
-    comps["t0"] = C(142, 28, CR - 142, 46, RM[40], "gold", txt_maxl=35)
-    comps["t200"] = C(142, 74, CR - 142, 26, JOST[20], "african-violet", txt_maxl=30, tails=True)
-    pl.label((RAIL_R, 102, 122 - RAIL_R, 28), "RSSI", cap=12, at="mid", right=6)
-    comps[rssi] = C(126, 102, 108, 28, RM[24], "orange", txt_maxl=10, grp="sig")
-    pl.block(236, 102, 44, 28, P[alt])
-    pl.label((236, 102, 44, 28), "BER", cap=12, at="mid", right=6)
-    comps[ber] = C(284, 102, 82, 28, RM[24], "orange", txt_maxl=10, grp="sig")
-    pl.block(370, 102, 68, 28, P[main])
-    end_cap(pl, 442, 102, 36, 28, alt)
-    # route: the rail blocks are the captions of the values beside them
     two = len(rows) == 2
-    elbow_tl(pl, 134, 196 if two else 248, STRIP, 170, alt)
-    strip(pl, 134, *VOICE_STRIP[key], opens=True)
-    if two:
-        pl.label((RAIL_X, 142, RW, 44), rows[0][0], off=4)
-        rail(pl, 200, 248, "gold" if main == "gold" else "african-violet", rows[1][0], off=14)
-        for y, (_, fld) in zip((146, 198), rows):
-            comps[fld] = C(CX, y, CR - CX, 50, RM[40], "orange", txt_maxl=20, grp="route")
-    else:
-        pl.label((RAIL_X, 142, RW, 68), rows[0][0], off=4)
-        comps[rows[0][1]] = C(CX, 160, CR - CX, 64, RM[48], "orange", txt_maxl=20)
+    third, fourth = (c for c in FRAME if c not in (main, alt))
+    cap = header(pl, key, 62)
+    pl.label((RAIL_X, TOP_END, RW, 62 - TOP_END), "SOURCE", off=4)
+    # caller.  The panel closes with a bar that has the signal readings cut into it
+    comps["p1"] = PIC(CX, 38, 72, 50, flag="t200",
+                      note="flag (FLAGCODE timer); blank = picture-0019 (black)")
+    comps["t0"] = C(142, 31, CR - 142, 41, RM[40], "gold", txt_maxl=35)
+    comps["t200"] = C(142, 72, CR - 142, 21, JOST[20], "almond-creme", txt_maxl=30, tails=True)
+    signal_bar(pl, comps, 66, 96, 30, 122, main, (fourth, third, third), rssi, ber)
+    # route: the tabs of the rail are the captions of the values beside them
+    elbow_tl(pl, 130, 150, STRIP, 170, alt)
+    strip(pl, 130, third, main, alt, fourth, opens=True)
+    h, size = (34, 36) if two else (56, 48)
+    for i, (word, fld) in enumerate(rows):
+        y = 154 + 38 * i
+        tab(pl, y, h, (main, third)[i], word, cap=13, right=7, off=6)
+        comps[fld] = C(VX, y - 2, CR - VX, h + 4, RM[size], "orange", txt_maxl=20, grp="route")
+    y = 154 + (76 if two else 60)
+    rail(pl, y, 248, fourth)
+    cascade(pl, VX, y + (4 if two else 6), 360, 2 if two else 4, seed=key)
     # bottom: the transmission panel
     panel_idle(pl)
     tx = panel_side(pl, comps, key, [("t0", 0, TITLE[key])])
-    park(comps, captions, 8, 71, main, txt="")
-    park(comps, ("tolets0",), 21, 84, main, note="FLAGCODE substr scratch")
-    park(comps, ("txkey",), 34, 84, main, new=True, txt="", txt_maxl=10,
+    park(comps, captions, 8, 70, main, txt="")
+    park(comps, ("tolets0",), 21, 83, main, note="FLAGCODE substr scratch")
+    park(comps, ("txkey",), 34, 83, main, new=True, txt="", txt_maxl=10,
          note="txtimer substr scratch")
     lc = LOGO_COMP[key]
     comps[lc] = PIC(*cap, pic_png=pic_name(key, lc), replaces=ORIG_LOGO[key],
-                    note="mode logo -> name block at the top of the rail (crop of plate)")
+                    note="mode logo -> round end of the top bar (crop of plate)")
     fit_tiers(comps, VOICE_SAMPLE[key], VOICE_WORST[key])
     extra = {"bg": True, "plates": plates(key), "keep": {"FLAGCODE": "t0"}, "tx": tx,
              "replace_pictures": {ORIG_LOGO[key]: pic_name(key, lc),
@@ -526,47 +563,45 @@ def page_voice(key):
     return pl, comps, extra, dict(VOICE_SAMPLE[key]), dict(VOICE_WORST[key])
 
 
-# ---- DMR: the two slots face each other across a double bar ------------------
-def dmr_slot(pl, comps, y, bar, lead, tags, end, flag, call, alias, country, tg, name, rssi, ber):
-    """One time slot: call | alias | TG, TG name in 85 px from `y`, and its half of the double
-    bar at `bar`, 25 px high: country in the elbow's lead, RSSI, BER."""
+# ---- DMR: TS1 is the upper panel, TS2 the lower one ---------------------------
+def dmr_slot(pl, comps, y, flag, call, alias, country, tg, name):
+    """One time slot, 76 px from `y`: flag, and beside it call | alias | TG, TG name.  The
+    country stands in the lead of the closing bar at y + 76."""
     comps[flag] = PIC(CX, y + 4, 72, 50, flag=country, note="flag (FLAGCODE timer of the slot)")
-    comps[call] = C(142, y, CR - 142, 34, RM[32], "gold", txt_maxl=35, grp="call")
-    comps[alias] = C(142, y + 34, CR - 142, 24, RM[20], "almond-creme", txt_maxl=40, new=True,
+    comps[call] = C(142, y, CR - 142, 28, RM[32], "gold", txt_maxl=35, grp="call")
+    comps[alias] = C(142, y + 28, CR - 142, 22, RM[20], "almond-creme", txt_maxl=40, new=True,
                      grp="alias", tails=True,
                      note="type + talker alias (layout>2); NOT in src35 - add")
-    comps[tg] = C(CX, y + 58, 140, 27, RM[24], "orange", txt_maxl=16, grp="tg")
-    comps[name] = C(206, y + 58, CR - 206, 27, JOST[20], "african-violet", txt_maxl=30, new=True,
+    comps[tg] = C(142, y + 50, 134, 23, RM[24], "orange", txt_maxl=16, grp="tg")
+    comps[name] = C(280, y + 50, CR - 280, 23, JOST[20], "african-violet", txt_maxl=30, new=True,
                     grp="name", tails=True,
                     note="talkgroup name (NextionDriver); NOT in src35 - add")
-    comps[country] = C(50, bar + 1, 148, 23, JOST[16], "black", lead, xcen=2, txt_maxl=30,
-                       grp="country", tails=True)
-    pl.block(206, bar, 44, 25, P[tags])
-    pl.label((206, bar, 44, 25), "RSSI", cap=11, at="mid", right=6)
-    comps[rssi] = C(253, bar, 95, 25, RM[24], "orange", txt_maxl=10, grp="sig")
-    pl.block(351, bar, 38, 25, P[tags])
-    pl.label((351, bar, 38, 25), "BER", cap=11, at="mid", right=6)
-    comps[ber] = C(392, bar, 68, 25, RM[24], "orange", txt_maxl=10, grp="sig")
-    end_cap(pl, 463, bar, 15, 25, end)
 
 
 def page_dmr():
     pl, comps = Plate("DMR"), {}
     main, alt = MODE_COL["DMR"], MODE_ALT["DMR"]
-    cap = header(pl, "DMR")
-    elbow_bl(pl, 26, 110, 135, 202, main)
-    pl.label((RAIL_X, 26, RW, 28), "TS1", cap=14, off=4)
-    elbow_tl(pl, 139, 248, 25, 202, alt)
-    pl.label((RAIL_X, 165, RW, 30), "TS2", cap=14, off=4)
-    dmr_slot(pl, comps, 24, 110, main, "almond-creme", alt, "p1", "t0", "t9", "t200", "t1", "t10", "t4", "t6")
-    dmr_slot(pl, comps, 165, 139, alt, "bluey", main, "p2", "t2", "t8", "t202", "t3", "t11", "t5", "t7")
+    cap = header(pl, "DMR", 60)
+    dmr_slot(pl, comps, 31, "p1", "t0", "t9", "t200", "t1", "t10")
+    signal_bar(pl, comps, 64, 107, 26, 186, main, ("almond-creme", "gold", main), "t4", "t6",
+               (42, 104), (36, 72), foot=4)
+    pl.label((RAIL_X, 64, RW, 28), "TS1", cap=14, at="top")
+    elbow_tl(pl, 137, 158, STRIP, 170, alt)
+    strip(pl, 137, "gold", main, alt, "almond-creme", opens=True)
+    dmr_slot(pl, comps, 146, "p2", "t2", "t8", "t202", "t3", "t11")
+    signal_bar(pl, comps, 162, 222, 26, 186, "gold", (main, "gold", "almond-creme"), "t5", "t7",
+               (42, 104), (36, 72), foot=4)
+    pl.label((RAIL_X, 162, RW, 28), "TS2", cap=14, at="top")
+    for fld, y, col in (("t200", 107, main), ("t202", 222, "gold")):
+        comps[fld] = C(50, y + 1, 132, 24, JOST[16], "black", col, xcen=2, txt_maxl=30,
+                       grp="country", tails=True)
     panel_idle(pl)
     tx = panel_side(pl, comps, "DMR", [("t0", 2, "DMR TS1"), ("t2", 2, "DMR TS2")])
-    park(comps, [f"t{i}" for i in range(300, 308)], 8, 60, main, txt="")
-    park(comps, ("tolets0", "tolets2"), 8, 202, alt, note="FLAGCODE substr scratch")
-    park(comps, ("txkey",), 34, 202, alt, new=True, txt="", txt_maxl=10, note="txtimer substr scratch")
+    park(comps, [f"t{i}" for i in range(300, 306)], 8, 87, main, txt="")
+    park(comps, ("t306", "t307", "tolets0", "tolets2"), 8, 190, "gold", note="caption / FLAGCODE scratch")
+    park(comps, ("txkey",), 34, 203, "gold", new=True, txt="", txt_maxl=10, note="txtimer substr scratch")
     comps["p0"] = PIC(*cap, pic_png=pic_name("DMR", "p0"), replaces="picture-0007",
-                      note="mode logo -> name block at the top of the rail (crop of plate)")
+                      note="mode logo -> round end of the top bar (crop of plate)")
     sample = {"t0": "1 N N0CALL", "t9": "N Alex Phoenix", "t200": "USA", "t1": "TG 3100",
               "t10": "USA Nationwide", "t4": "-78dBm", "t6": "0.4%",
               "t2": "2 R VA3XYZ", "t8": "R Marie Toronto", "t202": "CANADA", "t3": "TG 302",
@@ -590,23 +625,22 @@ def page_dmr():
 def page_pocsag():
     pl, comps = Plate("POCSAG"), {}
     main, alt = MODE_COL["POCSAG"], MODE_ALT["POCSAG"]
-    cap = header(pl, "POCSAG")
+    cap = header(pl, "POCSAG", 84)
     # host sends "RIC: <n>" in t0, so the label must not say RIC
-    elbow_tl(pl, 26, 110, 32, 150, main)
-    pl.label((RAIL_R, 26, 150 - RAIL_R, 32), "ADDRESS", cap=13, at="mid", right=8)
-    comps["t0"] = C(154, 26, 200, 32, RM[28], "gold", txt_maxl=24)
-    pl.block(358, 26, 76, 32, P[alt])
-    end_cap(pl, 438, 26, 40, 32, "african-violet")
-    pl.label((RAIL_X, 58, RW, 48), "MESSAGE", cap=9)
-    comps["t1"] = C(CX, 66, CR - CX, 224, JOST[28], "orange", txt_maxl=200, isbr=1, ycen=0,
+    box, x = window(pl, VX, 34, 30, 76, 236, "gold", "ADDRESS", cap=12, opens="bottom")
+    comps["t0"] = C(*box, RM[24], "gold", txt_maxl=24)
+    end_cap(pl, x, 34, CR - x, 30, "bluey")
+    tab(pl, 88, 36, "gold", "MESSAGE", cap=13, right=7, off=6)
+    comps["t1"] = C(VX, 72, CR - VX, 208, JOST[24], "orange", txt_maxl=200, isbr=1, ycen=0,
                     note="message up to 200 chars; the panel wraps it per character")
-    rail(pl, 114, 196, alt)
-    rail(pl, 200, 250, "african-violet")
-    elbow_bl(pl, 254, 310, 318, 170, main)
-    strip(pl, 310, "bluey", "almond-creme", "african-violet", "gold")
-    park(comps, ("t200", "t201"), 8, 64, main, txt="")
+    cascade(pl, VX, 285, 360, 3, seed="POCSAG")
+    rail(pl, 128, 206, "bluey")
+    rail(pl, 210, 250, main)
+    elbow_bl(pl, 254, 310, 318, 170, alt)
+    strip(pl, 310, "gold", "bluey", main, "bluey")
+    park(comps, ("t200", "t201"), 8, 134, "bluey", txt="")
     comps["p0"] = PIC(*cap, pic_png=pic_name("POCSAG", "p0"), replaces="picture-0011",
-                      note="mode logo -> name block at the top of the rail (crop of plate)")
+                      note="mode logo -> round end of the top bar (crop of plate)")
     sample = {"t0": "RIC: 0224",
               "t1": "DAPNET: Net tonight 19:00 local on TG 3100, all welcome. "
                     "Check in via RF or hotspot."}
@@ -623,42 +657,39 @@ def page_pocsag():
 # ---- Info (static view) ----------------------------------------------------
 def page_info():
     pl, comps, tier = Plate("Info"), {}, Plate.TIER
-    rail(pl, 2, 26, "almond-creme", "LCARS")
-    elbow_bl(pl, 30, 90, 98, 170, "bluey")
-    pl.label((RAIL_X, 30, RW, 60), "SYSTEM", at="top")
-    strip(pl, 90, "gold", "african-violet", "almond-creme", "african-violet")
-    pl.caps(CR, 22, "HOTSPOT INFORMATION", 20, P["gold"], ax="r", max_w=204, within=(270, 0, 208, 24))
-    pl.caps(CX, 30, "LCARS ULTRA", 24, P["almond-creme"], max_w=196, within=(CX, 2, 200, 32))
-    pl.prose(CX, 46, "Theme for WPSD hotspots", (8.4, 9, 9.4)[tier], P["african-violet"],
-             within=(CX, 34, 240, 18))
-    cascade(pl, CX, 57, 240, 4, seed="Info")
-    rect = (366, 30, 112, 50)
-    pill(pl, rect, "gold", "HOME", (16, 18, 20)[tier])
-    comps["b0"] = BTN("Info", "b0", rect, "on b0.up: page MMDVM", replaces="picture-0005")
-    park(comps, ("t200",), 8, 51, "bluey", txt="", note="'Home' caption, now on the button")
-    # The rail names the sections
+    top_bar(pl, "INFO", 72, "african-violet", "almond-creme", "ABOUT THIS HOTSPOT")
     text, body = (8.4, 9, 9.4)[tier], P["almond-creme"]
-    elbow_tl(pl, 102, 178, STRIP, 170, "african-violet")
-    strip(pl, 102, "bluey", "almond-creme", "bluey", "gold", opens=True)
-    pl.label((RAIL_X, 110, RW, 24), "ABOUT")
+    pl.caps(CX, 54, "LCARS ULTRA", 18, P["gold"], within=(CX, 32, 200, 26))
+    cascade(pl, 240, 37, 238, 3, seed="Info")
     for i, line in enumerate(("MMDVM multi-mode digital voice modem, WPSD dashboard.",
                               "Web dashboard: browse to the IP shown on the Home page.",
                               "Mode pages open automatically when a call is received",
                               "and return to Home when the modem goes idle.")):
-        pl.prose(CX, 128 + i * 16, line, text, body, within=(CX, 112, CR - CX, 70))
-    rail(pl, 182, 250, "gold", "KEYS", at="top")
-    for i, (col, word, what) in enumerate((("bluey", "SIZE", "text size: small, medium, large"),
-                                           ("red", "POWER", "shuts the hotspot down, at once"),
-                                           ("butterscotch", "RESTART", "reboots it, at once"))):
-        y = 184 + i * 23
-        pill(pl, (CX, y, 84, 20), col, word, 10, button=False)
-        pl.prose(CX + 96, y + 14, what, text, body, within=(CX + 90, y, 316, 21))
-    rail(pl, 254, 318, "bluey", "CREDITS", at="top")
-    pl.prose(CX, 268, CREDIT, text + 0.6, P["gold"], within=(CX, 254, CR - CX, 20))
-    for i, (one, two) in enumerate((("MMDVMHost  ·  G4KLX", "WPSD  ·  W0CHP"),
-                                    ("Flags  ·  PD0DIB FLAG_CODE", "Fonts  ·  Jost, Roboto Mono"))):
-        pl.prose(CX, 288 + i * 18, one, text, body, within=(CX, 274, 204, 44))
-        pl.prose(CX + 208, 288 + i * 18, two, text, body, within=(CX + 206, 274, 210, 44))
+        pl.prose(CX, 71 + i * 15, line, text, body, within=(CX, 58, CR - CX, 64))
+    elbow_bl(pl, 76, 126, 146, 56, "almond-creme", fr=8)
+    pl.label((RAIL_X, 76, RW, 40), "ABOUT", at="top")
+    mode_row(pl, 60, 126, 20)
+    # the tabs show the buttons of the Home page in their colours
+    elbow_tl(pl, 152, 182, STRIP, 170, "african-violet")
+    strip(pl, 152, "gold", "bluey", "almond-creme", "bluey", opens=True)
+    pl.label((RAIL_X, 160, RW, 22), "KEYS")
+    for i, (col, word, what) in enumerate((("red", "POWER", "shuts down, at once"),
+                                           ("butterscotch", "RESTART", "reboots, at once"),
+                                           ("bluey", "SIZE", "text size: 3 steps"))):
+        y = 186 + i * 30
+        tab(pl, y, 26, col, word, cap=12, right=7, off=7)
+        pl.prose(VX + 2, y + 17, what, text, body, within=(VX, y, 142, 26))
+    pl.caps(268, 183, "CREDITS", 12, P["african-violet"], within=(266, 166, CR - 266, 22))
+    for i, line in enumerate((CREDIT, "MMDVMHost  ·  G4KLX", "WPSD  ·  W0CHP",
+                              "Flags  ·  PD0DIB FLAG_CODE", "Fonts  ·  Jost, Roboto Mono")):
+        pl.prose(268, 201 + i * 18, line, text, body if i else P["gold"],
+                 within=(266, 187, CR - 266, 92))
+    elbow_bl(pl, 276, 288, 318, 170, "gold", fr=8)
+    pl.block(174, 288, 176, 30, P["african-violet"])
+    rect = (358, 288, CR - 358, 30)
+    pill(pl, rect, "bluey", "HOME", PILL_CAP[tier])
+    comps["b0"] = BTN("Info", "b0", rect, "on b0.up: page MMDVM", replaces="picture-0005")
+    park(comps, ("t200",), 24, 292, "gold", txt="", note="'Home' caption, now on the button")
     extra = {"bg": True, "plates": plates("Info"),
              "replace_pictures": {"picture-0005": comps["b0"]["faces"][0][0]}}
     return pl, comps, extra, {}, {}
@@ -667,26 +698,22 @@ def page_info():
 # ---- WPSD boot splash --------------------------------------------------------
 def page_wpsd():
     pl = Plate("WPSD")
-    rail(pl, 2, 40, "almond-creme", "LCARS")
-    elbow_bl(pl, 44, 122, 130, 170, "bluey")
-    strip(pl, 122, "gold", "african-violet", "almond-creme", "african-violet")
-    pl.caps(CX, 74, "WPSD", 58, P["gold"], within=(CX, 10, 260, 70))
-    pl.caps(CX, 102, "MMDVM MULTI-MODE DIGITAL VOICE", 13, P["african-violet"], max_w=290,
-            within=(CX, 84, 300, 24))
+    top_bar(pl, "WPSD", 72, "african-violet", "almond-creme", "DIGITAL VOICE DASHBOARD")
+    pl.caps(CX, 97, "WPSD", 54, P["gold"], within=(CX, 36, 260, 66))
+    pl.caps(CX, 119, "MMDVM MULTI-MODE DIGITAL VOICE", 13, P["african-violet"], max_w=290,
+            within=(CX, 102, 300, 24))
     with Image.open(GIF) as gif:                    # the emblem at its own size
-        pl.stamp(gif.convert("RGB").crop(GIF_EMBLEM).point(lambda v: 0 if v < 32 else v), 376, 24)
-    elbow_tl(pl, 134, 204, STRIP, 170, "african-violet")
-    strip(pl, 134, "bluey", "almond-creme", "bluey", "gold", opens=True)
-    pl.caps(CX, 226, "STARTING", 30, P["almond-creme"], within=(CX, 190, 300, 42))
-    rail(pl, 208, 246, "gold")
+        pl.stamp(gif.convert("RGB").crop(GIF_EMBLEM).point(lambda v: 0 if v < 32 else v), 376, 42)
+    elbow_bl(pl, 76, 130, 150, LEAD, "almond-creme")
+    segs(pl, LEAD + GAP, 438, 130, 20, [(110, "gold"), (None, "african-violet")])
+    end_cap(pl, 442, 130, 36, 20, "bluey")
+    elbow_tl(pl, 156, 190, STRIP, 170, "african-violet")
+    strip(pl, 156, "gold", "bluey", "almond-creme", "gold", opens=True)
+    pl.caps(CX, 236, "STARTING", 30, P["almond-creme"], within=(CX, 200, 300, 42))
+    rail(pl, 194, 246, "bluey")
     # the closing bar is the seven modes; they light up one after the other
-    elbow_bl(pl, 250, 292, 318, 58, "bluey", fr=8)
-    for i, key in enumerate(MODE_ORDER):
-        x = 62 + i * 60
-        col = P["canary" if pl.cell("boot", x, 292, 56, 26) else MODE_COL[key]]
-        r = 13 if key == MODE_ORDER[-1] else 0
-        pl.block(x, 292, 56, 26, col, tr=r, br=r)
-        pl.label((x, 292, 56, 26), TITLE[key], cap=11, right=12 if r else 6, off=6)
+    elbow_bl(pl, 250, 292, 318, 56, "gold", fr=8)
+    mode_row(pl, 60, 292, 26, track="boot")
     comps = {"p0": PIC(0, 0, W, H, pic_png=f"{OUT_REL}/plate-WPSD.png", replaces="picture-0001",
                        note="full-page splash; WPSD.nx dim ramp untouched")}
     extra = {"bg": False, "plates": plates("WPSD"),

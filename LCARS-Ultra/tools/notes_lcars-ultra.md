@@ -1,12 +1,57 @@
 # LCARS Ultra — WPSD theme with INCOMING TRANSMISSION panel
 
 LCARS Ultra design by K9POP. For the 3.5" K-series panel (NX4832K035, 480x320), all ten
-pages. It succeeds lcars3 and keeps its component names. This is round 2: the design was
-redone from the LCARS rules in the wiki and the skills; fields and host contract are the same.
+pages. It succeeds lcars3 and keeps its component names. This is round 3: the design rules of
+round 2 in the arrangement of lcars3. Fields and host contract never changed. The other sizes
+(`LCARS-Ultra-2.4` to `-7.0`) still have the round 2 layout.
+
+## Round 3, 2026-12-28: the lcars3 arrangement
+
+Why: K9POP found the round 2 layout "a bit off" and wants it more like lcars3. Its big title and
+2x2 pills at the top right, the mode list down the rail and the bulleted table had no
+counterpart there.
+
+| lcars3 | Here, on MMDVM |
+|---|---|
+| full-width top bar, page name in the elbow's lead, clock in the yellow block | the same (`top_bar()`), with a blinking indicator block |
+| call and ID big in gold, status below | `t0`, `t1`; the data cascade is at the right of the status |
+| RX and TX in coloured blocks with a foot under the value | `window()`: bluey and african-violet |
+| the seven modes as the opening bar of the lower panel | `mode_row()`; the pointer now walks under it |
+| rail tabs with values beside them, readings as text on the right | QTH and IP; TEMP, CPU, LOAD, DISK |
+| four pills along the bottom, left cap split off | POWER, RESTART, INFO, SIZE |
+
+The other pages have the same top bar, windows for RSSI and BER, and rail tabs. DMR has TS1 above
+TS2 instead of the two facing bars. The transmission panel is unchanged. Info lists its keys as
+tabs above a bottom bar with HOME. Modes have new colours, close to those of lcars3.
+
+Rules applied, and where they come from:
+
+- `ui-lcars-foundations`: readings cut into the frame, with a foot and a small fillet; a closing
+  elbow above an opening one; warning colours only on POWER and RESTART (and their keys on Info);
+  the frame is judged with its text blanked (`blank-all.png`).
+- `ui-lcars-components`: elbow and bar are one shape with an added fillet; pills only for buttons.
+- `thelcars-design-system`: 4 px black gaps, lettering low and right, palette values. harvestgold
+  for the top bar is from its Lower Decks table: orange stays reserved for live data.
+- `lcars-patterns`: stacked rail blocks that differ from their neighbours, square continuations,
+  round ends, no invented numbers (the cascade is still blocks).
+- `lcars-dashboard` is about web pages; only its black gaps instead of borders apply here.
+
+Different from lcars3, on purpose:
+
+- **No CALL and DMR ID tabs.** `t0` already shows both, and each host value is shown once (see
+  "Shown once"). Plain rail blocks stand in their rows. To have them, add `t4` / `t5` in the
+  generator and relax `HOST_DATA`.
+- No open top edge: the skills and the wiki prefer one, lcars3 has a full bar.
+- DMR has no data cascade; with the top bar there is no room for it.
+- The frame covers 23 to 34 % of a page (round 2: 16 to 21 %, lcars3 MMDVM: 35 %). The skill's
+  soft limit is 25 to 30 %; MMDVM (33 %) and Info (34 %) are over it.
+
+Also fixed: the degree sign now shows in all three sizes on MMDVM, and the generator no longer
+ends with two warnings about the size of the clock.
 
 ## Why round 1 looked "kinda off"
 
-Compared with the FWD NAVIGATIONAL SCAN reference (`assets/refs/ref4.jpg`) and the rules below:
+History: the right column describes round 2. Compared with the FWD NAVIGATIONAL SCAN reference (`assets/refs/ref4.jpg`) and the rules below:
 
 | Round 1 | LCARS | Round 2 |
 |---|---|---|
@@ -41,11 +86,12 @@ From the wiki (`thelcars-design-system-20261213`, `lcars-patterns-20261217`), th
 ### Colours
 
 Names and values from section 3 of the wiki page; gold and canary (Okuda palette), frost and
-galaxy-gray (other themes of the site) fill what its classic table lacks.
+galaxy-gray and harvestgold (other themes of the site) fill what its classic table lacks.
 
 | Colour | Hex (before RGB565) | Job |
 |---|---|---|
 | bluey, african-violet, almond-creme, gold | `#8899FF` `#BAA4E5` `#FCC19F` `#FFCC66` | the frame; gold is also titles and callsigns |
+| harvestgold | `#FFAA44` | the lead of the top bar, on every page |
 | orange | `#EB943A` | live data, as text only |
 | lilac | `#8A72A7` | COMM and its bracket, channel idle |
 | frost | `#99CCFF` | COMM on air, NETWORK, the channel scanner |
@@ -53,18 +99,18 @@ galaxy-gray (other themes of the site) fill what its classic table lacks.
 | canary | `#FFFF99` | lit: a button held down, the head of a running light |
 | brown, galaxy-gray | `#895129` `#52526A` | resting cascade rows, lamps that are off |
 
-A mode has one colour, in the list on MMDVM and as the frame of its own page (`MODE_COL`).
+A mode has one colour, in the mode row on MMDVM and as the frame of its own page (`MODE_COL`).
 
 ## Pages
 
 | Page | Top to bottom |
 |---|---|
-| MMDVM | clock, cascade, title, 2x2 pills (SIZE INFO / POWER RESTART); RX and TX in the elbow's bar; owner call + ID, status; station table; the rail lists the seven modes |
-| DMR | TS1 and TS2 face each other across a double bar with country, RSSI and BER; above and below it call, alias, TG and TG name beside the flag; transmission panel |
-| DStar, YSF | caller, flag, country; bar with RSSI and BER; two route rows, named by the rail; transmission panel |
-| P25, NXDN, M17 | the same with one, larger route row |
-| POCSAG | RIC in the elbow's bar, message (416 px wide). No transmission panel |
-| Info | title, HOME pill, about, keys, credits |
+| MMDVM | top bar with clock; owner call + ID, status, cascade; RX and TX windows; mode row; tabs QTH and IP, readings on the right; POWER RESTART INFO SIZE |
+| DMR | top bar; TS1: flag, call, alias, TG and TG name, closing bar with country, RSSI and BER; TS2 the same; transmission panel |
+| DStar, YSF | top bar; flag, caller, country; bar with RSSI and BER; two tabs with the route; cascade; transmission panel |
+| P25, NXDN, M17 | the same with one, larger route tab |
+| POCSAG | top bar; RIC window, message (360 px wide), cascade. No transmission panel |
+| Info | top bar; about, mode row, keys, credits, HOME pill |
 | WPSD | boot splash; its bottom bar is the seven modes |
 
 ## Transmission panel
@@ -105,9 +151,9 @@ the atlas `lcarspic-anim.png`, the last picture of the list. Nothing big is ever
 
 | Track | Pages | Step | What moves |
 |---|---|---|---|
-| cascade | all but WPSD | 500 ms | one bright row walks down the data cascade |
-| modes | MMDVM | 1 s | a pointer walks along the mode list |
-| blink | all but DMR | 1 s | the indicator block of a strip; two strips take turns |
+| cascade | all but WPSD and DMR | 500 ms | one bright row walks down the data cascade |
+| modes | MMDVM | 1 s | a pointer walks along the mode row |
+| blink | all | 1 s | the indicator block of the top bar; it takes turns with the one of the strip (MMDVM has no strip) |
 | scan | caller pages | 250 ms | the lit lamp of the idle channel; stops on air |
 | boot | WPSD | 250 ms | the seven modes light up in turn |
 
@@ -124,11 +170,13 @@ field differs from the hidden string `last0` / `last2`. The Matrix theme does th
 
 `*` = not in src35, added by the patcher. Every base component keeps its name. The base
 captions are parked hidden on a rail block: a component can only draw plain Jost, so captions
-are part of the plate.
+are part of the plate. "Name block" is the picture that was the
+mode logo; it is now the round end of the top bar.
 
 - **MMDVM**: `t0` owner call + ID, `t1` status, `t2` clock, `t30` RX, `t32` TX, `t31` QTH,
   `t3` IP, `t22`* load, `t20` temperature, `t21`* CPU, `t23`* disk; buttons `b0` POWER, `b1`
-  RESTART, `b2` INFO, `b3`* SIZE; hidden `t200`..`t205`; `p0` = the plate.
+  RESTART, `b2` INFO, `b3`* SIZE; hidden `t200`..`t205`;
+  `p0` = the plate.
 - **DMR** (TS1 / TS2): call `t0` / `t2`, alias `t9`* / `t8`*, country `t200` / `t202`, TG
   `t1` / `t3`, TG name `t10`* / `t11`*, RSSI `t4` / `t5`, BER `t6` / `t7`, flag `p1` / `p2`;
   hidden `t300`..`t307` `tolets0` `tolets2`; `p0` name block.
@@ -166,8 +214,8 @@ whose letters fit the box, measured in the `.zi` files. If the longest string al
 growth, the typical one decides and a long one is cut at the right: a clock with a four-digit
 year, and long country names on DMR, in medium and large.
 
-Fonts 00 to 07 have no degree sign and show a blank for it, in the base theme too. It affects
-the temperature on MMDVM in small and large. Curing it takes Jost 24 and 32 in iso-8859-1.
+Fonts 00 to 07 have no degree sign and show a blank for it, in the base theme too. The readings
+on MMDVM therefore use Jost 20 and 28 only; medium and large look the same there.
 
 ## Checks
 

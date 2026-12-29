@@ -18,7 +18,7 @@ every 250 ms.  "R " / "N " in front of the call means a station transmits by RF 
 anything else ("Listening", empty) is idle.  See tx_code().
 
 Animation (all pages): `fxtimer` moves small lights over the plate with `xpic`, two crops
-of at most 1,920 px (2,912 on the boot splash) per step.  See fx_code().
+of at most 1,508 px per step.  See fx_code().
 
 Flags: the base project searches its flag table every 400 ms.  guard_flags() lets it do so
 only when the caller field has changed.
