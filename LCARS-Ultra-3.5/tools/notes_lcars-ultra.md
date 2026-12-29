@@ -289,3 +289,16 @@ To verify that all pages are unlocked:
 D=$(mktemp -d) && $NX dump ../hmi/lcars-ultra-3.5.hmi $D/dump
 grep -rl 'header_16 = 00000000004f2100' $D/dump/pages | wc -l     # 10
 ```
+
+## Font mechanics (learned 2026-12-29, MMDVM readability fix)
+
+- Base faces `font-00/01/02` (16/24/32 px, from the Nextion Editor) LACK U+00B0 — the degree sign
+  renders blank. The nxwright-minted Jost faces have it: 08 = 20 px, 09 = 28 px, and `font-24`
+  = 24 px (`extra-fonts/font-24.zi`, minted 2026-12-29; the only 24 px face carrying a degree).
+- `apply_v2bar.py` copies `extra-fonts/*.zi` so `font-NN` keeps id NN, and asserts the full list
+  equals `font-00..font-{N-1}`. ADDING a .zi means bumping that assert (24 -> 25 fonts).
+- `fit_tiers()` slices the ladder positionally and needs `c["font"]` present in LADDER, so keep the
+  base font argument as-is; to change what a field actually renders, override
+  `comps[fld]["fonts"]` AFTER fit_tiers — apply_v2bar emits ids from that list, not from fit_tiers.
+- The host clock is `strftime "%x %X"` under `LC_TIME=C`, so the year is always 2-digit. WORST
+  samples must use `"MM/DD/YY hh:mm:ss"` or fit_tiers caps the field one size too small.

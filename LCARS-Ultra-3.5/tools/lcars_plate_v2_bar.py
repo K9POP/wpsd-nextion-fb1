@@ -403,7 +403,8 @@ MMDVM_SAMPLE = {"t0": "N0CALL 1234567", "t1": "Listening...", "t2": "12/17/26 13
                 "t3": "192.168.100.146", "t20": "42.5 °C",
                 "t30": "445.0000", "t32": "440.0000", "t31": "Mesa, AZ", "t21": "1200 MHz",
                 "t22": "0.42 0.37 0.21", "t23": "32%"}
-MMDVM_WORST = {"t2": "12/17/2026 13:45:22", "t0": "VA3ABCD 3021234", "t1": "Listening ...",
+# t2: the host runs with LC_TIME=C, so %x is MM/DD/YY: a 4-digit year never reaches the panel.
+MMDVM_WORST = {"t2": "12/17/26 13:45:22", "t0": "VA3ABCD 3021234", "t1": "Listening ...",
                "t3": "192.168.100.200", "t20": "107.6 °F", "t30": "1296.0000", "t32": "1296.0000"}
 PILL_CAP = (13, 14, 15)         # height of the button captions per tier
 
@@ -467,8 +468,11 @@ def page_mmdvm():
     comps["p0"] = PIC(0, 0, W, H, pic_png=f"{OUT_REL}/plate-MMDVM.png", replaces="picture-0000",
                       note="p0 IS the full-page plate")
     fit_tiers(comps, MMDVM_SAMPLE, MMDVM_WORST)
-    for fld in ("t20", "t21", "t22", "t23"):        # 24 and 32 px lack the degree sign
-        comps[fld]["fonts"] = [JOST[20], JOST[28], JOST[28]]
+    # Bigger clock and stat values.  24 px is font-24, not JOST[24] (font-01): font-01 lacks the
+    # degree sign, and font-24 has the same nxwright Jost metrics as font-08 / 09.
+    comps["t2"]["fonts"] = ["font-24", JOST[28], JOST[28]]
+    for fld in ("t20", "t21", "t22", "t23"):
+        comps[fld]["fonts"] = ["font-24", JOST[28], JOST[28]]
     extra = {"bg": False, "plates": plates("MMDVM"), "replace_pictures": rp}
     return pl, comps, extra, dict(MMDVM_SAMPLE), dict(MMDVM_WORST)
 

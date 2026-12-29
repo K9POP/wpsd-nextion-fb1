@@ -28,17 +28,17 @@ on MMDVM.load:
   if(siz==0)
   {
     p0.pic=@pic(picture-0000)
-    t2.font=8
+    t2.font=24
     t0.font=3
     t1.font=1
     t30.font=17
     t32.font=17
     t31.font=1
     t3.font=1
-    t20.font=8
-    t21.font=8
-    t22.font=8
-    t23.font=8
+    t20.font=24
+    t21.font=24
+    t22.font=24
+    t23.font=24
     b0.pic=@pic(picture-0002)
     b0.pic2=@pic(picture-0303)
     b1.pic=@pic(picture-0003)
@@ -51,7 +51,7 @@ on MMDVM.load:
   if(siz==1)
   {
     p0.pic=@pic(picture-0309)
-    t2.font=1
+    t2.font=9
     t0.font=11
     t1.font=9
     t30.font=6
