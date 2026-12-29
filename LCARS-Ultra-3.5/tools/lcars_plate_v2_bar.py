@@ -63,7 +63,7 @@ ORIG_LOGO = {"DMR": "picture-0007", "DStar": "picture-0006", "YSF": "picture-000
              "P25": "picture-0009", "NXDN": "picture-0010", "POCSAG": "picture-0011",
              "M17": "picture-0012"}
 LOGO_COMP = {k: ("p2" if k == "M17" else "p0") for k in ORIG_LOGO}
-PAGES = ["MMDVM", "DMR", "DStar", "YSF", "P25", "NXDN", "POCSAG", "M17", "Info", "WPSD"]
+PAGES = ["MMDVM", "DMR", "DStar", "YSF", "P25", "NXDN", "POCSAG", "M17", "Info", "WPSD", "Comms"]
 # The design credit on Info: the only place where the designer's call may be written.  The
 # call of the hotspot's owner always comes from the host.
 DESIGNER = "K9POP"
@@ -359,8 +359,12 @@ def strip(pl, y, light, first, long, end, opens=False):
 def top_bar(pl, title, arm_bottom, main, alt, desc=None):
     """The bar across the top of every page: elbow with the page name in its lead, a block in
     `main` (what the page is; the clock on MMDVM), an indicator, a block in `alt`, a round end.
-    Returns the rectangles of the `main` block and of the end."""
-    elbow_tl(pl, TOP, arm_bottom, TOP_H, LEAD, "harvestgold")
+    Returns the rectangles of the `main` block and of the end.  arm_bottom None: no rail arm,
+    the lead has a round left end."""
+    if arm_bottom is None:
+        pl.block(RAIL_X, TOP, LEAD - RAIL_X, TOP_H, P["harvestgold"], tl=TOP_H / 2, bl=TOP_H / 2)
+    else:
+        elbow_tl(pl, TOP, arm_bottom, TOP_H, LEAD, "harvestgold")
     pl.label((RAIL_R, TOP, LEAD - RAIL_R, TOP_H), title, cap=17, right=8, off=4.5)
     second, last = (c for c in FRAME if c not in (main, alt))
     seg = (LEAD + GAP, TOP, 180, TOP_H)
@@ -448,11 +452,11 @@ def page_mmdvm():
         y = 173 + 26 * i
         pl.caps(340, y + 19, word, (11, 12, 13)[tier], P["african-violet"], ax="r", max_w=44)
         comps[fld] = C(346, y, W - 346, 26, JOST[20], "orange", txt_maxl=20, grp="right", **ex)
-    # bottom row: a short elbow, then the buttons.  SIZE is beside INFO because POWER and
-    # RESTART act as soon as they are touched
+    # bottom row: a short elbow, then the buttons.  SIZE is beside INFO because POWER
+    # acts as soon as it is touched
     elbow_bl(pl, 282, 288, 318, 60, "african-violet", fr=6)
     btns = [("b0", "red", "POWER", "picture-0002", "on b0: poweroff frame"),
-            ("b1", "butterscotch", "RESTART", "picture-0003", "on b1: reboot frame"),
+            ("b1", "butterscotch", "COMMS", "picture-0003", "on b1.up: page Comms"),
             ("b2", "gold", "INFO", "picture-0004", "on b2: page Info"),
             ("b3", "bluey", "SIZE", None, "on b3.up: next text size; NOT in src35 - add")]
     rp = {"picture-0000": plates("MMDVM")[0]}
@@ -685,7 +689,7 @@ def page_info():
     strip(pl, 152, "gold", "bluey", "almond-creme", "bluey", opens=True)
     pl.label((RAIL_X, 160, RW, 22), "KEYS")
     for i, (col, word, what) in enumerate((("red", "POWER", "shuts down, at once"),
-                                           ("butterscotch", "RESTART", "reboots, at once"),
+                                           ("butterscotch", "COMMS", "recent callers list"),
                                            ("bluey", "SIZE", "text size: 3 steps"))):
         y = 186 + i * 30
         tab(pl, y, 26, col, word, cap=12, right=7, off=7)
@@ -704,6 +708,47 @@ def page_info():
     extra = {"bg": True, "plates": plates("Info"),
              "replace_pictures": {"picture-0005": comps["b0"]["faces"][0][0]}}
     return pl, comps, extra, {}, {}
+
+
+# ---- Comms (recent callers; a host-side feeder writes all fields) -------------
+COMMS_ROWS, COMMS_TOP, COMMS_PITCH = 4, 32, 60
+# field letter -> x, y in the row, w, h, font, colour, txt_maxl, HOST_DATA name
+COMMS_FIELDS = {"c": (84, 1, 230, 28, "font-26", "gold", 14, "call"),
+                "a": (330, 3, 140, 22, "font-08", "orange", 12, "age"),
+                "m": (84, 32, 76, 18, "font-00", "orange", 8, "mode"),
+                "k": (162, 32, 110, 18, "font-00", "almond-creme", 16, "country"),
+                "s": (276, 32, 194, 18, "font-00", "almond-creme", 22, "state")}
+COMMS_SAMPLE = [{"c": "KR4FOF", "a": "3m ago", "m": "M17", "k": "USA", "s": "COLORADO"},
+                {"c": "VA3XYZ", "a": "12m ago", "m": "DMR TS2", "k": "CANADA", "s": "ONTARIO"},
+                {"c": "W7ABC", "a": "47m ago", "m": "YSF", "k": "UNITED STATES", "s": "ARIZONA"},
+                {"c": "N0CALL", "a": "2h ago", "m": "D-STAR", "k": "USA", "s": "TEXAS"}]
+# longest expected strings, the same in every row
+COMMS_WORST = {"c": "VA3ABCDEFG", "a": "23h 59m ago", "m": "DMR TS2", "k": "UNITED STATES",
+               "s": "NORTHWEST TERRITORIES"}
+
+
+def page_comms():
+    pl, comps, tier = Plate("Comms"), {}, Plate.TIER
+    sample, worst = {}, {}
+    # no rail arm on the top bar: the flags of the rows stand in its place
+    top_bar(pl, "COMMS", None, "african-violet", "almond-creme", "RECENT CALLERS")
+    for i in range(1, COMMS_ROWS + 1):
+        y0 = COMMS_TOP + (i - 1) * COMMS_PITCH
+        comps[f"f{i}"] = PIC(6, y0 + 2, *FLAG_SIZE, flag=f"k{i}", pic="picture-0019", new=True,
+                             note="country flag (host feeder); blank = picture-0019")
+        for key, (x, dy, w, h, fnt, col, maxl, _) in COMMS_FIELDS.items():
+            name = f"{key}{i}"
+            comps[name] = C(x, y0 + dy, w, h, fnt, col, xcen=2 if key == "a" else 0,
+                            txt_maxl=maxl, new=True)
+            sample[name], worst[name] = COMMS_SAMPLE[i - 1][key], COMMS_WORST[key]
+        pl.block(84, y0 + 55, CR - 84, 2, P["galaxy-gray"])
+    elbow_bl(pl, 276, 288, 318, 170, "gold", fr=8)
+    pl.block(174, 288, 176, 30, P["african-violet"])
+    rect = (358, 288, CR - 358, 30)
+    pill(pl, rect, "bluey", "HOME", PILL_CAP[tier])
+    comps["b0"] = BTN("Comms", "b0", rect, "on b0.up: page MMDVM", new=True)
+    extra = {"bg": True, "plates": plates("Comms"), "replace_pictures": {}}
+    return pl, comps, extra, sample, worst
 
 
 # ---- WPSD boot splash --------------------------------------------------------
@@ -733,7 +778,8 @@ def page_wpsd():
 
 
 BUILDERS = {"MMDVM": page_mmdvm, "DMR": page_dmr, "POCSAG": page_pocsag,
-            "Info": page_info, "WPSD": page_wpsd}
+            "Info": page_info, "WPSD": page_wpsd,
+            "Comms": page_comms}
 for _k in VOICE:
     BUILDERS[_k] = (lambda k=_k: page_voice(k))
 
@@ -876,8 +922,11 @@ for _k, _p in ORIG_LOGO.items():
 
 
 def base_components(page):
-    """Names of the visible components the base project has on a page."""
-    with open(os.path.join(SRC, "pages", page + ".page.toml"), "rb") as fh:
+    """Names of the visible components the base project has on a page; none on a new page."""
+    path = os.path.join(SRC, "pages", page + ".page.toml")
+    if not os.path.exists(path):
+        return set()
+    with open(path, "rb") as fh:
         comps = tomllib.load(fh)["component"]
     return {c["name"] for c in comps if c["type"] in ("text", "picture", "button")}
 
@@ -971,6 +1020,8 @@ HOST_DATA = {
             for f, what in zip(fields, ("call", "alias", "country", "TG", "TG name") + _SIGNAL)},
     "POCSAG": {"t0": ("RIC",), "t1": ("message",)},
     "Info": {}, "WPSD": {},
+    "Comms": {f"{key}{i}": (f"{v[-1]} {i}",) for i in range(1, COMMS_ROWS + 1)
+              for key, v in COMMS_FIELDS.items()},
 }
 for _k, (_rows, _rssi, _ber, _) in VOICE.items():
     HOST_DATA[_k] = {"t0": ("call",), "t200": ("country",), _rssi: ("RSSI",), _ber: ("BER",),

@@ -126,7 +126,7 @@ def apply_page(comps, layout_comps, page_name, faces, tx_idle):
             pic, pic2 = faces[n][0]
             newc.update(sta=2, pic=pic, pic2=pic2, txt="")
         elif L["type"] == "picture":
-            newc["pic"] = tx_idle      # the only new picture component is txpic
+            newc["pic"] = L.get("pic", tx_idle)      # txpic has none; the flags are blank
         else:
             newc.update(font=L["font"], bco=L["bco"], pco=L["pco"])
             for k in ("xcen", "ycen", "isbr"):
@@ -286,10 +286,21 @@ def main():
     if os.path.exists(OUTDIR):
         shutil.rmtree(OUTDIR)
     shutil.copytree(SRC, OUTDIR)
+    # pages of the layout that src35 does not have: an empty page each, at the END of the page
+    # list (its order is the page number; WPSD must stay 9)
+    added = [pg for pg in lay
+             if not os.path.exists(os.path.join(OUTDIR, "pages", pg + ".page.toml"))]
+    for pg in added:
+        write(os.path.join(OUTDIR, "pages", pg + ".page.toml"),
+              dump_page({"name": pg, "type": "page", "x": 0, "y": 0, "w": 480, "h": 320,
+                         "bco": "#000000"}, []) + "\n")
     pics = os.path.join(OUTDIR, "pictures")
     app_path = os.path.join(OUTDIR, "app.toml")
     app_txt = read(app_path)
     app = tomllib.loads(app_txt)
+    if added:
+        app_txt = set_list(app_txt, "pages", list(app["pages"]) + added)
+        print("added page", ", ".join(added))
     have = list(app["pictures"])
     next_id = max(int(x.split("-")[1]) for x in have) + 1
 
@@ -345,7 +356,7 @@ def main():
     for pg, info in lay.items():
         path = os.path.join(OUTDIR, "pages", pg + ".page.toml")
         d = tomllib.loads(read(path))
-        page, comps = d["page"], d["component"]
+        page, comps = d["page"], d.get("component", [])
         apply_page(comps, info["components"], pg, faces[pg], tx_idle)
         if "tx" in info:
             comps.append({"name": "txtimer", "type": "timer"})
@@ -372,6 +383,15 @@ def main():
             guard_flags(pg, timer, field)
             print(f"{pg}: {timer} works only when {field} changes")
 
+    # MMDVM b1: COMMS opens the recent callers page instead of rebooting
+    mmdvm_nx = os.path.join(OUTDIR, "pages", "MMDVM.nx")
+    txt = read(mmdvm_nx)
+    old = ('on b1.down:\n  printh 2A\n  printh F1\n  print "sudo reboot"\n'
+           '  printh FF\n  printh FF\n  printh FF\n')
+    assert old in txt, "MMDVM.nx: the reboot event of b1 is not as expected"
+    write(mmdvm_nx, txt.replace(old, "on b1.up:\n  page Comms\n", 1))
+    print("patched MMDVM.nx b1 (page Comms)")
+
     # 6. text size
     program = os.path.join(OUTDIR, "program.nx")
     txt = read(program)
@@ -386,6 +406,7 @@ def main():
                                                   plate_ids[pg], faces[pg], font_id))
     add_event("WPSD", "WPSD.load", restore_code())
     add_event("MMDVM", "b3.up", cycle_code())
+    add_event("Comms", "b0.up", ["page MMDVM"])
     print("added the text size code")
 
     # 7. transmission panel

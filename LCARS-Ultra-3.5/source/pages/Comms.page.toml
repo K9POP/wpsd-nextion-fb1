@@ -1,0 +1,350 @@
+[page]
+name = "Comms"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+bco = "#000000"
+
+[[component]]
+name = "bg"
+type = "picture"
+x = 0
+y = 0
+w = 480
+h = 320
+pic = "picture-0303"
+
+[[component]]
+name = "f1"
+type = "picture"
+x = 6
+y = 34
+w = 72
+h = 50
+pic = "picture-0019"
+
+[[component]]
+name = "c1"
+type = "text"
+x = 84
+y = 33
+w = 230
+h = 28
+font = "font-26"
+bco = "#000000"
+pco = "#F8CC60"
+xcen = 0
+txt = ""
+txt_maxl = 14
+
+[[component]]
+name = "a1"
+type = "text"
+x = 330
+y = 35
+w = 140
+h = 22
+font = "font-08"
+bco = "#000000"
+pco = "#E89438"
+xcen = 2
+txt = ""
+txt_maxl = 12
+
+[[component]]
+name = "m1"
+type = "text"
+x = 84
+y = 64
+w = 76
+h = 18
+font = "font-00"
+bco = "#000000"
+pco = "#E89438"
+xcen = 0
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "k1"
+type = "text"
+x = 162
+y = 64
+w = 110
+h = 18
+font = "font-00"
+bco = "#000000"
+pco = "#F8C098"
+xcen = 0
+txt = ""
+txt_maxl = 16
+
+[[component]]
+name = "s1"
+type = "text"
+x = 276
+y = 64
+w = 194
+h = 18
+font = "font-00"
+bco = "#000000"
+pco = "#F8C098"
+xcen = 0
+txt = ""
+txt_maxl = 22
+
+[[component]]
+name = "f2"
+type = "picture"
+x = 6
+y = 94
+w = 72
+h = 50
+pic = "picture-0019"
+
+[[component]]
+name = "c2"
+type = "text"
+x = 84
+y = 93
+w = 230
+h = 28
+font = "font-26"
+bco = "#000000"
+pco = "#F8CC60"
+xcen = 0
+txt = ""
+txt_maxl = 14
+
+[[component]]
+name = "a2"
+type = "text"
+x = 330
+y = 95
+w = 140
+h = 22
+font = "font-08"
+bco = "#000000"
+pco = "#E89438"
+xcen = 2
+txt = ""
+txt_maxl = 12
+
+[[component]]
+name = "m2"
+type = "text"
+x = 84
+y = 124
+w = 76
+h = 18
+font = "font-00"
+bco = "#000000"
+pco = "#E89438"
+xcen = 0
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "k2"
+type = "text"
+x = 162
+y = 124
+w = 110
+h = 18
+font = "font-00"
+bco = "#000000"
+pco = "#F8C098"
+xcen = 0
+txt = ""
+txt_maxl = 16
+
+[[component]]
+name = "s2"
+type = "text"
+x = 276
+y = 124
+w = 194
+h = 18
+font = "font-00"
+bco = "#000000"
+pco = "#F8C098"
+xcen = 0
+txt = ""
+txt_maxl = 22
+
+[[component]]
+name = "f3"
+type = "picture"
+x = 6
+y = 154
+w = 72
+h = 50
+pic = "picture-0019"
+
+[[component]]
+name = "c3"
+type = "text"
+x = 84
+y = 153
+w = 230
+h = 28
+font = "font-26"
+bco = "#000000"
+pco = "#F8CC60"
+xcen = 0
+txt = ""
+txt_maxl = 14
+
+[[component]]
+name = "a3"
+type = "text"
+x = 330
+y = 155
+w = 140
+h = 22
+font = "font-08"
+bco = "#000000"
+pco = "#E89438"
+xcen = 2
+txt = ""
+txt_maxl = 12
+
+[[component]]
+name = "m3"
+type = "text"
+x = 84
+y = 184
+w = 76
+h = 18
+font = "font-00"
+bco = "#000000"
+pco = "#E89438"
+xcen = 0
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "k3"
+type = "text"
+x = 162
+y = 184
+w = 110
+h = 18
+font = "font-00"
+bco = "#000000"
+pco = "#F8C098"
+xcen = 0
+txt = ""
+txt_maxl = 16
+
+[[component]]
+name = "s3"
+type = "text"
+x = 276
+y = 184
+w = 194
+h = 18
+font = "font-00"
+bco = "#000000"
+pco = "#F8C098"
+xcen = 0
+txt = ""
+txt_maxl = 22
+
+[[component]]
+name = "f4"
+type = "picture"
+x = 6
+y = 214
+w = 72
+h = 50
+pic = "picture-0019"
+
+[[component]]
+name = "c4"
+type = "text"
+x = 84
+y = 213
+w = 230
+h = 28
+font = "font-26"
+bco = "#000000"
+pco = "#F8CC60"
+xcen = 0
+txt = ""
+txt_maxl = 14
+
+[[component]]
+name = "a4"
+type = "text"
+x = 330
+y = 215
+w = 140
+h = 22
+font = "font-08"
+bco = "#000000"
+pco = "#E89438"
+xcen = 2
+txt = ""
+txt_maxl = 12
+
+[[component]]
+name = "m4"
+type = "text"
+x = 84
+y = 244
+w = 76
+h = 18
+font = "font-00"
+bco = "#000000"
+pco = "#E89438"
+xcen = 0
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "k4"
+type = "text"
+x = 162
+y = 244
+w = 110
+h = 18
+font = "font-00"
+bco = "#000000"
+pco = "#F8C098"
+xcen = 0
+txt = ""
+txt_maxl = 16
+
+[[component]]
+name = "s4"
+type = "text"
+x = 276
+y = 244
+w = 194
+h = 18
+font = "font-00"
+bco = "#000000"
+pco = "#F8C098"
+xcen = 0
+txt = ""
+txt_maxl = 22
+
+[[component]]
+name = "b0"
+type = "button"
+x = 358
+y = 288
+w = 120
+h = 30
+sta = 2
+pic = "picture-0310"
+pic2 = "picture-0311"
+txt = ""
+
+[[component]]
+name = "fxtimer"
+type = "timer"
+

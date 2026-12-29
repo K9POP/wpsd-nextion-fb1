@@ -12,13 +12,13 @@ on POCSAG.load:
   }
   if(siz==1)
   {
-    bg.pic=@pic(picture-0337)
+    bg.pic=@pic(picture-0340)
     t0.font=17
     t1.font=9
   }
   if(siz==2)
   {
-    bg.pic=@pic(picture-0338)
+    bg.pic=@pic(picture-0341)
     t0.font=17
     t1.font=2
   }
@@ -36,12 +36,12 @@ on fxtimer.timer:
     if(fxs0==0)
     {
       xpic 174,310,12,8,174,310,bg.pic
-      xpic 394,4,10,26,0,0,347
+      xpic 394,4,10,26,0,0,356
     }
     if(fxs0==1)
     {
       xpic 394,4,10,26,394,4,bg.pic
-      xpic 174,310,12,8,292,26,347
+      xpic 174,310,12,8,292,26,356
     }
   }
   fxc1++
@@ -56,16 +56,16 @@ on fxtimer.timer:
     if(fxs1==0)
     {
       xpic 118,299,360,4,118,299,bg.pic
-      xpic 118,285,360,4,0,82,347
+      xpic 118,285,360,4,0,82,356
     }
     if(fxs1==1)
     {
       xpic 118,285,360,4,118,285,bg.pic
-      xpic 118,292,360,4,0,86,347
+      xpic 118,292,360,4,0,86,356
     }
     if(fxs1==2)
     {
       xpic 118,292,360,4,118,292,bg.pic
-      xpic 118,299,360,4,0,90,347
+      xpic 118,299,360,4,0,90,356
     }
   }

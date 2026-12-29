@@ -57,6 +57,19 @@ of a slot are cut anew, and the call is 28 px in small and 32 px in medium and l
 Also fixed: the degree sign now shows in all three sizes on MMDVM, and the generator no longer
 ends with two warnings about the size of the clock.
 
+## Comms page (2026-12-29)
+
+Page 10 "Comms" (appended after WPSD in app.toml's page list; the page order is the page number,
+WPSD must stay 9): the recent-callers list, 4 rows.  Per row i=1..4: `c<i>` callsign (font-26,
+gold), `a<i>` age (font-08, orange, xcen=2), `m<i>` mode (font-00, orange), `k<i>` country and
+`s<i>` state (font-00, almond-creme), `f<i>` the 72x50 country flag picture (flag="k<i>", initial
+picture-0019).  A host-side feeder (to be written) writes all of them and the flag's picture id.
+Bottom: HOME pill b0 (`on b0.up: page MMDVM`, added by `add_event("Comms", ...)` in the patcher).
+MMDVM b1 is COMMS -> `page Comms` (was RESTART / `sudo reboot`; apply_v2bar.py swaps the
+MMDVM.nx event; Info's KEYS line says COMMS / recent callers list).  The page has fixed fonts:
+no fit_tiers, no "fonts" lists, so nothing grows with SIZE.  `top_bar(..., arm_bottom=None)`
+draws the lead with a round left end and no rail arm (the flags stand there).
+
 ## Why round 1 looked "kinda off"
 
 History: the right column describes round 2. Compared with the FWD NAVIGATIONAL SCAN reference (`assets/refs/ref4.jpg`) and the rules below:

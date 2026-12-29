@@ -1,0 +1,45 @@
+on Comms.load:
+  fxtimer.tim=250
+  fxc0=0
+  fxs0=1
+  if(siz==0)
+  {
+    bg.pic=@pic(picture-0303)
+    b0.pic=@pic(picture-0310)
+    b0.pic2=@pic(picture-0311)
+  }
+  if(siz==1)
+  {
+    bg.pic=@pic(picture-0350)
+    b0.pic=@pic(picture-0352)
+    b0.pic2=@pic(picture-0353)
+  }
+  if(siz==2)
+  {
+    bg.pic=@pic(picture-0351)
+    b0.pic=@pic(picture-0354)
+    b0.pic2=@pic(picture-0355)
+  }
+
+on b0.up:
+  page MMDVM
+
+on fxtimer.timer:
+  fxc0++
+  if(fxc0>=4)
+  {
+    fxc0=0
+    fxs0++
+    if(fxs0>1)
+    {
+      fxs0=0
+    }
+    if(fxs0==0)
+    {
+      xpic 394,4,10,26,0,0,356
+    }
+    if(fxs0==1)
+    {
+      xpic 394,4,10,26,394,4,bg.pic
+    }
+  }

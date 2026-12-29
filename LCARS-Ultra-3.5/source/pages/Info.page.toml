@@ -26,7 +26,7 @@ h = 30
 sta = 2
 pic = "picture-0005"
 txt = ""
-pic2 = "picture-0308"
+pic2 = "picture-0309"
 
 [[component]]
 name = "t200"
