@@ -434,7 +434,7 @@ w = 170
 h = 28
 font = "font-02"
 bco = "#001030"
-pco = "#F8A838"
+pco = "#F83030"
 xcen = 0
 
 [[component]]
@@ -448,7 +448,7 @@ w = 170
 h = 28
 font = "font-02"
 bco = "#001030"
-pco = "#F8A838"
+pco = "#F83030"
 xcen = 1
 vscope = 1
 

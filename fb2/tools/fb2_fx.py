@@ -28,7 +28,7 @@ import panel_font
 from fb_plate import DH, DW, K, OUT, P, PREVIEWS, S, mix, rgb
 
 LAP = len(F.lane(*F.LANES["bar"]))      # 88 ticks, 17.6 s: a lap round the top box, as it was
-HEAD_LIGHT = 0.62                       # how far the head goes from the border's colour to white
+HEAD_LIGHT = 0.80                       # how far the head goes from the border's colour to white
 LIGHT = F.FX_TAIL * F.FX_W              # length of a light: as before, but on a small box at
 SHARE = 4                               # most a quarter of the way round
 GIFS = os.path.expanduser("~/downloads/theme-previews/" + size_cfg.RENDER)

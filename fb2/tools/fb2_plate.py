@@ -106,7 +106,7 @@ def tile(pl, x, y, w, h, key, px=None, on=True, sub=False, light=False, edge=1.4
         pl.box(x, y, w, h, mix(col, INK, 0.84), EDGE[key] if light else col, edge, 6)
         pl.hline(x + 5, y + edge + 1.2, w - 10, mix(col, INK, 0.5))
         if light:
-            pl.lanes.append(Lane(key + " tile", x, y, w, h, EDGE[key], edge, 6))
+            pl.lanes.append(Lane(key + " tile", x, y, w, h, EDGE[key], edge, 6, lap=fb2_fx.LAP // 2))
     else:
         ink, faint = "#4A5468", "#2E3646"
         pl.box(x, y, w, h, P["dim_fill"], P["dim_bd"], 1, 6)
@@ -122,7 +122,7 @@ def home_bar(pl, live):
     second row took the place of the WiFi and WPSD marks, which were only drawn."""
     F.bar(pl)
     pl.vline(315, 6, 32, P["line"])
-    live("t4", 144, 3, 170, 28, "Jost", 32, "ysf", "bar", 1)
+    live("t4", 144, 3, 170, 28, "Jost", 32, "tx", "bar", 1)
     pl.text(229, 36 if F.K > 1 else 35.5, "DIGITAL HOTSPOT", 8.5, P["cyan"], "m", track=1.6,
             max_w=164)
     fb2_clock.add_clock(pl, live)
