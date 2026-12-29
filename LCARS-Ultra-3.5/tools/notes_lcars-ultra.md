@@ -303,7 +303,10 @@ grep -rl 'header_16 = 00000000004f2100' $D/dump/pages | wc -l     # 10
 - The host clock is `strftime "%x %X"` under `LC_TIME=C`, so the year is always 2-digit. WORST
   samples must use `"MM/DD/YY hh:mm:ss"` or fit_tiers caps the field one size too small.
 - `font-25` = Antonio ExtraBold 30 px (Google Fonts variable font, instanced at wght=800 with
-  fontTools `instantiateVariableFont`, then `nxwright font`): the MMDVM clock + t20..t23 now use
-  it on all three tiers ("no room to grow" soft warnings are expected — the 26 px box is full).
-  Ink rows 6..25 fill the 26 px box exactly; Antonio Bold 32 runs to row 27 and clips. Jost Bold
-  24 was the earlier step (kept as font-24).
+  fontTools `instantiateVariableFont`, then `nxwright font`) — the MMDVM clock + t20..t23 first
+  shipped at 30 px on all tiers, but the captain wanted the clock centred and smaller, the values
+  balanced against the 11 px label caps, and RX/TX (t30/t32) given the same face.  Current:
+  `font-26` = 24 px for t20..t23, `font-27` = 26 px centred for t2 (xcen=1, box = full seg),
+  `font-28` = 28 px for t30/t32.  Soft "no room to grow" WARNs for those 7 fields are expected
+  (tiers fixed).  Ink: 30 px = rows 6..25 fills the 26 px box; 32 px runs to row 27 and clips.
+  Jost Bold 24 was the earlier step (kept as font-24).

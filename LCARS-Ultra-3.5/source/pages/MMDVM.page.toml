@@ -48,16 +48,16 @@ vscope = 1
 [[component]]
 name = "t2"
 type = "text"
-x = 212
+x = 210
 y = 4
-w = 172
+w = 180
 h = 26
 font = "font-08"
 bco = "#F8CC60"
 pco = "#000000"
 txt = ""
 txt_maxl = 20
-xcen = 2
+xcen = 1
 vscope = 1
 
 [[component]]

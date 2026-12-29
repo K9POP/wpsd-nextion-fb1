@@ -413,7 +413,7 @@ def page_mmdvm():
     pl, comps, tier = Plate("MMDVM"), {}, Plate.TIER
     # upper panel: clock in the top bar, owner, status; its closing bar carries the frequencies
     (sx, sy, sw, sh), _ = top_bar(pl, "MMDVM", 72, "gold", "almond-creme")
-    comps["t2"] = C(sx + 2, sy, sw - 8, sh, JOST[20], "black", "gold", xcen=2, txt_maxl=20,
+    comps["t2"] = C(sx, sy, sw, sh, JOST[20], "black", "gold", xcen=1, txt_maxl=20,
                     note="live date+time '%x %X'")
     # The host also writes the call to t4 and the ID to t5 in screen layouts above 2.  Both are
     # in t0 already, so t4 / t5 are not added (src35 does not have them either).
@@ -468,13 +468,15 @@ def page_mmdvm():
     comps["p0"] = PIC(0, 0, W, H, pic_png=f"{OUT_REL}/plate-MMDVM.png", replaces="picture-0000",
                       note="p0 IS the full-page plate")
     fit_tiers(comps, MMDVM_SAMPLE, MMDVM_WORST)
-    # Bolder clock and stat values: font-25 is Antonio ExtraBold 30 px (nxwright, from Google
-    # Fonts' Antonio variable font at wght=800) - the condensed geometric face of the LCARS
-    # revival - whose ink rows 6..25 fill the 26 px box exactly and carry the degree sign.
-    # 32 px was measured too: its ink runs to row 27 and clips.  All three tiers stay on it.
-    comps["t2"]["fonts"] = ["font-25", "font-25", "font-25"]
+    # Bolder condensed readouts, Antonio ExtraBold (wght 800, nxwright-minted), sized to balance
+    # the 11 px label caps: font-27 = 26 px clocks the top bar (centred), font-26 = 24 px drives
+    # t20..t23 and font-28 = 28 px the RX/TX frequencies (t30/t32).  30 px on everything (font-25)
+    # dwarfed the labels; 32 px also clips the 26 px boxes (ink to row 27).  Tiers stay put.
+    comps["t2"]["fonts"] = ["font-27", "font-27", "font-27"]
     for fld in ("t20", "t21", "t22", "t23"):
-        comps[fld]["fonts"] = ["font-25", "font-25", "font-25"]
+        comps[fld]["fonts"] = ["font-26", "font-26", "font-26"]
+    for fld in ("t30", "t32"):
+        comps[fld]["fonts"] = ["font-28", "font-28", "font-28"]
     extra = {"bg": False, "plates": plates("MMDVM"), "replace_pictures": rp}
     return pl, comps, extra, dict(MMDVM_SAMPLE), dict(MMDVM_WORST)
 

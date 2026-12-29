@@ -336,7 +336,7 @@ def main():
     for fn in extra:
         shutil.copy(os.path.join(EXTRA_FONTS, fn), os.path.join(OUTDIR, "fonts", fn))
     fonts = list(app["fonts"]) + [fn[:-3] for fn in extra]
-    assert fonts == [f"font-{i:02d}" for i in range(26)], f"unexpected font list {fonts}"
+    assert fonts == [f"font-{i:02d}" for i in range(29)], f"unexpected font list {fonts}"
     font_id = {name: i for i, name in enumerate(fonts)}
     write(app_path, set_list(set_list(app_txt, "pictures", have), "fonts", fonts))
     print(f"added {len(extra)} fonts: {extra[0]} .. {extra[-1]}")
