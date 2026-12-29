@@ -61,8 +61,9 @@ ends with two warnings about the size of the clock.
 
 Page 10 "Comms" (appended after WPSD in app.toml's page list; the page order is the page number,
 WPSD must stay 9): the recent-callers list, 4 rows.  Per row i=1..4: `c<i>` callsign (font-26,
-gold), `a<i>` age (font-08, orange, xcen=2), `m<i>` mode (font-00, orange), `k<i>` country and
-`s<i>` state (font-00, almond-creme), `f<i>` the 72x50 country flag picture (flag="k<i>", initial
+gold), `a<i>` age (font-08, orange, xcen=2), `m<i>` mode + target (font-00, orange, 386 px wide:
+"M17 M17-C", "D-STAR REF030C", "DMR TG 3100 USA NATIONWIDE"), `k<i>` country and
+`s<i>` state (font-00, almond-creme, line 3), `f<i>` the 72x50 country flag picture (flag="k<i>", initial
 picture-0019).  A host-side feeder (to be written) writes all of them and the flag's picture id.
 Bottom: HOME pill b0 (`on b0.up: page MMDVM`, added by `add_event("Comms", ...)` in the patcher).
 MMDVM b1 is COMMS -> `page Comms` (was RESTART / `sudo reboot`; apply_v2bar.py swaps the

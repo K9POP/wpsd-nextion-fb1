@@ -713,18 +713,19 @@ def page_info():
 # ---- Comms (recent callers; a host-side feeder writes all fields) -------------
 COMMS_ROWS, COMMS_TOP, COMMS_PITCH = 4, 32, 60
 # field letter -> x, y in the row, w, h, font, colour, txt_maxl, HOST_DATA name
-COMMS_FIELDS = {"c": (84, 1, 230, 28, "font-26", "gold", 14, "call"),
-                "a": (330, 3, 140, 22, "font-08", "orange", 12, "age"),
-                "m": (84, 32, 76, 18, "font-00", "orange", 8, "mode"),
-                "k": (162, 32, 110, 18, "font-00", "almond-creme", 16, "country"),
-                "s": (276, 32, 194, 18, "font-00", "almond-creme", 22, "state")}
-COMMS_SAMPLE = [{"c": "KR4FOF", "a": "3m ago", "m": "M17", "k": "USA", "s": "COLORADO"},
-                {"c": "VA3XYZ", "a": "12m ago", "m": "DMR TS2", "k": "CANADA", "s": "ONTARIO"},
-                {"c": "W7ABC", "a": "47m ago", "m": "YSF", "k": "UNITED STATES", "s": "ARIZONA"},
-                {"c": "N0CALL", "a": "2h ago", "m": "D-STAR", "k": "USA", "s": "TEXAS"}]
+COMMS_FIELDS = {"c": (84, 0, 230, 22, "font-26", "gold", 14, "call"),
+                "a": (330, 0, 140, 22, "font-08", "orange", 12, "age"),
+                "m": (84, 22, 386, 17, "font-00", "orange", 44, "mode"),
+                "k": (84, 40, 110, 17, "font-00", "almond-creme", 16, "country"),
+                "s": (198, 40, 270, 17, "font-00", "almond-creme", 26, "state")}
+COMMS_SAMPLE = [{"c": "KR4FOF", "a": "3m ago", "m": "M17 M17-C", "k": "USA", "s": "COLORADO"},
+                {"c": "VA3XYZ", "a": "12m ago", "m": "D-STAR REF030C", "k": "CANADA", "s": "ONTARIO"},
+                {"c": "W7ABC", "a": "47m ago", "m": "DMR TG 3100 USA NATIONWIDE",
+                 "k": "UNITED STATES", "s": "ARIZONA"},
+                {"c": "N0CALL", "a": "2h ago", "m": "YSF US-KANSAS", "k": "USA", "s": "TEXAS"}]
 # longest expected strings, the same in every row
-COMMS_WORST = {"c": "VA3ABCDEFG", "a": "23h 59m ago", "m": "DMR TS2", "k": "UNITED STATES",
-               "s": "NORTHWEST TERRITORIES"}
+COMMS_WORST = {"c": "VA3ABCDEFG", "a": "23h 59m ago", "m": "DMR TG 3100 USA NATIONWIDE",
+               "k": "UNITED STATES", "s": "NORTHWEST TERRITORIES"}
 
 
 def page_comms():
@@ -741,7 +742,7 @@ def page_comms():
             comps[name] = C(x, y0 + dy, w, h, fnt, col, xcen=2 if key == "a" else 0,
                             txt_maxl=maxl, new=True)
             sample[name], worst[name] = COMMS_SAMPLE[i - 1][key], COMMS_WORST[key]
-        pl.block(84, y0 + 55, CR - 84, 2, P["galaxy-gray"])
+        pl.block(84, y0 + 58, CR - 84, 2, P["galaxy-gray"])
     elbow_bl(pl, 276, 288, 318, 170, "gold", fr=8)
     pl.block(174, 288, 176, 30, P["african-violet"])
     rect = (358, 288, CR - 358, 30)
