@@ -103,7 +103,7 @@ def tile(pl, x, y, w, h, key, px=None, on=True, sub=False, light=False, edge=1.4
     room = w - 2 * edge - 3.2
     if on:
         ink, faint = col, mix(col, "#8890A0", 0.45)
-        pl.box(x, y, w, h, mix(col, INK, 0.84), EDGE[key] if light else col, edge, 6)
+        pl.box(x, y, w, h, mix(col, INK, 0.62 if light else 0.84), EDGE[key] if light else col, edge, 6)
         pl.hline(x + 5, y + edge + 1.2, w - 10, mix(col, INK, 0.5))
         if light:
             pl.lanes.append(Lane(key + " tile", x, y, w, h, EDGE[key], edge, 6, lap=fb2_fx.LAP // 2))
@@ -197,7 +197,7 @@ def page_mmdvm(demo=None):
         lit_frame(pl, x, 48, 236, RX_H, look, 22, title, sub, 150, field)
         pl.lanes.append(Lane(title, x, 48, 236, RX_H, P[look], 2, 8, lap=fb2_fx.LAP // 2, start=start,
                              ccw=start == "left"))
-        live(name, *field, "RM", 44, "white", look + "_fill", grp="freq")
+        live(name, *field, "RM", 44, look, look + "_fill", grp="freq")
 
     # Three groups of fonts: a long IP address needs small type on the 320x240 screens, the
     # readings below it do not, and the temperature needs a font with a degree sign, see
