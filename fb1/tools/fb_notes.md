@@ -5,9 +5,7 @@ fields of the host, the pages of fb1, the lights of the top box and the build. f
 code and has its own page notes in `fb2-3.5/tools/notes_fb2.md`. Each size folder has a short note
 with its numbers and tight spots.
 
-**Tested on glass:** only the 3.5" panel (NX4832K035), and only the version before the rework of
-December 2026. The rework was written without running it; see `FB-REWORK-REPORT.md`. The size folders
-are drafts until somebody has built them.
+**Tested on glass:** only the 3.5" panel (NX4832K035) — only the version before the December 2026 rework has been on glass; the reworked fb1 has not been re-flashed. The other size folders are untested.
 
 ## Files
 

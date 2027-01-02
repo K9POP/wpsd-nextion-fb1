@@ -1,4 +1,4 @@
-# MATRIX theme for the 2.4" Nextion (NX3224K024, 320x240) - build notes
+# MATRIX theme for the 2.8" Nextion (NX3224K028, 320x240) - build notes
 
 `gen_matrix.py` rebuilds `source/` from `base-src24/` and writes `previews/`.
 
@@ -35,7 +35,7 @@ others for 24 hours), true-colour flags at 72x50, no reboot or power-off command
 - **MMDVM:** the caption "DMR ID" is now "ID" in all sizes.
 - **DMR:** source, alias and country are beside the flag; destination, TG name, SIG and BER are below it.
 - **POCSAG:** the message has 7 lines and shows all 200 characters in every size.
-- **Info** names the NX3224K024.
+- **Info** names the NX3224K028.
 
 ## Text size (SIZE button)
 

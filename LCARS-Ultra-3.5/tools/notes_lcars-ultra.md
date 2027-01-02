@@ -199,7 +199,7 @@ mode logo; it is now the round end of the top bar.
   `t3` IP, `t22`* load, `t20` temperature, `t21`* CPU, `t23`* disk; buttons `b0` POWER, `b1`
   RESTART, `b2` INFO, `b3`* SIZE; hidden `t200`..`t205`;
   `p0` = the plate.
-- **DMR** (TS1 / TS2): call `t0` / `t2`, alias `t9`* / `t8`*, country `t200` / `t202`, TG
+- **DMR** (TS1 / TS2): call `t0` / `t2`, alias `t8`* / `t9`*, country `t200` / `t202`, TG
   `t1` / `t3`, TG name `t10`* / `t11`*, RSSI `t4` / `t5`, BER `t6` / `t7`, flag `p1` / `p2`;
   hidden `t300`..`t307` `tolets0` `tolets2`; `p0` name block.
 - **DStar**: `t0`, `t1` UR, `t2` link, `t3` RSSI, `t4` BER, `t200` country, `p1` flag, `p0`
@@ -221,9 +221,9 @@ The generator stops, and removes the layout file, if one of these rules is broke
   carries. Each item must be shown by exactly one component, a new live field must be listed
   there, and the plate art must not contain a sample value. MMDVM `t4` (call) and `t5` (ID)
   are therefore not laid out: `t0` carries both, and src35 has no `t4` / `t5` either.
-- **No "K9POP" in plates, captions or samples**, except the Info line "LCARS Ultra design by
-  K9POP", which must be there. The owner's call always comes from the host (`t0`). Previews
-  use N0CALL.
+- **No call of a real person in plates, captions or samples** (`REAL_CALLS`), except the Info
+  line "LCARS Ultra design by K9POP", which must be there. The owner's call always comes from
+  the host (`t0`). Previews use N0CALL and made-up calls such as SP0DEMO.
 
 Captions do not repeat what the host's text already says ("TG...", "DG-ID ...", "via ...").
 The check cannot see what a station sends: a DMR talker alias may contain the call again.

@@ -87,7 +87,7 @@ role colour for that field.
 - Per slot:
   - `p1`/`p2` flag in a 72×50 black well
   - `t0`/`t2` source: orange RM 32
-  - `t9`/`t8` alias (new): peach RM 16
+  - `t8`/`t9` alias (new): peach RM 16
   - `t200`/`t202` country: ltblue
   - `t301`/`t305` "TG" caption + `t1`/`t3` (RM 24)
   - `t10`/`t11` TG name (new)
@@ -160,13 +160,14 @@ role colour for that field.
 - A missing required new component (MMDVM t4 t5 t21 t22 t23, DMR t8–t11).
 - A missing `replace_pictures` entry.
 - A picture PNG size ≠ its component w/h.
+- The call of a real person (`REAL_CALLS`) in a sample or caption; samples use made-up calls.
 - Plate text overflowing its block, or a static caption too wide.
 - Chrome over 30 %.
 
 ## Risks / traps
 
 - **Not run yet**. See the status note above. The tightest fits by estimate:
-  - DMR `t9` alias: 27 RM16 chars = 259/266 px
+  - DMR `t8`/`t9` alias: 27 RM16 chars = 259/266 px
   - DMR RSSI "-101dBm": RM16 67/74 px
   - Voice RSSI: RM32 134/140 px
   - MMDVM `t3` IP: Jost 16 ≈ 120/150 px

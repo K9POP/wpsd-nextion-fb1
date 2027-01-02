@@ -7,6 +7,9 @@ built on WPSD's 10-page Nextion contract
 Every theme supports every mode WPSD offers (DMR, D-STAR, YSF, P25, NXDN,
 POCSAG, M17 + Info + boot splash).
 
+> A newer theme with its own repo: **[Nextion-Neon-Ultra](https://github.com/K9POP/Nextion-Neon-Ultra)**
+> (2.4"–7.0", host helper for touch link/unlink, last callers, map).
+
 ## Pick your screen size (Nextion-Matrix-Colors family)
 
 The Matrix Colours theme (3 buttons: `> SIZE` | `> COLOR` | `> INFO`) is built for every
@@ -83,13 +86,13 @@ theme. The files in them are named like the folder, for example `fb1-2.4/tft/fb1
 `fb1/` and `fb2-3.5/` hold the reworked `source/`, `hmi/` (10 pages, unlocked) and `tft/` plus fresh
 `previews/` (per page, contact sheet, animation strips and `preview-anim.gif`); each size folder
 holds `tools/`, `source/`, `hmi/`, `tft/` and `previews/`. Every build passes `python3
-<folder>/tools/build.py` (`checks: OK`) and `nxwright check` (0 errors, 0 warnings). The design
-audit is in `FB-REWORK-REPORT.md`; the per-size pass in `FB-SIZE-REPORT.md`.
+<folder>/tools/build.py` (`checks: OK`) and `nxwright check` (0 errors, 0 warnings).
 
 ## Supported display — read this first
 
 The **3.5" themes** (fb1, fb2, lcars1–3, LCARS Ultra 2.0, Nextion-Matrix) are built, flashed and tested on
-**exactly one panel** (fb1 and fb2: the version before the December 2026 rework):
+**exactly one panel** (on fb1: the version before the December 2026 rework; on fb2: the reworked
+fb2-3.5 build, flashed 2026-12-28):
 
 - **Nextion NX4832K035** — 3.5 inch, 480×320, Enhanced / "K" series (tested
   unit: NX4832K035_011R), rotation 90°. Firmware base: NX4832K035 1.68.2
@@ -104,7 +107,7 @@ by another.
 **The 3.5" themes (and any theme at a different size) are not compatible with other Nextion
 models:**
 
-- **different size/resolution** (2.8" NX4024K032, 4.3" NX8048K043, 5"
+- **different size/resolution** (2.8" NX3224K028, 4.3" NX4827K043, 5"
   NX8048K050, …) — the layout is 480×320 and will not fit.
 - **same size, different series** — e.g. **NX4832T035** ("T" series) or
   NX4832F035: Nextion firmware is model-specific. The compiled `.tft` is made
@@ -123,7 +126,7 @@ models:**
 | **LCARS 2** | `lcars2/` | LCARS v2 (rewritten after a blind-evaluation rubric review): two facing panels, rounded rail terminals, RSSI/BER readouts cut into the bars, official LCARS palette (neon-carrot / golden-tanoi / lilac / anakiwa …). Ships `blank-all.png` — the textless plates used for the structural check. | `lcars2/previews/preview-all.png` |
 | **fb2** | `fb2-3.5/` (3.5") + `-2.4/ -2.8/ -3.2/ -4.3/ -5.0/ -7.0/` | "Digital Hotspot" variant of fb1: large RX/TX frequencies, aligned 7-mode tile grid, SYSTEM STATUS with icons, status strip below the panels, MODE band and yellow callsigns on the mode pages. The same fields, RSSI bar and lights as fb1. Info credit: "fb2 design by K9POP". | `fb2-3.5/previews/preview-all.png` |
 | **LCARS 3** | `lcars3/` | LCARS 2 body + LCARS 1 top bar: full-width header on every page (orange elbow → black mode title → gold live-clock segment → peach bar → tan capsule); v1 colours in the v2 palette. Bottom row is touch-responsive LCARS capsule buttons (pale-canary press face via `pic2`): `POWER` / `RESTART` / `INFO` / `SIZE`. `SIZE` cycles three text sizes — small (default) / medium / large — stored in the panel (EEPROM). Previews for all three tiers (`preview-all.png`, `-medium.png`, `-large.png`) plus `preview-MMDVM-pressed.png`. | `lcars3/previews/preview-all.png` |
-| **LCARS Ultra 2.0** | `LCARS-Ultra-3.5/` (3.5") + `-2.4/ -2.8/ -3.2/ -4.3/ -5.0/ -7.0/` | The arrangement of LCARS 3 with stricter LCARS shapes: flat colour on black, 4 px gaps, tall condensed lettering, the classic palette. Every page has a full-width top bar with the page name in its orange elbow (on MMDVM the live clock is in the gold block). MMDVM: owner call and ID big in gold, status and data cascade below; RX and TX in windows cut into the closing bar; the seven modes as a horizontal row; `QTH` and `IP` as rail tabs with their values beside them; temperature, CPU, load and disk on the right; `POWER` / `COMMS` / `INFO` / `SIZE` pills along the bottom (canary press face). The mode pages have RSSI and BER windows and rail tabs for the route; DMR shows TS1 above TS2. Animated: data cascade, mode pointer, blinking indicators, idle channel scanner, boot bar. On the six voice pages the bottom **INCOMING TRANSMISSION** panel (LCARS-framed, purple COMM idle → light blue on air) plays the gif art while a station transmits and shows the mode (DMR TS1/TS2, D-STAR, …) and RF / NETWORK (host `R`/`N` prefix). `SIZE` cycles three text tiers — small (default) / medium / large (EEPROM 1012). `COMMS` opens the Comms page: four recent-caller rows — call, age, mode + target (reflector / room / talkgroup + name), country flag and state — pushed by the host from the WPSD last-heard list, the hotspot owner's own call left out. Info credit: "LCARS Ultra design by K9POP". The 3.5" folder is now called `LCARS-Ultra-3.5` (it was `LCARS-Ultra`). **Only the 3.5" build has been tested on real glass — the 2.4"–7.0" size folders are untested (see the LCARS Ultra 2.0 size table above).** | `LCARS-Ultra-3.5/previews/preview-all.png` |
+| **LCARS Ultra 2.0** | `LCARS-Ultra-3.5/` (3.5") + `-2.4/ -2.8/ -3.2/ -4.3/ -5.0/ -7.0/` | The arrangement of LCARS 3 with stricter LCARS shapes: flat colour on black, 4 px gaps, tall condensed lettering, the classic palette. Every page has a full-width top bar with the page name in its orange elbow (on MMDVM the live clock is in the gold block). MMDVM: owner call and ID big in gold, status and data cascade below; RX and TX in windows cut into the closing bar; the seven modes as a horizontal row; `QTH` and `IP` as rail tabs with their values beside them; temperature, CPU, load and disk on the right; `POWER` / `COMMS` / `INFO` / `SIZE` pills along the bottom (canary press face). The mode pages have RSSI and BER windows and rail tabs for the route; DMR shows TS1 above TS2. Animated: data cascade, mode pointer, blinking indicators, idle channel scanner, boot bar. On the six voice pages the bottom **INCOMING TRANSMISSION** panel (LCARS-framed, purple COMM idle → light blue on air) plays the gif art while a station transmits and shows the mode (DMR TS1/TS2, D-STAR, …) and RF / NETWORK (host `R`/`N` prefix). `SIZE` cycles three text tiers — small (default) / medium / large (EEPROM 1012). `COMMS` opens the Comms page: four recent-caller rows — call, age, mode + target (reflector / room / talkgroup + name), country flag and state — shown only when your host feeds the page (the Neon Ultra helper pushes it from the WPSD last-heard list; without a host feed the page stays empty), the hotspot owner's own call left out. Info credit: "LCARS Ultra design by K9POP". The 3.5" folder is now called `LCARS-Ultra-3.5` (it was `LCARS-Ultra`). **Only the 3.5" build has been tested on real glass — the 2.4"–7.0" size folders are untested (see the LCARS Ultra 2.0 size table above).** | `LCARS-Ultra-3.5/previews/preview-all.png` |
 | **Nextion-Matrix** | `Nextion-Matrix/` | Matrix digital rain: black + terminal green, Share Tech Mono, border-only boxes with the rain (480×1600 cycling picture, `tmRain` timer) falling through them, callsigns seeded into the rain pool, real-colour country flags. Single green palette; palette table left ready for a future colour switch. | `Nextion-Matrix/previews/preview-all.png` |
 | **Nextion-Matrix-Colors** | `Nextion-Matrix-Colors/` (3.5") + `-2.4/ -2.8/ -3.2/ -4.3/ -5.0/ -7.0/` | Nextion-Matrix with live colour switching and text-size tiers: the MMDVM `> SIZE` button cycles small / medium / large text (the rain glyphs scale with it), `> COLOR` cycles the palettes (8 on 3.5"/4.3", 4 on 2.4/2.8/3.2/5.0/7.0) across every page and is stored in the panel; no RESTART button, denser call-sign rain plus live caller lanes (24 h from last TX / keyed up), Info credit, no black boxes. | `Nextion-Matrix-Colors/previews/preview-all.png` |
 

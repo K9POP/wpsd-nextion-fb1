@@ -70,6 +70,8 @@ PAGES = ["MMDVM", "DMR", "DStar", "YSF", "P25", "NXDN", "POCSAG", "M17", "Info",
 # call of the hotspot's owner always comes from the host.
 DESIGNER = "K9POP"
 CREDIT = "LCARS Ultra design by K9POP"
+# Calls of real people: never in a sample, for whatever stands beside them is made up.
+REAL_CALLS = (DESIGNER, "SP2EOE", "KF0BBG", "9V1PL", "VA3XYZ", "KR4FOF")
 
 # ----------------------------------------------------------------- fonts ----
 # Panel fonts by height, smallest first: 00-07 are in base-src, 08 and up in extra-fonts/
@@ -672,13 +674,14 @@ def page_dmr():
     top1, top2, _, _, up = DMR_ROWS
     # RSSI in 20 px needs 77 px on the narrow screens
     signal = ((38, 120), (32, 72)) if NARROW else ((42, 104), (36, 72))
-    dmr_slot(pl, comps, top1, 107, "p1", "t0", "t9", "t200", "t1", "t10")
+    # talker alias: the host writes slot 1 to t8, slot 2 to t9 (Nextion.cpp, writeDMRTAInt)
+    dmr_slot(pl, comps, top1, 107, "p1", "t0", "t8", "t200", "t1", "t10")
     signal_bar(pl, comps, 64, 107, 26, 186, main, ("almond-creme", "gold", main), "t4", "t6",
                *signal, foot=4, up=up)
     pl.label((RAIL_X, 64, RW, 28), "TS1", cap=14, at="top")
     elbow_tl(pl, 137, 158, STRIP, 170, alt)
     strip(pl, 137, "gold", main, alt, "almond-creme", opens=True)
-    dmr_slot(pl, comps, top2, 222, "p2", "t2", "t8", "t202", "t3", "t11")
+    dmr_slot(pl, comps, top2, 222, "p2", "t2", "t9", "t202", "t3", "t11")
     signal_bar(pl, comps, 162, 222, 26, 186, "gold", (main, "gold", "almond-creme"), "t5", "t7",
                *signal, foot=4, up=up)
     pl.label((RAIL_X, 162, RW, 28), "TS2", cap=14, at="top")
@@ -692,9 +695,9 @@ def page_dmr():
     park(comps, ("txkey",), 34, 203, "gold", new=True, txt="", txt_maxl=10, note="txtimer substr scratch")
     comps["p0"] = PIC(*cap, pic_png=pic_name("DMR", "p0"), replaces="picture-0007",
                       note="mode logo -> round end of the top bar (crop of plate)")
-    sample = {"t0": "1 N N0CALL", "t9": "N Alex Phoenix", "t200": "USA", "t1": "TG 3100",
+    sample = {"t0": "1 N N0CALL", "t8": "N Alex Phoenix", "t200": "USA", "t1": "TG 3100",
               "t10": "USA Nationwide", "t4": "-78dBm", "t6": "0.4%",
-              "t2": "2 R VA3XYZ", "t8": "R Marie Toronto", "t202": "CANADA", "t3": "TG 302",
+              "t2": "2 R N0CALL", "t9": "R Marie Toronto", "t202": "CANADA", "t3": "TG 302",
               "t11": "Canada Wide", "t5": "-101dBm", "t7": "1.2%"}
     # MMDVMHost sends the talkgroup as "TG<id>", without a space
     worst = {"t0": "1 N VA3ABCDEFGHJ", "t2": "2 N VA3ABCDEFGHJ", "t1": "TG3112345",
@@ -796,12 +799,13 @@ COMMS_FIELDS = {"c": (84, 0, 230, 22, XB24, "gold", 14, "call"),
 if NARROW:      # 320 px wide: "UNITED STATES" needs more than 110; the state has room to give
     COMMS_FIELDS["k"] = (84, 40, 134, 17, JOST[16], "almond-creme", 16, "country")
     COMMS_FIELDS["s"] = (222, 40, 246, 17, JOST[16], "almond-creme", 26, "state")
-COMMS_SAMPLE = [{"c": "K9POP", "a": "3m ago", "m": "M17 M17-C", "k": "USA", "s": "COLORADO"},
-                {"c": "SP2EOE", "a": "5m ago", "m": "D-STAR REF030C", "k": "POLAND",
-                 "s": "KUJAWSKO-POMORSKIE"},
-                {"c": "9V1PL", "a": "12m ago", "m": "DMR TG 505 SINGAPORE", "k": "SINGAPORE",
+# made-up calls, see REAL_CALLS
+COMMS_SAMPLE = [{"c": "K0DEMO", "a": "3m ago", "m": "M17 M17-C", "k": "USA", "s": "NEBRASKA"},
+                {"c": "SP0DEMO", "a": "5m ago", "m": "D-STAR REF030C", "k": "POLAND",
+                 "s": "ZACHODNIOPOMORSKIE"},
+                {"c": "9V0DEMO", "a": "12m ago", "m": "DMR TG 505 SINGAPORE", "k": "SINGAPORE",
                  "s": ""},
-                {"c": "VA3XYZ", "a": "47m ago", "m": "YSF US-KANSAS", "k": "CANADA",
+                {"c": "VA0DEMO", "a": "47m ago", "m": "YSF US-KANSAS", "k": "CANADA",
                  "s": "ONTARIO"}]
 # longest expected strings, the same in every row
 COMMS_WORST = {"c": "VA3ABCDEFG", "a": "23h 59m ago", "m": "DMR TG 3100 USA NATIONWIDE",
@@ -1100,8 +1104,8 @@ HOST_DATA = {
               "t21": ("CPU clock",), "t22": ("load",), "t23": ("disk",), "t30": ("RX",),
               "t31": ("QTH",), "t32": ("TX",)},
     "DMR": {f: (f"{slot} {what}",) for slot, fields in
-            (("TS1", ("t0", "t9", "t200", "t1", "t10", "t4", "t6")),
-             ("TS2", ("t2", "t8", "t202", "t3", "t11", "t5", "t7")))
+            (("TS1", ("t0", "t8", "t200", "t1", "t10", "t4", "t6")),
+             ("TS2", ("t2", "t9", "t202", "t3", "t11", "t5", "t7")))
             for f, what in zip(fields, ("call", "alias", "country", "TG", "TG name") + _SIGNAL)},
     "POCSAG": {"t0": ("RIC",), "t1": ("message",)},
     "Info": {}, "WPSD": {},
@@ -1113,10 +1117,11 @@ for _k, (_rows, _rssi, _ber, _) in VOICE.items():
                      **{fld: (f"route {i}",) for i, (_, fld) in enumerate(_rows)}}
 
 
-def check_content(page, pl, comps, sample, extra):
+def check_content(page, pl, comps, sample, worst, extra):
     """The two rules the operator set; a violation stops the generator.
     1. Host data is shown once: one live component per item, no copy in the plate art.
-    2. The designer's call is written nowhere except in the credit line on Info."""
+    2. No call of a real person (REAL_CALLS) in samples, captions or plates; the designer's is in
+       the credit line on Info and nowhere else."""
     errors, data = [], HOST_DATA[page]
     shown = {}
     for name, c in comps.items():
@@ -1133,8 +1138,7 @@ def check_content(page, pl, comps, sample, extra):
         for t in pl.texts:
             if len(value) >= 3 and value.lower() in t.lower():
                 errors.append(f"{page}: plate text '{t}' repeats the value of {name}")
-    # the Captain's showcase sample lists K9POP as a Comms caller, so those values are not scanned
-    static = [] if page == "Comms" else list(sample.values())
+    static = [*sample.values(), *worst.values()]
     for c in comps.values():
         static += [c.get("txt", "")] + list(c.get("states", ()))
     if "tx" in extra:
@@ -1144,8 +1148,8 @@ def check_content(page, pl, comps, sample, extra):
     if credit != (page == "Info"):
         errors.append(f"{page}: credit line drawn {credit} times")
     for t in static + [t for t in pl.texts if t != CREDIT]:
-        if DESIGNER in "".join(t.upper().split()):
-            errors.append(f"{page}: hard-coded {DESIGNER} in '{t}'")
+        errors += [f"{page}: '{t}' has the call of a real person, {call}" for call in REAL_CALLS
+                   if call in "".join(t.upper().split())]
     return errors
 
 
@@ -1221,7 +1225,7 @@ def draw_page(page, atlas, sheets):
         plate = pl.save(os.path.join(HERE, rel))
         plate_ims.append(plate)
         problems += pl.probs + pl.twins()
-        errors += check_content(page, pl, comps, sample, extra)
+        errors += check_content(page, pl, comps, sample, worst, extra)
         cut_pictures(page, tier, plate, comps)
         now = at_tier(comps, tier)
         problems += check(page, plate, now, sample, worst, extra, tier)

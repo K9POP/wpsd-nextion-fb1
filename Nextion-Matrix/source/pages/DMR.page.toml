@@ -68,7 +68,7 @@ h = 50
 pic = "picture-0019"
 
 [[component]]
-name = "t9"
+name = "t8"
 type = "text"
 x = 8
 y = 55
@@ -231,7 +231,7 @@ h = 50
 pic = "picture-0019"
 
 [[component]]
-name = "t8"
+name = "t9"
 type = "text"
 x = 8
 y = 201

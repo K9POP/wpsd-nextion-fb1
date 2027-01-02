@@ -136,7 +136,7 @@ whole box is touchable while the rain shows inside. They give no visual press fe
 
 - **No clock on the mode pages.** The host sends the time only to MMDVM `t2`; on other pages `t2` is
   a different field, so a clock there would be fake or frozen.
-- **DMR is respaced** to fit the alias (`t9`/`t8`), TG name (`t10`/`t11`), flag and country. Source
+- **DMR is respaced** to fit the alias (`t8`/`t9`), TG name (`t10`/`t11`), flag and country. Source
   is 28 px (mock 30), because there is no 30 px font. The aliases are plain text, 388 px wide at 18 px:
   40 characters fit if the font's advance is 9 px (see `font-metrics.txt`), so they need not scroll.
 - **Flag and country** (`p1`/`t200`, DMR also `p2`/`t202`) are on all voice pages for the flag timers.

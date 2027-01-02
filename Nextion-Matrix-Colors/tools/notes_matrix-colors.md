@@ -405,7 +405,7 @@ see-through, and take their colour from the theme variables. COLOR, SIZE, INFO a
 
 - **No clock on the mode pages.** The host sends the time only to MMDVM `t2`; on other pages `t2` is
   a different field, so a clock there would be fake or frozen.
-- **DMR is respaced** to fit the alias (`t9`/`t8`), TG name (`t10`/`t11`), flag and country. Source
+- **DMR is respaced** to fit the alias (`t8`/`t9`), TG name (`t10`/`t11`), flag and country. Source
   is 32 px (mock 30).
 - **Flag and country** (`p1`/`t200`, DMR also `p2`/`t202`) are on all voice pages.
 - WPSD splash text is 40 px in medium and 44 in large (mock 44). Dashes on Info are ASCII, and its

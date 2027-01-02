@@ -382,8 +382,9 @@ def pic_name(page, comp):
 # Each builder returns (Plate, components, extra_json, sample, worst)
 
 # ---- MMDVM (page 0, idle) --------------------------------------------------
-MMDVM_SAMPLE = {"t0": "K9POP 3182126", "t1": "Listening...", "t2": "12/17/26 13:45:22",
-                "t3": "192.168.100.146", "t4": "K9POP", "t5": "3182126", "t20": "42°C",
+# The calls in all samples are made up, see REAL_CALLS.
+MMDVM_SAMPLE = {"t0": "K0DEMO 1234567", "t1": "Listening...", "t2": "12/17/26 13:45:22",
+                "t3": "192.168.100.146", "t4": "K0DEMO", "t5": "1234567", "t20": "42°C",
                 "t30": "445.0000", "t32": "440.0000", "t31": "Mesa, AZ", "t21": "1200 MHz",
                 "t22": "0.42 0.37 0.21", "t23": "32%"}
 MMDVM_WORST = {"t2": "12/17/2026 13:45:22", "t0": "VA3ABCD 3021234", "t1": "Listening ...",
@@ -471,13 +472,13 @@ VOICE = {
     "M17":   ("SRC", [("t201", "DEST", "t1")], ("t202", "t2"), ("t203", "t3")),
 }
 VOICE_SAMPLE = {
-    "DStar": {"t0": "N K9POP   /ID51", "t1": "CQCQCQ", "t2": "via REF030 C", "t3": "-78dBm",
+    "DStar": {"t0": "N K0DEMO  /ID51", "t1": "CQCQCQ", "t2": "via REF030 C", "t3": "-78dBm",
               "t4": "0.4%", "t200": "USA"},
-    "YSF": {"t0": "N K9POP", "t1": "DG-ID 0", "t2": "at AMERICALINK", "t3": "-78dBm",
+    "YSF": {"t0": "N K0DEMO", "t1": "DG-ID 0", "t2": "at AMERICALINK", "t3": "-78dBm",
             "t4": "0.4%", "t200": "USA"},
-    "P25": {"t0": "N K9POP", "t1": "TG 10200", "t2": "-78dBm", "t3": "0.4%", "t200": "USA"},
-    "NXDN": {"t0": "N K9POP", "t1": "TG 65000", "t2": "-78dBm", "t3": "0.4%", "t200": "USA"},
-    "M17": {"t0": "N K9POP", "t1": "M17-USA A", "t2": "-78dBm", "t3": "0.4%", "t200": "USA"},
+    "P25": {"t0": "N K0DEMO", "t1": "TG 10200", "t2": "-78dBm", "t3": "0.4%", "t200": "USA"},
+    "NXDN": {"t0": "N K0DEMO", "t1": "TG 65000", "t2": "-78dBm", "t3": "0.4%", "t200": "USA"},
+    "M17": {"t0": "N K0DEMO","t1": "M17-USA A", "t2": "-78dBm", "t3": "0.4%", "t200": "USA"},
 }
 VOICE_WORST = {
     "DStar": {"t0": "N VA3ABCDE/ID51", "t1": "VA3ABCDE", "t2": "via XLX307 D", "t3": "-101dBm",
@@ -571,7 +572,8 @@ def page_dmr():
     lead_title(pl, (RAIL_R, 110, 124 - RAIL_R, 30), "DMR")
     comps["p1"] = PIC(CX, 8, 72, 50, flag=True, note="TS1 flag (TS1_FLAGCODE timer)")
     comps["t0"] = C(130, TOP, CR - 130, 34, "font-06", "pale-canary", "black", txt_maxl=35)
-    comps["t9"] = C(130, 40, CR - 130, 18, "font-04", "tanoi", "black", txt_maxl=40, new=True,
+    # talker alias: the host writes slot 1 to t8, slot 2 to t9 (Nextion.cpp, writeDMRTAInt)
+    comps["t8"] = C(130, 40,CR - 130, 18, "font-04", "tanoi", "black", txt_maxl=40, new=True,
                     note="TS1 type + talker alias (layout>2); NOT in src35 - add")
     comps["t200"] = C(130, 60, CR - 130, 20, "font-00", "anakiwa", "black", txt_maxl=30)
     comps["t1"] = C(130, 82, 150, 26, "font-05", "text", "black", txt_maxl=16)
@@ -586,7 +588,7 @@ def page_dmr():
                         note="TS2 caption = the elbow arm")
     comps["p2"] = PIC(CX, 166, 72, 50, flag=True, note="TS2 flag (TS2_FLAGCODE timer)")
     comps["t2"] = C(130, 162, CR - 130, 34, "font-06", "pale-canary", "black", txt_maxl=35)
-    comps["t8"] = C(130, 198, CR - 130, 18, "font-04", "tanoi", "black", txt_maxl=40, new=True,
+    comps["t9"] = C(130, 198,CR - 130, 18, "font-04", "tanoi", "black", txt_maxl=40, new=True,
                     note="TS2 type + talker alias (layout>2); NOT in src35 - add")
     comps["t202"] = C(130, 218, CR - 130, 20, "font-00", "anakiwa", "black", txt_maxl=30)
     comps["t3"] = C(130, 242, 150, 26, "font-05", "text", "black", txt_maxl=16)
@@ -600,9 +602,9 @@ def page_dmr():
     comps["tolets2"] = HIDDEN(76, 66, note="TS2 substr scratch - hidden on black")
     comps["p0"] = PIC(*cap, pic_png=pic_name("DMR", "p0"), replaces="picture-0007",
                       note="mode logo -> identity terminal of the bottom bar (crop of plate)")
-    sample = {"t0": "1 N K9POP", "t9": "N K9POP Zach", "t200": "USA", "t1": "TG 3100",
+    sample = {"t0": "1 N K0DEMO", "t8": "N K0DEMO Alex", "t200": "USA", "t1": "TG 3100",
               "t10": "USA Nationwide", "t4": "-78dBm", "t6": "0.4%",
-              "t2": "2 R VA3XYZ", "t8": "R VA3XYZ Marie", "t202": "Canada", "t3": "TG 302",
+              "t2": "2 R VA0DEMO", "t9": "R VA0DEMO Marie", "t202": "Canada", "t3": "TG 302",
               "t11": "Canada Wide", "t5": "-101dBm", "t7": "1.2%"}
     worst = {"t0": "1 N VA3ABCDEFGHJ", "t2": "2 N VA3ABCDEFGHJ", "t1": "TG 3112345",
              "t3": "TG 3112345", "t9": "N VA3ABCD Jonathan Smithson",
@@ -795,6 +797,8 @@ def sheet(images, path):
 
 
 # ================================================================== checks ==
+# Calls of real people: never in a sample, for whatever stands beside them is made up.
+REAL_CALLS = "K9POP", "SP2EOE", "KF0BBG", "9V1PL", "VA3XYZ", "KR4FOF"
 REQUIRED_NEW = {"MMDVM": {"t4", "t5", "t21", "t22", "t23"}, "DMR": {"t8", "t9", "t10", "t11"}}
 REQUIRED_PICS = {"MMDVM": {"picture-0000", "picture-0002", "picture-0003", "picture-0004"},
                  "Info": {"picture-0005"}, "WPSD": {"picture-0001"}}
@@ -843,6 +847,8 @@ def check(page, plate, comps, sample, worst, extra):
                 probs.append(f"{page}: overlap {a} / {b}")
     fit = list(sample.items()) + list(worst.items())
     fit += [(n, c["txt"]) for n, c in comps.items() if c.get("txt")]
+    probs += [f"{page}.{n}: '{t}' has the call of a real person" for n, t in fit
+              if any(call in t.upper() for call in REAL_CALLS)]
     for name, txt in fit:
         c = comps.get(name)
         if not c or c.get("type") != "text":

@@ -1,4 +1,4 @@
-# MATRIX theme for the 5.0" and 7.0" Nextion (NX8048K050 / NX8048K070, 800x480) - build notes
+# MATRIX theme for the 7.0" Nextion (NX8048K070, 800x480) - build notes
 
 `gen_matrix.py` rebuilds `source/` from `base-src50/` and writes `previews/`.
 

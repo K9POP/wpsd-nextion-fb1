@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MATRIX theme generator for the 5.0" and 7.0" panels (NX8048K050 / NX8048K070, 800x480):
+"""MATRIX theme generator for the 7.0" panel (NX8048K070, 800x480):
 base-src50/ -> source/ (nxwright project) + previews/*.png
 
     python3 gen_matrix.py
@@ -689,8 +689,9 @@ def page_dmr():
     pg.label("h0", LEFT, 0, "DMR", 32)
     slots = [
         # top, slot caption, source, alias, TG cap, TG, TG name, SIG cap, RSSI, BER cap, BER, flag, country
-        (36, "TS1", "t300", "t0", "t9", "t301", "t1", "t10", "t302", "t4", "t303", "t6", "p1", "t200"),
-        (260, "TS2", "t304", "t2", "t8", "t305", "t3", "t11", "t306", "t5", "t307", "t7", "p2", "t202"),
+        # alias: the host writes that of slot 1 to t8, of slot 2 to t9 (Nextion.cpp, writeDMRTAInt)
+        (36, "TS1", "t300", "t0", "t8", "t301", "t1", "t10", "t302", "t4", "t303", "t6", "p1", "t200"),
+        (260, "TS2", "t304", "t2", "t9", "t305", "t3", "t11", "t306", "t5", "t307", "t7", "p2", "t202"),
     ]
     for (b, slot, c_ts, src, alias, c_tg, tg, tgname, c_sig, rssi, c_ber, ber, flag, country) in slots:
         pg.label(c_ts, LEFT, b + 6, slot, 40)
@@ -743,7 +744,7 @@ def page_info(mmdvm):
     pg.label("h0", LEFT, 0, "INFO", 36)
     lines = [                               # broken so that every line fits in large
         (42, "WPSD NEXTION THEME - MATRIX", 48, "bright"),
-        (100, "10 PAGES - NX8048K050 / K070", 40, "label"),
+        (100, "10 PAGES - NX8048K070", 40, "label"),
         (146, "SCREENLAYOUT=3", 40, "label"),
         (192, "PAGES: MMDVM D-STAR DMR YSF P25", 40, "label"),
         (238, "NXDN POCSAG M17 INFO WPSD", 40, "label"),
@@ -1088,6 +1089,7 @@ def check_page(pg, base_toml, nx):
     check_buttons(pg, nx)
     check_glyphs(pg)
     check_captions(pg)
+    check_calls(pg)
     events = re.findall(r"^on ([^:\n]+):", nx, re.M)
     if len(events) != len(set(events)):
         raise SystemExit("%s: an event is defined twice" % pg.name)
@@ -1160,29 +1162,40 @@ def check_captions(pg):
 # PREVIEWS (text drawn from the .zi bitmaps, clipped to the text area)
 # ============================================================================
 SAMPLES = {
-    "MMDVM": {"t0": OWNER_CALL + " 1234567", "t1": "Listening", "t2": "12/25/26 14:32:07",
-              "t30": "445.0000", "t32": "440.0000", "t4": OWNER_CALL, "t5": "1234567",
+    "MMDVM": {"t0": "K0DEMO 1234567", "t1": "Listening", "t2": "12/25/26 14:32:07",
+              "t30": "445.0000", "t32": "440.0000", "t4": "K0DEMO", "t5": "1234567",
               "t31": "Mesa, AZ", "t3": "192.168.100.146", "t20": "42\u00b0C", "t21": "1200 MHz",
               "t22": "0.42 0.37 0.21", "t23": "32%"},
-    "DStar": {"t0": "D W1AW    /W1AW", "t1": "CQCQCQ", "t2": "via REF030 C", "t3": "-84dBm",
+    "DStar": {"t0": "D K0DEMO  /DEMO", "t1": "CQCQCQ", "t2": "via REF030 C", "t3": "-84dBm",
               "t4": "0.1%", "t200": "USA", "p1": "picture-0246"},
-    "DMR": {"t0": "1 R W1AW", "t9": "R HIRAM", "t1": "TG3100", "t10": "USA NATIONWIDE",
+    "DMR": {"t0": "1 R K0DEMO", "t8": "R ALEX", "t1": "TG3100", "t10": "USA NATIONWIDE",
             "t4": "-87dBm", "t6": "0.4%", "t200": "USA", "p1": "picture-0246",
             "t2": "2 Listening"},                          # TS2 idle: rain fills the flag area
-    "YSF": {"t0": "N W1AW", "t1": "DG-ID 0", "t2": "at W1AW", "t3": "-80dBm", "t4": "0.2%",
+    "YSF": {"t0": "N K0DEMO", "t1": "DG-ID 0", "t2": "at K0DEMO", "t3": "-80dBm", "t4": "0.2%",
             "t200": "UNITED STATES", "p1": "picture-0246"},
-    "P25": {"t0": "N W1AW", "t1": "TG10100", "t2": "-88dBm", "t3": "0.8%",
+    "P25": {"t0": "N K0DEMO", "t1": "TG10100", "t2": "-88dBm", "t3": "0.8%",
             "t200": "UNITED STATES", "p1": "picture-0246"},
-    "NXDN": {"t0": "N W1AW", "t1": "TG65000", "t2": "-91dBm", "t3": "1.0%",
+    "NXDN": {"t0": "N K0DEMO", "t1": "TG65000", "t2": "-91dBm", "t3": "1.0%",
              "t200": "UNITED STATES", "p1": "picture-0246"},
-    "M17": {"t0": "N W1AW", "t1": "ALL", "t2": "-82dBm", "t3": "0.0%",
+    "M17": {"t0": "N K0DEMO", "t1": "ALL", "t2": "-82dBm", "t3": "0.0%",
             "t200": "UNITED STATES", "p1": "picture-0246"},
-    "POCSAG": {"t0": "RIC: 0244123", "t1": "TEST PAGE 1234 ALLSTAR 42032 CALL K9POP 73"},
+    "POCSAG": {"t0": "RIC: 0244123", "t1": "TEST PAGE 1234 FROM N0CALL ALL STATIONS 73"},
     "Info": {}, "WPSD": {},
 }
 
 
-LIVE_SAMPLE = ["W1AW", "K5ABC", "N0CALL"]      # live calls shown in the previews
+LIVE_SAMPLE = ["K0DEMO", "SP0DEMO", "N0CALL"]  # live calls shown in the previews
+# Calls of real people: never in a sample, for whatever stands beside them is made up.
+REAL_CALLS = "K9POP", "SP2EOE", "KF0BBG", "9V1PL", "VA3XYZ", "KR4FOF"
+
+
+def check_calls(pg):
+    """No call of a real person in a caption or a sample, but for the credit on Info. The rain has
+    its own pool, CALLSIGNS."""
+    captions = [c["txt"] for c in pg.comps if c.get("txt")]
+    for txt in [*SAMPLES[pg.name].values(), *LIVE_SAMPLE, *captions]:
+        if any(call in txt.upper() for call in REAL_CALLS) and (pg.name, txt) != ("Info", "by K9POP"):
+            raise SystemExit("%s: %r has the call of a real person" % (pg.name, txt))
 
 
 def sample_text(pg, name, tier):

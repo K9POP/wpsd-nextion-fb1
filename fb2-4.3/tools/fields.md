@@ -32,8 +32,8 @@ x,y wxh in pixels; the last column is the longest text that was tested.
 | DMR | t5 | TS2 RSSI | 382,187 92x20 | Roboto Mono 16 | `-101dBm` = 49 px |
 | DMR | t6 | TS1 BER | 419,131 55x20 | Roboto Mono 16 | `12.5%` = 35 px |
 | DMR | t7 | TS2 BER | 419,214 55x21 | Roboto Mono 16 | `12.5%` = 35 px |
-| DMR | t8 | TS2 talker alias | 88,214 300x21 | Jost 16 | `N VA3ABCD Jonathan Smith Ohio` = 178 px; `N VA3ABCD Jonathan Smithson, Ohio`: fits |
-| DMR | t9 | TS1 talker alias | 88,131 300x20 | Jost 16 | `N VA3ABCD Jonathan Smith Ohio` = 178 px; `N VA3ABCD Jonathan Smithson, Ohio`: fits |
+| DMR | t8 | TS1 talker alias | 88,131 300x20 | Jost 16 | `N VA3ABCD Jonathan Smith Ohio` = 178 px; `N VA3ABCD Jonathan Smithson, Ohio`: fits |
+| DMR | t9 | TS2 talker alias | 88,214 300x21 | Jost 16 | `N VA3ABCD Jonathan Smith Ohio` = 178 px; `N VA3ABCD Jonathan Smithson, Ohio`: fits |
 | DMR | t10 | TS1 talkgroup name | 104,77 172x17 | Jost 16 | `North America Regional` = 127 px; `Pacific Northwest Digital Net`: fits |
 | DMR | t11 | TS2 talkgroup name | 104,161 172x17 | Jost 16 | `North America Regional` = 127 px; `Pacific Northwest Digital Net`: fits |
 | DMR | t200 | TS1 country | 282,77 188x17 | Jost 16 | `St VINCENT/GRENADINES` = 148 px |
@@ -88,8 +88,8 @@ box (width).  The room is what the field takes.  The other fields cannot get too
 | DMR | t1 | TS1 destination | 13 | count | 16 |
 | DMR | t2 | TS2 caller | 23 | count | 35 |
 | DMR | t3 | TS2 destination | 13 | count | 16 |
-| DMR | t8 | TS2 talker alias | 25 | width | 40 |
-| DMR | t9 | TS1 talker alias | 25 | width | 40 |
+| DMR | t8 | TS1 talker alias | 25 | width | 40 |
+| DMR | t9 | TS2 talker alias | 25 | width | 40 |
 | DMR | t10 | TS1 talkgroup name | 14 | width | 48 |
 | DMR | t11 | TS2 talkgroup name | 14 | width | 48 |
 | DStar | t0 | caller MY1/MY2 | 25 | count | 35 |

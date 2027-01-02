@@ -26,8 +26,8 @@ x,y wxh in pixels; the last column is the longest text that was tested.
 | DMR | t5 | TS2 RSSI | 329,161 64x17 | Roboto Mono 16 | `-101dBm` = 49 px |
 | DMR | t6 | TS1 BER | 329,103 64x17 | Roboto Mono 16 | `12.5%` = 35 px |
 | DMR | t7 | TS2 BER | 329,192 64x17 | Roboto Mono 16 | `12.5%` = 35 px |
-| DMR | t8 | TS2 talker alias | 73,173 251x18 | Jost 16 | `N VA3ABCD Jonathan Smith Ohio` = 178 px; `N VA3ABCD Jonathan Smithson, Ohio`: fits |
-| DMR | t9 | TS1 talker alias | 73,84 251x18 | Jost 16 | `N VA3ABCD Jonathan Smith Ohio` = 178 px; `N VA3ABCD Jonathan Smithson, Ohio`: fits |
+| DMR | t8 | TS1 talker alias | 73,84 251x18 | Jost 16 | `N VA3ABCD Jonathan Smith Ohio` = 178 px; `N VA3ABCD Jonathan Smithson, Ohio`: fits |
+| DMR | t9 | TS2 talker alias | 73,173 251x18 | Jost 16 | `N VA3ABCD Jonathan Smith Ohio` = 178 px; `N VA3ABCD Jonathan Smithson, Ohio`: fits |
 | DMR | t10 | TS1 talkgroup name | 145,102 179x18 | Jost 16 | `North America Regional` = 127 px; `Pacific Northwest Digital Net`: fits |
 | DMR | t11 | TS2 talkgroup name | 145,191 179x18 | Jost 16 | `North America Regional` = 127 px; `Pacific Northwest Digital Net`: fits |
 | DMR | t200 | TS1 country | 125,38 233x17 | Jost 16 | `St VINCENT/GRENADINES` = 148 px |

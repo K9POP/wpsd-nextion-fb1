@@ -5,9 +5,7 @@ the same kit. The fields of the host, the build commands, the RSSI bar and the t
 `fb1/tools/fb_notes.md`; they hold for fb2 as well. Its chapter on the lights of the top box does not:
 fb2 has lights of its own, see the entries of 2026-12-28 below. This file is about what is different.
 
-**Tested on glass:** only the 3.5" panel (NX4832K035), and only the version before the rework of
-December 2026. The rework was written without running it; see `FB-REWORK-REPORT.md`. The size folders
-are drafts until somebody has built them.
+**Tested on glass:** only the 3.5" panel (NX4832K035) — the reworked fb2-3.5 build was flashed on 2026-12-28 on a NX4832K035_011R; nothing else has. The other size folders are untested.
 
 ## Files
 

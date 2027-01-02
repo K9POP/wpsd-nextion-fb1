@@ -340,7 +340,7 @@ pco = "#F8CC60"
 xcen = 0
 
 [[component]]
-name = "t9"
+name = "t8"
 type = "text"
 x = 118
 y = 45
@@ -368,7 +368,7 @@ txt = ""
 txt_maxl = 30
 
 [[component]]
-name = "t8"
+name = "t9"
 type = "text"
 x = 118
 y = 131

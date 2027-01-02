@@ -125,7 +125,7 @@ txt_maxl = 27
 name = "i1"
 type = "variable"
 sta = 1
-txt = "10 PAGES - NX8048K050 / K070"
+txt = "10 PAGES - NX8048K070"
 txt_maxl = 28
 
 [[component]]

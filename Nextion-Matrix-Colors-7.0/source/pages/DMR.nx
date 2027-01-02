@@ -5436,7 +5436,7 @@ on DMR.loadend:
   xstr 16,0,53,34,fn32,thLabel,0,0,1,3,h0.txt
   xstr 16,42,65,42,fn40,thLabel,0,0,1,3,t300.txt
   xstr 88,36,622,54,fn52,thFocal,0,0,1,3,t0.txt
-  xstr 16,92,694,34,fn32,thSoft,0,0,1,3,t9.txt
+  xstr 16,92,694,34,fn32,thSoft,0,0,1,3,t8.txt
   xstr 17,130,98,38,fn36,thBright,0,1,1,3,t301.txt
   xstr 125,128,255,42,fn40,thBright,0,0,1,3,t1.txt
   xstr 392,132,392,34,fn32,thLabel,0,0,1,3,t10.txt
@@ -5447,7 +5447,7 @@ on DMR.loadend:
   xstr 125,216,512,34,fn32,thLabel,0,0,1,3,t200.txt
   xstr 16,266,65,42,fn40,thLabel,0,0,1,3,t304.txt
   xstr 88,260,622,54,fn52,thFocal,0,0,1,3,t2.txt
-  xstr 16,316,694,34,fn32,thSoft,0,0,1,3,t8.txt
+  xstr 16,316,694,34,fn32,thSoft,0,0,1,3,t9.txt
   xstr 17,354,98,38,fn36,thBright,0,1,1,3,t305.txt
   xstr 125,352,255,42,fn40,thBright,0,0,1,3,t3.txt
   xstr 392,356,392,34,fn32,thLabel,0,0,1,3,t11.txt
@@ -5593,7 +5593,7 @@ on tmRain.timer:
   xpic 88,90,622,2,88,sys1,p0.pic
   sys1=sys0+92
   xpic 16,92,694,34,16,sys1,p0.pic
-  xstr 16,92,694,34,fn32,thSoft,0,0,1,3,t9.txt
+  xstr 16,92,694,34,fn32,thSoft,0,0,1,3,t8.txt
   sys1=sys0+126
   xpic 16,126,100,3,16,sys1,p0.pic
   xpic 116,126,9,128,116,sys1,p0.pic
@@ -5662,7 +5662,7 @@ on tmRain.timer:
   xpic 88,314,622,2,88,sys1,p0.pic
   sys1=sys0+316
   xpic 16,316,694,34,16,sys1,p0.pic
-  xstr 16,316,694,34,fn32,thSoft,0,0,1,3,t8.txt
+  xstr 16,316,694,34,fn32,thSoft,0,0,1,3,t9.txt
   sys1=sys0+350
   xpic 16,350,100,3,16,sys1,p0.pic
   xpic 116,350,9,130,116,sys1,p0.pic

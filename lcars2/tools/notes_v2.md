@@ -111,10 +111,10 @@ used red for the TX caption.
   - `t203`–`t205` are hidden in the bottom elbow arm.
 - **DMR**
   - TS1 = upper panel. The rail top terminal carries `t300`, and the elbow arm carries `t301`
-    "TG". Fields: `t0` / `t9` (new) / `t200` / `t1` + `t10` (new) on one line. The closing bar
+    "TG". Fields: `t0` / `t8` (new) / `t200` / `t1` + `t10` (new) on one line. The closing bar
     holds `t302`+`t4` and `t303`+`t6`.
   - TS2 = lower panel. The TL arm carries `t304`, and the bottom arm carries `t305` "TG".
-    Fields: `t2` / `t8` / `t202` / `t3` + `t11`. The bottom bar holds `t306`+`t5`, `t307`+`t7`
+    Fields: `t2` / `t9` / `t202` / `t3` + `t11`. The bottom bar holds `t306`+`t5`, `t307`+`t7`
     and the `p0` identity terminal.
   - `tolets0`/`tolets2` are hidden under the TS1 flag.
 - **DStar / YSF / P25 / NXDN / M17**

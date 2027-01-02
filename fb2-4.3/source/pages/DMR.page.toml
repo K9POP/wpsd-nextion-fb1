@@ -414,7 +414,7 @@ pco = "#40B8F8"
 xcen = 0
 
 [[component]]
-name = "mq9"
+name = "mq8"
 type = "text"
 txt = ""
 txt_maxl = 60
@@ -428,7 +428,7 @@ pco = "#F8FCF8"
 xcen = 0
 
 [[component]]
-name = "t9"
+name = "t8"
 type = "text"
 txt = ""
 txt_maxl = 40
@@ -470,7 +470,7 @@ pco = "#40B8F8"
 xcen = 0
 
 [[component]]
-name = "mq8"
+name = "mq9"
 type = "text"
 txt = ""
 txt_maxl = 60
@@ -484,7 +484,7 @@ pco = "#F8FCF8"
 xcen = 0
 
 [[component]]
-name = "t8"
+name = "t9"
 type = "text"
 txt = ""
 txt_maxl = 40
