@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.sh text eol=lf
+*.tft binary
+*.hmi binary
+*.png binary
+*.gif binary

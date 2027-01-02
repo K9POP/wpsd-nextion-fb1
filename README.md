@@ -186,8 +186,9 @@ nxwright upload --yes  --port /dev/ttyUSB0 fb1/tft/fb1.tft   # ~20 min at 115200
 Theme TFTs: `fb1/tft/fb1.tft`, `fb2-3.5/tft/fb2-3.5.tft` and per size `fb1-{2.4,2.8,3.2,4.3,5.0,7.0}/tft/fb1-<size>.tft`, `fb2-{2.4,2.8,3.2,4.3,5.0,7.0}/tft/fb2-<size>.tft`, `lcars1/tft/lcars1-v1.tft`, `lcars2/tft/lcars1-v2.tft`, `lcars3/tft/lcars1-v3.tft`, `LCARS-Ultra-3.5/tft/lcars-ultra-3.5.tft`, the per-size LCARS Ultra 2.0 family `LCARS-Ultra-{2.4,2.8,3.2,4.3,5.0,7.0}/tft/lcars-ultra-<size>.tft`, `Nextion-Matrix/tft/matrix.tft`, `Nextion-Matrix-Colors/tft/matrix-colors.tft`, and per size `Nextion-Matrix-Colors-{2.4,2.8,3.2,4.3,5.0,7.0}/tft/matrix-colors-<size>.tft`.
 
 **B. SD card** — copy the `.tft` to a FAT32 microSD as `nx4832k035.tft`
-(exactly one .tft on the card), insert, power-cycle. (The serial route is the
-tested one; the SD route failed on the author's panel.)
+(exactly one .tft on the card), insert, power-cycle. (The serial route is the tested one here; the SD route failed on the author's panel — try the SD
+card first anyway: it is simpler, and the Neon Ultra notes call it the easiest way for the same
+panel.)
 
 **C. Nextion Editor (Windows)** — open `<theme>/hmi/*.hmi`, compile, upload.
 The shipped `.hmi` files have **no locked pages**, so every page/component can be
