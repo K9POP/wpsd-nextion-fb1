@@ -245,7 +245,10 @@ Per-theme notes (field map, traps, live vs decoration): `fb1/tools/fb_notes.md`,
   with the RSSI bar (0296).
 - Fonts: Jost + RobotoMono `.zi` fonts are shipped in `source/fonts`
   (Nextion-Matrix / -Colors: Share Tech Mono, 12–60 px depending on the panel size).
-- Samples/previews use N0CALL / 192.168.1.50 placeholders.
+- Samples/previews use N0CALL, K0DEMO, SP0DEMO and 192.168.1.50 placeholders.
+- Folder names are historical: the 3.5" v1 theme is `fb1/` and the 3.5" v2 theme is `fb2-3.5/`
+  (the other `fb1-<size>/` and `fb2-<size>/` folders are the per-size copies of each);
+  `lcars2/` ships its firmware as `lcars1-v2.tft`, and `lcars3/` as `lcars1-v3.tft`.
 
 ## Credits and license
 
